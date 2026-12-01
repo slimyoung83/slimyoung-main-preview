@@ -1,0 +1,44 @@
+:is(#before-after,.sy-gallery).s5-gallery{background:#fff;color:#28222d;padding:40px 0 40px;overflow:hidden;scroll-margin-top:0}
+:is(#before-after,.sy-gallery) .s5-heading{position:relative;text-align:center;max-width:1640px;margin:0 auto;padding:0 100px}
+:is(#before-after,.sy-gallery) .s5-heading h2{margin:0;font:700 48px/1.35 'Noto Serif KR',Georgia,serif;letter-spacing:-2px;color:#29232e}
+:is(#before-after,.sy-gallery) .s5-heading p{margin:14px 0 0;font-size:17px;color:#766d7b}
+:is(#before-after,.sy-gallery) .s5-more{position:absolute;right:0;top:65px;background:none;border:0;border-bottom:1px solid #82758c;padding:10px 0;color:#44384f;opacity:1;font-size:13px;letter-spacing:1px;cursor:default}
+:is(#before-after,.sy-gallery) .s5-carousel{position:relative;--s5-card:990px;--s5-gap:36px;margin-top:24px}
+:is(#before-after,.sy-gallery) .s5-viewport{overflow:hidden;width:100%;padding:0 0 8px}
+:is(#before-after,.sy-gallery) .s5-track{display:flex;gap:var(--s5-gap);width:max-content;margin-left:50%;transform:translateX(-50%);will-change:transform}
+:is(#before-after,.sy-gallery) .s5-card{flex:0 0 var(--s5-card);width:var(--s5-card);margin:0;opacity:.72;transition:opacity .6s ease}
+:is(#before-after,.sy-gallery) .s5-card.is-center{opacity:1}
+:is(#before-after,.sy-gallery) .s5-card img{display:block;width:100%;height:auto;aspect-ratio:1808/870;object-fit:contain;border-radius:22px;filter:none}
+:is(#before-after,.sy-gallery) .s5-prev,:is(#before-after,.sy-gallery) .s5-next{position:absolute;top:calc(50% - 4px);transform:translateY(-50%);border:1px solid #ded8e1;width:50px;height:50px;border-radius:50%;background:#fffffff0;color:#43324d;font-size:24px;cursor:pointer}
+:is(#before-after,.sy-gallery) .s5-prev{left:calc(50% - 513px)}:is(#before-after,.sy-gallery) .s5-next{right:calc(50% - 513px)}
+:is(#before-after,.sy-gallery) .s5-legacy[hidden]{display:none!important}
+@media(max-width:760px){:is(#before-after,.sy-gallery).s5-gallery{padding:70px 0}:is(#before-after,.sy-gallery) .s5-heading{padding:0 20px}:is(#before-after,.sy-gallery) .s5-heading h2{font-size:32px}:is(#before-after,.sy-gallery) .s5-heading p{font-size:14px}:is(#before-after,.sy-gallery) .s5-more{position:static;margin-top:20px}:is(#before-after,.sy-gallery) .s5-carousel{--s5-card:82vw;--s5-gap:16px}:is(#before-after,.sy-gallery) .s5-prev{left:3vw}:is(#before-after,.sy-gallery) .s5-next{right:3vw}:is(#before-after,.sy-gallery) .s5-prev,:is(#before-after,.sy-gallery) .s5-next{top:16vw;transform:none}}
+@media(prefers-reduced-motion:reduce){:is(#before-after,.sy-gallery) .s5-track,:is(#before-after,.sy-gallery) .s5-card{transition:none!important}}
+
+:is(#before-after,.sy-gallery) .s5-carousel { --s5-card: min(1080px, 82vw); }
+:is(#before-after,.sy-gallery) .s5-card { transform: scale(.8333333333); }
+:is(#before-after,.sy-gallery) .s5-card.is-center { transform: scale(1); }
+:is(#before-after,.sy-gallery) .s5-track.is-moving .s5-card {
+  transition: transform 650ms cubic-bezier(.22,.61,.36,1), opacity 650ms ease;
+}
+:is(#before-after,.sy-gallery) .s5-controls { display:flex; justify-content:center; gap:14px; margin-top:8px; }
+:is(#before-after,.sy-gallery) .s5-controls button { position:static; transform:none; }
+
+/* Shared component additions do not change the approved main geometry. */
+.sy-gallery{scroll-margin-top:100px;}.sy-gallery .s5-card[role=button]{cursor:zoom-in;}.sy-gallery .s5-card:focus-visible{outline:2px solid #9d58c4;outline-offset:5px;}
+.sy-gallery .s5-card figcaption{font:400 13px/1.8 'Noto Sans KR',sans-serif;text-align:center;color:#827389;margin-top:12px;}
+.sy-gallery .sy-gallery-notice{font:400 12px/1.8 'Noto Sans KR',sans-serif;text-align:center;color:#827389;margin:18px auto 0;max-width:1200px;}.sy-gallery .sy-gallery-notice a{color:inherit;text-decoration:underline;}
+:is(#before-after,.sy-gallery)[data-layout=compact]{padding-block:65px;background:#fff;}
+:is(#before-after,.sy-gallery)[data-layout=compact] .s5-carousel{--s5-card:720px;}
+:is(#before-after,.sy-gallery)[data-layout=compact] .s5-track{align-items:center;}
+:is(#before-after,.sy-gallery)[data-layout=compact] .s5-heading em{font-style:normal;color:#6a17b9;}
+.sy-case-crop{display:block;position:relative;width:100%;overflow:hidden;border-radius:22px;background:#f1edf4;}
+.sy-case-crop>img{position:absolute;max-width:none!important;height:auto!important;aspect-ratio:auto!important;border-radius:0!important;}
+.sy-case-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;}.sy-case-pair>figure{margin:0;}.sy-case-pair img{display:block;width:100%;height:100%;object-fit:contain;}.sy-case-pair figcaption{text-align:center;font:500 13px 'Noto Sans KR',sans-serif;}
+.sy-case-dialog{box-sizing:border-box;width:min(1320px,94vw);max-height:92vh;overflow:auto;border:1px solid #aa8cb9;border-radius:8px;background:#faf7f1;color:#241e2c;padding:24px;margin:auto;font:400 15px/1.7 'Noto Sans KR',sans-serif;}
+.sy-case-dialog::backdrop{background:#17101de8;}.sy-case-dialog *{box-sizing:border-box;}.sy-case-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:18px;}.sy-case-dialog h2{margin:0;font:500 20px/1.5 'Noto Sans KR',sans-serif;}.sy-case-dialog button,.sy-case-dialog a{font:inherit;color:inherit;}.sy-case-dialog button{cursor:pointer;border:1px solid #c3accf;background:transparent;padding:8px 18px;}.sy-case-dialog button:disabled{opacity:.45;cursor:default;}.sy-case-dialog-media{display:flex;justify-content:center;}.sy-case-dialog-media>img{display:block;max-width:100%;max-height:64vh;width:auto;height:auto;object-fit:contain;}.sy-case-dialog-media>.sy-case-crop{width:min(100%,calc(64vh * var(--case-ratio)));}.sy-case-dialog-media>.sy-case-pair{max-height:64vh;}.sy-case-dialog-media .sy-case-pair img{max-height:58vh;}
+.sy-case-dialog-foot{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:18px;}.sy-case-dialog-note{margin:14px 0 0;font-size:13px;color:#74647e;}.sy-case-dialog-nav{display:flex;gap:12px;align-items:center;}.sy-case-dialog :is(button,a):focus-visible{outline:2px solid #8e42b8;outline-offset:4px;}
+@media(max-width:760px){:is(#before-after,.sy-gallery)[data-layout=compact] .s5-carousel{--s5-card:82vw;}.sy-case-dialog{padding:16px;}.sy-case-dialog-foot{align-items:flex-start;flex-direction:column;}}
+
+:is(#before-after,.sy-gallery)[data-case-page=arm-liposuction]{scroll-margin-top:110px;}
+:is(#before-after,.sy-gallery) .s5-card[data-privacy=clinical-local]{opacity:1;}

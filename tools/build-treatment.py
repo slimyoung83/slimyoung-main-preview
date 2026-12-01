@@ -1,0 +1,109 @@
+"""Build static, crawlable treatment sections from trusted editorial settings.
+
+No third-party dependencies. Preview fixtures must use --output outside deploy files.
+Template HTML is trusted source code, never raw API input. Text fields are escaped.
+"""
+import argparse
+import html
+import json
+from pathlib import Path
+import re
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def esc(value):
+    return html.escape(str(value), quote=True)
+
+
+def ordered(items, page):
+    exposed = lambda x: x.get('pageExposure', {}).get(page, {'enabled': True, 'order': x['order']})
+    return sorted((x for x in items if x.get('published', True) and exposed(x)['enabled']), key=lambda x: exposed(x)['order'])
+
+
+def build(config):
+    common = json.loads((ROOT / 'treatment-pages/common-content.json').read_text(encoding='utf-8'))
+    def resolve(value):
+        if isinstance(value, list):
+            return [resolve(item) for item in value]
+        if isinstance(value, dict):
+            merged = {**common.get(value.get('sharedRef'), {}), **value}
+            return {key: resolve(item) for key, item in merged.items()}
+        return value
+    config = resolve(config)
+    shell = (ROOT / 'treatment-pages/detail-shell.html').read_text(encoding='utf-8')
+    shell = shell.replace('{{page}}', esc(config['page']))
+    for key in ('heroHtml', 'sectionNavigationHtml', 'galleryHtml'):
+        shell = shell.replace('{{'+key+'}}', config[key])
+    shell = shell.replace('{{title}}', esc(config['metadata']['title'])).replace('{{description}}', esc(config['metadata']['description']))
+    shell = shell.replace('{{jsonLd}}', json.dumps(config['metadata']['jsonLd'], ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c'))
+    runtime = {'regions': {}, 'imageBase': '', 'videoIds': []}
+    for name, section in config['sections'].items():
+        result = ''
+        if section.get('enabled', True):
+            result = (ROOT / section['templateFile']).read_text(encoding='utf-8')
+            for key, value in section.get('content', {}).items():
+                result = result.replace('{{'+key+'}}', value if key.endswith('Html') else esc(value))
+            items = ordered(section.get('items', []), config['page'])
+            if name == 'faq':
+                result = result.replace('{{items}}', ''.join(
+                    '<details><summary>'+esc(x['question'])+'</summary><p>'+esc(x['answer'])+'</p></details>' for x in items))
+                if not items:
+                    result = ''
+            elif name == 'stories':
+                cards = []
+                for x in items:
+                    video = x['youtubeId']
+                    if not re.fullmatch(r'[A-Za-z0-9_-]{11}', video):
+                        raise ValueError('Invalid YouTube ID: '+video)
+                    runtime['videoIds'].append(video)
+                    cards.append('<article class="arm-video-card"><button type="button" data-arm-video="'+esc(video)+'" aria-label="'+esc(x['playLabel'])+'"><img src="'+esc(x['thumbnail'])+'" width="480" height="360" alt="'+esc(x['alt'])+'" loading="lazy"><span aria-hidden="true">▶</span></button><p class="arm-small">'+esc(x['label'])+'</p><h3>'+esc(x['title'])+'</h3><p>'+esc(x['description'])+'</p><a href="https://www.youtube.com/watch?v='+video+'" target="_blank" rel="noopener noreferrer">유튜브 원문 보기 ↗</a></article>')
+                result = result.replace('{{items}}', ''.join(cards))
+                if not items:
+                    result = ''
+            elif name in ('recovery', 'system'):
+                tag = 'li' if name == 'recovery' else 'article'
+                result = result.replace('{{items}}', ''.join('<'+tag+'><h3>'+esc(x['title'])+'</h3><p>'+esc(x['text'])+'</p></'+tag+'>' for x in items))
+                if name == 'system':
+                    result = result.replace('{{principle}}', '<div data-lipo-principle></div>' if section.get('usePrinciple') else '')
+                else:
+                    link = section.get('relatedLink')
+                    result = result.replace('{{relatedLink}}', '<a class="arm-link" href="'+esc(link['href'])+'">'+esc(link['label'])+' <span aria-hidden="true">↗</span></a>' if link else '')
+                    image = section['photo']
+                    result = result.replace('{{photo}}', '<figure><img src="'+esc(image['src'])+'" width="'+str(int(image['width']))+'" height="'+str(int(image['height']))+'" alt="'+esc(image['alt'])+'" loading="lazy" decoding="async"><figcaption>'+esc(image['caption'])+'</figcaption></figure>')
+            elif name == 'design':
+                runtime['regions'] = section['regions']
+                runtime['imageBase'] = section['imageBase']
+                buttons = []
+                for i, (key, item) in enumerate(section['regions'].items()):
+                    buttons.append('<button type="button" role="tab" id="tab-'+esc(key)+'" aria-controls="region-panel" aria-selected="'+str(i == 0).lower()+'"'+(' tabindex="-1"' if i else '')+' data-region="'+esc(key)+'">'+esc(section['labels'][key])+'</button>')
+                result = result.replace('{{tabs}}', ''.join(buttons))
+                if not buttons:
+                    result = ''
+                else:
+                    key, item = next(iter(section['regions'].items()))
+                    result = re.sub(r'(id="region-image"[^>]*alt=")[^"]*', lambda m:m[1]+esc(section.get('initialAlt', item['view']+'의 AI 설명용 모델')), result)
+                    result = re.sub(r'(<p class="arm-small" id="region-caption">).*?(</p>)', lambda m:m[1]+esc(section.get('caption', item['view']))+m[2], result)
+                    result = result.replace('viewBox="0 0 1122 1402"', 'viewBox="0 0 '+str(section['imageWidth'])+' '+str(section['imageHeight'])+'"').replace('width="1122" height="1402"', 'width="'+str(section['imageWidth'])+'" height="'+str(section['imageHeight'])+'"')
+                    result = re.sub(r'(<h3 id="region-title">).*?(</h3>)', lambda m:m[1]+esc(item['title'])+m[2], result)
+                    result = re.sub(r'(<p id="region-description">).*?(</p>)', lambda m:m[1]+esc(item['text'])+m[2], result)
+                    result = re.sub(r'(id="region-image" src=")[^"]+', lambda m:m[1]+esc(section['imageBase']+item['image']+'.webp'), result)
+                    result = result.replace('aria-labelledby="tab-arm"', 'aria-labelledby="tab-'+esc(key)+'"')
+                    cx,cy,rx,ry,rotation = item['shape']
+                    result = re.sub(r'<ellipse id="region-highlight"[^>]*/>', f'<ellipse id="region-highlight" cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" transform="rotate({rotation} {cx} {cy})"/>', result)
+        shell = shell.replace('{{section:'+name+'}}', result)
+        if not result:
+            shell = re.sub(r'<a href="#'+name+r'">.*?</a>', '', shell)
+    shell = shell.replace('{{runtime}}', json.dumps(runtime, ensure_ascii=False).replace('<', '\\u003c'))
+    if re.search(r'\{\{[^}]+\}\}', shell):
+        raise ValueError('Unresolved template placeholder')
+    return shell
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--config', type=Path, default=ROOT/'treatment-pages/arm-liposuction.json')
+    parser.add_argument('--output', type=Path, default=ROOT/'arm-liposuction.html')
+    args = parser.parse_args()
+    config = json.loads(args.config.read_text(encoding='utf-8'))
+    args.output.write_text(build(config), encoding='utf-8', newline='\n')

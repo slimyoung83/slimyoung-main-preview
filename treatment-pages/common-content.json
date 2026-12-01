@@ -1,0 +1,17 @@
+{
+  "recoveryPhoto": {
+    "src": "assets/images/arm-liposuction/recovery.webp",
+    "width": 1400,
+    "height": 933,
+    "alt": "슬림영의원 회복 공간의 침대와 실내 모습",
+    "caption": "기존 병원 사진 · 회복 기간과 관리 방법은 개인의 상태에 따라 다릅니다."
+  },
+  "consultationCare": {
+    "title": "상담과 상태 확인",
+    "text": "개인의 상태와 수술 계획, 마취에 관해 설명합니다."
+  },
+  "anesthesiaRecoveryCare": {
+    "title": "마취·수술과 회복",
+    "text": "환자의 상태를 확인하며 수술과 회복 과정을 안내합니다."
+  }
+}
