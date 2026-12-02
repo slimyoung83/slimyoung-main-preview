@@ -4,6 +4,8 @@
   const root=document.querySelector('[data-treatment-page]'); if(!root||root.dataset.treatmentMounted)return; root.dataset.treatmentMounted='true';
   const settings=JSON.parse(document.querySelector('#treatment-settings').textContent);
   const $ = s => document.querySelector(s);
+  if(settings.mountGallery){window.SLIMYOUNG_CASE_GALLERY.mount(document.querySelector('[data-case-page]'),{page:settings.page});}
+  document.querySelectorAll('.shared-ui a[href]').forEach(a=>{if(new URL(a.href).pathname===location.pathname)a.setAttribute('aria-current','page');});
 
   const regionData=settings.regions||{};
   const regionTabs=[...document.querySelectorAll('[data-region]')];
@@ -11,7 +13,8 @@
     const d=regionData[button.dataset.region];regionTabs.forEach(b=>{const on=b===button;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;});
     $('#region-panel').setAttribute('aria-labelledby',button.id);$('#region-title').textContent=d.title;$('#region-description').textContent=d.text;
     $('#region-image').src=`${settings.imageBase}${d.image}.webp`;$('#region-image').alt=`${d.view}의 성인 여성 AI 모델, ${button.textContent}의 개념적 상담 위치`;
-    $('#region-caption').textContent=`${d.view} · AI 모델의 개념적 상담 위치이며 수술 범위나 절개 위치가 아닙니다.`;
+    $('#region-caption').textContent=d.caption||'AI로 제작한 설명용 모델 이미지입니다.';
+    $('#region-highlight').style.visibility=d.highlight===false?'hidden':'visible';
     const [cx,cy,rx,ry,rotation]=d.shape;for(const [attr,value] of Object.entries({cx,cy,rx,ry,transform:`rotate(${rotation} ${cx} ${cy})`}))$('#region-highlight').setAttribute(attr,value);
     if(focus)button.focus();
   }

@@ -9,14 +9,15 @@
     isPublished:true,boardPublished:false,privacyStatus:'ai-layout',detailUrl:null,
     pageExposure:{main:{enabled:n===1,order:10},'arm-liposuction':{enabled:true,order:n===1?20:n===2?10:30}}
   }));
-  const pages={main:{layout:'spotlight',autoplayMs:5000,boardUrl:null},'arm-liposuction':{layout:'compact',autoplayMs:0,boardUrl:null}};
+  records.push(...[1,2,3].map(n=>({id:`abdomen-layout-${n}`,title:`복부 갤러리 배치 예시 ${n}`,procedureCategory:'liposuction',bodyAreas:['abdomen'],media:{composite:{src:'assets/images/abdomen-liposuction/case-layout.svg',width:1808,height:870,alt:'복부 전후사진 레이아웃 자리표시자 — 실제 사례 및 수술 결과 아님'}},postOpPeriod:null,description:'실제 복부 사례는 공개 승인 후 반영합니다. 이 카드는 레이아웃 검토용입니다.',isPublished:true,boardPublished:false,privacyStatus:'layout-only',detailUrl:null,pageExposure:{'abdomen-liposuction':{enabled:true,order:n*10}}})));
+  const pages={main:{layout:'spotlight',autoplayMs:5000,boardUrl:null},'arm-liposuction':{layout:'compact',autoplayMs:0,boardUrl:null},'abdomen-liposuction':{layout:'compact',autoplayMs:0,boardUrl:null}};
   function selectRecords(source,page){return source.filter(r=>r.isPublished&&r.pageExposure?.[page]?.enabled).slice().sort((a,b)=>(a.pageExposure[page].order-b.pageExposure[page].order)||a.id.localeCompare(b.id));}
   function getItems(page){
     const local=['127.0.0.1','localhost','[::1]'].includes(location.hostname),query=new URLSearchParams(location.search);
     if(local&&query.get('clinicalReview')==='1'&&page==='arm-liposuction'&&window.SLIMYOUNG_ARM_GALLERY){
       return window.SLIMYOUNG_ARM_GALLERY.localReviewItems.map((x,i)=>({id:`local-arm-${i+1}`,title:x.title,procedureCategory:'liposuction',bodyAreas:['arm'],media:{composite:{src:x.src,crop:x.crop,width:3000,alt:x.alt}},postOpPeriod:null,description:x.period,privacyStatus:'clinical-local',detailUrl:null}));
     }
-    if(local&&query.get('moduleReview')==='1'){
+    if(local&&query.get('moduleReview')==='1'&&['main','arm-liposuction'].includes(page)){
       // Deliberately different membership/order; this fixture never replaces public records.
       const order=page==='main'?[3,1]:[2,3,1];return order.map(n=>({...records[n-1],title:`검증용 동일 AI 데이터 ${n}`}));
     }

@@ -29,6 +29,8 @@ def build(config):
         if isinstance(value, dict):
             merged = {**common.get(value.get('sharedRef'), {}), **value}
             return {key: resolve(item) for key, item in merged.items()}
+        if isinstance(value, str):
+            return value.replace("{compressionGarmentName}", config.get("compressionGarmentName", "압박복"))
         return value
     config = resolve(config)
     shell = (ROOT / 'treatment-pages/detail-shell.html').read_text(encoding='utf-8')
@@ -37,7 +39,23 @@ def build(config):
         shell = shell.replace('{{'+key+'}}', config[key])
     shell = shell.replace('{{title}}', esc(config['metadata']['title'])).replace('{{description}}', esc(config['metadata']['description']))
     shell = shell.replace('{{jsonLd}}', json.dumps(config['metadata']['jsonLd'], ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c'))
+    assets = config.get('assets', {})
+    defaults = {'sharedStyle': '<link rel="stylesheet" href="shared-treatment.css?v=1.3">',
+                'pageStyles': '<link rel="stylesheet" href="arm-liposuction.css?v=1.3">',
+                'heroPreload': '<link rel="preload" as="image" href="assets/images/arm-liposuction/hero-v11.webp">',
+                'galleryDataScript': '<script src="arm-liposuction-gallery-data.js?v=1.1" defer></script>',
+                'pageAdapter': '<script src="arm-liposuction.js?v=1.3" defer></script>',
+                'caseDataScript': '<script src="shared-case-data.js?v=1.2" defer></script>',
+                'sharedTreatmentScript': '<script src="shared-treatment.js?v=1.3" defer></script>',
+                'uiTemplateScript': '<script src="shared-ui-templates.js?v=arm-signature-v1"></script>'}
+    for key, fallback in defaults.items():
+        value = assets.get(key, fallback)
+        if not value:
+            shell = re.sub(r'(?m)^[ \t]*'+re.escape('{{'+key+'}}')+r'[ \t]*$', '', shell)
+        shell = shell.replace('{{'+key+'}}', value or '')
     runtime = {'regions': {}, 'imageBase': '', 'videoIds': []}
+    if config.get('mountGallery'):
+        runtime.update({'mountGallery': True, 'page': config['page']})
     for name, section in config['sections'].items():
         result = ''
         if section.get('enabled', True):
@@ -57,7 +75,7 @@ def build(config):
                     if not re.fullmatch(r'[A-Za-z0-9_-]{11}', video):
                         raise ValueError('Invalid YouTube ID: '+video)
                     runtime['videoIds'].append(video)
-                    cards.append('<article class="arm-video-card"><button type="button" data-arm-video="'+esc(video)+'" aria-label="'+esc(x['playLabel'])+'"><img src="'+esc(x['thumbnail'])+'" width="480" height="360" alt="'+esc(x['alt'])+'" loading="lazy"><span aria-hidden="true">▶</span></button><p class="arm-small">'+esc(x['label'])+'</p><h3>'+esc(x['title'])+'</h3><p>'+esc(x['description'])+'</p><a href="https://www.youtube.com/watch?v='+video+'" target="_blank" rel="noopener noreferrer">유튜브 원문 보기 ↗</a></article>')
+                    cards.append('<article class="arm-video-card"><button type="button" data-arm-video="'+esc(video)+'" aria-label="'+esc(x['playLabel'])+'"><img src="'+esc(x['thumbnail'])+'" width="480" height="360" alt="'+esc(x['alt'])+'" loading="lazy"><span aria-hidden="true">▶</span></button><h3>'+esc(x['title'])+'</h3><p>'+esc(x['description'])+'</p><a href="https://www.youtube.com/watch?v='+video+'" target="_blank" rel="noopener noreferrer">유튜브 원문 보기 ↗</a></article>')
                 result = result.replace('{{items}}', ''.join(cards))
                 if not items:
                     result = ''
@@ -70,7 +88,7 @@ def build(config):
                     link = section.get('relatedLink')
                     result = result.replace('{{relatedLink}}', '<a class="arm-link" href="'+esc(link['href'])+'">'+esc(link['label'])+' <span aria-hidden="true">↗</span></a>' if link else '')
                     image = section['photo']
-                    result = result.replace('{{photo}}', '<figure><img src="'+esc(image['src'])+'" width="'+str(int(image['width']))+'" height="'+str(int(image['height']))+'" alt="'+esc(image['alt'])+'" loading="lazy" decoding="async"><figcaption>'+esc(image['caption'])+'</figcaption></figure>')
+                    result = result.replace('{{photo}}', '<figure><img src="'+esc(image['src'])+'" width="'+str(int(image['width']))+'" height="'+str(int(image['height']))+'" alt="'+esc(image['alt'])+'" loading="lazy" decoding="async">'+('<figcaption>'+esc(image['caption'])+'</figcaption>' if image.get('caption') else '')+'</figure>')
             elif name == 'design':
                 runtime['regions'] = section['regions']
                 runtime['imageBase'] = section['imageBase']
@@ -106,4 +124,5 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, default=ROOT/'arm-liposuction.html')
     args = parser.parse_args()
     config = json.loads(args.config.read_text(encoding='utf-8'))
-    args.output.write_text(build(config), encoding='utf-8', newline='\n')
+    ending = '\r\n' if args.output.exists() and b'\r\n' in args.output.read_bytes() else '\n'
+    args.output.write_text(build(config), encoding='utf-8', newline=ending)

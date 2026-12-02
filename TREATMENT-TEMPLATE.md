@@ -1,4 +1,4 @@
-# 지방흡입 상세페이지 표준 템플릿 V1.3
+# 지방흡입 상세페이지 표준 템플릿 V1.4
 
 ## 구조와 수정 위치
 
@@ -9,7 +9,7 @@
 |전체 기본 화면|shared-treatment.css, treatment-pages/detail-shell.html|metadata, heroHtml, sectionNavigationHtml, galleryHtml|
 |부위 선택|templates/design.html, shared-treatment.js|sections.design: content, regions, labels, imageBase, 초기 이미지/ALT/캡션·좌표|
 |수술 방식|templates/system.html, shared-lipo-principle.js/.css|sections.system: content, items, usePrinciple, enabled|
-|회복 관리|templates/recovery.html|sections.recovery: content, items, photo, relatedLink, enabled|
+|회복 관리|common-content.json의 recoverySection + templates/recovery.html|sections.recovery.sharedRef, compressionGarmentName|
 |영상|templates/stories.html, shared-treatment.js|sections.stories: content, items, enabled|
 |FAQ|templates/faq.html, shared-treatment.js|sections.faq: content, items, enabled|
 |병원 공통 안내/사진|treatment-pages/common-content.json|sharedRef로 참조, 필요 시 같은 필드로 덮어쓰기|
@@ -54,4 +54,45 @@ FAQ/영상 items의 id는 고유 ID, procedureCategory는 분류, pageExposure[p
 
 ## 검토·배포 구분
 
-현재 실제 소비 페이지는 팔 상세 1개다. 메인 갤러리·공통 UI는 V1.2 파일 그대로이며 새 상세 공통 CSS/JS를 로드하지 않는다. 다른 상세의 승인 디자인을 강제 전환하지 않았다. 로컬 검증 fixture와 환자 원본·환자 캡처를 배포하지 않는다. 최종 ZIP의 deploy/는 원격 main 대비 누적 적용 파일, source/는 빌드용 설정·소스, review/는 보고서·검증 자료다. 배포 시 소스 유지 여부와 별개로 deploy/의 실제 상대 경로를 보존한다. Push/배포는 별도 승인 대상이다.
+현재 실제 소비 페이지는 팔·복부 상세 2개다. 메인 갤러리·공통 UI는 V1.2 파일 그대로이며 새 상세 공통 CSS/JS를 로드하지 않는다. 다른 상세의 승인 디자인을 강제 전환하지 않았다. 로컬 검증 fixture와 환자 원본·환자 캡처를 배포하지 않는다. 최종 ZIP의 deploy/는 원격 main 대비 누적 적용 파일, source/는 빌드용 설정·소스, review/는 보고서·검증 자료다. 배포 시 소스 유지 여부와 별개로 deploy/의 실제 상대 경로를 보존한다. Push/배포는 별도 승인 대상이다.
+
+
+## 복부 V1.0에서 확인한 페이지별 자산 설정
+
+복부 페이지는 `treatment-pages/abdomen-liposuction.json`으로 생성한다.
+
+    python tools/build-treatment.py --config treatment-pages/abdomen-liposuction.json --output abdomen-liposuction.html
+
+`assets.pageStyles`, `galleryDataScript`, `pageAdapter`, `heroPreload`로 기존 팔 전용 로딩 경로를 분리했다. 팔 설정에 키가 없으면 기존 태그가 그대로 출력된다. 복부는 팔 CSS/JS/로컬 환자 갤러리 데이터 스크립트를 로드하지 않고 `mountGallery: true`로 공통 초기화를 사용한다. 병원 공통 회복 사진은 기존 `common-content.json`의 sharedRef를 그대로 사용하므로 경로에 arm-liposuction이 있어도 팔 모델·사례를 뜻하지 않는다.
+
+`assets.caseDataScript`, `sharedTreatmentScript`, `uiTemplateScript`는 변경된 공통 파일의 캐시 키를 페이지별로 지정할 때 쓴다. 기존 팔 출력은 기본값으로 유지한다. 메인에서는 공통 헤더 템플릿 URL의 캐시 키만 갱신했다.
+
+부위 설정의 선택적 `highlight: false`는 신체 노출/오해를 피하려는 텍스트 전용 상담 항목에 사용한다. 선택적 `caption`은 그 항목의 안내를 출력한다. 기존 팔 항목에 이 값이 없으면 기존 강조와 캡션을 유지한다. 복부 앞·뒷면 모델은 같은 비율이며 shape는 각 실제 사진의 좌표계에서 정했다.
+
+복부 page key는 abdomen-liposuction. shared-case-data.js의 기존 records/pages/pageExposure에 추가했으며 팔·메인의 기존 레코드와 노출 순서는 유지했다. 공개 승인 사례가 없어 현재 3개 레코드는 실사진 없는 SVG 자리표시자다. 실제 사례 확보 후 원본 비율·권한·기간을 확인해 media를 교체하고 해당 페이지 노출을 승인한다. 기존 localhost moduleReview fixture는 메인/팔에만 적용해 복부에서 팔 사례가 섞이지 않는다.
+
+향후 허벅지 등은 새 JSON의 metadata, HERO/내비게이션/갤러리 HTML 필드, assets, 부위·수술 특징·관리·영상·FAQ를 작성하고 같은 빌더를 호출한다. CSS/JS·3D·상담·지도·푸터를 복제하지 않는다. 새로운 수술명만 치환해 의료정보까지 복사하지 말고 관련 자료와 의료진 확인을 거친다.
+
+
+## V1.4 완전 공통 회복 관리
+
+`common-content.json`의 `recoverySection`이 제목·소개·4개 항목·사진 참조·안전마취 링크를 한 번만 정의한다. 팔·복부 JSON에는 `sections.recovery: {"sharedRef":"recoverySection"}`만 둔다. `recoveryPhoto`는 기존 실제 병원 사진을 참조하고 캡션은 출력하지 않는다.
+
+페이지 최상위 `compressionGarmentName`은 각각 `팔 압박복`, `복부 압박복`이다. 빌더가 공통 항목의 `{compressionGarmentName}`을 치환한다. 향후 허벅지·종아리는 해당 설정을 지정하되 이번에는 새 페이지를 만들지 않았다. 압박복이 필요 없는 진료에는 이 기본 항목을 강제로 적용하지 않는다. 의료진이 확인한 별도 공통 회복 정의를 만들고 sharedRef를 바꾸거나 해당 섹션을 비활성화한다. 치료 원칙을 이름 치환만으로 일반화하지 않는다.
+
+공통 회복 문구/템플릿 변경 후 두 출력을 재생성한다:
+
+    python tools/build-treatment.py --config treatment-pages/arm-liposuction.json --output arm-liposuction.html
+    python tools/build-treatment.py --config treatment-pages/abdomen-liposuction.json --output abdomen-liposuction.html
+
+신규 페이지는 승인된 콘텐츠·사진·메타데이터·FAQ·영상·갤러리 노출 설정이 별도로 필요하다. 관리자 연동은 기존 JSON 계약을 생성하는 미래 빌드 어댑터이며 실제 관리자/DB/API는 이번에도 개발하지 않았다.
+
+## V1.4 공통 디자인 기준
+
+`shared-treatment.css`의 `--treatment-*` 변수에서 HERO #241E2C / 갤러리 #FFFFFF / 부위 #EEE8E2 / 수술 방식 #FAF7F1 / 회복 #241E2C / 영상 #F1ECE5 / FAQ #EFEAF3을 관리한다. 기존 팔 승인 색상이 제안 색상보다 우선한다. 공통 하단 #FAF7F1, #241E2C는 기존 shared-ui 시스템을 그대로 사용한다.
+
+같은 유형의 제목·본문·행간·콘텐츠 폭·사진 프레임은 동일 CSS를 사용한다. HERO는 장식 라벨 삭제에 따른 과도한 위 이동을 방지하기 위해 PC copy top 280px(기존255px)을 적용했다. 사진 크기/위치/비율은 바꾸지 않았다. 회복은 강제 높이 없이 같은 콘텐츠·그리드·620px 사진 프레임으로 두 페이지 높이가 같아진다. FAQ 높이는 질문 개수(팔6/복부10)에 따라 자연스럽게 다르다.
+
+HERO breadcrumb/signature, 섹션 kicker, 영상 장식 라벨, 회복 사진 캡션은 출력 소스에서 제거했다. BreadcrumbList·FAQ·ALT·AI 안내·의미 있는 기능 레이블은 보존했다. 3D 캡션은 `지방흡입 원리 설명용 3D 이미지`로 통일했고 별도 반복 안내문만 제거했다. 스크롤/키보드 전환 알고리즘과 원본 이미지 바이트는 유지했다.
+
+공통 데이터와 템플릿을 각각 임시 변경하여 두 페이지 빌드에 동시에 반영되는 것을 검사한 뒤 원본 바이트로 복구했다. 검토 보고서의 static-preservation-checks.json을 참고한다.

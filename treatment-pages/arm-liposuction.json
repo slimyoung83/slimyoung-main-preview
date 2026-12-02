@@ -82,12 +82,11 @@
       },
       "content": {
         "headingHtml": "팔만이 아닌,<br><em>연결되는 상체의 라인.</em>",
-        "kicker": "라인을 연결하는 시선",
         "introHtml": "팔뚝과 주변 부위를 함께 살펴<br>개인의 체형에 맞는 방향을 이야기합니다."
       },
       "templateFile": "treatment-pages/templates/design.html",
       "initialAlt": "양팔을 들어 올린 뒷모습의 성인 여성 AI 모델, 팔뚝 상담 영역 표시",
-      "caption": "뒷모습 · AI 모델의 개념적 상담 위치이며 수술 범위나 절개 위치가 아닙니다."
+      "caption": "AI로 제작한 설명용 모델 이미지입니다."
     },
     "system": {
       "enabled": true,
@@ -120,44 +119,12 @@
       "usePrinciple": true,
       "content": {
         "headingHtml": "체형을 읽고,<br><em>손의 움직임으로 세밀하게.</em>",
-        "kicker": "슬림영의 수술 방식",
         "introHtml": "팔과 상체의 연결을 고려하며,<br>개인의 상태에 맞는 수술 과정을 상담합니다."
       },
       "templateFile": "treatment-pages/templates/system.html"
     },
     "recovery": {
-      "enabled": true,
-      "items": [
-        {
-          "id": "arm-care-1",
-          "order": 0,
-          "sharedRef": "consultationCare"
-        },
-        {
-          "id": "arm-care-2",
-          "order": 1,
-          "sharedRef": "anesthesiaRecoveryCare"
-        },
-        {
-          "id": "arm-care-3",
-          "title": "압박복과 경과 확인",
-          "text": "압박복 착용 및 관리 방법은 진료 후 개별 안내를 따릅니다.",
-          "order": 2
-        }
-      ],
-      "photo": {
-        "sharedRef": "recoveryPhoto"
-      },
-      "content": {
-        "headingHtml": "수술 전부터<br><em>수술 이후까지.</em>",
-        "kicker": "진료의 연속성",
-        "introHtml": "상담에서 확인한 계획이<br>회복 과정의 안내로 이어집니다."
-      },
-      "templateFile": "treatment-pages/templates/recovery.html",
-      "relatedLink": {
-        "href": "safety-system.html",
-        "label": "안전마취시스템 살펴보기"
-      }
+      "sharedRef": "recoverySection"
     },
     "stories": {
       "enabled": true,
@@ -203,7 +170,6 @@
       ],
       "content": {
         "headingHtml": "팔 지방흡입을<br><em>경험한 이야기.</em>",
-        "kicker": "경험과 설명",
         "introHtml": "공식 채널에 공개된<br>진료 이야기와 설명을 살펴보세요."
       },
       "templateFile": "treatment-pages/templates/stories.html"
@@ -297,8 +263,7 @@
         }
       ],
       "content": {
-        "headingHtml": "팔 지방흡입,<br><em>자주 묻는 질문.</em>",
-        "kicker": "상담 전 확인"
+        "headingHtml": "팔 지방흡입,<br><em>자주 묻는 질문.</em>"
       },
       "templateFile": "treatment-pages/templates/faq.html"
     }
@@ -349,7 +314,12 @@
       ]
     }
   },
-  "heroHtml": "  <section class=\"arm-hero\" id=\"top\" aria-labelledby=\"page-title\">\n    <nav class=\"arm-breadcrumb\" aria-label=\"현재 위치\"><a href=\"index.html\">HOME</a><span>/</span><a href=\"body-contouring.html\">체형성형</a><span>/</span><span aria-current=\"page\">팔 지방흡입</span></nav>\n    <div class=\"arm-hero-photo\"><img src=\"assets/images/arm-liposuction/hero-v11.webp\" width=\"1122\" height=\"1402\" alt=\"아이보리 민소매 차림으로 한 팔을 들어 올린 성인 여성 AI 모델 — 실제 수술 결과가 아닙니다\" fetchpriority=\"high\" decoding=\"async\"></div>\n    <div class=\"arm-hero-copy\"><p class=\"arm-signature\">슬림영 시그니처</p><h1 id=\"page-title\">팔 지방흡입</h1><p class=\"arm-hero-message\">팔의 선을 살피다.<br><em>상체의 균형을 설계하다.</em></p><p class=\"arm-hero-description\">단순한 둘레를 넘어, 어깨와 팔뚝이<br>자연스럽게 이어지는 라인을 함께 살핍니다.</p><a class=\"arm-link arm-link-light\" href=\"#cases\">변화의 기록 살펴보기 <span aria-hidden=\"true\">↓</span></a></div>\n    <p class=\"arm-hero-note\">AI로 제작한 설명용 모델 이미지입니다.</p>\n  </section>",
+  "heroHtml": "  <section class=\"arm-hero\" id=\"top\" aria-labelledby=\"page-title\">\n    <div class=\"arm-hero-photo\"><img src=\"assets/images/arm-liposuction/hero-v11.webp\" width=\"1122\" height=\"1402\" alt=\"아이보리 민소매 차림으로 한 팔을 들어 올린 성인 여성 AI 모델 — 실제 수술 결과가 아닙니다\" fetchpriority=\"high\" decoding=\"async\"></div>\n    <div class=\"arm-hero-copy\"><h1 id=\"page-title\">팔 지방흡입</h1><p class=\"arm-hero-message\">팔의 선을 살피다.<br><em>상체의 균형을 설계하다.</em></p><p class=\"arm-hero-description\">단순한 둘레를 넘어, 어깨와 팔뚝이<br>자연스럽게 이어지는 라인을 함께 살핍니다.</p><a class=\"arm-link arm-link-light\" href=\"#cases\">변화의 기록 살펴보기 <span aria-hidden=\"true\">↓</span></a></div>\n    <p class=\"arm-hero-note\">AI로 제작한 설명용 모델 이미지입니다.</p>\n  </section>",
   "sectionNavigationHtml": "  <nav class=\"arm-section-nav\" aria-label=\"팔 지방흡입 페이지 안내\"><a href=\"#cases\">전후사진</a><a href=\"#design\">디자인 범위</a><a href=\"#system\">수술 방식</a><a href=\"#recovery\">회복 관리</a><a href=\"#stories\">후기·영상</a><a href=\"#faq\">자주 묻는 질문</a></nav>",
-  "galleryHtml": "  <section class=\"p8-section before-section s5-gallery sy-gallery\" id=\"cases\" aria-labelledby=\"cases-title\" data-case-page=\"arm-liposuction\">\n    <div class=\"s5-heading\"><h2 id=\"cases-title\">팔의 변화,<br><em>직접 살펴보세요.</em></h2><p>촬영 방향과 체형의 차이까지 살피며 상담을 준비해 보세요.</p><button class=\"s5-more\" type=\"button\" disabled title=\"팔 지방흡입 전후사진 게시판 연결 준비 중\">VIEW MORE →</button></div>\n    <div class=\"s5-carousel\" role=\"region\" aria-roledescription=\"캐러셀\" aria-label=\"팔 지방흡입 전후사진\"><div class=\"s5-viewport\"><div class=\"s5-track\"></div></div><div class=\"s5-controls\"><button class=\"s5-prev\" type=\"button\" aria-label=\"이전 전후사진\">←</button><button class=\"s5-next\" type=\"button\" aria-label=\"다음 전후사진\">→</button></div></div>\n    <p class=\"sy-gallery-notice\">AI 배치 예시이며 실제 수술 결과가 아닙니다. 실제 사례는 공개 범위 확인 후 반영합니다.<br><a href=\"?clinicalReview=1#cases\" data-clinical-review hidden>실제 사례 로컬 검토 열기</a></p>\n  </section>"
+  "galleryHtml": "  <section class=\"p8-section before-section s5-gallery sy-gallery\" id=\"cases\" aria-labelledby=\"cases-title\" data-case-page=\"arm-liposuction\">\n    <div class=\"s5-heading\"><h2 id=\"cases-title\">팔의 변화,<br><em>직접 살펴보세요.</em></h2><p>촬영 방향과 체형의 차이까지 살피며 상담을 준비해 보세요.</p><button class=\"s5-more\" type=\"button\" disabled title=\"팔 지방흡입 전후사진 게시판 연결 준비 중\">VIEW MORE →</button></div>\n    <div class=\"s5-carousel\" role=\"region\" aria-roledescription=\"캐러셀\" aria-label=\"팔 지방흡입 전후사진\"><div class=\"s5-viewport\"><div class=\"s5-track\"></div></div><div class=\"s5-controls\"><button class=\"s5-prev\" type=\"button\" aria-label=\"이전 전후사진\">←</button><button class=\"s5-next\" type=\"button\" aria-label=\"다음 전후사진\">→</button></div></div>\n    <p class=\"sy-gallery-notice\">AI 배치 예시이며 실제 수술 결과가 아닙니다. 실제 사례는 공개 범위 확인 후 반영합니다.<br><a href=\"?clinicalReview=1#cases\" data-clinical-review hidden>실제 사례 로컬 검토 열기</a></p>\n  </section>",
+  "compressionGarmentName": "팔 압박복",
+  "assets": {
+    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=1.4\">",
+    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=1.4\" defer></script>"
+  }
 }

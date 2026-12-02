@@ -3,8 +3,7 @@
     "src": "assets/images/arm-liposuction/recovery.webp",
     "width": 1400,
     "height": 933,
-    "alt": "슬림영의원 회복 공간의 침대와 실내 모습",
-    "caption": "기존 병원 사진 · 회복 기간과 관리 방법은 개인의 상태에 따라 다릅니다."
+    "alt": "슬림영의원 회복 공간의 침대와 실내 모습"
   },
   "consultationCare": {
     "title": "상담과 상태 확인",
@@ -13,5 +12,44 @@
   "anesthesiaRecoveryCare": {
     "title": "마취·수술과 회복",
     "text": "환자의 상태를 확인하며 수술과 회복 과정을 안내합니다."
+  },
+  "recoverySection": {
+    "enabled": true,
+    "templateFile": "treatment-pages/templates/recovery.html",
+    "content": {
+      "headingHtml": "수술 전부터,<br><em>수술 이후까지.</em>",
+      "introHtml": "수술 계획부터 일상으로 돌아가는 과정까지,<br>개인의 상태에 맞는 안내를 확인합니다."
+    },
+    "photo": {
+      "sharedRef": "recoveryPhoto"
+    },
+    "relatedLink": {
+      "href": "safety-system.html",
+      "label": "안전마취시스템 살펴보기"
+    },
+    "items": [
+      {
+        "id": "consultation",
+        "order": 0,
+        "sharedRef": "consultationCare"
+      },
+      {
+        "id": "anesthesia",
+        "order": 1,
+        "sharedRef": "anesthesiaRecoveryCare"
+      },
+      {
+        "id": "preparation",
+        "order": 2,
+        "title": "준비와 {compressionGarmentName} 관리",
+        "text": "복용 약과 수술 전 준비는 의료진 지시를 확인합니다. {compressionGarmentName}의 종류와 착용 기간, 관리 방법은 수술 범위와 상태에 맞춰 안내받습니다."
+      },
+      {
+        "id": "follow-up",
+        "order": 3,
+        "title": "경과와 절개 부위 확인",
+        "text": "부기와 멍, 절개 부위 및 흉터 관리, 일상·운동 재개 시점을 안내합니다."
+      }
+    ]
   }
 }
