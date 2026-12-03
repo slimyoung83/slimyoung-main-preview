@@ -180,9 +180,9 @@
       "enabled": true,
       "items": [
         {
-          "id": "abdomen-faq-1",
-          "question": "복부 지방흡입은 어느 부위까지 가능한가요?",
-          "answer": "복부 앞쪽과 옆구리·뒤쪽 허리 등은 상태에 따라 상담할 수 있습니다. 피하지방의 분포와 피부 상태를 살펴 실제 수술 범위를 정하며, 모든 부위가 기본 포함되는 것은 아닙니다.",
+          "id": "abdomen-faq-2",
+          "question": "복부앞판·360도·복부전체 지방흡입의 차이는 무엇인가요?",
+          "answer": "복부 앞쪽과 옆구리·뒤쪽 허리 등은 상태에 따라 상담할 수 있습니다. 피하지방의 분포와 피부 상태를 살펴 실제 수술 범위를 정하며, 모든 부위가 기본 포함되는 것은 아닙니다. 명칭만으로 포함 범위를 판단할 수 없습니다. 앞·옆·뒤 중 어느 부위가 포함되는지 확인해야 하며, 복부360도와 복부전체를 같은 상품으로 단정하지 않습니다. 추가 부위와 비용의 포함 여부를 구체적으로 확인하세요.",
           "order": 0,
           "published": true,
           "procedureCategory": "liposuction",
@@ -194,9 +194,9 @@
           }
         },
         {
-          "id": "abdomen-faq-2",
-          "question": "복부앞판과 360도 지방흡입의 차이는 무엇인가요?",
-          "answer": "명칭만으로 포함 범위를 판단할 수 없습니다. 앞·옆·뒤 중 어느 부위가 포함되는지 확인해야 하며, 복부360도와 복부전체를 같은 상품으로 단정하지 않습니다. 추가 부위와 비용의 포함 여부를 구체적으로 확인하세요.",
+          "id": "abdomen-faq-3",
+          "question": "내장지방도 제거할 수 있나요?",
+          "answer": "내장지방은 지방흡입으로 제거하지 않습니다. 지방흡입의 대상은 피부 아래 피하지방입니다. 복부가 돌출된 원인에 내장지방이나 복벽 상태 등이 관련되는지 먼저 살펴야 합니다.",
           "order": 1,
           "published": true,
           "procedureCategory": "liposuction",
@@ -208,9 +208,9 @@
           }
         },
         {
-          "id": "abdomen-faq-3",
-          "question": "내장지방도 제거할 수 있나요?",
-          "answer": "내장지방은 지방흡입으로 제거하지 않습니다. 지방흡입의 대상은 피부 아래 피하지방입니다. 복부가 돌출된 원인에 내장지방이나 복벽 상태 등이 관련되는지 먼저 살펴야 합니다.",
+          "id": "abdomen-faq-4",
+          "question": "피부가 처져 있어도 지방흡입이 가능한가요?",
+          "answer": "피부 처짐의 정도와 탄력에 따라 적합성이 달라집니다. 지방흡입만으로 심한 늘어짐을 해결하기는 어려우며, 지방을 줄인 뒤 피부가 어떻게 적응할지와 다른 진료 필요성을 함께 평가합니다.",
           "order": 2,
           "published": true,
           "procedureCategory": "liposuction",
@@ -222,9 +222,9 @@
           }
         },
         {
-          "id": "abdomen-faq-4",
-          "question": "피부가 처져 있어도 지방흡입이 가능한가요?",
-          "answer": "피부 처짐의 정도와 탄력에 따라 적합성이 달라집니다. 지방흡입만으로 심한 늘어짐을 해결하기는 어려우며, 지방을 줄인 뒤 피부가 어떻게 적응할지와 다른 진료 필요성을 함께 평가합니다.",
+          "id": "abdomen-faq-5",
+          "question": "절개 부위와 흉터는 어떻게 되나요?",
+          "answer": "절개 위치와 개수는 복부의 수술 범위와 계획에 따라 달라집니다. 피부 보호와 봉합·흉터 관리 과정을 확인하되 흉터가 전혀 남지 않는다고 보장할 수는 없습니다.",
           "order": 3,
           "published": true,
           "procedureCategory": "liposuction",
@@ -236,9 +236,9 @@
           }
         },
         {
-          "id": "abdomen-faq-5",
-          "question": "절개 부위와 흉터는 어떻게 되나요?",
-          "answer": "절개 위치와 개수는 복부의 수술 범위와 계획에 따라 달라집니다. 피부 보호와 봉합·흉터 관리 과정을 확인하되 흉터가 전혀 남지 않는다고 보장할 수는 없습니다.",
+          "id": "abdomen-faq-6",
+          "question": "압박복은 얼마나 착용해야 하나요?",
+          "answer": "착용 기간과 방법은 수술 범위와 회복 상태에 맞춰 안내받아야 합니다. 압박복은 회복 중 부기와 조직을 지지하는 데 사용하며, 임의로 기간을 줄이거나 과도하게 조이지 마세요.",
           "order": 4,
           "published": true,
           "procedureCategory": "liposuction",
@@ -250,9 +250,9 @@
           }
         },
         {
-          "id": "abdomen-faq-6",
-          "question": "압박복은 얼마나 착용해야 하나요?",
-          "answer": "착용 기간과 방법은 수술 범위와 회복 상태에 맞춰 안내받아야 합니다. 압박복은 회복 중 부기와 조직을 지지하는 데 사용하며, 임의로 기간을 줄이거나 과도하게 조이지 마세요.",
+          "id": "abdomen-faq-7",
+          "question": "붓기와 일상생활 복귀에는 얼마나 걸리나요?",
+          "answer": "회복 속도는 수술 범위·개인 상태·업무나 운동의 종류에 따라 다릅니다. 부기와 멍이 가라앉는 과정과 최종 모습이 안정되는 시점도 다를 수 있어 일률적인 복귀 일정을 정하지 않습니다.",
           "order": 5,
           "published": true,
           "procedureCategory": "liposuction",
@@ -264,9 +264,9 @@
           }
         },
         {
-          "id": "abdomen-faq-7",
-          "question": "붓기와 일상 복귀에는 얼마나 걸리나요?",
-          "answer": "회복 속도는 수술 범위·개인 상태·업무나 운동의 종류에 따라 다릅니다. 부기와 멍이 가라앉는 과정과 최종 모습이 안정되는 시점도 다를 수 있어 일률적인 복귀 일정을 정하지 않습니다.",
+          "id": "abdomen-faq-8",
+          "question": "복부 지방흡입의 비용은 어떻게 결정되나요?",
+          "answer": "적용 부위와 범위, 마취·수술 계획 및 포함 관리에 따라 달라집니다. 상담 시 포함 항목과 추가 비용을 확인하세요. 구체적인 금액은 진료 계획을 확인한 뒤 안내받으세요.",
           "order": 6,
           "published": true,
           "procedureCategory": "liposuction",
@@ -278,9 +278,9 @@
           }
         },
         {
-          "id": "abdomen-faq-8",
-          "question": "복부 지방흡입의 비용은 어떻게 결정되나요?",
-          "answer": "적용 부위와 범위, 마취·수술 계획 및 포함 관리에 따라 달라집니다. 상담 시 포함 항목과 추가 비용을 확인하세요. 구체적인 금액은 진료 계획을 확인한 뒤 안내받으세요.",
+          "id": "abdomen-faq-9",
+          "question": "복부 지방흡입 후 다시 살이 찔 수 있나요?",
+          "answer": "수술 후에도 체중이 늘면 남아 있는 지방세포가 커지고 체형이 변할 수 있습니다. 지방흡입은 체중 증가를 막는 수술이 아니며, 장기적인 체형에는 체중 변화와 생활 습관 등이 영향을 줍니다.",
           "order": 7,
           "published": true,
           "procedureCategory": "liposuction",
@@ -288,34 +288,6 @@
             "abdomen-liposuction": {
               "enabled": true,
               "order": 7
-            }
-          }
-        },
-        {
-          "id": "abdomen-faq-9",
-          "question": "복부 지방흡입 후 다시 살이 찔 수 있나요?",
-          "answer": "수술 후에도 체중이 늘면 남아 있는 지방세포가 커지고 체형이 변할 수 있습니다. 지방흡입은 체중 증가를 막는 수술이 아니며, 장기적인 체형에는 체중 변화와 생활 습관 등이 영향을 줍니다.",
-          "order": 8,
-          "published": true,
-          "procedureCategory": "liposuction",
-          "pageExposure": {
-            "abdomen-liposuction": {
-              "enabled": true,
-              "order": 8
-            }
-          }
-        },
-        {
-          "id": "abdomen-faq-10",
-          "question": "수술 후 주의해야 할 증상이 있나요?",
-          "answer": "심해지는 통증, 많은 출혈, 발열이나 악화되는 발적 등은 신속한 의료진 확인이 필요합니다. 호흡곤란이나 가슴 통증은 기다리지 말고 119 또는 응급의료기관에 도움을 요청하세요.",
-          "order": 9,
-          "published": true,
-          "procedureCategory": "liposuction",
-          "pageExposure": {
-            "abdomen-liposuction": {
-              "enabled": true,
-              "order": 9
             }
           }
         }
@@ -383,7 +355,7 @@
     "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/abdomen-liposuction/front.webp\">",
     "caseDataScript": "<script src=\"shared-case-data.js?v=abdomen-v1\" defer></script>",
     "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=1.4\" defer></script>",
-    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=abdomen-v1\"></script>",
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=thigh-v1\"></script>",
     "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=1.4\">"
   },
   "compressionGarmentName": "복부 압박복"

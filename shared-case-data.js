@@ -10,7 +10,8 @@
     pageExposure:{main:{enabled:n===1,order:10},'arm-liposuction':{enabled:true,order:n===1?20:n===2?10:30}}
   }));
   records.push(...[1,2,3].map(n=>({id:`abdomen-layout-${n}`,title:`복부 갤러리 배치 예시 ${n}`,procedureCategory:'liposuction',bodyAreas:['abdomen'],media:{composite:{src:'assets/images/abdomen-liposuction/case-layout.svg',width:1808,height:870,alt:'복부 전후사진 레이아웃 자리표시자 — 실제 사례 및 수술 결과 아님'}},postOpPeriod:null,description:'실제 복부 사례는 공개 승인 후 반영합니다. 이 카드는 레이아웃 검토용입니다.',isPublished:true,boardPublished:false,privacyStatus:'layout-only',detailUrl:null,pageExposure:{'abdomen-liposuction':{enabled:true,order:n*10}}})));
-  const pages={main:{layout:'spotlight',autoplayMs:5000,boardUrl:null},'arm-liposuction':{layout:'compact',autoplayMs:0,boardUrl:null},'abdomen-liposuction':{layout:'compact',autoplayMs:0,boardUrl:null}};
+  records.push(...[1,2,3].map(n=>({id:`thigh-layout-${n}`,title:`허벅지 갤러리 배치 예시 ${n}`,procedureCategory:'liposuction',bodyAreas:['thigh'],media:{composite:{src:'assets/images/thigh-liposuction/case-layout.svg',width:1808,height:870,alt:'허벅지 전후사진 레이아웃 자리표시자 — 실제 사례 및 수술 결과 아님'}},postOpPeriod:null,description:'실제 허벅지 사례는 공개 승인 후 반영합니다. 이 카드는 레이아웃 검토용입니다.',isPublished:true,boardPublished:false,privacyStatus:'layout-only',detailUrl:null,pageExposure:{'thigh-liposuction':{enabled:true,order:n*10}}})));
+  const pages={main:{layout:'spotlight',autoplayMs:5000,boardUrl:null},'arm-liposuction':{layout:'compact',autoplayMs:0,boardUrl:null},'abdomen-liposuction':{layout:'compact',autoplayMs:0,boardUrl:null},'thigh-liposuction':{layout:'compact',autoplayMs:0,boardUrl:null}};
   function selectRecords(source,page){return source.filter(r=>r.isPublished&&r.pageExposure?.[page]?.enabled).slice().sort((a,b)=>(a.pageExposure[page].order-b.pageExposure[page].order)||a.id.localeCompare(b.id));}
   function getItems(page){
     const local=['127.0.0.1','localhost','[::1]'].includes(location.hostname),query=new URLSearchParams(location.search);

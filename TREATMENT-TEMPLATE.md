@@ -54,7 +54,7 @@ FAQ/영상 items의 id는 고유 ID, procedureCategory는 분류, pageExposure[p
 
 ## 검토·배포 구분
 
-현재 실제 소비 페이지는 팔·복부 상세 2개다. 메인 갤러리·공통 UI는 V1.2 파일 그대로이며 새 상세 공통 CSS/JS를 로드하지 않는다. 다른 상세의 승인 디자인을 강제 전환하지 않았다. 로컬 검증 fixture와 환자 원본·환자 캡처를 배포하지 않는다. 최종 ZIP의 deploy/는 원격 main 대비 누적 적용 파일, source/는 빌드용 설정·소스, review/는 보고서·검증 자료다. 배포 시 소스 유지 여부와 별개로 deploy/의 실제 상대 경로를 보존한다. Push/배포는 별도 승인 대상이다.
+현재 실제 소비 페이지는 팔·복부·허벅지 상세 3개다. 메인 갤러리·공통 UI는 V1.2 파일 그대로이며 새 상세 공통 CSS/JS를 로드하지 않는다. 다른 상세의 승인 디자인을 강제 전환하지 않았다. 로컬 검증 fixture와 환자 원본·환자 캡처를 배포하지 않는다. 최종 ZIP의 deploy/는 원격 main 대비 누적 적용 파일, source/는 빌드용 설정·소스, review/는 보고서·검증 자료다. 배포 시 소스 유지 여부와 별개로 deploy/의 실제 상대 경로를 보존한다. Push/배포는 별도 승인 대상이다.
 
 
 ## 복부 V1.0에서 확인한 페이지별 자산 설정
@@ -96,3 +96,12 @@ FAQ/영상 items의 id는 고유 ID, procedureCategory는 분류, pageExposure[p
 HERO breadcrumb/signature, 섹션 kicker, 영상 장식 라벨, 회복 사진 캡션은 출력 소스에서 제거했다. BreadcrumbList·FAQ·ALT·AI 안내·의미 있는 기능 레이블은 보존했다. 3D 캡션은 `지방흡입 원리 설명용 3D 이미지`로 통일했고 별도 반복 안내문만 제거했다. 스크롤/키보드 전환 알고리즘과 원본 이미지 바이트는 유지했다.
 
 공통 데이터와 템플릿을 각각 임시 변경하여 두 페이지 빌드에 동시에 반영되는 것을 검사한 뒤 원본 바이트로 복구했다. 검토 보고서의 static-preservation-checks.json을 참고한다.
+
+
+## 허벅지 V1.0 적용
+
+`treatment-pages/thigh-liposuction.json`을 기존 빌더로 `thigh-liposuction.html`로 출력한다. 별도 페이지 CSS/JS 어댑터 없이 동일 공통 모듈을 사용한다. 사진은 HERO front.webp, 앞면 상세 regions-front.webp, 의상으로 가린 뒷면 rear.webp이다. 6개 강조좌표는 각각의1122×1402 실제 웹이미지에서 측정했으며 기존 단일 ellipse 계약을 사용한다. 한쪽 표시는 상담 위치 예시이며 양쪽의 실제 수술 범위를 뜻하지 않는다.
+
+회복은 recoverySection 참조와 compressionGarmentName=허벅지 압박복만 지정한다. 공통 원문·레이아웃·3D를 복제하거나 변경하지 않는다. 공식 공통 수술 안내 영상1개, 정적FAQ12개, 허벅지 전용 자리표시자3개를 설정했다. 실제 사례 공개범위·경과·상품별 포함부위 확정은 후속 승인 사항이다.
+
+새 메뉴는 shared-ui-templates.js의 허벅지 항목 한 곳이다. 기존 소비HTML의 shared-ui-templates.js 캐시 키만 thigh-v1로 갱신하고 팔·복부 설정에도 같은 키를 지정했다. 메인/팔/복부 기존 갤러리 레코드·노출·순서는 유지하며 새 page key만 추가한다. 향후 허벅지 실제사례 등록도 기존records/pages/pageExposure 계약을 사용한다. 실제 관리자/DB/API는 미구현이다.

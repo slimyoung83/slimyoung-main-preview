@@ -1,0 +1,355 @@
+{
+  "page": "thigh-liposuction",
+  "sections": {
+    "design": {
+      "enabled": true,
+      "regions": {
+        "inner": {
+          "image": "regions-front",
+          "view": "앞모습",
+          "title": "허벅지 안쪽의 지방과 피부 상태",
+          "text": "양쪽 허벅지 안쪽의 지방 분포와 피부 상태를 살핍니다. 허벅지 사이의 공간은 골격과 근육, 지방 분포에 따라 달라지며 특정 간격을 보장하지 않습니다.",
+          "shape": [
+            510,
+            670,
+            31,
+            106,
+            -4
+          ]
+        },
+        "saddle": {
+          "image": "regions-front",
+          "view": "앞모습",
+          "title": "골반 아래에서 이어지는 승마살",
+          "text": "골반 아래쪽에서 허벅지 바깥으로 이어지는 형태를 확인합니다. 바깥쪽의 돌출은 골격과 근육, 지방의 영향을 함께 받으므로 지방만으로 판단하지 않습니다.",
+          "shape": [
+            278,
+            569,
+            24,
+            58,
+            -7
+          ]
+        },
+        "front": {
+          "image": "regions-front",
+          "view": "앞모습",
+          "title": "앞 허벅지의 분포와 근육 형태",
+          "text": "앞쪽 지방의 분포와 근육의 형태를 함께 고려합니다. 지방흡입은 피하지방층을 대상으로 하며 근육의 크기나 골격 자체를 줄이는 수술은 아닙니다.",
+          "shape": [
+            402,
+            689,
+            70,
+            132,
+            0
+          ]
+        },
+        "rear": {
+          "image": "rear",
+          "view": "뒷모습",
+          "title": "엉덩이 아래부터 뒤 허벅지까지",
+          "text": "엉덩이 아래부터 무릎 뒤쪽까지 이어지는 형태를 살핍니다. 뒤쪽의 지방 분포와 피부 탄력, 좌우 차이를 확인하여 적용 범위를 계획합니다.",
+          "shape": [
+            384,
+            535,
+            72,
+            112,
+            -4
+          ]
+        },
+        "fold": {
+          "image": "rear",
+          "view": "뒷모습",
+          "title": "엉덩이 밑선과 뒤 허벅지의 경계",
+          "text": "엉덩이 밑선과 뒤 허벅지의 경계, 조직 상태를 확인합니다. 그림의 표시는 의상 아래 경계를 설명하는 개념적 위치이며 실제 절개 위치나 기본 포함 범위를 뜻하지 않습니다.",
+          "shape": [
+            390,
+            400,
+            82,
+            25,
+            -3
+          ]
+        },
+        "knee": {
+          "image": "regions-front",
+          "view": "앞모습",
+          "title": "허벅지에서 무릎으로 이어지는 라인",
+          "text": "무릎 주변의 지방 분포와 피부 상태, 전체적인 하체 균형을 살핍니다. 뼈와 관절의 형태를 바꾸는 수술은 아니며 해당 부위의 적용 여부를 별도로 판단합니다.",
+          "shape": [
+            406,
+            978,
+            47,
+            38,
+            0
+          ]
+        }
+      },
+      "imageBase": "assets/images/thigh-liposuction/",
+      "imageWidth": 1122,
+      "imageHeight": 1402,
+      "labels": {
+        "inner": "허벅지 안쪽",
+        "saddle": "승마살",
+        "front": "앞 허벅지",
+        "rear": "뒤 허벅지",
+        "fold": "엉밑살",
+        "knee": "무릎 주변"
+      },
+      "content": {
+        "headingHtml": "허벅지만이 아닌,<br><em>연결되는 하체의 라인.</em>",
+        "introHtml": "골반과 허벅지, 무릎으로 이어지는 형태와<br>지방의 분포를 함께 살펴<br>개인의 체형에 맞는 방향을 계획합니다."
+      },
+      "templateFile": "treatment-pages/templates/design.html",
+      "initialAlt": "앞모습의 성인 여성 AI 모델, 허벅지 안쪽의 개념적 상담 위치",
+      "caption": "AI로 제작한 설명용 모델 이미지입니다."
+    },
+    "system": {
+      "enabled": true,
+      "items": [
+        {
+          "id": "thigh-feature-0",
+          "order": 0,
+          "title": "개인별 하체 체형 분석",
+          "text": "지방 분포와 골격·근육, 피부 탄력을 확인하고 개인의 하체 형태에 맞는 계획을 세웁니다."
+        },
+        {
+          "id": "thigh-feature-1",
+          "order": 1,
+          "title": "매뉴얼 방식과 접근",
+          "text": "슬림영은 매뉴얼 방식의 지방흡입을 안내합니다. 허벅지 각 방향의 특성과 지방 분포를 고려해 접근을 계획합니다."
+        },
+        {
+          "id": "thigh-feature-2",
+          "order": 2,
+          "title": "골반과 하체의 연결",
+          "text": "승마살·엉밑살·무릎 등 주변 부위로 이어지는 형태를 살핍니다. 주변 부위의 포함 여부는 수술 계획에서 구분합니다."
+        },
+        {
+          "id": "thigh-feature-3",
+          "order": 3,
+          "title": "피부 보호와 흉터 관리",
+          "text": "절개 부위의 피부 보호와 봉합, 이후 관리를 함께 안내합니다. 피부 탄력과 흉터, 수술 후 변화의 정도에는 개인차가 있습니다."
+        }
+      ],
+      "usePrinciple": true,
+      "content": {
+        "headingHtml": "체형을 읽고,<br><em>세밀하게 디자인하다.</em>",
+        "introHtml": "피부 아래 지방층과 골반·허벅지·무릎의 연결을 함께 살핍니다.<br>지방흡입은 체중감량 치료와 구분되며, 근육이나 골격 자체를 바꾸는 수술은 아닙니다."
+      },
+      "templateFile": "treatment-pages/templates/system.html"
+    },
+    "recovery": {
+      "sharedRef": "recoverySection"
+    },
+    "stories": {
+      "enabled": true,
+      "items": [
+        {
+          "id": "thigh-video-general",
+          "youtubeId": "ucGWiUnlZb4",
+          "playLabel": "지방흡입 수술 과정과 전후 유의사항 영상 재생",
+          "thumbnail": "https://i.ytimg.com/vi/ucGWiUnlZb4/hqdefault.jpg",
+          "alt": "지방흡입의 모든것, 슬림영의 수술 과정과 수술 전후 유의사항 — 슬림블 공식 채널 영상 썸네일",
+          "label": "",
+          "title": "지방흡입의 모든것, 슬림영의 수술 과정과 수술 전후 유의사항",
+          "description": "슬림영 공식 채널의 공통 수술 과정과 전후 유의사항 설명입니다. 허벅지의 구체적인 수술 범위와 관리 계획은 진료에서 안내받습니다.",
+          "order": 0,
+          "published": true,
+          "procedureCategory": "liposuction",
+          "pageExposure": {
+            "thigh-liposuction": {
+              "enabled": true,
+              "order": 0
+            }
+          }
+        }
+      ],
+      "content": {
+        "headingHtml": "허벅지 지방흡입,<br><em>과정과 경과를 살펴보다.</em>",
+        "introHtml": "공식 채널의 수술 설명을 살펴보고,<br>개인에게 적용되는 계획을 확인하세요."
+      },
+      "templateFile": "treatment-pages/templates/stories.html"
+    },
+    "faq": {
+      "enabled": true,
+      "items": [
+        {
+          "id": "thigh-faq-2",
+          "question": "360도 허벅지와 허벅지전체의 차이는 무엇인가요?",
+          "answer": "앞·뒤·안쪽·바깥쪽의 피하지방 분포와 골반·무릎으로 이어지는 형태를 살핍니다. 피부 탄력과 주변 조직 상태를 함께 확인하며, 실제 수술 범위와 주변 부위의 포함 여부는 개인별 계획에 따라 달라집니다. 상품 이름만으로 앞·뒤·안쪽·바깥쪽 또는 추가 부위의 포함 범위를 판단할 수는 없습니다. 안내받은 수술 계획과 견적에서 각 방향의 범위, 엉밑살·무릎 등의 포함 여부와 추가 비용을 나누어 확인하세요. 두 명칭을 같은 구성으로 단정하지 않습니다.",
+          "order": 0,
+          "published": true,
+          "procedureCategory": "thigh-liposuction",
+          "pageExposure": {
+            "thigh-liposuction": {
+              "enabled": true,
+              "order": 0
+            }
+          }
+        },
+        {
+          "id": "thigh-faq-3",
+          "question": "허벅지 안쪽·승마살·엉밑살·무릎도 지방흡입이 가능한가요?",
+          "answer": "안쪽처럼 국소 부위에 대해서도 상담할 수 있습니다. 지방의 분포와 좌우 차이, 주변 부위와의 연결을 살펴 범위를 정합니다. 허벅지 사이의 공간은 골격과 근육의 영향도 받으므로 지방 제거만으로 특정 모양이나 간격을 보장하지 않습니다. 허벅지 바깥쪽과 엉덩이 밑선의 조직 상태, 연결되는 형태를 함께 살펴볼 수 있습니다. 엉밑살 부위는 지방 외 피부와 주변 조직 상태도 고려해야 합니다. 기본 포함 또는 추가 수술 여부는 계획에서 구분합니다. 무릎 주변에 분포한 피하지방과 피부 상태를 확인한 뒤 적용 가능 여부를 판단합니다. 뼈와 관절의 형태는 지방흡입의 대상이 아니며, 무릎 주변이 허벅지 수술에 자동으로 포함되는 것은 아닙니다.",
+          "order": 1,
+          "published": true,
+          "procedureCategory": "thigh-liposuction",
+          "pageExposure": {
+            "thigh-liposuction": {
+              "enabled": true,
+              "order": 1
+            }
+          }
+        },
+        {
+          "id": "thigh-faq-6",
+          "question": "근육이 많은 허벅지도 지방흡입이 가능한가요?",
+          "answer": "지방흡입은 피부 아래 지방층을 대상으로 합니다. 근육이나 골격이 차지하는 비중이 크면 지방 제거로 기대할 수 있는 변화가 제한적일 수 있습니다. 진료에서 지방의 분포와 피부 상태를 확인하고 수술의 한계도 함께 설명받으세요.",
+          "order": 2,
+          "published": true,
+          "procedureCategory": "thigh-liposuction",
+          "pageExposure": {
+            "thigh-liposuction": {
+              "enabled": true,
+              "order": 2
+            }
+          }
+        },
+        {
+          "id": "thigh-faq-7",
+          "question": "셀룰라이트도 개선되나요?",
+          "answer": "지방흡입은 셀룰라이트 자체를 치료하기 위한 수술이 아닙니다. 셀룰라이트나 피부 처짐은 지방의 양과 별개로 피부·피하조직 상태를 확인해야 합니다. 지방흡입만으로 피부 표면이 매끈해지거나 탄력이 회복된다고 보장할 수 없습니다.",
+          "order": 3,
+          "published": true,
+          "procedureCategory": "thigh-liposuction",
+          "pageExposure": {
+            "thigh-liposuction": {
+              "enabled": true,
+              "order": 3
+            }
+          }
+        },
+        {
+          "id": "thigh-faq-8",
+          "question": "절개 위치와 흉터는 어떻게 되나요?",
+          "answer": "슬림영은 허벅지 수술에서 팬티라인과 엉덩이 주름 부근의 접근, 절개 부위 피부 보호와 봉합을 안내합니다. 실제 위치와 개수는 수술 범위와 상태에 따라 정하며, 흉터가 남지 않는 것을 보장하지 않습니다. 이후 절개 부위 관리도 개별 안내를 따릅니다.",
+          "order": 4,
+          "published": true,
+          "procedureCategory": "thigh-liposuction",
+          "pageExposure": {
+            "thigh-liposuction": {
+              "enabled": true,
+              "order": 4
+            }
+          }
+        },
+        {
+          "id": "thigh-faq-9",
+          "question": "압박복은 얼마나 착용해야 하나요?",
+          "answer": "압박복의 종류와 착용 기간은 수술 범위와 회복 상태에 따라 안내받습니다. 임의로 지나치게 조이거나 착용 기간을 바꾸지 말고, 압박 때문에 불편하거나 피부 상태가 달라지면 의료진에게 알려 조정 여부를 확인하세요.",
+          "order": 5,
+          "published": true,
+          "procedureCategory": "thigh-liposuction",
+          "pageExposure": {
+            "thigh-liposuction": {
+              "enabled": true,
+              "order": 5
+            }
+          }
+        },
+        {
+          "id": "thigh-faq-10",
+          "question": "일상생활과 운동은 언제부터 가능한가요?",
+          "answer": "일상적인 걷기와 강도 높은 운동의 재개 시점은 다를 수 있습니다. 수술 범위와 회복 경과, 통증·부기 등을 고려해 안내받으며, 같은 날짜를 모든 환자에게 적용하지 않습니다. 운동 강도와 업무 복귀 시점은 경과 확인 때 함께 상의하세요.",
+          "order": 6,
+          "published": true,
+          "procedureCategory": "thigh-liposuction",
+          "pageExposure": {
+            "thigh-liposuction": {
+              "enabled": true,
+              "order": 6
+            }
+          }
+        },
+        {
+          "id": "thigh-faq-11",
+          "question": "수술 비용은 어떻게 결정되나요?",
+          "answer": "진료에서 확인한 수술 범위와 추가 부위, 마취·관리 항목 등의 구성에 따라 구체적인 비용을 안내합니다. 견적에서는 엉밑살·무릎 같은 주변 부위와 압박복·후관리의 포함 또는 별도 여부를 구분해 확인하세요.",
+          "order": 7,
+          "published": true,
+          "procedureCategory": "thigh-liposuction",
+          "pageExposure": {
+            "thigh-liposuction": {
+              "enabled": true,
+              "order": 7
+            }
+          }
+        }
+      ],
+      "content": {
+        "headingHtml": "허벅지 지방흡입,<br><em>자주 묻는 질문.</em>"
+      },
+      "templateFile": "treatment-pages/templates/faq.html"
+    }
+  },
+  "metadata": {
+    "title": "허벅지 지방흡입 | 슬림영의원 명동",
+    "description": "슬림영의원 허벅지 지방흡입의 부위별 체형 디자인, 허벅지 안쪽과 승마살·엉밑살 등 하체의 연결, 수술 원리와 회복 관리, 자주 묻는 질문을 안내합니다.",
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://slimyoung83.github.io/slimyoung-main-preview/thigh-liposuction.html#page",
+          "name": "허벅지 지방흡입 | 슬림영의원 명동",
+          "inLanguage": "ko-KR",
+          "about": {
+            "@type": "MedicalProcedure",
+            "name": "허벅지 지방흡입"
+          },
+          "breadcrumb": {
+            "@id": "https://slimyoung83.github.io/slimyoung-main-preview/thigh-liposuction.html#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://slimyoung83.github.io/slimyoung-main-preview/thigh-liposuction.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "슬림영의원",
+              "item": "https://slimyoung83.github.io/slimyoung-main-preview/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "흉터걱정없는 체형성형",
+              "item": "https://slimyoung83.github.io/slimyoung-main-preview/body-contouring.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "허벅지 지방흡입",
+              "item": "https://slimyoung83.github.io/slimyoung-main-preview/thigh-liposuction.html"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "heroHtml": "  <section class=\"arm-hero\" id=\"top\" aria-labelledby=\"page-title\">\n    <div class=\"arm-hero-photo\"><img src=\"assets/images/thigh-liposuction/front.webp\" width=\"1122\" height=\"1402\" alt=\"아이보리 의상으로 허벅지와 무릎을 보여주는 성인 여성 AI 모델 — 실제 수술 결과가 아닙니다\" fetchpriority=\"high\" decoding=\"async\"></div>\n    <div class=\"arm-hero-copy\"><h1 id=\"page-title\">허벅지 지방흡입</h1><p class=\"arm-hero-message\">허벅지의 선을 살피다.<br><em>하체의 균형을 설계하다.</em></p><p class=\"arm-hero-description\">단순한 허벅지의 둘레를 넘어,<br>골반과 허벅지, 무릎으로 이어지는<br>하체의 조화를 고려합니다.</p><a class=\"arm-link arm-link-light\" href=\"#cases\">변화의 기록 살펴보기 <span aria-hidden=\"true\">↓</span></a></div>\n    <p class=\"arm-hero-note\">AI로 제작한 설명용 모델 이미지입니다.</p>\n  </section>",
+  "sectionNavigationHtml": "  <nav class=\"arm-section-nav\" aria-label=\"허벅지 지방흡입 페이지 안내\"><a href=\"#cases\">전후사진</a><a href=\"#design\">디자인 범위</a><a href=\"#system\">수술 방식</a><a href=\"#recovery\">회복 관리</a><a href=\"#stories\">후기·영상</a><a href=\"#faq\">자주 묻는 질문</a></nav>",
+  "galleryHtml": "  <section class=\"p8-section before-section s5-gallery sy-gallery\" id=\"cases\" aria-labelledby=\"cases-title\" data-case-page=\"thigh-liposuction\">\n    <div class=\"s5-heading\"><h2 id=\"cases-title\">허벅지의 변화,<br><em>직접 살펴보세요.</em></h2><p>촬영 방향과 체형의 차이까지 살피며 상담을 준비해 보세요.</p><button class=\"s5-more\" type=\"button\" disabled title=\"허벅지 지방흡입 전후사진 게시판 연결 준비 중\">VIEW MORE →</button></div>\n    <div class=\"s5-carousel\" role=\"region\" aria-roledescription=\"캐러셀\" aria-label=\"허벅지 지방흡입 전후사진\"><div class=\"s5-viewport\"><div class=\"s5-track\"></div></div><div class=\"s5-controls\"><button class=\"s5-prev\" type=\"button\" aria-label=\"이전 전후사진\">←</button><button class=\"s5-next\" type=\"button\" aria-label=\"다음 전후사진\">→</button></div></div>\n    <p class=\"sy-gallery-notice\">레이아웃 검토용 자리표시자입니다. 실제 허벅지 사례는 공개 승인 후 반영합니다.</p>\n  </section>",
+  "mountGallery": true,
+  "assets": {
+    "pageStyles": null,
+    "galleryDataScript": null,
+    "pageAdapter": null,
+    "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/thigh-liposuction/front.webp\">",
+    "caseDataScript": "<script src=\"shared-case-data.js?v=thigh-v1\" defer></script>",
+    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=1.4\" defer></script>",
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=thigh-v1\"></script>",
+    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=1.4\">"
+  },
+  "compressionGarmentName": "허벅지 압박복"
+}
