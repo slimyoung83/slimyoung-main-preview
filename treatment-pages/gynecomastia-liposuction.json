@@ -1,0 +1,380 @@
+{
+  "page": "gynecomastia-liposuction",
+  "sections": {
+    "design": {
+      "enabled": true,
+      "regions": {
+        "center": {
+          "image": "male-front",
+          "view": "정면",
+          "alt": "정면의 성인 남성 AI 모델, 가슴 중앙과 양쪽 가슴의 개념적 상담 위치",
+          "title": "가슴 중앙과 전체적인 볼륨",
+          "text": "가슴의 전체적인 볼륨과 지방 분포, 유선조직의 상태를 확인합니다. 가성 여유증은 지방 축적이, 진성 여유증은 유선조직 발달이 주된 유형이며 두 요소가 함께 있는 혼합형도 있습니다. 외형만으로 구분하지 않고 진료를 통해 확인합니다.",
+          "shape": [
+            561,
+            705,
+            190,
+            85,
+            0
+          ]
+        },
+        "areola": {
+          "image": "male-front",
+          "view": "정면",
+          "alt": "정면의 성인 남성 AI 모델, 양쪽 유륜 주변의 개념적 상담 위치",
+          "title": "유륜 주변의 돌출과 조직 상태",
+          "text": "유륜 주변의 돌출 형태와 지방·유선조직의 상태를 살핍니다. 피부 아래 지방과 유선조직은 서로 다르며, 유선조직이 발달한 경우 지방흡입만으로 충분하지 않을 수 있습니다. 표시 영역은 실제 절개 위치가 아닙니다.",
+          "shape": [
+            391,
+            771,
+            39,
+            38,
+            0
+          ],
+          "shapes": [
+            [
+              391,
+              771,
+              39,
+              38,
+              0
+            ],
+            [
+              732,
+              774,
+              39,
+              38,
+              0
+            ]
+          ]
+        },
+        "lower": {
+          "image": "male-front",
+          "view": "정면",
+          "alt": "정면의 성인 남성 AI 모델, 양쪽 가슴 하부의 개념적 상담 위치",
+          "title": "가슴 하부의 지방과 피부 탄력",
+          "text": "가슴 아래쪽의 지방 분포와 피부 탄력, 처짐 정도를 확인합니다. 지방의 양뿐 아니라 피부 상태에 따라 기대할 수 있는 변화와 필요한 진료 방향이 달라집니다.",
+          "shape": [
+            410,
+            823,
+            91,
+            26,
+            -7
+          ],
+          "shapes": [
+            [
+              410,
+              823,
+              91,
+              26,
+              -7
+            ],
+            [
+              716,
+              824,
+              91,
+              26,
+              7
+            ]
+          ]
+        },
+        "lateral": {
+          "image": "male-front",
+          "view": "정면",
+          "alt": "정면의 성인 남성 AI 모델, 양쪽 겨드랑이와 옆가슴의 개념적 상담 위치",
+          "title": "겨드랑이와 옆가슴으로 이어지는 형태",
+          "text": "가슴 바깥쪽에서 겨드랑이로 이어지는 상체의 형태를 고려합니다. 주변 부위의 지방 분포와 좌우 차이를 확인하며, 실제 적용 가능 여부와 추가 부위의 포함 범위는 수술 계획에서 구분합니다.",
+          "shape": [
+            299,
+            697,
+            33,
+            76,
+            -12
+          ],
+          "shapes": [
+            [
+              299,
+              697,
+              33,
+              76,
+              -12
+            ],
+            [
+              827,
+              697,
+              33,
+              76,
+              12
+            ]
+          ]
+        }
+      },
+      "imageBase": "assets/images/gynecomastia-liposuction/",
+      "imageWidth": 1122,
+      "imageHeight": 1402,
+      "labels": {
+        "center": "가슴 중앙",
+        "areola": "유륜 주변",
+        "lower": "가슴 하부",
+        "lateral": "겨드랑이·옆가슴"
+      },
+      "content": {
+        "headingHtml": "가슴만이 아닌,<br><em>연결되는 상체의 라인.</em>",
+        "introHtml": "가슴의 지방 분포와 돌출 형태,<br>유선조직 및 피부 상태를 살펴<br>개인의 체형에 맞는 방향을 계획합니다."
+      },
+      "templateFile": "treatment-pages/templates/design.html",
+      "initialAlt": "정면의 성인 남성 AI 모델, 가슴 중앙의 개념적 상담 위치",
+      "caption": "AI로 제작한 설명용 모델 이미지입니다.",
+      "initialImage": "male-front"
+    },
+    "system": {
+      "enabled": true,
+      "items": [
+        {
+          "id": "gynecomastia-feature-1",
+          "order": 0,
+          "title": "개인별 가슴 체형 분석",
+          "text": "지방 분포와 유선조직, 가슴의 형태와 피부 상태를 확인하여 개인별 진료 방향을 계획합니다. 지방흡입만으로 모든 유형의 여유증을 개선할 수 있는 것은 아닙니다."
+        },
+        {
+          "id": "gynecomastia-feature-2",
+          "order": 1,
+          "title": "매뉴얼 지방흡입 방식",
+          "text": "슬림영의 기존 여유증 안내는 매뉴얼 방식의 지방흡입을 설명합니다. 가슴의 지방 분포와 주변 조직의 특성을 고려해 적용 범위를 계획합니다."
+        },
+        {
+          "id": "gynecomastia-feature-3",
+          "order": 2,
+          "title": "상체 라인 디자인",
+          "text": "가슴의 돌출 형태와 겨드랑이·옆가슴으로 이어지는 전체적인 상체의 균형을 살핍니다. 주변 부위가 모두 기본 수술에 포함되는 것은 아닙니다."
+        },
+        {
+          "id": "gynecomastia-feature-4",
+          "order": 3,
+          "title": "절개 및 흉터 관리",
+          "text": "기존 안내에는 겨드랑이 부위의 절개가 소개되어 있습니다. 실제 절개 위치와 봉합, 피부 보호 및 이후 관리는 수술 방식과 범위에 맞춰 안내받으며 흉터가 남지 않는 것을 보장하지 않습니다."
+        }
+      ],
+      "usePrinciple": true,
+      "content": {
+        "headingHtml": "체형을 읽고,<br><em>세밀하게 디자인하다.</em>",
+        "introHtml": "피부 아래 지방층과 유선조직, 피부 상태를 구분해 살핍니다.<br>아래 공통 원리는 피하지방의 지방흡입을 설명하며, 유선조직 제거 과정을 뜻하지 않습니다."
+      },
+      "templateFile": "treatment-pages/templates/system.html"
+    },
+    "recovery": {
+      "sharedRef": "recoverySection"
+    },
+    "stories": {
+      "enabled": true,
+      "items": [
+        {
+          "id": "gynecomastia-video-general",
+          "youtubeId": "ucGWiUnlZb4",
+          "playLabel": "지방흡입 수술 과정과 전후 유의사항 영상 재생",
+          "thumbnail": "https://i.ytimg.com/vi/ucGWiUnlZb4/hqdefault.jpg",
+          "alt": "지방흡입의 모든것, 슬림영의 수술 과정과 수술 전후 유의사항 — 슬림블 공식 채널 영상 썸네일",
+          "label": "",
+          "title": "지방흡입의 모든것, 슬림영의 수술 과정과 수술 전후 유의사항",
+          "description": "슬림영 공식 채널의 공통 수술 과정과 전후 유의사항 설명입니다. 여유증 전용 경과 영상은 아니며, 가슴의 구체적인 수술 방식과 회복 계획은 진료에서 확인합니다.",
+          "order": 0,
+          "published": true,
+          "procedureCategory": "liposuction",
+          "pageExposure": {
+            "gynecomastia-liposuction": {
+              "enabled": true,
+              "order": 0
+            }
+          }
+        }
+      ],
+      "content": {
+        "headingHtml": "여유증 지방흡입,<br><em>과정과 경과를 살펴보다.</em>",
+        "introHtml": "공식 채널의 수술 설명을 살펴보고,<br>개인에게 적용되는 계획을 확인하세요."
+      },
+      "templateFile": "treatment-pages/templates/stories.html"
+    },
+    "faq": {
+      "enabled": true,
+      "items": [
+        {
+          "id": "gynecomastia-faq-1",
+          "question": "진성 여유증과 가성 여유증의 차이는 무엇인가요?",
+          "answer": "유선조직의 발달이 주된 경우 진성 여유증, 지방 축적이 주된 경우 가성 여유증으로 구분합니다. 두 가지가 함께 나타나는 혼합형도 있습니다. 가슴의 모양만으로 단정하지 않으며 진료에서 조직과 피부 상태, 복용 약과 관련 상태 등을 확인합니다.",
+          "order": 0,
+          "published": true,
+          "procedureCategory": "gynecomastia-liposuction",
+          "pageExposure": {
+            "gynecomastia-liposuction": {
+              "enabled": true,
+              "order": 0
+            }
+          }
+        },
+        {
+          "id": "gynecomastia-faq-2",
+          "question": "여유증은 지방흡입만으로 개선할 수 있나요?",
+          "answer": "지방 축적이 주된 경우 지방흡입을 고려할 수 있습니다. 유선조직이 발달하거나 피부 처짐이 동반되면 지방흡입만으로 충분하지 않을 수 있고 다른 진료가 필요할 수 있습니다. 실제 가능한 수술 방법은 진단과 계획에 따라 확인해야 합니다.",
+          "order": 1,
+          "published": true,
+          "procedureCategory": "gynecomastia-liposuction",
+          "pageExposure": {
+            "gynecomastia-liposuction": {
+              "enabled": true,
+              "order": 1
+            }
+          }
+        },
+        {
+          "id": "gynecomastia-faq-3",
+          "question": "운동이나 다이어트로도 개선할 수 있나요?",
+          "answer": "체중감량으로 가슴의 지방이 줄어들 수 있지만 발달한 유선조직까지 줄어든다고 보장할 수는 없습니다. 근력운동으로 가슴의 모양이 달라져도 지방과 유선조직의 상태는 별도로 살펴야 합니다. 원인에 따라 수술 외의 관리나 진료를 먼저 고려할 수 있습니다.",
+          "order": 2,
+          "published": true,
+          "procedureCategory": "gynecomastia-liposuction",
+          "pageExposure": {
+            "gynecomastia-liposuction": {
+              "enabled": true,
+              "order": 2
+            }
+          }
+        },
+        {
+          "id": "gynecomastia-faq-4",
+          "question": "겨드랑이와 옆가슴도 함께 지방흡입할 수 있나요?",
+          "answer": "주변 부위의 피하지방 분포와 피부 상태, 상체의 균형을 확인하여 적용 가능 여부를 판단합니다. 겨드랑이와 옆가슴이 기본 범위에 자동으로 포함되는 것은 아닙니다. 실제 수술 범위와 추가 항목은 수술 계획과 견적에서 구분해 확인하세요.",
+          "order": 3,
+          "published": true,
+          "procedureCategory": "gynecomastia-liposuction",
+          "pageExposure": {
+            "gynecomastia-liposuction": {
+              "enabled": true,
+              "order": 3
+            }
+          }
+        },
+        {
+          "id": "gynecomastia-faq-5",
+          "question": "절개 부위와 흉터는 어떻게 되나요?",
+          "answer": "슬림영의 기존 여유증 안내에는 겨드랑이 절개가 소개되어 있습니다. 현재 적용할 수술 방식과 범위에 따라 실제 위치와 개수가 달라질 수 있습니다. 피부 보호·봉합과 이후 관리 안내를 따르며 흉터의 정도에는 개인차가 있습니다.",
+          "order": 4,
+          "published": true,
+          "procedureCategory": "gynecomastia-liposuction",
+          "pageExposure": {
+            "gynecomastia-liposuction": {
+              "enabled": true,
+              "order": 4
+            }
+          }
+        },
+        {
+          "id": "gynecomastia-faq-6",
+          "question": "가슴 압박복은 얼마나 착용해야 하나요?",
+          "answer": "압박복은 회복 중 부기와 조직을 지지하기 위해 사용할 수 있습니다. 종류와 착용 기간, 압박 정도는 수술 범위와 회복 상태에 따라 안내받습니다. 임의로 지나치게 조이거나 착용 기간을 바꾸지 말고 불편함이나 피부 변화가 있으면 의료진에게 알려 조정 여부를 확인하세요.",
+          "order": 5,
+          "published": true,
+          "procedureCategory": "gynecomastia-liposuction",
+          "pageExposure": {
+            "gynecomastia-liposuction": {
+              "enabled": true,
+              "order": 5
+            }
+          }
+        },
+        {
+          "id": "gynecomastia-faq-7",
+          "question": "일상생활과 운동은 언제부터 가능한가요?",
+          "answer": "일상적인 움직임과 가슴 근력운동처럼 강도가 높은 활동의 재개 시점은 다를 수 있습니다. 수술 방식과 범위, 통증·부기 등 회복 경과에 따라 안내받습니다. 모든 환자에게 같은 날짜를 적용하지 않으며 업무 복귀와 운동 강도는 경과 확인 때 상의하세요.",
+          "order": 6,
+          "published": true,
+          "procedureCategory": "gynecomastia-liposuction",
+          "pageExposure": {
+            "gynecomastia-liposuction": {
+              "enabled": true,
+              "order": 6
+            }
+          }
+        },
+        {
+          "id": "gynecomastia-faq-8",
+          "question": "여유증 지방흡입 비용은 어떻게 결정되나요?",
+          "answer": "진료에서 확인한 수술 방식과 범위, 추가 부위, 마취와 회복 관리 항목 등의 구성에 따라 구체적인 견적을 안내받습니다. 가격만 비교하기보다 압박복·관리·주변 부위의 포함 여부와 별도 비용을 확인하세요. 공개 자료만으로 현재 수가나 상품 구성을 단정하지 않습니다.",
+          "order": 7,
+          "published": true,
+          "procedureCategory": "gynecomastia-liposuction",
+          "pageExposure": {
+            "gynecomastia-liposuction": {
+              "enabled": true,
+              "order": 7
+            }
+          }
+        }
+      ],
+      "content": {
+        "headingHtml": "여유증 지방흡입,<br><em>자주 묻는 질문.</em>"
+      },
+      "templateFile": "treatment-pages/templates/faq.html"
+    }
+  },
+  "metadata": {
+    "title": "여유증 지방흡입 | 슬림영의원 명동",
+    "description": "슬림영의원 여유증 지방흡입의 가슴 체형 디자인, 지방 분포와 유선조직의 차이, 수술 원리, 회복 관리 및 자주 묻는 질문을 안내합니다.",
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://slimyoung83.github.io/slimyoung-main-preview/gynecomastia-liposuction.html#page",
+          "name": "여유증 지방흡입 | 슬림영의원 명동",
+          "inLanguage": "ko-KR",
+          "about": {
+            "@type": "MedicalProcedure",
+            "name": "여유증 지방흡입"
+          },
+          "breadcrumb": {
+            "@id": "https://slimyoung83.github.io/slimyoung-main-preview/gynecomastia-liposuction.html#breadcrumb"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://slimyoung83.github.io/slimyoung-main-preview/gynecomastia-liposuction.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "슬림영의원",
+              "item": "https://slimyoung83.github.io/slimyoung-main-preview/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "흉터걱정없는 체형성형",
+              "item": "https://slimyoung83.github.io/slimyoung-main-preview/body-contouring.html"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "여유증 지방흡입",
+              "item": "https://slimyoung83.github.io/slimyoung-main-preview/gynecomastia-liposuction.html"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "heroHtml": "  <section class=\"arm-hero\" id=\"top\" aria-labelledby=\"page-title\">\n    <div class=\"arm-hero-photo\"><img src=\"assets/images/gynecomastia-liposuction/male-front.webp\" width=\"1122\" height=\"1402\" alt=\"가슴과 상체의 형태를 보여주는 성인 남성 AI 모델 — 실제 환자나 수술 결과가 아닙니다\" fetchpriority=\"high\" decoding=\"async\"></div>\n    <div class=\"arm-hero-copy\"><h1 id=\"page-title\">여유증 지방흡입</h1><p class=\"arm-hero-message\">가슴의 선을 살피다.<br><em>상체의 균형을 설계하다.</em></p><p class=\"arm-hero-description\">단순한 가슴의 볼륨을 넘어,<br>가슴과 겨드랑이, 옆라인으로 이어지는<br>상체의 조화를 고려합니다.</p><a class=\"arm-link arm-link-light\" href=\"#cases\">변화의 기록 살펴보기 <span aria-hidden=\"true\">↓</span></a></div>\n    <p class=\"arm-hero-note\">AI로 제작한 설명용 모델 이미지입니다.</p>\n  </section>",
+  "sectionNavigationHtml": "  <nav class=\"arm-section-nav\" aria-label=\"여유증 지방흡입 페이지 안내\"><a href=\"#cases\">전후사진</a><a href=\"#design\">디자인 범위</a><a href=\"#system\">수술 방식</a><a href=\"#recovery\">회복 관리</a><a href=\"#stories\">후기·영상</a><a href=\"#faq\">자주 묻는 질문</a></nav>",
+  "galleryHtml": "  <section class=\"p8-section before-section s5-gallery sy-gallery\" id=\"cases\" aria-labelledby=\"cases-title\" data-case-page=\"gynecomastia-liposuction\">\n    <div class=\"s5-heading\"><h2 id=\"cases-title\">가슴의 변화,<br><em>직접 살펴보세요.</em></h2><p>촬영 방향과 체형의 차이까지 살피며 상담을 준비해 보세요.</p><button class=\"s5-more\" type=\"button\" disabled title=\"여유증 지방흡입 전후사진 게시판 연결 준비 중\">VIEW MORE →</button></div>\n    <div class=\"s5-carousel\" role=\"region\" aria-roledescription=\"캐러셀\" aria-label=\"여유증 지방흡입 전후사진\"><div class=\"s5-viewport\"><div class=\"s5-track\"></div></div><div class=\"s5-controls\"><button class=\"s5-prev\" type=\"button\" aria-label=\"이전 전후사진\">←</button><button class=\"s5-next\" type=\"button\" aria-label=\"다음 전후사진\">→</button></div></div>\n    <p class=\"sy-gallery-notice\">레이아웃 검토용 자리표시자입니다. 실제 여유증 사례는 공개 승인 후 반영합니다.</p>\n  </section>",
+  "mountGallery": true,
+  "assets": {
+    "pageStyles": null,
+    "galleryDataScript": null,
+    "pageAdapter": null,
+    "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/gynecomastia-liposuction/male-front.webp\">",
+    "caseDataScript": "<script src=\"shared-case-data.js?v=gynecomastia-v1\" defer></script>",
+    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=gynecomastia-v1\" defer></script>",
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=calf-v1\"></script>",
+    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=1.4\">"
+  },
+  "compressionGarmentName": "가슴 압박복"
+}
