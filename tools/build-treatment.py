@@ -33,7 +33,7 @@ def build(config):
             return value.replace("{compressionGarmentName}", config.get("compressionGarmentName", "압박복"))
         return value
     config = resolve(config)
-    shell = (ROOT / 'treatment-pages/detail-shell.html').read_text(encoding='utf-8')
+    shell = (ROOT / config.get('shellFile', 'treatment-pages/detail-shell.html')).read_text(encoding='utf-8')
     shell = shell.replace('{{page}}', esc(config['page']))
     for key in ('heroHtml', 'sectionNavigationHtml', 'galleryHtml'):
         shell = shell.replace('{{'+key+'}}', config[key])

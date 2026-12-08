@@ -115,3 +115,12 @@ HERO breadcrumb/signature, 섹션 kicker, 영상 장식 라벨, 회복 사진 �
 ## 현재 적용 기준 — 종아리 V1.0 추가
 
 소비 페이지는 팔·복부·허벅지·여유증·종아리 5개다. 현재 FAQ 개수는 팔6/복부8/허벅지8/여유증8/종아리8이며, 위 본문의 과거 버전 기록은 해당 시점의 이력이다. 신규 상세 FAQ는 핵심 질문 8개 내외를 기본으로 시술 특성에 맞춘다. 종아리는 calf-liposuction.json과 같은 V1.4 빌더를 사용하고, 정면/후면 이미지 전환 및 shapes 좌우 강조를 그대로 재사용한다. 회복은 recoverySection 단일 참조, 압박복 명칭만 종아리 압박복으로 치환한다. 명칭과 현재 수술·상품 포함 범위는 의료진 확인이 필요하다.
+
+
+## 얼굴 V1.0 및 지방흡입 6페이지 기준
+
+얼굴은 face-liposuction.json에서 같은 V1.4 빌더/템플릿/CSS/JS를 사용한다. 정면 볼살·심술보·턱선은 shapes 좌우 강조, 이중턱은 동일 모델 측면 이미지로 전환한다. 별도 페이지 CSS/JS나 공통 기능 변경이 없다. 회복은 recoverySection 단일 참조와 얼굴 압박밴드 명칭 변수만 사용한다. 실제 압박관리/명칭/상품 1부위 범위는 의료진 확인 필요. 현재 FAQ는 팔6/복부8/허벅지8/여유증8/종아리8/얼굴8 = 총46개다. 과거 버전 기록은 그대로 보존한다. 갤러리 records/pages/pageExposure 계약 및 FAQ의 id/order/published/procedureCategory/pageExposure 계약을 유지하며 실제 관리자·DB·API는 개발하지 않는다. 신규 리프팅 페이지는 미제작이므로 관련 링크를 임의 생성하지 않는다.
+
+
+## Medical PT editorial variant V1.0
+medical-pt.json uses optional shellFile with the same builder, FAQ and interactions. Default six liposuction shells and content remain unchanged. Case/video records are disabled until approved content exists. Future records retain publication, consent, exposure and order fields. Shared header merges two previous entries into one medical-pt.html link. Planned production redirects: mn02_09.php → medical-pt.html#prescription; mn02_10.php → medical-pt.html#medical-pt. No redirects deployed. Total FAQ: 54 (6+8+8+8+8+8+8).
