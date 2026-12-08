@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="stylesheet" href="shared-ui.css?v=shared-lower-v1.2.1">
+  {{sharedStyle}}
+  {{pageStyles}}
+  <link rel="stylesheet" href="shared-lipo-principle.css?v=1.2">
+  {{heroPreload}}
+  {{galleryDataScript}}
+  {{caseDataScript}}
+  <script src="shared-lipo-principle.js?v=1.4" defer></script>
+  {{sharedTreatmentScript}}
+  {{pageAdapter}}
+  <script type="application/ld+json">{{jsonLd}}</script>
+</head>
+<body class="ui-detail arm-page body-contouring body-contouring-v13" data-treatment-page="{{page}}">
+<a class="arm-skip" href="#page-title">본문으로 이동</a>
+<div data-shared-ui="header"></div>
+<main id="arm-main">
+{{heroHtml}}
+{{sectionNavigationHtml}}
+
+{{galleryHtml}}
+
+{{section:philosophy}}
+
+{{section:principle}}
+
+{{section:scar}}
+
+{{section:regions}}
+
+
+
+{{section:recovery}}
+
+{{section:stories}}
+
+{{section:faq}}
+  <div data-shared-ui="closing"></div><div data-shared-ui="location"></div><div data-shared-ui="footer"></div>
+</main>
+<script type="application/json" id="treatment-settings">{{runtime}}</script>
+<div data-shared-ui="quick"></div><div data-shared-ui="consultbar"></div><div data-shared-ui="consult-dialog"></div>
+<dialog class="arm-modal arm-video-modal" id="arm-video-dialog" aria-label="슬림영 영상 재생"><div class="arm-modal-head"><h2>슬림영 공식 영상</h2><button type="button" data-close-dialog aria-label="영상 닫기">닫기 ×</button></div><iframe id="arm-video-frame" title="슬림영 공식 유튜브 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><a id="arm-video-source" href="https://www.youtube.com/@slimble" target="_blank" rel="noopener noreferrer">유튜브에서 보기 ↗</a></dialog>
+{{uiTemplateScript}}<script src="shared-ui.js?v=shared-lower-v1"></script>
+</body></html>

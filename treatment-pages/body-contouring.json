@@ -1,0 +1,133 @@
+{
+  "page": "body-contouring",
+  "version": "1.3",
+  "shellFile": "treatment-pages/body-contouring-shell.html",
+  "compressionGarmentName": "압박복",
+  "metadata": {
+    "title": "흉터걱정없는 체형성형 | 슬림영의원 명동",
+    "description": "슬림영의원의 매뉴얼 지방흡입 방식과 개인별 체형 상담, 절개와 흉터 관리에 관한 안내입니다. 부위별 진료와 회복 상담 정보를 확인하세요.",
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "슬림영의원",
+          "item": "https://slimyoung83.github.io/slimyoung-main-preview/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "흉터걱정없는 체형성형",
+          "item": "https://slimyoung83.github.io/slimyoung-main-preview/body-contouring.html"
+        }
+      ]
+    }
+  },
+  "heroHtml": "<section class=\"arm-hero\" id=\"top\" aria-labelledby=\"page-title\"><div class=\"arm-hero-photo\"><img src=\"assets/images/body-contouring/v12/hero-model.webp\" width=\"1122\" height=\"1402\" alt=\"아이보리 수영복 차림의 성인 여성 AI 모델 — 실제 수술 결과 사진이 아닙니다\" fetchpriority=\"high\" decoding=\"async\"></div><div class=\"arm-hero-copy\"><h1 id=\"page-title\">흉터걱정없는<br><em>체형성형</em></h1><p class=\"arm-hero-message\">체형을 이해하는 섬세함에서,<br>작은 절개를 살피는 세심함까지.</p><a class=\"arm-link arm-link-light\" href=\"#principle\">슬림영의 진료 과정 살펴보기 <span aria-hidden=\"true\">↓</span></a></div></section>",
+  "sectionNavigationHtml": "<nav class=\"arm-section-nav\" aria-label=\"체형성형 페이지 안내\"><a href=\"#philosophy\">진료 철학</a><a href=\"#principle\">수술 방식</a><a href=\"#scar\">흉터 관리</a><a href=\"#regions\">상담 부위</a><a href=\"#recovery\">회복 관리</a><a href=\"#stories\">공식 영상</a><a href=\"#faq\">자주 묻는 질문</a></nav>",
+  "galleryHtml": "",
+  "sections": {
+    "philosophy": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/editorial-content.html",
+      "content": {
+        "bodyHtml": "<section class=\"arm-section bc-intro\" id=\"philosophy\" aria-labelledby=\"philosophy-title\">\n    <div class=\"arm-heading arm-heading-row\"><h2 id=\"philosophy-title\">같은 부위라도,<br><em>진료의 출발점은 다릅니다.</em></h2><p>한 사람의 체형과 고민, 원하는 변화의 방향을 충분히 듣습니다. 상담과 상태 확인을 바탕으로 개인에게 맞는 진료 계획을 함께 살핍니다.</p></div>\n    <div class=\"bc-intro-grid\"><figure class=\"bc-reveal\"><img src=\"assets/images/body-contouring/consultation.webp\" width=\"1375\" height=\"635\" alt=\"의료진이 환자의 상태를 살피는 진료 장면\" loading=\"lazy\" decoding=\"async\"></figure><div class=\"bc-intro-copy bc-reveal\"><h3>상담에서 수술, 그 이후까지</h3><p>대표원장이 직접 진료하며, 개인의 상태와 필요를 고려하는 맞춤 진료를 중요하게 생각합니다.</p><p>상담에서 확인한 체형을 바탕으로 매뉴얼 흡입 방식부터 흉터 관리 과정까지 설명합니다.</p><a class=\"arm-link\" href=\"brand-story.html\">슬림영만의 특별함 살펴보기 <span aria-hidden=\"true\">↗</span></a></div></div>\n  </section>"
+      }
+    },
+    "principle": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/editorial-content.html",
+      "content": {
+        "bodyHtml": "<section class=\"arm-section bc-principle\" id=\"principle\" aria-labelledby=\"principle-title\">\n    <div class=\"arm-heading arm-heading-row\"><h2 id=\"principle-title\">피부 아래의 구조를 이해하고,<br><em>필요한 부분을 세밀하게.</em></h2><p>지방흡입은 캐뉼라를 통해 피하지방에 접근하는 수술입니다. 슬림영은 진동 기계식과 구분되는 매뉴얼 흡입 방식을 안내합니다.</p></div>\n    <div data-lipo-principle></div><p class=\"sy-lipo-notice\">구조 이해를 위한 AI 3D 개념도입니다. 조직의 두께와 비율은 실제 신체와 다릅니다.</p>\n    <div class=\"bc-method-grid\"><div class=\"bc-method-copy bc-reveal\"><h3>손의 움직임으로 살피는<br>매뉴얼 방식</h3><p>다양한 길이와 흡입구의 캐뉼라를 사용해 부위에 맞춰 접근하고, 세밀하게 지방을 제거하는 과정입니다.</p><p>캐뉼라의 선택과 접근 범위는 개인의 상태와 수술 계획에 따라 달라집니다.</p></div><figure class=\"bc-reveal bc-svg-frame\"><img src=\"assets/images/body-contouring/v11/cannula.webp\" width=\"1536\" height=\"1024\" alt=\"피하지방층 안에 놓인 곧은 캐뉼라와 측면 흡입구를 보여주는 입체 단면 개념도\" loading=\"lazy\"><figcaption>흡입 원리를 설명하는 AI 3D 개념도. 단면의 열린 옆면에서 기구를 표현했으며, 실제 피부 절개 위치·기구 규격·수술 경로를 나타내지 않습니다.</figcaption></figure></div>\n    <div class=\"bc-method-notes bc-reveal\"><article><h3>부위에 맞는 캐뉼라</h3><p>부위별 특성에 따라 다양한 길이와 흡입구의 캐뉼라를 활용합니다. 개인의 상태와 수술 범위에 맞춰 적합한 기구를 선택합니다.</p></article><article><h3>조직을 살피는 과정</h3><p>수술 중 조직 손상과 출혈을 고려하는 진료 원칙을 바탕으로 수술 방법을 안내합니다.</p></article><article><h3>절개부터 마무리까지</h3><p>피부 보호, 세심한 봉합과 수술 후 흉터 관리를 하나의 과정으로 살핍니다.</p></article></div>\n  </section>"
+      }
+    },
+    "scar": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/editorial-content.html",
+      "content": {
+        "bodyHtml": "<section class=\"arm-section bc-scar\" id=\"scar\" aria-labelledby=\"scar-title\">\n    <div class=\"bc-scar-heading bc-reveal\"><h2 id=\"scar-title\">라인뿐 아니라,<br><em>절개가 남기는 흔적까지.</em></h2><p>작은 절개도 신중하게 살피는 것이 중요합니다. 눈에 덜 띄는 위치를 고려하고 피부 보호와 봉합, 레이저를 통한 흉터 관리를 함께 살핍니다.</p><p class=\"bc-important\">수술 후 흉터와 회복 양상에는 개인차가 있으며, 흉터가 전혀 남지 않는 결과를 보장하지 않습니다.</p><p class=\"bc-recovery-context\">회복 기간과 일상 복귀 시점은 개인의 상태와 수술 범위에 따라 달라집니다.</p></div>\n    <figure class=\"bc-axilla bc-reveal\"><img src=\"assets/images/body-contouring/v12/scar-model.webp\" width=\"1122\" height=\"1402\" alt=\"측후면 사선 자세로 자연스러운 체형 라인을 보여주는 성인 여성 AI 모델\" loading=\"lazy\" decoding=\"async\"><figcaption>AI로 제작한 설명용 모델 이미지이며 실제 환자나 수술 결과 사진이 아닙니다.</figcaption></figure>\n    <div class=\"bc-scar-steps bc-reveal\"><article><span>01</span><div><h3>위치를 고려합니다</h3><p>옷이나 자세에 따른 노출을 함께 살핍니다. 개인별 체형과 수술 범위에 따라 절개 위치와 개수를 계획합니다.</p></div></article><article><span>02</span><div><h3>피부와 진입부를 살핍니다</h3><p>슬림영의 자체 피부 보호기를 활용해 진입부를 살피고, 작은 절개를 세심하게 봉합하는 과정을 중요하게 생각합니다.</p></div></article><article><span>03</span><div><h3>수술 이후에도 확인합니다</h3><p>레이저를 통한 흉터 관리의 적용 여부와 시점은 상태를 확인한 뒤 안내합니다.</p></div></article></div>\n  </section>"
+      }
+    },
+    "regions": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/editorial-content.html",
+      "content": {
+        "bodyHtml": "<section class=\"arm-section bc-regions\" id=\"regions\" aria-labelledby=\"regions-title\">\n    <div class=\"arm-heading arm-heading-row\"><h2 id=\"regions-title\">고민하는 부위에서,<br><em>나에게 맞는 상담으로.</em></h2><p>다이어트 후에도 한 부위의 고민이 남거나, 절개와 흉터가 걱정된다면 현재 상태와 원하는 방향을 충분히 이야기해 주세요.</p></div>\n    <div class=\"bc-region-grid bc-reveal\"><figure class=\"bc-body-map\"><div class=\"bc-model-stage\"><img src=\"assets/images/body-contouring/v12/body-model.webp\" width=\"1024\" height=\"1536\" alt=\"라벤더 운동복 차림의 성인 여성 AI 전신 모델\" loading=\"lazy\" decoding=\"async\"><svg viewBox=\"0 0 1024 1536\" aria-hidden=\"true\"><g class=\"bc-region-shapes\"><g data-region=\"face\"><ellipse cx=\"514\" cy=\"165\" rx=\"62\" ry=\"78\"/></g><g data-region=\"arm\"><path d=\"M335 330 Q357 317 377 340 L342 540 Q321 562 295 550 L319 390Z M649 340 Q670 317 690 330 L706 390 L729 550 Q703 562 683 540Z\"/></g><g data-region=\"abdomen\"><path d=\"M423 526 Q512 542 602 526 L620 619 Q513 644 405 619Z\"/></g><g data-region=\"thigh\"><path d=\"M375 838 L488 850 L475 1027 Q434 1045 392 1025Z M537 850 L650 838 L633 1025 Q589 1045 550 1027Z\"/></g><g data-region=\"calf\"><path d=\"M379 1133 Q410 1117 440 1137 L423 1356 L382 1356Z M585 1137 Q614 1117 646 1133 L643 1356 L602 1356Z\"/></g></g></svg></div><figcaption>AI 여성 모델 · 선택 영역은 상담 부위이며 절개 위치가 아닙니다.</figcaption></figure>\n    <div class=\"bc-region-content\"><div class=\"bc-region-tabs arm-region-tabs\" role=\"group\" aria-label=\"상담 부위 선택\"><button type=\"button\" data-region-button=\"arm\" aria-pressed=\"true\">팔</button><button type=\"button\" data-region-button=\"abdomen\" aria-pressed=\"false\">복부</button><button type=\"button\" data-region-button=\"thigh\" aria-pressed=\"false\">허벅지</button><button type=\"button\" data-region-button=\"calf\" aria-pressed=\"false\">종아리</button><button type=\"button\" data-region-button=\"face\" aria-pressed=\"false\">얼굴</button></div><div class=\"bc-region-panel\" aria-live=\"polite\"><h3 id=\"region-name\">팔 지방흡입 상담</h3><p id=\"region-description\">팔의 체형과 피부 상태, 흉터에 대한 고민을 함께 살피며 상담합니다.</p><a class=\"arm-link\" id=\"region-detail-link\" href=\"arm-liposuction.html\">팔 지방흡입 상세보기 <span aria-hidden=\"true\">↗</span></a></div><p class=\"bc-region-notice\">궁금한 부위를 선택해 상담 내용을 살펴보세요. 자세한 진료 계획은 개인의 상태를 확인한 뒤 안내합니다.</p><ul class=\"bc-other-options\"><li><a class=\"arm-link\" href=\"medical-pt.html\">메디컬 PT &amp; 특별한 비만약처방 <span aria-hidden=\"true\">↗</span></a></li><li><a class=\"arm-link\" href=\"gynecomastia-liposuction.html\">여유증 지방흡입 상세보기 <span aria-hidden=\"true\">↗</span></a></li></ul><a class=\"arm-link\" href=\"https://slimyoung.co.kr/new2023/mn09/mn09_01.php\">온라인 상담 <span aria-hidden=\"true\">↗</span></a></div></div>\n  </section>"
+      }
+    },
+    "recovery": {
+      "sharedRef": "recoverySection"
+    },
+    "stories": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/stories.html",
+      "content": {
+        "headingHtml": "슬림영의 지방흡입,<br>과정과 경과를 살펴보다.",
+        "introHtml": "수술 방식과 전후 유의사항을<br>의료진의 설명으로 확인하세요."
+      },
+      "items": [
+        {
+          "id": "body-video-general",
+          "youtubeId": "ucGWiUnlZb4",
+          "playLabel": "지방흡입 수술 과정과 전후 유의사항 영상 재생",
+          "thumbnail": "https://i.ytimg.com/vi/ucGWiUnlZb4/hqdefault.jpg",
+          "alt": "지방흡입의 모든것, 슬림영의 수술 과정과 수술 전후 유의사항 — 슬림블 공식 채널 영상 썸네일",
+          "label": "",
+          "title": "지방흡입의 모든것, 슬림영의 수술 과정과 수술 전후 유의사항",
+          "description": "슬림블 공식 채널에서 지방흡입의 과정과 수술 전후 유의사항을 설명합니다. 개인별 수술 계획과 흉터·회복 관리는 진료에서 확인합니다.",
+          "order": 0,
+          "published": true,
+          "procedureCategory": "liposuction",
+          "pageExposure": {
+            "calf-liposuction": {
+              "enabled": true,
+              "order": 0
+            }
+          }
+        }
+      ]
+    },
+    "faq": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/faq.html",
+      "content": {
+        "headingHtml": "흉터걱정없는 체형성형,<br>자주 묻는 질문."
+      },
+      "items": [
+        {
+          "id": "body-faq-1",
+          "order": 0,
+          "published": true,
+          "question": "흉터가 전혀 남지 않는 수술인가요?",
+          "answer": "흉터가 전혀 생기지 않는다는 의미는 아닙니다. 절개 위치, 피부 보호와 봉합, 수술 후 관리 과정을 살피며 흉터와 회복 양상은 개인마다 다를 수 있습니다."
+        },
+        {
+          "id": "body-faq-2",
+          "order": 1,
+          "published": true,
+          "question": "절개 위치와 개수는 모두 같은가요?",
+          "answer": "부위와 개인의 체형, 수술 계획에 따라 달라집니다. 본문 그림은 원리와 상담 위치를 이해하기 위한 개념도이며 개인별 수술 설계가 아닙니다."
+        },
+        {
+          "id": "body-faq-3",
+          "order": 2,
+          "published": true,
+          "question": "회복 기간과 흉터 관리는 어떻게 확인하나요?",
+          "answer": "현재 상태와 수술 범위를 확인한 뒤 의료진에게 안내받습니다. 레이저를 통한 흉터 관리는 개인의 회복 상태에 따라 적용 여부와 시점을 안내합니다."
+        }
+      ]
+    }
+  },
+  "assets": {
+    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=1.4\">",
+    "pageStyles": "<link rel=\"stylesheet\" href=\"body-contouring-v13.css?v=1.3\">",
+    "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/body-contouring/v12/hero-model.webp\">",
+    "galleryDataScript": "",
+    "caseDataScript": "",
+    "pageAdapter": "<script src=\"body-contouring-v12.js\" defer></script>\n  <script src=\"body-contouring-v13.js?v=1.3\" defer></script>",
+    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=1.4\" defer></script>",
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=medical-pt-v1\"></script>"
+  }
+}
