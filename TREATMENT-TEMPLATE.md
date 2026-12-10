@@ -124,3 +124,13 @@ HERO breadcrumb/signature, 섹션 kicker, 영상 장식 라벨, 회복 사진 �
 
 ## Medical PT editorial variant V1.0
 medical-pt.json uses optional shellFile with the same builder, FAQ and interactions. Default six liposuction shells and content remain unchanged. Case/video records are disabled until approved content exists. Future records retain publication, consent, exposure and order fields. Shared header merges two previous entries into one medical-pt.html link. Planned production redirects: mn02_09.php → medical-pt.html#prescription; mn02_10.php → medical-pt.html#medical-pt. No redirects deployed. Total FAQ: 54 (6+8+8+8+8+8+8).
+
+
+## Fat-grafting category V1.0 and site-wide scroll
+face-fat-grafting.json uses the existing detail shell/design/system/recovery/stories/FAQ/gallery. common-content.json has separate fatGraftingPrinciple and fatGraftingRecoverySection keys. The shared 4-stage engine reads optional trusted data-principle-config, otherwise uses unchanged lipo defaults. Future body graft pages can reuse these refs and specialize only confirmed area-specific content. Shared 3D CSS controls image size, spacing and motion for both categories. Do not alter lipo category assets/copy when editing graft settings.
+All public HTML plus all three existing shells reference Lenis1.3.27 and smooth-scroll.js once. Keep main settings autoRaf:true,smoothWheel:true,lerp:0.1,syncTouch:false,anchors:false. Native dialogs pause/resume the single instance; reduced-motion/coarse pointer/CDN failure retain native scrolling. No touch smoothing.
+New graft placeholder records use procedureCategory=fat-grafting and independent pageExposure. No legacy patient photos are publicly added. Existing FAQ57 + new8 =65 across9 treatment pages. Operating URL mapping proposal: mn03/mn03_01.php → face-fat-grafting.html; actual301 not changed.
+
+
+## Breast graft V1.0
+Breast page uses the same fatGraftingPrinciple images/engine and fatGraftingRecoverySection base/photo, with four breast-specific recovery items in its page JSON. Shared graft adapter/style now fat-grafting-page.js/.css; former face adapter/style remain preserved. Optional system.comparison renders a concise semantic comparison table inside the existing section; absent config leaves all existing output unchanged. Breast case records are independent fat-grafting/breast/pageExposure. No clinical case publication or fake before-after. Relevant official breast video not verified: stories disabled using existing builder policy. All14HTML share the unchanged smooth-scroll.js. FAQ existing65+new8=73 across10 treatment pages. Old operating route mn03/mn03_02.php to breast-fat-grafting.html is mapping proposal only, no live redirect.

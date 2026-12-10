@@ -321,6 +321,6 @@
   "assets": {
     "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=1.4\">",
     "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=1.4\" defer></script>",
-    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=medical-pt-v1\"></script>"
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=grafting-v1-breast\"></script>"
   }
 }

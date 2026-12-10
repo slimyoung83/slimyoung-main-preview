@@ -1,0 +1,417 @@
+{
+  "page": "face-fat-grafting",
+  "sections": {
+    "design": {
+      "enabled": true,
+      "regions": {
+        "forehead": {
+          "image": "model-front",
+          "view": "정면",
+          "alt": "동일 성인 여성 AI 모델, 이마의 개념적 볼륨 상담 영역",
+          "caption": "AI 설명용 모델 · 보라색은 상담 영역이며 주입 위치·깊이·경로를 나타내지 않습니다.",
+          "title": "이마의 볼륨과 이어지는 곡선",
+          "text": "이마의 볼륨과 옆모습에서 이어지는 형태를 살핍니다. 필요한 범위와 적용 여부는 개인별 진료에서 결정합니다.",
+          "shape": [
+            512,
+            380,
+            135,
+            63,
+            0
+          ],
+          "shapes": [
+            [
+              512,
+              380,
+              135,
+              63,
+              0
+            ]
+          ]
+        },
+        "temple": {
+          "image": "model-front",
+          "view": "정면",
+          "alt": "동일 성인 여성 AI 모델, 관자놀이의 개념적 볼륨 상담 영역",
+          "caption": "AI 설명용 모델 · 보라색은 상담 영역이며 주입 위치·깊이·경로를 나타내지 않습니다.",
+          "title": "이마에서 광대로 이어지는 양쪽 관자놀이",
+          "text": "관자놀이의 꺼짐과 이마에서 광대로 이어지는 균형을 함께 살핍니다.",
+          "shape": [
+            276,
+            505,
+            23,
+            40,
+            -8
+          ],
+          "shapes": [
+            [
+              276,
+              505,
+              23,
+              40,
+              -8
+            ],
+            [
+              748,
+              505,
+              23,
+              40,
+              8
+            ]
+          ]
+        },
+        "under-eye": {
+          "image": "model-front",
+          "view": "정면",
+          "alt": "동일 성인 여성 AI 모델, 눈밑의 개념적 볼륨 상담 영역",
+          "caption": "AI 설명용 모델 · 보라색은 상담 영역이며 주입 위치·깊이·경로를 나타내지 않습니다.",
+          "title": "눈 아래와 앞볼의 경계를 살피는 상담",
+          "text": "눈밑의 꺼짐과 앞볼 사이의 경계를 확인하는 상담 영역입니다. 원인과 피부·조직 상태에 따라 적용 가능 여부가 달라집니다.",
+          "shape": [
+            389,
+            622,
+            59,
+            21,
+            0
+          ],
+          "shapes": [
+            [
+              389,
+              622,
+              59,
+              21,
+              0
+            ],
+            [
+              635,
+              622,
+              59,
+              21,
+              0
+            ]
+          ]
+        },
+        "front-cheek": {
+          "image": "model-front",
+          "view": "정면",
+          "alt": "동일 성인 여성 AI 모델, 앞볼의 개념적 볼륨 상담 영역",
+          "caption": "AI 설명용 모델 · 보라색은 상담 영역이며 주입 위치·깊이·경로를 나타내지 않습니다.",
+          "title": "얼굴 중앙부의 입체감과 앞볼",
+          "text": "얼굴 중앙부의 비율과 앞광대 주변의 볼륨을 살펴 과도한 채움보다 균형을 고려합니다.",
+          "shape": [
+            380,
+            686,
+            54,
+            41,
+            -12
+          ],
+          "shapes": [
+            [
+              380,
+              686,
+              54,
+              41,
+              -12
+            ],
+            [
+              644,
+              686,
+              54,
+              41,
+              12
+            ]
+          ]
+        },
+        "side-cheek": {
+          "image": "model-front",
+          "view": "정면",
+          "alt": "동일 성인 여성 AI 모델, 옆볼의 개념적 볼륨 상담 영역",
+          "caption": "AI 설명용 모델 · 보라색은 상담 영역이며 주입 위치·깊이·경로를 나타내지 않습니다.",
+          "title": "광대에서 턱선으로 이어지는 옆볼",
+          "text": "옆볼의 꺼짐과 광대에서 턱선으로 이어지는 형태를 살핍니다. 피부와 주변 조직의 영향도 함께 확인합니다.",
+          "shape": [
+            291,
+            746,
+            33,
+            53,
+            -8
+          ],
+          "shapes": [
+            [
+              291,
+              746,
+              33,
+              53,
+              -8
+            ],
+            [
+              733,
+              746,
+              33,
+              53,
+              8
+            ]
+          ]
+        },
+        "nasolabial": {
+          "image": "model-front",
+          "view": "정면",
+          "alt": "동일 성인 여성 AI 모델, 팔자주름의 개념적 볼륨 상담 영역",
+          "caption": "AI 설명용 모델 · 보라색은 상담 영역이며 주입 위치·깊이·경로를 나타내지 않습니다.",
+          "title": "코 옆과 입가로 이어지는 볼륨",
+          "text": "코 옆에서 입가로 이어지는 꺼짐의 원인과 주변 볼륨을 확인합니다. 모든 주름이 지방이식만으로 해결되는 것은 아닙니다.",
+          "shape": [
+            435,
+            765,
+            18,
+            37,
+            -20
+          ],
+          "shapes": [
+            [
+              435,
+              765,
+              18,
+              37,
+              -20
+            ],
+            [
+              589,
+              765,
+              18,
+              37,
+              20
+            ]
+          ]
+        },
+        "chin": {
+          "image": "model-front",
+          "view": "정면",
+          "alt": "동일 성인 여성 AI 모델, 턱끝의 개념적 볼륨 상담 영역",
+          "caption": "AI 설명용 모델 · 보라색은 상담 영역이며 주입 위치·깊이·경로를 나타내지 않습니다.",
+          "title": "얼굴 아래쪽 비율과 턱끝 볼륨",
+          "text": "턱끝의 볼륨과 얼굴 아래쪽 비율을 함께 살핍니다. 골격이나 교합의 영향과 구분해 상담합니다.",
+          "shape": [
+            512,
+            945,
+            56,
+            27,
+            0
+          ],
+          "shapes": [
+            [
+              512,
+              945,
+              56,
+              27,
+              0
+            ]
+          ]
+        }
+      },
+      "imageBase": "assets/images/face-fat-grafting/",
+      "imageWidth": 1024,
+      "imageHeight": 1536,
+      "labels": {
+        "forehead": "이마",
+        "temple": "관자놀이",
+        "under-eye": "눈밑",
+        "front-cheek": "앞볼",
+        "side-cheek": "옆볼",
+        "nasolabial": "팔자주름",
+        "chin": "턱끝"
+      },
+      "content": {
+        "headingHtml": "필요한 곳에 볼륨을,<br><em>얼굴 전체에는 균형을.</em>",
+        "introHtml": "얼굴의 전체적인 비율과<br>부위별 볼륨을 살펴<br>개인의 얼굴형에 맞는 방향을 계획합니다."
+      },
+      "templateFile": "treatment-pages/templates/design.html",
+      "initialAlt": "정면의 성인 여성 AI 설명용 모델, 이마 볼륨 상담 영역",
+      "caption": "AI 설명용 모델 · 보라색은 상담 영역이며 주입 위치·깊이·경로를 나타내지 않습니다."
+    },
+    "system": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/system.html",
+      "usePrinciple": true,
+      "principleConfig": {
+        "sharedRef": "fatGraftingPrinciple"
+      },
+      "content": {
+        "headingHtml": "채취부터 이식까지,<br><em>세심하게 고려합니다.</em>",
+        "introHtml": "본인의 지방을 준비하여 필요한 볼륨을 보완하는 수술입니다.<br>얼굴 전체의 균형과 이식 이후의 경과를 함께 살핍니다."
+      },
+      "items": [
+        {
+          "id": "graft-design",
+          "order": 0,
+          "title": "개인별 얼굴 디자인",
+          "text": "부위별 꺼짐과 얼굴 전체의 비율을 확인합니다. 기존 병원 안내에서는 필요한 지방을 여러 층에 나누어 이식하는 방식을 소개합니다."
+        },
+        {
+          "id": "graft-harvest",
+          "order": 1,
+          "title": "자가지방 채취",
+          "text": "본인의 지방을 이용합니다. 채취할 부위와 범위, 이식에 필요한 준비는 지방 분포와 진료 계획에 따라 달라집니다."
+        },
+        {
+          "id": "graft-prepare",
+          "order": 2,
+          "title": "지방 분리 및 정제",
+          "text": "기존 슬림영 안내에는 리포킷 장비를 이용한 지방 분리·정제가 소개되어 있습니다. 실제 적용 방법과 필요한 준비는 개인별 진료에서 확인합니다."
+        },
+        {
+          "id": "graft-follow",
+          "order": 3,
+          "title": "지방이식과 경과 관리",
+          "text": "수술 직후의 부기와 이후 볼륨 변화를 구분해 살핍니다. 회복 이후의 균형과 추가 관리 필요성은 개인의 경과에 따라 판단합니다."
+        }
+      ]
+    },
+    "recovery": {
+      "sharedRef": "fatGraftingRecoverySection"
+    },
+    "stories": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/stories.html",
+      "content": {
+        "headingHtml": "얼굴 지방이식,<br>과정과 경과를 살펴보다.",
+        "introHtml": "볼패임과 볼륨 관리에 관한<br>슬림블 공식 설명을 살펴보세요."
+      },
+      "items": [
+        {
+          "id": "face-graft-volume-video",
+          "youtubeId": "zl5vlXYrb2M",
+          "title": "#볼패임 해결하는 방법 알려드릴게요 I 쥬베룩 볼륨, 필러, 지방이식 I",
+          "playLabel": "볼패임과 지방이식 공식 영상 재생",
+          "thumbnail": "https://i.ytimg.com/vi/zl5vlXYrb2M/hqdefault.jpg",
+          "alt": "슬림블 공식 채널의 볼패임과 지방이식 설명 영상 썸네일",
+          "description": "볼패임 치료 방법을 비교하는 영상이며 1분 47초부터 지방이식 내용을 설명합니다. 수술 전체 과정이나 일정한 생착 결과를 보장하는 영상은 아닙니다.",
+          "order": 0,
+          "published": true
+        }
+      ]
+    },
+    "faq": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/faq.html",
+      "content": {
+        "headingHtml": "얼굴 지방이식,<br>자주 묻는 질문."
+      },
+      "items": [
+        {
+          "id": "face-graft-faq-1",
+          "order": 0,
+          "published": true,
+          "question": "얼굴 지방이식은 어느 부위에 할 수 있나요?",
+          "answer": "기존 슬림영 안내에는 이마, 관자놀이, 앞볼과 옆볼, 팔자주름, 앞턱 등의 부위가 소개되어 있습니다. 눈 주변은 부위와 꺼짐의 원인을 구분해 상담하며 실제 이식 가능 범위는 개인의 얼굴형과 조직 상태를 확인한 뒤 결정합니다."
+        },
+        {
+          "id": "face-graft-faq-2",
+          "order": 1,
+          "published": true,
+          "question": "지방은 어느 부위에서 채취하나요?",
+          "answer": "일반적으로 복부나 허벅지 등 본인의 지방을 채취할 수 있는 부위를 검토합니다. 개인의 지방 분포와 필요한 이식 범위를 살펴 채취 부위와 방법을 결정합니다. 특정 부위에서 항상 채취하는 것은 아닙니다."
+        },
+        {
+          "id": "face-graft-faq-3",
+          "order": 2,
+          "published": true,
+          "question": "얼굴 지방이식과 필러의 차이는 무엇인가요?",
+          "answer": "지방이식은 자신의 지방을 채취하고 분리·정제하여 이식하는 수술이고, 필러는 별도의 충전 물질을 사용하는 시술입니다. 준비 과정과 적용 가능한 범위, 회복과 유지 양상이 달라 진료를 통해 적합한 방법을 판단합니다."
+        },
+        {
+          "id": "face-graft-faq-4",
+          "order": 3,
+          "published": true,
+          "question": "이식한 지방은 얼마나 생착하고 유지되나요?",
+          "answer": "이식된 지방 중 일부는 흡수될 수 있으며 모두가 그대로 남는 것은 아닙니다. 수술 직후의 볼륨에는 부기의 영향도 있습니다. 생착과 유지 정도는 개인의 상태와 치료 과정, 체중 변화 등에 따라 달라져 특정 수치나 영구 유지를 보장하지 않습니다."
+        },
+        {
+          "id": "face-graft-faq-5",
+          "order": 4,
+          "published": true,
+          "question": "얼굴 지방이식은 2차 이식이 필요한가요?",
+          "answer": "모든 분에게 2차 이식이 필요한 것은 아닙니다. 회복 후 남은 볼륨과 좌우 균형을 확인한 뒤 추가 이식의 필요성을 판단합니다. 추가 이식의 포함 여부와 조건, 지방 보관 여부는 실제 수술 구성에 따라 상담에서 확인해야 합니다."
+        },
+        {
+          "id": "face-graft-faq-6",
+          "order": 5,
+          "published": true,
+          "question": "붓기와 멍은 언제 빠지나요?",
+          "answer": "얼굴뿐 아니라 지방 채취 부위에도 부기와 멍이 나타날 수 있습니다. 회복 속도와 일상 복귀 시점에는 개인차가 있으며 초기 부기와 이후 볼륨 변화를 구분해 경과를 확인합니다. 회복 기간을 특정 날짜로 일괄 보장하지 않습니다."
+        },
+        {
+          "id": "face-graft-faq-7",
+          "order": 6,
+          "published": true,
+          "question": "지방이식 후 주의사항과 부작용은 무엇인가요?",
+          "answer": "채취 부위의 압박 관리와 이식 부위의 압박·마사지 주의사항은 구분하여 의료진 안내를 따릅니다. 비대칭, 결절, 감염 등이 생길 수 있고 드물게 혈관 관련 중대한 합병증도 가능합니다. 갑작스러운 시야 변화, 심한 통증이나 신경학적 증상이 있으면 즉시 응급진료를 받으세요."
+        },
+        {
+          "id": "face-graft-faq-8",
+          "order": 7,
+          "published": true,
+          "question": "얼굴 지방이식 비용은 어떻게 결정되나요?",
+          "answer": "지방 채취 범위, 이식 부위와 수술 구성, 추가 이식 포함 여부 등에 따라 달라집니다. 확인된 수가와 개인별 계획을 바탕으로 안내하며, 일괄 금액이나 미확인 할인·추가 이식 조건을 임의로 적용하지 않습니다."
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "title": "얼굴 지방이식 | 슬림영의원 명동",
+    "description": "슬림영의원의 자가지방이식과 부위별 얼굴 볼륨 상담, 지방 채취와 정제 과정, 생착 및 회복 관리, 자주 묻는 질문을 안내합니다.",
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "name": "얼굴 지방이식",
+          "url": "https://slimyoung83.github.io/slimyoung-main-preview/face-fat-grafting.html",
+          "inLanguage": "ko-KR",
+          "about": {
+            "@type": "MedicalProcedure",
+            "name": "얼굴 자가지방이식",
+            "description": "본인의 지방을 준비해 얼굴의 필요한 볼륨을 보완하는 수술에 관한 안내"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "슬림영의원",
+              "item": "https://slimyoung83.github.io/slimyoung-main-preview/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "지방이식"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "얼굴 지방이식",
+              "item": "https://slimyoung83.github.io/slimyoung-main-preview/face-fat-grafting.html"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "heroHtml": "<section class=\"arm-hero\" id=\"top\" aria-labelledby=\"page-title\"><div class=\"arm-hero-photo\"><img src=\"assets/images/face-fat-grafting/model-front.webp\" width=\"1024\" height=\"1536\" alt=\"이마와 볼·목·쇄골이 보이는 성인 여성 AI 설명용 모델 — 실제 환자나 수술 결과 아님\" fetchpriority=\"high\" decoding=\"async\"></div><div class=\"arm-hero-copy\"><h1 id=\"page-title\">얼굴 지방이식</h1><p class=\"arm-hero-message\">꺼진 볼륨을 채우고,<br><em>얼굴의 입체감을 설계하다.</em></p><p class=\"arm-hero-description\">본인의 지방을 이용하여<br>이마에서 볼, 턱끝까지 이어지는<br>얼굴의 자연스러운 균형을 고려합니다.</p><a class=\"arm-link arm-link-light\" href=\"#cases\">변화의 기록 살펴보기 <span aria-hidden=\"true\">↓</span></a></div><p class=\"arm-hero-note\">AI로 제작한 설명용 모델 이미지입니다.</p></section>",
+  "sectionNavigationHtml": "  <nav class=\"arm-section-nav\" aria-label=\"얼굴 지방이식 페이지 안내\"><a href=\"#cases\">전후사진</a><a href=\"#design\">볼륨 디자인</a><a href=\"#system\">수술 방식</a><a href=\"#recovery\">회복 관리</a><a href=\"#stories\">후기·영상</a><a href=\"#faq\">자주 묻는 질문</a></nav>",
+  "galleryHtml": "  <section class=\"p8-section before-section s5-gallery sy-gallery\" id=\"cases\" aria-labelledby=\"cases-title\" data-case-page=\"face-fat-grafting\">\n    <div class=\"s5-heading\"><h2 id=\"cases-title\">얼굴의 변화,<br><em>직접 살펴보세요.</em></h2><p>촬영 방향과 얼굴형의 차이까지 살피며 상담을 준비해 보세요.</p><button class=\"s5-more\" type=\"button\" disabled title=\"얼굴 지방이식 전후사진 게시판 연결 준비 중\">VIEW MORE →</button></div>\n    <div class=\"s5-carousel\" role=\"region\" aria-roledescription=\"캐러셀\" aria-label=\"얼굴 지방이식 전후사진\"><div class=\"s5-viewport\"><div class=\"s5-track\"></div></div><div class=\"s5-controls\"><button class=\"s5-prev\" type=\"button\" aria-label=\"이전 전후사진\">←</button><button class=\"s5-next\" type=\"button\" aria-label=\"다음 전후사진\">→</button></div></div>\n    <p class=\"sy-gallery-notice\">레이아웃 검토용 자리표시자입니다. 실제 얼굴 지방이식 사례는 공개 승인 후 반영합니다.</p>\n  </section>",
+  "mountGallery": true,
+  "assets": {
+    "pageStyles": "<link rel=\"stylesheet\" href=\"fat-grafting-page.css?v=1.0\">",
+    "galleryDataScript": null,
+    "pageAdapter": "<script src=\"fat-grafting-page.js?v=1.0\" defer></script>",
+    "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/face-fat-grafting/model-front.webp\">",
+    "caseDataScript": "<script src=\"shared-case-data.js?v=grafting-v1-breast\" defer></script>",
+    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=calf-v1\" defer></script>",
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=grafting-v1-breast\"></script>",
+    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=1.4\">"
+  },
+  "compressionGarmentName": "채취 부위 압박 관리",
+  "version": "1.0"
+}

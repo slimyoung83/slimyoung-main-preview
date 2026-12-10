@@ -371,9 +371,9 @@
     "galleryDataScript": null,
     "pageAdapter": null,
     "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/gynecomastia-liposuction/male-front.webp\">",
-    "caseDataScript": "<script src=\"shared-case-data.js?v=gynecomastia-v1\" defer></script>",
+    "caseDataScript": "<script src=\"shared-case-data.js?v=grafting-v1-breast\" defer></script>",
     "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=gynecomastia-v1\" defer></script>",
-    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=medical-pt-v1\"></script>",
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=grafting-v1-breast\"></script>",
     "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=1.4\">"
   },
   "compressionGarmentName": "가슴 압박복"

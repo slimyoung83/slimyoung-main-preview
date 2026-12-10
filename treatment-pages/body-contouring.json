@@ -128,6 +128,6 @@
     "caseDataScript": "",
     "pageAdapter": "<script src=\"body-contouring-v12.js\" defer></script>\n  <script src=\"body-contouring-v13.js?v=1.3\" defer></script>",
     "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=1.4\" defer></script>",
-    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=medical-pt-v1\"></script>"
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=grafting-v1-breast\"></script>"
   }
 }

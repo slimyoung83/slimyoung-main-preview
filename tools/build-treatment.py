@@ -45,7 +45,7 @@ def build(config):
                 'heroPreload': '<link rel="preload" as="image" href="assets/images/arm-liposuction/hero-v11.webp">',
                 'galleryDataScript': '<script src="arm-liposuction-gallery-data.js?v=1.1" defer></script>',
                 'pageAdapter': '<script src="arm-liposuction.js?v=1.3" defer></script>',
-                'caseDataScript': '<script src="shared-case-data.js?v=1.2" defer></script>',
+                'caseDataScript': '<script src="shared-case-data.js?v=grafting-v1-breast" defer></script>',
                 'sharedTreatmentScript': '<script src="shared-treatment.js?v=1.3" defer></script>',
                 'uiTemplateScript': '<script src="shared-ui-templates.js?v=arm-signature-v1"></script>'}
     for key, fallback in defaults.items():
@@ -83,7 +83,15 @@ def build(config):
                 tag = 'li' if name == 'recovery' else 'article'
                 result = result.replace('{{items}}', ''.join('<'+tag+'><h3>'+esc(x['title'])+'</h3><p>'+esc(x['text'])+'</p></'+tag+'>' for x in items))
                 if name == 'system':
-                    result = result.replace('{{principle}}', '<div data-lipo-principle></div>' if section.get('usePrinciple') else '')
+                    principle = section.get('principleConfig')
+                    attrs = ' data-principle-config="'+esc(json.dumps(principle, ensure_ascii=False, separators=(',', ':')))+'"' if principle else ''
+                    result = result.replace('{{principle}}', '<div data-lipo-principle'+attrs+'></div>' if section.get('usePrinciple') else '')
+                    comparison = section.get('comparison')
+                    if comparison:
+                        rows = ''.join('<tr><th scope="row">'+esc(row[0])+'</th><td>'+esc(row[1])+'</td><td>'+esc(row[2])+'</td></tr>' for row in comparison['rows'])
+                        block = '<div class="arm-graft-comparison"><h3>'+esc(comparison['title'])+'</h3><table><thead><tr><th scope="col">고려 항목</th><th scope="col">자가지방이식</th><th scope="col">보형물</th></tr></thead><tbody>'+rows+'</tbody></table><p>'+esc(comparison['note'])+'</p></div>'
+                        result = result.replace('</section>', block+'</section>')
+
                 else:
                     link = section.get('relatedLink')
                     result = result.replace('{{relatedLink}}', '<a class="arm-link" href="'+esc(link['href'])+'">'+esc(link['label'])+' <span aria-hidden="true">↗</span></a>' if link else '')

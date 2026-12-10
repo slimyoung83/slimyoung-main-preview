@@ -1,0 +1,17 @@
+/* Native image proportions only. All design and interactions use the shared template. */
+[data-treatment-page$="-fat-grafting"] .arm-region-canvas{aspect-ratio:2/3}
+
+[data-treatment-page$="-fat-grafting"] #cases.sy-gallery{scroll-margin-top:110px}
+
+/* Keep the existing active-menu visual language on this category only. */
+[data-treatment-page$="-fat-grafting"] .site-header .desktop-nav > button[data-current-category],
+[data-treatment-page$="-fat-grafting"] .shared-ui .mega-group a[aria-current="page"]{color:#dea1f2}
+[data-treatment-page$="-fat-grafting"] .site-header .desktop-nav > button[data-current-category]::after{transform:scaleX(1)}
+
+.arm-graft-comparison{margin-top:70px;border-top:1px solid #b797c6;padding-top:28px}
+.arm-graft-comparison h3{font:500 25px/1.6 'Noto Sans KR',sans-serif;margin:0 0 22px;color:#322638}
+.arm-graft-comparison table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.7;text-align:left}
+.arm-graft-comparison th,.arm-graft-comparison td{border-bottom:1px solid #d9d0dc;padding:14px 22px;vertical-align:top}
+.arm-graft-comparison thead th{color:#6a17b9;font-weight:500;background:#efeaf3}
+.arm-graft-comparison tbody th{font-weight:500;width:16%}
+.arm-graft-comparison p{font-size:14px;line-height:1.8;color:#776a7d;margin:18px 0 0}

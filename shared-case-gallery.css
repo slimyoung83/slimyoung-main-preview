@@ -42,3 +42,10 @@
 
 :is(#before-after,.sy-gallery)[data-case-page=arm-liposuction]{scroll-margin-top:110px;}
 :is(#before-after,.sy-gallery) .s5-card[data-privacy=clinical-local]{opacity:1;}
+
+/* Optional two-pair layout; existing main/compact geometry is unchanged. */
+:is(#before-after,.sy-gallery)[data-layout=pairs]{padding-block:65px;background:#fff}
+:is(#before-after,.sy-gallery)[data-layout=pairs] .s5-carousel{--s5-card:720px;--s5-gap:36px}
+:is(#before-after,.sy-gallery)[data-layout=pairs] .s5-track{margin-left:max(24px,calc((100% - 1640px)/2));transform:translateX(calc(-2 * (var(--s5-card) + var(--s5-gap))))}
+:is(#before-after,.sy-gallery)[data-layout=pairs] .s5-card{transform:none;opacity:1}
+:is(#before-after,.sy-gallery)[data-layout=pairs] .s5-heading em{font-style:normal;color:#6a17b9}

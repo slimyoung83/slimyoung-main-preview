@@ -1,0 +1,9 @@
+/* Native image proportions only. All design and interactions use the shared template. */
+[data-treatment-page="face-fat-grafting"] .arm-region-canvas{aspect-ratio:2/3}
+
+[data-treatment-page="face-fat-grafting"] #cases.sy-gallery{scroll-margin-top:110px}
+
+/* Keep the existing active-menu visual language on this category only. */
+[data-treatment-page="face-fat-grafting"] .site-header .desktop-nav > button[data-current-category],
+[data-treatment-page="face-fat-grafting"] .shared-ui .mega-group a[aria-current="page"]{color:#dea1f2}
+[data-treatment-page="face-fat-grafting"] .site-header .desktop-nav > button[data-current-category]::after{transform:scaleX(1)}
