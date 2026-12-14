@@ -1,0 +1,20 @@
+/* Hip V1.1 only. Shared 3D engine/stage and other pages are unchanged. */
+[data-treatment-page="hip-fat-grafting"] .hip-editorial{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;margin:50px 0 90px}
+[data-treatment-page="hip-fat-grafting"] .hip-editorial figure{margin:0;min-width:0}
+[data-treatment-page="hip-fat-grafting"] .hip-editorial img{display:block;width:100%;height:auto;border-radius:0 64px 0 0}
+[data-treatment-page="hip-fat-grafting"] .hip-editorial figcaption{font-size:12px;line-height:1.8;color:#807687;margin-top:14px}
+[data-treatment-page="hip-fat-grafting"] .hip-editorial-copy h2{font-size:38px;line-height:1.45;margin:0 0 30px;font-weight:400}
+[data-treatment-page="hip-fat-grafting"] .hip-editorial-copy h2 em{color:#6a17b9;font-style:normal}
+[data-treatment-page="hip-fat-grafting"] .hip-editorial-points>div{padding:17px 0;border-top:1px solid #d9d0dc}
+[data-treatment-page="hip-fat-grafting"] .hip-editorial h3{font:500 20px/1.6 'Noto Sans KR',sans-serif;margin:0 0 9px}
+[data-treatment-page="hip-fat-grafting"] .hip-editorial p{font-size:16px;line-height:1.85;margin:0;color:#756b79}
+[data-treatment-page="hip-fat-grafting"] .hip-editorial-note{margin:20px 0!important;font-size:13px!important}
+[data-treatment-page="hip-fat-grafting"] .hip-editorial-links{display:flex;gap:22px;flex-wrap:wrap}
+[data-treatment-page="hip-fat-grafting"] .hip-principle-heading{margin:20px 0 45px}
+[data-treatment-page="hip-fat-grafting"] .hip-principle-heading h2{font-weight:400;font-size:46px;line-height:1.5;margin:0}
+[data-treatment-page="hip-fat-grafting"] .hip-principle-heading em{font-style:normal;color:#6a17b9}
+[data-treatment-page="hip-fat-grafting"] #recovery li h3{display:flex;align-items:center;gap:12px}
+[data-treatment-page="hip-fat-grafting"] #recovery li h3:before{content:"";display:inline-block;flex:0 0 25px;width:25px;height:25px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23DEA1F2' stroke-width='1.4'%3E%3Cpath d='M6 3h12v18H6zM9 8h6M9 12h6M9 16h4'/%3E%3C/svg%3E")}
+[data-treatment-page="hip-fat-grafting"] #recovery li:nth-child(2) h3:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23DEA1F2' stroke-width='1.4'%3E%3Cpath d='M4 3v11h16M7 14v7M19 14v7M9 5h6v6H9z'/%3E%3C/svg%3E")}
+[data-treatment-page="hip-fat-grafting"] #recovery li:nth-child(3) h3:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23DEA1F2' stroke-width='1.4'%3E%3Cpath d='m4 18 5-7 5 4 6-9M14 6h6v6'/%3E%3C/svg%3E")}
+[data-treatment-page="hip-fat-grafting"] #recovery li:nth-child(4) h3:before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23DEA1F2' stroke-width='1.4'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 6v6l4 2'/%3E%3C/svg%3E")}

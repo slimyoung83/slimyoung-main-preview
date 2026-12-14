@@ -1,0 +1,372 @@
+{
+  "page": "prp-fat-grafting",
+  "sections": {
+    "design": {
+      "enabled": true,
+      "regions": {
+        "blood": {
+          "image": "prp-fat-grafting/blood-prp",
+          "view": "개념도",
+          "alt": "자가혈의 AI 의료 설명 개념도",
+          "caption": "AI 의료 원리 설명 이미지 · 실제 환자·검체·장비 사진이 아닙니다.",
+          "title": "본인의 혈액에서 시작합니다.",
+          "text": "혈액은 혈장과 적혈구·백혈구·혈소판 등으로 구성됩니다. PRP는 본인의 혈액에서 준비하며, 혈소판은 줄기세포가 아니라 혈액 성분 중 하나입니다.",
+          "shape": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "highlight": false
+        },
+        "prp": {
+          "image": "prp-fat-grafting/blood-prp",
+          "view": "개념도",
+          "alt": "PRP의 AI 의료 설명 개념도",
+          "caption": "AI 의료 원리 설명 이미지 · 실제 환자·검체·장비 사진이 아닙니다.",
+          "title": "혈소판이 풍부한 혈장",
+          "text": "PRP는 Platelet-Rich Plasma의 약자로 혈소판이 풍부한 혈장입니다. 채혈한 혈액을 분리하여 준비하며, 혈소판이나 다른 혈액 성분의 구성은 준비 방법에 따라 다를 수 있습니다. 지방조직에서 얻는 SVF와는 출처와 구성이 다릅니다.",
+          "shape": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "highlight": false
+        },
+        "growth": {
+          "image": "prp-fat-grafting/growth-factor",
+          "view": "개념도",
+          "alt": "성장인자의 AI 의료 설명 개념도",
+          "caption": "AI 의료 원리 설명 이미지 · 실제 환자·검체·장비 사진이 아닙니다.",
+          "title": "혈소판이 전달하는 생물학적 신호",
+          "text": "혈소판에서 방출되는 성장인자는 조직 회복과 관련된 생물학적 과정에 관여합니다. 이러한 원리가 곧바로 특정한 생착률이나 혈관 형성, 피부 개선을 보장하는 것은 아닙니다.",
+          "shape": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "highlight": false
+        },
+        "environment": {
+          "image": "stem-cell-fat-grafting/microvascular-environment",
+          "view": "개념도",
+          "alt": "지방 생착 환경의 AI 의료 설명 개념도",
+          "caption": "AI 의료 원리 설명 이미지 · 실제 환자·검체·장비 사진이 아닙니다.",
+          "title": "지방과 주변 조직의 관계",
+          "text": "이식한 지방은 주변 조직과 혈액 공급 등의 영향을 받습니다. 일부 지방은 흡수될 수 있으며 준비 방법·이식 부위·개인 상태에 따라 볼륨의 유지와 회복 경과가 달라집니다.",
+          "shape": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "highlight": false
+        }
+      },
+      "imageBase": "assets/images/",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "labels": {
+        "blood": "자가혈",
+        "prp": "PRP",
+        "growth": "성장인자",
+        "environment": "지방 생착 환경"
+      },
+      "content": {
+        "headingHtml": "자가지방과 혈소판,<br><em>이식 이후의 환경을 고려하다.</em>",
+        "introHtml": "본인의 혈액에서 얻는 혈소판 풍부 혈장.<br>자가혈과 PRP, 성장인자와 생착 환경을 구분해 살펴보세요."
+      },
+      "templateFile": "treatment-pages/templates/design.html",
+      "initialAlt": "자가혈의 AI 의료 설명 개념도",
+      "caption": "AI 의료 원리 설명 이미지 · 실제 환자·검체·장비 사진이 아닙니다.",
+      "tabLabel": "의료 원리 선택",
+      "footnote": "AI 의료 원리 개념도입니다. 실제 검체·기구·혼합 비율이나 시술 절차를 나타내지 않으며 결과를 보장하지 않습니다."
+    },
+    "system": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/system.html",
+      "usePrinciple": true,
+      "principleConfig": {
+        "imageBase": "assets/images/",
+        "caption": "AI PRP 지방이식 원리 개념도 · 실제 검체·장비·혼합 비율·시술 지침이 아니며 효과를 보장하지 않습니다.",
+        "steps": [
+          {
+            "id": "shared-fat-grafting/harvesting",
+            "title": "자가지방 채취",
+            "text": "지방 분포와 건강 상태를 평가하여 채취 부위와 이식 계획을 세웁니다.",
+            "alt": "자가지방 채취의 AI 3D 설명 개념도"
+          },
+          {
+            "id": "prp-fat-grafting/blood-prp",
+            "title": "지방 정제 및 PRP 준비",
+            "text": "채취한 지방을 준비하고 본인의 혈액에서 혈소판이 풍부한 혈장을 분리하는 개념입니다. 실제 성분 구성과 준비 방식은 개인별 진료 계획에 따라 다를 수 있습니다.",
+            "alt": "지방 정제 및 PRP 준비의 AI 3D 설명 개념도"
+          },
+          {
+            "id": "prp-fat-grafting/prp-grafting",
+            "title": "자가지방과 PRP를 활용한 이식",
+            "text": "자가지방 이식에 PRP를 보조적으로 활용하는 개념입니다. 그림은 특정 혼합 방식·비율·주입 위치나 깊이를 안내하지 않습니다.",
+            "alt": "자가지방과 PRP를 활용한 이식의 AI 3D 설명 개념도"
+          },
+          {
+            "id": "stem-cell-fat-grafting/microvascular-environment",
+            "title": "생착과 주변 조직 환경",
+            "text": "이식한 지방과 주변 조직·혈액 공급의 관계를 살펴봅니다. 일부 흡수와 개인차가 있으며 생착률 상승이나 영구 유지를 보장하지 않습니다.",
+            "alt": "생착과 주변 조직 환경의 AI 3D 설명 개념도"
+          }
+        ],
+        "label": "지방이식 원리 단계"
+      },
+      "content": {
+        "headingHtml": "같은 자가지방,<br><em>서로 다른 준비 과정.</em>",
+        "introHtml": "지방을 준비하는 과정과 추가로 활용하는 성분은 구분해서 이해합니다.<br>관련 진료를 살펴보며 자신의 상태에 맞는 이식 계획을 상담해 보세요.<br><a class=\"arm-link\" href=\"face-fat-grafting.html\">얼굴 지방이식 ↗</a> · <a class=\"arm-link\" href=\"breast-fat-grafting.html\">가슴 지방이식 ↗</a> · <a class=\"arm-link\" href=\"hip-fat-grafting.html\">힙업 지방이식 ↗</a> · <a class=\"arm-link\" href=\"stem-cell-fat-grafting.html\">줄기세포 지방이식 ↗</a>"
+      },
+      "items": [
+        {
+          "id": "prp-system-0",
+          "order": 0,
+          "title": "지방과 혈액, 서로 다른 재료",
+          "text": "지방은 볼륨을 보완하는 기본 재료이며 PRP는 본인의 혈액에서 준비하는 보조 성분입니다. 지방조직의 세포 성분과 혈소판 풍부 혈장을 같은 것으로 설명하지 않습니다."
+        },
+        {
+          "id": "prp-system-1",
+          "order": 1,
+          "title": "준비 방법에 따른 차이",
+          "text": "PRP의 성분 구성은 준비 방법에 따라 다를 수 있습니다. 지방과 PRP를 활용하는 계획은 이식 부위와 개인 상태를 함께 고려합니다."
+        },
+        {
+          "id": "prp-system-2",
+          "order": 2,
+          "title": "연구와 개인별 결과",
+          "text": "일부 연구에서 PRP 보조 지방이식의 볼륨 유지 개선이 보고됐지만 연구마다 준비 방식과 부위·평가 조건에 차이가 있습니다. 모든 개인에게 같은 효과를 보장하지 않습니다."
+        },
+        {
+          "id": "prp-system-3",
+          "order": 3,
+          "title": "볼륨 변화와 경과 평가",
+          "text": "이식한 지방의 일부는 흡수될 수 있습니다. 회복과 볼륨 변화를 살펴 추가 이식이 필요한지 판단하며 한 번의 수술이나 영구적인 유지를 약속하지 않습니다."
+        }
+      ],
+      "comparison": {
+        "title": "일반·줄기세포·PRP 지방이식의 개념 비교",
+        "headers": [
+          "고려 항목",
+          "일반 지방이식",
+          "줄기세포 지방이식",
+          "PRP 지방이식"
+        ],
+        "position": "beforePrinciple",
+        "rows": [
+          [
+            "기본 재료",
+            "자가지방",
+            "자가지방",
+            "자가지방"
+          ],
+          [
+            "추가 활용 성분",
+            "별도의 보조 성분을 추가하지 않는 방식",
+            "지방 유래 세포 성분 등",
+            "혈소판이 풍부한 혈장"
+          ],
+          [
+            "성분 출처",
+            "지방조직",
+            "지방조직",
+            "추가 활용하는 PRP는 자가혈액"
+          ],
+          [
+            "준비 과정",
+            "지방 채취 및 정제",
+            "지방 및 세포 성분 준비",
+            "지방 및 PRP 준비"
+          ],
+          [
+            "주요 목적",
+            "부족한 볼륨 보완",
+            "볼륨 보완과 생착 환경 고려",
+            "볼륨 보완과 생착 환경 고려"
+          ],
+          [
+            "추가 이식·경과 관리",
+            "개인 상태와 볼륨 경과에 따라 판단",
+            "개인 상태와 볼륨 경과에 따라 판단",
+            "개인 상태와 볼륨 경과에 따라 판단"
+          ]
+        ],
+        "note": "일반 지방에도 여러 세포 성분이 포함됩니다. 줄기세포 지방이식은 활용 성분과 처리 방법에 따라 내용이 다르며 PRP와 같은 개념이 아닙니다. 이 비교는 특정 방식의 우월성·안전성·고정 생착률을 보장하지 않습니다."
+      }
+    },
+    "recovery": {
+      "sharedRef": "fatGraftingRecoverySection",
+      "items": [
+        {
+          "id": "prp-care-0",
+          "order": 0,
+          "title": "상담과 상태 확인",
+          "text": "지방 채취·이식 부위와 건강 상태, 혈액 관련 질환과 복용 약물을 확인합니다. 복용 약물은 임의로 중단하지 말고 의료진에게 알리세요."
+        },
+        {
+          "id": "prp-care-1",
+          "order": 1,
+          "title": "지방 및 PRP 준비",
+          "text": "개인별 수술 계획에 따라 지방과 PRP의 준비 과정을 설명받습니다. 필요한 검사와 주의사항을 확인하고 개인 상태에 맞는 안내를 따릅니다."
+        },
+        {
+          "id": "prp-care-2",
+          "order": 2,
+          "title": "수술 후 관리",
+          "text": "채혈·지방 채취 부위와 이식 부위의 관리 방법을 구분합니다. 압박·자세·운동 재개 방법은 개인별 의료진 안내를 따릅니다."
+        },
+        {
+          "id": "prp-care-3",
+          "order": 3,
+          "title": "생착 및 경과 확인",
+          "text": "부기와 볼륨 변화, 비대칭·감염·지방괴사 등 이상 여부를 확인합니다. 갑작스러운 호흡곤란·흉통·의식 변화는 즉시 응급진료가 필요합니다. 다른 새로운 이상 증상도 의료진에게 알립니다."
+        }
+      ],
+      "content": {
+        "headingHtml": "수술 전부터,<br><em>수술 이후까지.</em>",
+        "introHtml": "지방 채취와 이식 이후의 경과를 고려하여<br>개인별 관리 방법을 안내합니다."
+      }
+    },
+    "stories": {
+      "enabled": false,
+      "templateFile": "treatment-pages/templates/stories.html",
+      "content": {
+        "headingHtml": "PRP 지방이식,<br><em>과정과 경과를 살펴보다.</em>",
+        "introHtml": "슬림블 공식 영상에서 수술 후 관리 설명을 확인해 보세요.<br>영상은 일반 정보이며 개인별 수술 후 안내를 대신하지 않습니다."
+      },
+      "items": []
+    },
+    "faq": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/faq.html",
+      "content": {
+        "headingHtml": "PRP 지방이식,<br>자주 묻는 질문."
+      },
+      "items": [
+        {
+          "id": "prp-graft-faq-1",
+          "order": 0,
+          "published": true,
+          "question": "PRP 지방이식이란 무엇인가요?",
+          "answer": "자가지방 이식에 본인의 혈액에서 준비한 혈소판 풍부 혈장(PRP)을 보조적으로 활용하는 방식입니다. 지방은 부족한 볼륨을 보완하며 PRP는 혈소판의 생물학적 역할과 이식 후 환경을 고려하는 접근입니다."
+        },
+        {
+          "id": "prp-graft-faq-2",
+          "order": 1,
+          "published": true,
+          "question": "일반 지방이식과 어떤 차이가 있나요?",
+          "answer": "두 방식 모두 본인의 지방을 채취하고 준비해 이식합니다. PRP 지방이식은 별도로 준비한 혈소판 풍부 혈장을 활용한다는 차이가 있습니다. 일반 지방에도 다양한 세포가 포함되므로 세포가 전혀 없는 지방을 쓰는 것은 아닙니다."
+        },
+        {
+          "id": "prp-graft-faq-3",
+          "order": 2,
+          "published": true,
+          "question": "줄기세포 지방이식과 같은 수술인가요?",
+          "answer": "같은 개념이 아닙니다. 줄기세포 지방이식은 지방 유래 세포 성분 등을 활용하는 방식으로 실제 처리 방법에 따라 내용이 다릅니다. PRP는 자가혈액에서 얻는 혈소판 풍부 혈장으로, 지방 유래 줄기세포나 혼합 세포 분획인 SVF와는 출처와 구성이 다릅니다."
+        },
+        {
+          "id": "prp-graft-faq-4",
+          "order": 3,
+          "published": true,
+          "question": "PRP를 사용하면 생착률이 높아지나요?",
+          "answer": "일부 임상 연구와 통합 분석에서 볼륨 유지 개선이 보고됐습니다. 다만 PRP 준비 방식과 이식 부위, 평가 시점 및 연구 조건이 달라 개인에게 같은 결과를 보장할 수 없습니다. 고정 생착률이나 영구 유지를 약속하지 않습니다."
+        },
+        {
+          "id": "prp-graft-faq-5",
+          "order": 4,
+          "published": true,
+          "question": "어떤 부위에 PRP 지방이식이 가능한가요?",
+          "answer": "지방이식은 얼굴이나 신체의 부족한 볼륨을 보완하는 데 활용됩니다. PRP 병행이 적합한지와 실제 적용 부위는 조직 상태·건강 상태 및 수술 계획을 평가해 결정합니다. 관련 부위의 일반 지방이식 안내가 모든 부위의 PRP 적용을 의미하지는 않습니다."
+        },
+        {
+          "id": "prp-graft-faq-6",
+          "order": 5,
+          "published": true,
+          "question": "PRP 지방이식도 2차 이식이 필요한가요?",
+          "answer": "이식 지방의 일부가 흡수될 수 있으며 개인별 볼륨 변화와 목표에 따라 추가 이식을 고려할 수 있습니다. 한 번으로 끝난다고 보장하지 않으며 필요성과 조건은 경과를 살펴 판단합니다."
+        },
+        {
+          "id": "prp-graft-faq-7",
+          "order": 6,
+          "published": true,
+          "question": "부작용과 주의사항은 무엇인가요?",
+          "answer": "지방 채취·이식에는 부기·비대칭·지방괴사·감염·지방색전증 등의 위험이 있고 채혈 부위에는 멍·통증·출혈 등이 생길 수 있습니다. 혈액 상태와 복용 약물을 의료진에게 알리고 임의로 약을 중단하지 마세요. 갑작스러운 호흡곤란·흉통·의식 변화는 즉시 응급진료가 필요합니다."
+        },
+        {
+          "id": "prp-graft-faq-8",
+          "order": 7,
+          "published": true,
+          "question": "PRP 지방이식 비용은 얼마인가요?",
+          "answer": "지방 채취·이식 범위, PRP 활용과 준비 과정, 병행 수술 및 추가 이식 조건에 따라 달라집니다. 개인별 수술 구성과 실제 병원 수가를 기준으로 안내하며 확인되지 않은 가격을 제시하지 않습니다."
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "title": "PRP 지방이식 | 자가혈과 지방의 생착 환경 | 슬림영의원 명동",
+    "description": "슬림영의원의 PRP 지방이식, 자가혈 혈소판의 원리, 일반 및 줄기세포 지방이식과의 차이, 수술 후 관리를 안내합니다.",
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "name": "PRP 지방이식",
+          "url": "https://slimyoung83.github.io/slimyoung-main-preview/prp-fat-grafting.html",
+          "inLanguage": "ko-KR",
+          "about": {
+            "@type": "MedicalProcedure",
+            "name": "PRP 지방이식",
+            "description": "자가지방과 혈소판 풍부 혈장, 이식 후 관리에 관한 일반 정보 및 상담 안내"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "슬림영의원",
+              "item": "https://slimyoung83.github.io/slimyoung-main-preview/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "지방이식"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "PRP 지방이식",
+              "item": "https://slimyoung83.github.io/slimyoung-main-preview/prp-fat-grafting.html"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "heroHtml": "<section class=\"arm-hero\" id=\"top\" aria-labelledby=\"page-title\"><div class=\"arm-hero-photo\"><img src=\"assets/images/prp-fat-grafting/hero-model.webp\" width=\"1024\" height=\"1536\" alt=\"45도 방향의 얼굴과 상체를 표현한 성인 여성 AI 설명용 모델 — 실제 환자나 수술 결과 아님\" fetchpriority=\"high\" decoding=\"async\"></div><div class=\"arm-hero-copy\"><h1 id=\"page-title\">PRP 지방이식</h1><p class=\"arm-hero-message\">나의 지방과 나의 혈액,<br><em>생착 환경까지 고려하다.</em></p><p class=\"arm-hero-description\">자가지방과 혈소판이 풍부한 혈장을 활용하는<br>지방이식의 원리와 과정을 안내합니다.</p><a class=\"arm-link arm-link-light\" href=\"#cases\">변화의 기록 살펴보기 <span aria-hidden=\"true\">↓</span></a></div><p class=\"arm-hero-note\">AI로 제작한 설명용 모델 이미지입니다.</p></section>",
+  "sectionNavigationHtml": "  <nav class=\"arm-section-nav\" aria-label=\"PRP 지방이식 페이지 안내\"><a href=\"#cases\">전후사진</a><a href=\"#design\">의료 원리</a><a href=\"#system\">수술 방식</a><a href=\"#recovery\">회복 관리</a><a href=\"#faq\">자주 묻는 질문</a></nav>",
+  "galleryHtml": "  <section class=\"p8-section before-section s5-gallery sy-gallery\" id=\"cases\" aria-labelledby=\"cases-title\" data-case-page=\"prp-fat-grafting\">\n    <div class=\"s5-heading\"><h2 id=\"cases-title\">지방이식의 변화,<br><em>직접 살펴보세요.</em></h2><p>실제 사례의 적용 술식과 촬영 경과를 구분하여 살펴봅니다.</p><button class=\"s5-more\" type=\"button\" disabled title=\"PRP 지방이식 전후사진 게시판 연결 준비 중\">VIEW MORE →</button></div>\n    <div class=\"s5-carousel\" role=\"region\" aria-roledescription=\"캐러셀\" aria-label=\"PRP 지방이식 전후사진\"><div class=\"s5-viewport\"><div class=\"s5-track\"></div></div><div class=\"s5-controls\"><button class=\"s5-prev\" type=\"button\" aria-label=\"이전 전후사진\">←</button><button class=\"s5-next\" type=\"button\" aria-label=\"다음 전후사진\">→</button></div></div>\n    <p class=\"sy-gallery-notice\">레이아웃 검토용 자리표시자입니다. 실제 PRP 지방이식 사례는 공개 승인 후 반영합니다.</p>\n  </section>",
+  "mountGallery": true,
+  "assets": {
+    "pageStyles": "<link rel=\"stylesheet\" href=\"fat-grafting-page.css?v=1.2-prp\">",
+    "galleryDataScript": null,
+    "pageAdapter": "<script src=\"fat-grafting-page.js?v=1.0\" defer></script>",
+    "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/prp-fat-grafting/hero-model.webp\">",
+    "caseDataScript": "<script src=\"shared-case-data.js?v=grafting-v1-prp\" defer></script>",
+    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=calf-v1\" defer></script>",
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=grafting-v1-prp\"></script>",
+    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=1.4\">"
+  },
+  "compressionGarmentName": "채취 부위 압박 관리",
+  "version": "1.0"
+}

@@ -15,3 +15,11 @@
 .arm-graft-comparison thead th{color:#6a17b9;font-weight:500;background:#efeaf3}
 .arm-graft-comparison tbody th{font-weight:500;width:16%}
 .arm-graft-comparison p{font-size:14px;line-height:1.8;color:#776a7d;margin:18px 0 0}
+
+/* Stem-cell page: explanatory landscape images, no changes to existing anatomy pages. */
+[data-treatment-page="stem-cell-fat-grafting"] .arm-region-canvas{aspect-ratio:3/2}
+[data-treatment-page="stem-cell-fat-grafting"] .arm-design-photo{align-self:center}
+
+/* PRP: reuse landscape explanatory-image presentation. */
+[data-treatment-page="prp-fat-grafting"] .arm-region-canvas{aspect-ratio:3/2}
+[data-treatment-page="prp-fat-grafting"] .arm-design-photo{align-self:center}

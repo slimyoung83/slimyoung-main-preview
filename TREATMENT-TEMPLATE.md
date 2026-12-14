@@ -134,3 +134,12 @@ New graft placeholder records use procedureCategory=fat-grafting and independent
 
 ## Breast graft V1.0
 Breast page uses the same fatGraftingPrinciple images/engine and fatGraftingRecoverySection base/photo, with four breast-specific recovery items in its page JSON. Shared graft adapter/style now fat-grafting-page.js/.css; former face adapter/style remain preserved. Optional system.comparison renders a concise semantic comparison table inside the existing section; absent config leaves all existing output unchanged. Breast case records are independent fat-grafting/breast/pageExposure. No clinical case publication or fake before-after. Relevant official breast video not verified: stories disabled using existing builder policy. All14HTML share the unchanged smooth-scroll.js. FAQ existing65+new8=73 across10 treatment pages. Old operating route mn03/mn03_02.php to breast-fat-grafting.html is mapping proposal only, no live redirect.
+
+## Hip graft V1.0
+Hip reuses graft page CSS/adapter, common 3D four images and recovery template/photo. Hip JSON owns five counseling regions, front donor view, safety-specific explanatory text, internal lipo links, one official care video and eight FAQ. Common content/scroll/old images unchanged. Existing73 + new8 FAQ =81 across11 treatment pages. HTML15 and principle10. Old mn03/mn03_03.php to hip-fat-grafting.html is a proposed future mapping only.
+
+## Stem-cell graft V1.0
+Technique-focused page uses optional design tabLabel/footnote and comparison headers/position. Existing defaults stay unchanged. Four graft principle steps reuse harvest/graft images and add cell preparation/microvascular environment. SVF is heterogeneous, not purified/cultured stem cells or PRP. No confirmed patient cases or suitable official video: neutral placeholders and hidden video per existing policy. HTML16 / Lenis16 / principle11 / graft recovery4 / FAQ89 across12 treatment pages. Historical mn03/mn03_04.php mapping is not a production redirect.
+
+## PRP graft V1.0
+PRP is blood-derived platelet-rich plasma, not SVF or adipose-derived stem cells. Reuses medical-principle selector and optional comparison with arbitrary column count, retaining old outputs. Independent prp-fat-grafting gallery and page-specific 3D/recovery data. HTML/Lenis17, principle12 (lipo7/graft5), graft recovery5, FAQ97 across13 treatment pages. No current-device/ratio/efficacy claim; no approved cases or relevant video. mn03/mn03_05.php mapping is future planning only.

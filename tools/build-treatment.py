@@ -45,7 +45,7 @@ def build(config):
                 'heroPreload': '<link rel="preload" as="image" href="assets/images/arm-liposuction/hero-v11.webp">',
                 'galleryDataScript': '<script src="arm-liposuction-gallery-data.js?v=1.1" defer></script>',
                 'pageAdapter': '<script src="arm-liposuction.js?v=1.3" defer></script>',
-                'caseDataScript': '<script src="shared-case-data.js?v=grafting-v1-breast" defer></script>',
+                'caseDataScript': '<script src="shared-case-data.js?v=grafting-v1-prp" defer></script>',
                 'sharedTreatmentScript': '<script src="shared-treatment.js?v=1.3" defer></script>',
                 'uiTemplateScript': '<script src="shared-ui-templates.js?v=arm-signature-v1"></script>'}
     for key, fallback in defaults.items():
@@ -86,11 +86,25 @@ def build(config):
                     principle = section.get('principleConfig')
                     attrs = ' data-principle-config="'+esc(json.dumps(principle, ensure_ascii=False, separators=(',', ':')))+'"' if principle else ''
                     result = result.replace('{{principle}}', '<div data-lipo-principle'+attrs+'></div>' if section.get('usePrinciple') else '')
+                    editorial = []
+                    for block in section.get('editorialBlocks', []):
+                        image = block['image']
+                        heading = '<h2>'+block['headingHtml']+'</h2>' if block.get('headingHtml') else ''
+                        rows = ''.join('<div><h3>'+esc(x['title'])+'</h3><p>'+esc(x['text'])+'</p></div>' for x in block['items'])
+                        links = ''.join('<a class="arm-link" href="'+esc(x['href'])+'">'+esc(x['label'])+' ↗</a>' for x in block.get('links', []))
+                        editorial.append('<article class="hip-editorial" id="'+esc(block['id'])+'"><figure><img src="'+esc(image['src'])+'" width="'+str(image['width'])+'" height="'+str(image['height'])+'" alt="'+esc(image['alt'])+'" loading="lazy" decoding="async"><figcaption>'+esc(image['caption'])+'</figcaption></figure><div class="hip-editorial-copy">'+heading+'<div class="hip-editorial-points">'+rows+'</div>'+('<p class="hip-editorial-note">'+esc(block['note'])+'</p>' if block.get('note') else '')+'<div class="hip-editorial-links">'+links+'</div></div></article>')
+                    if editorial:
+                        tail = '<div class="hip-principle-heading"><h2>'+section['principleHeadingHtml']+'</h2></div>' if section.get('principleHeadingHtml') else ''
+                        result = result.replace('<div data-lipo-principle', ''.join(editorial)+tail+'<div data-lipo-principle', 1)
                     comparison = section.get('comparison')
                     if comparison:
-                        rows = ''.join('<tr><th scope="row">'+esc(row[0])+'</th><td>'+esc(row[1])+'</td><td>'+esc(row[2])+'</td></tr>' for row in comparison['rows'])
-                        block = '<div class="arm-graft-comparison"><h3>'+esc(comparison['title'])+'</h3><table><thead><tr><th scope="col">고려 항목</th><th scope="col">자가지방이식</th><th scope="col">보형물</th></tr></thead><tbody>'+rows+'</tbody></table><p>'+esc(comparison['note'])+'</p></div>'
-                        result = result.replace('</section>', block+'</section>')
+                        rows = ''.join('<tr><th scope="row">'+esc(row[0])+'</th>'+''.join('<td>'+esc(cell)+'</td>' for cell in row[1:])+'</tr>' for row in comparison['rows'])
+                        headers = ''.join('<th scope="col">'+esc(x)+'</th>' for x in comparison.get('headers', ['고려 항목','자가지방이식','보형물']))
+                        block = '<div class="arm-graft-comparison"><h3>'+esc(comparison['title'])+'</h3><table><thead><tr>'+headers+'</tr></thead><tbody>'+rows+'</tbody></table><p>'+esc(comparison['note'])+'</p></div>'
+                        if comparison.get('position') == 'beforePrinciple':
+                            result = result.replace('<div data-lipo-principle', block+'<div data-lipo-principle', 1)
+                        else:
+                            result = result.replace('</section>', block+'</section>')
 
                 else:
                     link = section.get('relatedLink')
@@ -104,6 +118,10 @@ def build(config):
                 for i, (key, item) in enumerate(section['regions'].items()):
                     buttons.append('<button type="button" role="tab" id="tab-'+esc(key)+'" aria-controls="region-panel" aria-selected="'+str(i == 0).lower()+'"'+(' tabindex="-1"' if i else '')+' data-region="'+esc(key)+'">'+esc(section['labels'][key])+'</button>')
                 result = result.replace('{{tabs}}', ''.join(buttons))
+                if section.get('tabLabel'):
+                    result = result.replace('aria-label="상담 부위 선택"', 'aria-label="'+esc(section['tabLabel'])+'"')
+                if section.get('footnote'):
+                    result = result.replace('각 부위는 상담 후보 영역입니다. 모두가 기본 수술에 포함되는 것은 아니며, 적용 범위는 진료 후 결정합니다.', esc(section['footnote']))
                 if not buttons:
                     result = ''
                 else:

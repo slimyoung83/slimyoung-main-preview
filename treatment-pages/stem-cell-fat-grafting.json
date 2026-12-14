@@ -1,0 +1,372 @@
+{
+  "page": "stem-cell-fat-grafting",
+  "sections": {
+    "design": {
+      "enabled": true,
+      "regions": {
+        "fat": {
+          "image": "stem-cell-fat-grafting/adipose-tissue-v11",
+          "view": "개념도",
+          "alt": "지방세포와 주변 조직이 함께 이루는 지방조직를 표현한 AI 의료 개념도",
+          "caption": "AI 의료 개념도 · 실제 세포·검체 사진이 아니며 세포의 크기·비율·순도·배양 상태를 나타내지 않습니다.",
+          "title": "지방세포와 주변 조직이 함께 이루는 지방조직",
+          "text": "지방조직에는 볼륨을 이루는 지방세포와 이를 둘러싼 결합조직, 미세혈관, 기질·줄기세포 등 다양한 세포가 있습니다. 일반 지방이식에 사용하는 지방조직에도 여러 세포 성분이 존재합니다.",
+          "shape": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "highlight": false
+        },
+        "asc": {
+          "image": "stem-cell-fat-grafting/stromal-cell-v11",
+          "view": "개념도",
+          "alt": "지방 유래 기질·줄기세포의 개념를 표현한 AI 의료 개념도",
+          "caption": "AI 의료 개념도 · 실제 세포·검체 사진이 아니며 세포의 크기·비율·순도·배양 상태를 나타내지 않습니다.",
+          "title": "지방 유래 기질·줄기세포의 개념",
+          "text": "지방조직에서 얻을 수 있는 기질·줄기세포는 지방세포와 구분되는 세포 성분입니다. 그림의 방추형 모양은 이해를 돕는 단순화이며, 형태만으로 세포의 정체나 기능을 판별할 수는 없습니다.",
+          "shape": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "highlight": false
+        },
+        "svf": {
+          "image": "stem-cell-fat-grafting/svf-cells-v11",
+          "view": "개념도",
+          "alt": "SVF — 다양한 세포가 포함된 기질혈관분획를 표현한 AI 의료 개념도",
+          "caption": "AI 의료 개념도 · 실제 세포·검체 사진이 아니며 세포의 크기·비율·순도·배양 상태를 나타내지 않습니다.",
+          "title": "SVF — 다양한 세포가 포함된 기질혈관분획",
+          "text": "SVF에는 지방 유래 기질·줄기세포 외에도 혈관 관련 세포, 면역세포 등 다양한 세포가 포함됩니다. 순수한 줄기세포만의 집합이 아니며, 세포의 분리와 배양·증식은 서로 다른 개념입니다.",
+          "shape": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "highlight": false
+        },
+        "environment": {
+          "image": "stem-cell-fat-grafting/microvascular-environment",
+          "view": "개념도",
+          "alt": "생착 환경의 AI 의료 설명 개념도",
+          "caption": "AI 의료 개념도 · 실제 세포·검체 사진이 아니며 세포의 크기·비율·순도·배양 상태를 나타내지 않습니다.",
+          "title": "지방이 놓이는 조직과 주변 환경",
+          "text": "이식 지방은 주변 조직의 혈액 공급과 산소·영양 공급 환경의 영향을 받습니다. 회복 중 일부 지방은 흡수될 수 있으며, 생착과 볼륨 유지에는 개인차가 있습니다. 그림은 혈관 생성이나 조직 재생이 반드시 일어남을 뜻하지 않습니다.",
+          "shape": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "highlight": false
+        }
+      },
+      "imageBase": "assets/images/",
+      "imageWidth": 1536,
+      "imageHeight": 1024,
+      "labels": {
+        "fat": "자가지방",
+        "asc": "지방 유래 줄기세포",
+        "svf": "SVF",
+        "environment": "생착 환경"
+      },
+      "content": {
+        "headingHtml": "지방조직 안에 담긴,<br><em>다양한 세포의 이해.</em>",
+        "introHtml": "지방조직은 지방세포만으로 이루어져 있지 않습니다.<br>주변 조직과 미세혈관, 여러 세포 성분의 관계를 살펴보세요."
+      },
+      "templateFile": "treatment-pages/templates/design.html",
+      "initialAlt": "지방세포와 주변 조직이 함께 이루는 지방조직를 표현한 AI 의료 개념도",
+      "caption": "AI 의료 개념도 · 실제 세포·검체 사진이 아니며 세포의 크기·비율·순도·배양 상태를 나타내지 않습니다.",
+      "tabLabel": "의료 원리 선택",
+      "footnote": "색과 형태는 개념을 구분하기 위한 표현입니다. 실제 세포 구성과 준비 과정은 방법에 따라 다르며, 세포의 기능이나 치료 결과를 그림으로 판단할 수 없습니다."
+    },
+    "system": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/stem-cell-system-v11.html",
+      "usePrinciple": true,
+      "principleConfig": {
+        "imageBase": "assets/images/",
+        "caption": "AI 지방이식 원리 개념도 · 실제 검체·장비·해부구조·처리 지침이 아니며 효과를 보장하지 않습니다.",
+        "steps": [
+          {
+            "id": "shared-fat-grafting/harvesting",
+            "title": "자가지방 채취",
+            "text": "개인의 지방 분포와 건강 상태를 평가하여 채취 계획을 세웁니다.",
+            "alt": "자가지방 채취의 AI 3D 설명 개념도"
+          },
+          {
+            "id": "stem-cell-fat-grafting/cell-preparation",
+            "title": "지방과 세포 성분 준비",
+            "text": "이식에 사용할 지방을 준비하고, 세포 성분을 활용하는 경우에는 그 준비 과정을 구분합니다. SVF는 혼합 세포 분획이며, 세포를 분리하는 것과 배양·증식하는 것은 같은 과정이 아닙니다.",
+            "alt": "지방과 세포 성분 준비의 AI 3D 설명 개념도"
+          },
+          {
+            "id": "shared-fat-grafting/grafting",
+            "title": "지방 이식",
+            "text": "부족한 볼륨과 조직 상태를 고려하여 지방을 이식합니다. 실제 주입 위치·깊이·양을 안내하는 그림이 아닙니다.",
+            "alt": "지방 이식의 AI 3D 설명 개념도"
+          },
+          {
+            "id": "stem-cell-fat-grafting/microvascular-environment",
+            "title": "미세혈관과 생착 환경",
+            "text": "이식 지방과 주변 조직의 혈액 공급 관계를 살펴봅니다. 일부 지방은 흡수될 수 있고, 부기와 볼륨 변화는 경과에 따라 확인합니다. 특정한 생착률이나 혈관 생성 결과를 보장하지 않습니다.",
+            "alt": "미세혈관과 생착 환경의 AI 3D 설명 개념도"
+          }
+        ],
+        "label": "지방이식 원리 단계"
+      },
+      "content": {
+        "headingHtml": "같은 자가지방,<br><em>서로 다른 준비 과정.</em>",
+        "introHtml": "지방을 준비하는 과정과 추가로 활용하는 성분을 구분하면<br>서로 다른 방식의 의미를 더 쉽게 이해할 수 있습니다."
+      },
+      "items": [
+        {
+          "id": "stem-system-0",
+          "order": 0,
+          "title": "지방조직과 세포 성분",
+          "text": "지방조직은 지방세포와 주변 세포·결합조직이 함께 이루는 조직입니다. 지방 유래 세포 성분의 활용은 지방조직 자체의 볼륨 역할과 구분해 이해합니다."
+        },
+        {
+          "id": "stem-system-1",
+          "order": 1,
+          "title": "지방 준비와 성분 활용",
+          "text": "지방의 준비는 이식할 지방을 다루는 과정입니다. 세포 성분을 추가로 활용하는 방식은 어떤 성분을 얻고 어떻게 준비하는지 별도의 설명이 필요합니다."
+        },
+        {
+          "id": "stem-system-2",
+          "order": 2,
+          "title": "SVF 분리와 배양·증식",
+          "text": "SVF는 다양한 세포가 포함된 분획입니다. 조직에서 세포 성분을 분리하는 과정과 세포를 배양·증식하는 과정은 다릅니다. 명칭이 비슷해도 같은 방법이나 같은 결과를 뜻하지 않습니다."
+        },
+        {
+          "id": "stem-system-3",
+          "order": 3,
+          "title": "조직 환경과 경과 관리",
+          "text": "이식 부위의 조직 상태와 혈액 공급, 회복 과정은 볼륨 변화에 영향을 줍니다. 활용 성분과 수술 계획, 예상되는 변화와 위험을 충분히 설명받고 개인별 경과를 확인합니다."
+        }
+      ],
+      "comparison": {
+        "title": "성분의 출처와 준비 과정으로 살펴보는 세 가지 방식",
+        "headers": [
+          "고려 항목",
+          "일반 지방이식",
+          "줄기세포 지방이식",
+          "PRP 지방이식"
+        ],
+        "position": "beforePrinciple",
+        "rows": [
+          [
+            "기본 재료",
+            "본인의 지방",
+            "본인의 지방",
+            "본인의 지방"
+          ],
+          [
+            "추가 활용 성분",
+            "별도 세포 분리·첨가를 전제로 하지 않음",
+            "지방 유래 세포 성분 등 활용",
+            "혈소판이 풍부한 혈장 활용"
+          ],
+          [
+            "성분 출처",
+            "지방조직 자체",
+            "지방조직에서 얻는 세포 성분",
+            "자가혈액에서 얻는 혈소판 풍부 혈장"
+          ],
+          [
+            "준비 과정",
+            "채취한 지방을 이식에 맞게 준비",
+            "지방 준비와 세포 성분 준비 과정 구분",
+            "지방 준비와 혈액 유래 PRP 준비 과정 구분"
+          ],
+          [
+            "생착 환경·볼륨 유지",
+            "일부 흡수와 개인차가 있음",
+            "일부 연구에서 개선 보고; 방법·부위·평가 조건에 따라 차이",
+            "생착 환경을 고려하는 보조 접근; 준비 방법과 연구 결과에 차이"
+          ],
+          [
+            "추가 이식·경과 관리",
+            "개인별 볼륨과 경과에 따라 판단",
+            "개인별 볼륨과 경과에 따라 판단",
+            "개인별 볼륨과 경과에 따라 판단"
+          ]
+        ],
+        "note": "세 방식의 일률적인 효과·안전성 우열을 뜻하지 않습니다. 연구마다 준비 방법과 이식 부위, 평가 시점이 달라 개인의 생착률이나 추가 이식 여부를 보장할 수 없습니다."
+      }
+    },
+    "recovery": {
+      "sharedRef": "fatGraftingRecoverySection",
+      "items": [
+        {
+          "id": "stem-care-0",
+          "order": 0,
+          "title": "상담과 수술 계획",
+          "text": "지방 분포와 보완할 볼륨, 병력과 복용 약을 함께 살핍니다. 적용 가능한 부위와 사용할 성분, 수술 과정 및 예상되는 변화와 위험을 상담합니다."
+        },
+        {
+          "id": "stem-care-1",
+          "order": 1,
+          "title": "지방과 세포 성분 준비",
+          "text": "자가지방을 준비하는 과정과 세포 성분을 활용하는 과정을 구분해 설명받습니다. 활용 성분과 준비 방법을 이해하고 자신의 수술 계획에 맞는 안내를 따릅니다."
+        },
+        {
+          "id": "stem-care-2",
+          "order": 2,
+          "title": "채취 부위와 이식 부위 관리",
+          "text": "지방 채취 부위와 이식 부위의 압박·자세 관리 방법은 다를 수 있습니다. 회복과 운동 재개 시점은 개인별 의료진 안내를 따릅니다."
+        },
+        {
+          "id": "stem-care-3",
+          "order": 3,
+          "title": "볼륨 변화와 경과 확인",
+          "text": "부기와 흡수, 비대칭·지방괴사·감염 등 이상 여부를 살핍니다. 갑작스러운 호흡곤란·흉통·의식 변화가 있으면 즉시 응급진료를 받으세요. 추가 이식 필요성은 경과에 따라 판단합니다."
+        }
+      ],
+      "content": {
+        "headingHtml": "수술 전부터,<br><em>수술 이후까지.</em>",
+        "introHtml": "지방 채취와 이식 이후의 경과를 고려하여<br>개인별 관리 방법을 안내합니다."
+      }
+    },
+    "stories": {
+      "enabled": false,
+      "templateFile": "treatment-pages/templates/stories.html",
+      "content": {
+        "headingHtml": "줄기세포 지방이식,<br><em>과정과 경과를 살펴보다.</em>",
+        "introHtml": "슬림블 공식 영상에서 수술 후 관리 설명을 확인해 보세요.<br>영상은 일반 정보이며 개인별 수술 후 안내를 대신하지 않습니다."
+      },
+      "items": []
+    },
+    "faq": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/faq.html",
+      "content": {
+        "headingHtml": "줄기세포 지방이식,<br>자주 묻는 질문."
+      },
+      "items": [
+        {
+          "id": "stem-graft-faq-1",
+          "order": 0,
+          "published": true,
+          "question": "줄기세포 지방이식이란 무엇인가요?",
+          "answer": "자가지방을 이식하면서 지방 유래 세포 성분을 활용하는 방식을 통칭하는 표현입니다. 지방조직 자체에도 여러 세포가 존재하지만, 추가로 활용할 성분을 준비하는 과정은 방식마다 다릅니다. SVF 활용과 세포 배양·증식은 같은 뜻이 아닙니다."
+        },
+        {
+          "id": "stem-graft-faq-2",
+          "order": 1,
+          "published": true,
+          "question": "일반 지방이식과 어떤 차이가 있나요?",
+          "answer": "세 방식 모두 본인의 지방으로 볼륨을 보완합니다. 일반 지방이식은 별도 세포 성분의 분리·첨가를 전제로 하지 않고, 줄기세포 지방이식은 지방 유래 세포 성분 등을 활용합니다. PRP 지방이식은 자가혈액에서 얻은 혈소판 풍부 혈장을 활용하므로 성분의 출처와 준비 과정이 다릅니다. 어느 방식이 모든 사람에게 더 적합하다고 단정할 수는 없습니다."
+        },
+        {
+          "id": "stem-graft-faq-3",
+          "order": 2,
+          "published": true,
+          "question": "SVF와 줄기세포는 같은 것인가요?",
+          "answer": "같지 않습니다. SVF(기질혈관분획)는 지방 유래 기질·줄기세포와 혈관 관련 세포, 면역세포 등 여러 세포가 포함된 분획입니다. 순수 줄기세포만의 집합이나 배양한 세포와 구분합니다. 혈소판이 풍부한 혈장인 PRP는 혈액 유래 성분으로 지방 유래 세포와 다릅니다."
+        },
+        {
+          "id": "stem-graft-faq-4",
+          "order": 3,
+          "published": true,
+          "question": "지방 생착률이 더 높나요?",
+          "answer": "일부 임상 연구에서는 개선이 보고됐지만 세포 준비 방식, 이식 부위와 평가 시점 등에 따라 결과가 다릅니다. 모든 방식과 개인에게 동일한 개선이나 고정 생착률을 보장하지 않으며 지방의 일부는 흡수될 수 있습니다."
+        },
+        {
+          "id": "stem-graft-faq-5",
+          "order": 4,
+          "published": true,
+          "question": "어떤 부위에 지방이식이 가능한가요?",
+          "answer": "일반 지방이식은 얼굴·가슴·힙 등 부족한 볼륨을 보완하는 데 활용됩니다. 세포 성분을 활용하는 방식의 적용 여부는 부위의 조직 상태와 건강 상태, 수술 계획을 함께 평가해 결정합니다. 모든 부위에 같은 방식이 적용되는 것은 아니므로 원하는 부위에 적합한지 상담에서 확인하세요."
+        },
+        {
+          "id": "stem-graft-faq-6",
+          "order": 5,
+          "published": true,
+          "question": "2차 지방이식도 필요한가요?",
+          "answer": "일부 지방의 흡수와 볼륨 변화, 개인별 목표와 조직 상태에 따라 추가 이식을 고려할 수 있습니다. 한 번으로 끝난다고 보장할 수 없으며 추가 이식의 필요성과 조건은 경과를 평가해 결정합니다."
+        },
+        {
+          "id": "stem-graft-faq-7",
+          "order": 6,
+          "published": true,
+          "question": "부작용과 주의사항은 무엇인가요?",
+          "answer": "지방 채취·이식에는 부기, 비대칭, 지방괴사, 감염, 지방색전증 등의 위험이 있습니다. 세포 성분을 추가 처리할 때에는 처리 과정과 관리 기준도 확인해야 합니다. 갑작스러운 호흡곤란·흉통·의식 변화는 즉시 응급진료가 필요하며 다른 이상 증상도 의료진에게 알립니다."
+        },
+        {
+          "id": "stem-graft-faq-8",
+          "order": 7,
+          "published": true,
+          "question": "줄기세포 지방이식 비용은 얼마인가요?",
+          "answer": "지방 채취와 이식 범위, 세포 성분의 준비·활용 방식, 병행 수술과 추가 이식 조건에 따라 달라집니다. 상담에서 자신에게 필요한 수술 구성과 포함 항목, 추가 비용 및 경과 관리 조건을 함께 확인하세요."
+        }
+      ]
+    }
+  },
+  "metadata": {
+    "title": "줄기세포 지방이식 | SVF와 지방 생착 원리 | 슬림영의원 명동",
+    "description": "슬림영의원의 줄기세포 지방이식 안내. 자가지방·지방 유래 세포·SVF의 차이, 일반 지방이식과의 비교, 생착 환경과 회복 관리 및 주의사항을 확인하세요.",
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "name": "줄기세포 지방이식",
+          "url": "https://slimyoung83.github.io/slimyoung-main-preview/stem-cell-fat-grafting.html",
+          "inLanguage": "ko-KR",
+          "about": {
+            "@type": "MedicalProcedure",
+            "name": "줄기세포 지방이식",
+            "description": "자가지방·SVF와 지방 생착 환경에 관한 일반 정보 및 상담 안내"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "슬림영의원",
+              "item": "https://slimyoung83.github.io/slimyoung-main-preview/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "지방이식"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "줄기세포 지방이식",
+              "item": "https://slimyoung83.github.io/slimyoung-main-preview/stem-cell-fat-grafting.html"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "heroHtml": "<section class=\"arm-hero\" id=\"top\" aria-labelledby=\"page-title\"><div class=\"arm-hero-photo\"><img src=\"assets/images/stem-cell-fat-grafting/hero-model.webp\" width=\"1024\" height=\"1536\" alt=\"45도 방향의 얼굴과 상체를 표현한 성인 여성 AI 설명용 모델 — 실제 환자나 수술 결과 아님\" fetchpriority=\"high\" decoding=\"async\"></div><div class=\"arm-hero-copy\"><h1 id=\"page-title\">줄기세포 지방이식</h1><p class=\"arm-hero-message\">볼륨을 채우는 것에서,<br><em>지방의 생착 환경까지.</em></p><p class=\"arm-hero-description\">자가지방의 채취와 정제부터<br>이식 이후의 생착 과정까지 고려합니다.</p><a class=\"arm-link arm-link-light\" href=\"#cases\">변화의 기록 살펴보기 <span aria-hidden=\"true\">↓</span></a></div><p class=\"arm-hero-note\">AI로 제작한 설명용 모델 이미지입니다.</p></section>",
+  "sectionNavigationHtml": "  <nav class=\"arm-section-nav\" aria-label=\"줄기세포 지방이식 페이지 안내\"><a href=\"#cases\">전후사진</a><a href=\"#design\">의료 원리</a><a href=\"#system\">수술 방식</a><a href=\"#recovery\">회복 관리</a><a href=\"#faq\">자주 묻는 질문</a></nav>",
+  "galleryHtml": "  <section class=\"p8-section before-section s5-gallery sy-gallery\" id=\"cases\" aria-labelledby=\"cases-title\" data-case-page=\"stem-cell-fat-grafting\">\n    <div class=\"s5-heading\"><h2 id=\"cases-title\">볼륨의 변화,<br><em>직접 살펴보세요.</em></h2><p>실제 사례의 적용 술식과 촬영 경과를 구분하여 살펴봅니다.</p><button class=\"s5-more\" type=\"button\" disabled title=\"줄기세포 지방이식 전후사진 게시판 연결 준비 중\">VIEW MORE →</button></div>\n    <div class=\"s5-carousel\" role=\"region\" aria-roledescription=\"캐러셀\" aria-label=\"줄기세포 지방이식 전후사진\"><div class=\"s5-viewport\"><div class=\"s5-track\"></div></div><div class=\"s5-controls\"><button class=\"s5-prev\" type=\"button\" aria-label=\"이전 전후사진\">←</button><button class=\"s5-next\" type=\"button\" aria-label=\"다음 전후사진\">→</button></div></div>\n    <p class=\"sy-gallery-notice\">레이아웃 검토용 자리표시자입니다. 실제 줄기세포 지방이식 사례는 공개 승인 후 반영합니다.</p>\n  </section>",
+  "mountGallery": true,
+  "assets": {
+    "pageStyles": "<link rel=\"stylesheet\" href=\"fat-grafting-page.css?v=1.2-prp\">\n<link rel=\"stylesheet\" href=\"stem-cell-fat-grafting-v11.css?v=1.1\">",
+    "galleryDataScript": null,
+    "pageAdapter": "<script src=\"fat-grafting-page.js?v=1.0\" defer></script>",
+    "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/stem-cell-fat-grafting/hero-model.webp\">",
+    "caseDataScript": "<script src=\"shared-case-data.js?v=grafting-v1-prp\" defer></script>",
+    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=calf-v1\" defer></script>",
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=grafting-v1-prp\"></script>",
+    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=1.4\">"
+  },
+  "compressionGarmentName": "채취 부위 압박 관리",
+  "version": "1.1"
+}
