@@ -9,8 +9,18 @@
   if(!templates)throw new Error('Shared UI templates did not load');
   $$('[data-shared-ui]').forEach(slot=>{
    const name=slot.dataset.sharedUi;
-   if(!Object.hasOwn(templates,name))throw new Error('Unknown shared UI slot: '+name);
-   const t=document.createElement('template');t.innerHTML=templates[name];
+   if(!Object.hasOwn(templates,name)&&name!=='clinic-information')throw new Error('Unknown shared UI slot: '+name);
+   const t=document.createElement('template');
+   if(name==='clinic-information'){
+    const source=document.createElement('template');source.innerHTML=templates.location;
+    const info=source.content.querySelector('.location-info');
+    info.className='clinic-information-copy';
+    info.querySelector('h2').textContent='진료시간과 문의';
+    info.querySelector('h2').id='clinic-hours-title';
+    info.querySelector('.location-links').remove();
+    const section=document.createElement('section');section.className='clinic-information-panel';
+    section.setAttribute('aria-labelledby','clinic-hours-title');section.append(info);t.content.append(section);
+   }else t.innerHTML=templates[name];
    for(const root of t.content.children)root.classList.add('shared-ui');
    if(slot.id)t.content.firstElementChild.id=slot.id;
    slot.replaceWith(t.content);
@@ -66,6 +76,20 @@
     for (const item of group.children) links.append(item.firstElementChild.cloneNode(true));
     details.append(summary, links);
     mobileNav.append(details);
+  });
+
+  // Page destinations exclude fragments/search. A section jump is never the current page.
+  const pagePath=url=>url.pathname.replace(/\/index\.html$/, '/');
+  const currentUrl=new URL(location.href);
+  $$('.shared-ui a[href]').forEach(a=>{
+    const url=new URL(a.getAttribute('href'),location.href);
+    const current=url.origin===currentUrl.origin&&!url.hash&&!url.search&&pagePath(url)===pagePath(currentUrl);
+    if(current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+  });
+  const currentGroup=menuGroups.find(group=>group.querySelector('a[aria-current="page"]'));
+  menuButtons.forEach(button=>{
+    if(button.dataset.menu===currentGroup?.dataset.group)button.setAttribute('data-current-category','true');
+    else button.removeAttribute('data-current-category');
   });
 
   function hideMega(restoreFocus = false) {

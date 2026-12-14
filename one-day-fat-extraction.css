@@ -1,0 +1,34 @@
+/* One-day V1.0 editorial content only. Shared UI, motion and 3D dimensions unchanged. */
+[data-treatment-page="one-day-fat-extraction"] #arm-main .arm-hero h1{font-size:68px}
+[data-treatment-page="one-day-fat-extraction"] .oneday-hero-actions{display:flex;gap:30px}
+[data-treatment-page="one-day-fat-extraction"] .arm-section-nav{gap:38px}
+[data-treatment-page="one-day-fat-extraction"] #arm-main #cases{scroll-margin-top:110px}
+[data-treatment-page="one-day-fat-extraction"] .oneday-overview{padding-block:85px;background:#f1ece5}
+[data-treatment-page="one-day-fat-extraction"] .oneday-overview .arm-heading{margin-bottom:35px}
+[data-treatment-page="one-day-fat-extraction"] .oneday-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0 0 28px;gap:30px}
+[data-treatment-page="one-day-fat-extraction"] .oneday-facts>div{border-top:1px solid #cdbed6;padding-top:22px}
+[data-treatment-page="one-day-fat-extraction"] .oneday-facts dt{font-size:14px;color:#7a6386;margin-bottom:12px}
+[data-treatment-page="one-day-fat-extraction"] .oneday-facts dd{font-size:18px;line-height:1.8;margin:0}
+[data-treatment-page="one-day-fat-extraction"] .oneday-definition{background:#faf7f1}
+[data-treatment-page="one-day-fat-extraction"] .oneday-flow-heading{margin:40px 0 26px}
+[data-treatment-page="one-day-fat-extraction"] .oneday-flow-heading p{font-size:16px;color:#776a7d}
+[data-treatment-page="one-day-fat-extraction"] .oneday-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:25px;list-style:none;margin:0 0 25px;padding:0}
+[data-treatment-page="one-day-fat-extraction"] .oneday-flow li{border-top:1px solid #b797c6;padding-top:20px}
+[data-treatment-page="one-day-fat-extraction"] .oneday-flow strong{font-size:17px;font-weight:500;color:#6a17b9}
+[data-treatment-page="one-day-fat-extraction"] .oneday-flow p{font-size:15px;color:#776a7d;margin-top:12px!important}
+[data-treatment-page="one-day-fat-extraction"] #system .arm-process:empty{display:none}
+[data-treatment-page="one-day-fat-extraction"] .oneday-choice{background:#eee8e2}
+[data-treatment-page="one-day-fat-extraction"] .oneday-comparison{overflow-x:auto}
+[data-treatment-page="one-day-fat-extraction"] .oneday-comparison table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:16px;line-height:1.9}
+[data-treatment-page="one-day-fat-extraction"] .oneday-comparison caption{text-align:left;font-size:23px;margin-bottom:20px}
+[data-treatment-page="one-day-fat-extraction"] .oneday-comparison th{font-weight:500;text-align:left}
+[data-treatment-page="one-day-fat-extraction"] .oneday-comparison th:first-child{width:16%}
+[data-treatment-page="one-day-fat-extraction"] .oneday-comparison :is(th,td){padding:22px 25px;border-bottom:1px solid #cec1d2;vertical-align:top}
+[data-treatment-page="one-day-fat-extraction"] .oneday-comparison thead{background:#e5dce9;color:#6a17b9}
+[data-treatment-page="one-day-fat-extraction"] .oneday-choice>.arm-small{margin-top:25px!important}
+[data-treatment-page="one-day-fat-extraction"] .oneday-counsel{display:grid;grid-template-columns:1fr 1fr;gap:90px;margin-top:50px}
+[data-treatment-page="one-day-fat-extraction"] .oneday-counsel p{font-size:16px;margin-top:15px!important;color:#776a7d}
+[data-treatment-page="one-day-fat-extraction"] .oneday-counsel .arm-link{display:flex}
+[data-treatment-page="one-day-fat-extraction"] .arm-video-grid{grid-template-columns:minmax(0,1000px);justify-content:center}
+@media(max-width:1199px){[data-treatment-page="one-day-fat-extraction"] .oneday-facts{grid-template-columns:repeat(2,minmax(0,1fr))}[data-treatment-page="one-day-fat-extraction"] .oneday-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){[data-treatment-page="one-day-fat-extraction"] #arm-main .arm-hero h1{font-size:40px}[data-treatment-page="one-day-fat-extraction"] .oneday-hero-actions{flex-wrap:wrap;gap:8px 25px}[data-treatment-page="one-day-fat-extraction"] .oneday-comparison table{min-width:760px}[data-treatment-page="one-day-fat-extraction"] .oneday-counsel{grid-template-columns:1fr;gap:20px}}

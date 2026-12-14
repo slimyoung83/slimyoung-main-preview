@@ -1,0 +1,57 @@
+/* Hospital category: shared labels/spacing, preserving each approved hero composition. */
+.hospital-page{--hospital-copy-gap:32px;--hospital-breadcrumb-top:145px;}
+.hospital-page .hospital-breadcrumb{position:absolute;z-index:4;top:var(--hospital-breadcrumb-top);left:50%;right:auto;transform:translateX(-50%);width:min(1280px,calc(100vw - 120px));display:flex;justify-content:flex-end;align-items:center;gap:17px;color:#e1dce6;font:400 11px/1.5 'Noto Sans KR',sans-serif;letter-spacing:.06em;}
+.hospital-page .hospital-breadcrumb a{color:inherit;text-decoration:none;}
+.hospital-page .hospital-hero-title{scroll-margin-top:128px;}
+.hospital-page .hospital-hero-lead{margin-top:var(--hospital-copy-gap);}
+/* New hospital pages reuse these editorial rules; original three heroes keep their page-specific layout. */
+.hospital-utility{margin:0;background:#faf7f1;color:#241e2c;font:400 18px/1.8 'Noto Sans KR',sans-serif;word-break:keep-all;}
+.hospital-utility *{box-sizing:border-box;}
+.hospital-utility h1,.hospital-utility h2,.hospital-utility h3,.hospital-utility p,.hospital-utility figure{margin:0;}
+.hospital-utility a{color:inherit;text-decoration:none;}
+.hospital-utility img{max-width:100%;height:auto;display:block;}
+.hospital-utility :is(a,button,summary):focus-visible{outline:2px solid #a77acb;outline-offset:5px;}
+.hospital-utility .hospital-utility-hero{position:relative;min-height:820px;background:#241e2c;color:#faf7f1;padding:240px max(7vw,calc((100vw - 1460px)/2)) 110px;display:grid;grid-template-columns:.8fr 1.2fr;gap:90px;align-items:center;}
+.hospital-utility .hospital-utility-hero h1{font:400 68px/1.5 'Noto Serif KR',serif;letter-spacing:-.055em;}
+.hospital-utility .hospital-utility-hero p{color:#d8cedf;font-size:18px;line-height:1.9;}
+.hospital-utility .hospital-utility-hero figure{align-self:center;}
+.hospital-utility .hospital-utility-hero img{width:100%;height:auto;}
+.hospital-utility .hospital-utility-hero figcaption{font-size:12px;color:#bdb1c7;margin-top:12px;}
+.hospital-utility .hospital-link{display:inline-flex;gap:32px;align-items:center;border-bottom:1px solid #b7a5c4;margin-top:32px;padding-bottom:10px;font-size:16px;}
+.hospital-utility .hospital-content{width:min(1460px,calc(100% - 12vw));margin-inline:auto;padding-block:115px;}
+.hospital-utility .hospital-heading{display:grid;grid-template-columns:.8fr 1.2fr;gap:90px;margin-bottom:55px;}
+.hospital-utility h2{font:400 46px/1.5 'Noto Serif KR',serif;letter-spacing:-.055em;}
+.hospital-utility h3{font-size:22px;font-weight:500;}
+.hospital-utility .hospital-heading p{color:#716575;align-self:end;}
+.hospital-utility .clinic-information-panel{background:#efeaf3;color:#241e2c;padding:60px;}
+.hospital-utility .clinic-information-copy :is(h2,h3,dt,dd){color:#241e2c;}
+.hospital-utility .clinic-information-copy{display:grid;grid-template-columns:1fr 1fr;column-gap:80px;align-items:start;}
+.hospital-utility .clinic-information-copy h2{grid-row:1/5;}
+.hospital-utility .clinic-information-copy h3{margin:6px 0 15px;}
+.hospital-utility .clinic-information-copy address{font-style:normal;font-size:16px;color:#716575;}
+.hospital-utility .clinic-information-copy .location-hours{grid-column:2;margin:30px 0 22px;}
+.hospital-utility .clinic-information-copy .location-hours>div{display:flex;justify-content:space-between;gap:28px;padding-block:14px;border-bottom:1px solid #d3c7db;}
+.hospital-utility .clinic-information-copy .location-hours dt{font-weight:500;}.hospital-utility .clinic-information-copy .location-hours dd{margin:0;}
+.hospital-utility .clinic-information-copy .location-phone{grid-column:2;font-size:27px;color:#6a17b9;}
+.hospital-utility .hospital-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:48px;padding:0;list-style:none;margin:0;}
+.hospital-utility .hospital-steps li{border-top:1px solid #baadbf;padding-top:24px;}
+.hospital-utility .hospital-steps span{color:#8c49c5;font:400 15px 'Noto Serif KR',serif;}
+.hospital-utility .hospital-steps h3{margin-block:25px 16px;}
+.hospital-utility .hospital-steps p{color:#716575;font-size:17px;line-height:1.9;}
+.hospital-utility .hospital-route{padding:48px 0 0;border-top:1px solid #d4c8dc;margin-top:70px;display:flex;gap:50px;align-items:center;justify-content:space-between;}
+.hospital-utility .hospital-route p{max-width:760px;color:#716575;}
+.hospital-utility .hospital-actions{display:flex;gap:28px;flex-wrap:wrap;}
+.hospital-utility .hospital-actions a{border-bottom:1px solid #ad94bd;padding-bottom:10px;}
+.hospital-utility .hospital-tour-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px 48px;}
+.hospital-utility .hospital-tour-grid figure{min-width:0;}
+.hospital-utility .hospital-tour-grid img{width:100%;height:auto;aspect-ratio:1400/762;object-fit:contain;background:#eee8e2;}
+.hospital-utility .hospital-tour-grid figcaption{padding-top:18px;font-size:20px;}
+.hospital-utility .hospital-photo-source{margin-top:32px;color:#716575;font-size:14px;}
+.hospital-utility .hospital-photo-source a{text-decoration:underline;text-underline-offset:4px;}
+.hospital-utility .hospital-skip{position:fixed;left:20px;top:-100px;z-index:10000;background:white;padding:12px 20px;}
+.hospital-utility .hospital-skip:focus{top:16px;}
+@media(max-width:1199px){.hospital-page .hospital-breadcrumb{width:calc(100% - 48px);gap:10px;}.hospital-utility .hospital-utility-hero{gap:40px;padding-inline:6%;}.hospital-utility .hospital-heading{gap:40px;}.hospital-utility .hospital-content{width:88%;}.hospital-utility .clinic-information-panel{padding:35px;}}
+@media(max-width:760px){.hospital-utility .hospital-utility-hero{grid-template-columns:1fr;padding-top:230px;gap:45px;}.hospital-utility .hospital-utility-hero h1{font-size:44px;}.hospital-utility .hospital-heading,.hospital-utility .clinic-information-copy,.hospital-utility .hospital-steps,.hospital-utility .hospital-tour-grid{grid-template-columns:1fr;gap:32px;}.hospital-utility .clinic-information-copy h2{grid-row:auto;}.hospital-utility .clinic-information-copy .location-hours,.hospital-utility .clinic-information-copy .location-phone{grid-column:1;}.hospital-utility .hospital-route{display:block;}.hospital-utility .hospital-actions{margin-top:28px;}.hospital-utility h2{font-size:34px;}}
+
+/* Physician HERO uses a light portrait backdrop; other hospital breadcrumbs keep their approved color. */
+.hospital-page #hero > .hospital-breadcrumb{color:#4b3d56;}

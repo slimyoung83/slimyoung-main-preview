@@ -158,7 +158,7 @@
       "usePrinciple": true,
       "content": {
         "headingHtml": "체형을 읽고,<br><em>세밀하게 디자인하다.</em>",
-        "introHtml": "피부 아래 지방층과 유선조직, 피부 상태를 구분해 살핍니다.<br>아래 공통 원리는 피하지방의 지방흡입을 설명하며, 유선조직 제거 과정을 뜻하지 않습니다."
+        "introHtml": "가슴의 돌출을 살필 때 지방과 유선조직, 피부 상태를 구분합니다.<br>아래 그림은 피하지방을 흡입하는 원리이며 유선조직 제거 과정을 뜻하지 않습니다.<br>개인의 조직 상태에 따른 수술의 범위와 한계는 진료에서 상담합니다."
       },
       "templateFile": "treatment-pages/templates/system.html"
     },
@@ -372,9 +372,9 @@
     "pageAdapter": null,
     "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/gynecomastia-liposuction/male-front.webp\">",
     "caseDataScript": "<script src=\"shared-case-data.js?v=grafting-v1-prp\" defer></script>",
-    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=gynecomastia-v1\" defer></script>",
-    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=grafting-v1-prp\"></script>",
-    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=1.4\">"
+    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=detail-hospital-v1\" defer></script>",
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=detail-hospital-v1\"></script>",
+    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=detail-hospital-v1\">"
   },
   "compressionGarmentName": "가슴 압박복"
 }

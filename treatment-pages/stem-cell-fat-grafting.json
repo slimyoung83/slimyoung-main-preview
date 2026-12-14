@@ -7,7 +7,7 @@
         "fat": {
           "image": "stem-cell-fat-grafting/adipose-tissue-v11",
           "view": "개념도",
-          "alt": "지방세포와 주변 조직이 함께 이루는 지방조직를 표현한 AI 의료 개념도",
+          "alt": "지방세포와 주변 조직이 함께 이루는 지방조직을 표현한 AI 의료 개념도",
           "caption": "AI 의료 개념도 · 실제 세포·검체 사진이 아니며 세포의 크기·비율·순도·배양 상태를 나타내지 않습니다.",
           "title": "지방세포와 주변 조직이 함께 이루는 지방조직",
           "text": "지방조직에는 볼륨을 이루는 지방세포와 이를 둘러싼 결합조직, 미세혈관, 기질·줄기세포 등 다양한 세포가 있습니다. 일반 지방이식에 사용하는 지방조직에도 여러 세포 성분이 존재합니다.",
@@ -23,7 +23,7 @@
         "asc": {
           "image": "stem-cell-fat-grafting/stromal-cell-v11",
           "view": "개념도",
-          "alt": "지방 유래 기질·줄기세포의 개념를 표현한 AI 의료 개념도",
+          "alt": "지방 유래 기질·줄기세포의 개념을 표현한 AI 의료 개념도",
           "caption": "AI 의료 개념도 · 실제 세포·검체 사진이 아니며 세포의 크기·비율·순도·배양 상태를 나타내지 않습니다.",
           "title": "지방 유래 기질·줄기세포의 개념",
           "text": "지방조직에서 얻을 수 있는 기질·줄기세포는 지방세포와 구분되는 세포 성분입니다. 그림의 방추형 모양은 이해를 돕는 단순화이며, 형태만으로 세포의 정체나 기능을 판별할 수는 없습니다.",
@@ -39,7 +39,7 @@
         "svf": {
           "image": "stem-cell-fat-grafting/svf-cells-v11",
           "view": "개념도",
-          "alt": "SVF — 다양한 세포가 포함된 기질혈관분획를 표현한 AI 의료 개념도",
+          "alt": "SVF — 다양한 세포가 포함된 기질혈관분획을 표현한 AI 의료 개념도",
           "caption": "AI 의료 개념도 · 실제 세포·검체 사진이 아니며 세포의 크기·비율·순도·배양 상태를 나타내지 않습니다.",
           "title": "SVF — 다양한 세포가 포함된 기질혈관분획",
           "text": "SVF에는 지방 유래 기질·줄기세포 외에도 혈관 관련 세포, 면역세포 등 다양한 세포가 포함됩니다. 순수한 줄기세포만의 집합이 아니며, 세포의 분리와 배양·증식은 서로 다른 개념입니다.",
@@ -83,7 +83,7 @@
         "introHtml": "지방조직은 지방세포만으로 이루어져 있지 않습니다.<br>주변 조직과 미세혈관, 여러 세포 성분의 관계를 살펴보세요."
       },
       "templateFile": "treatment-pages/templates/design.html",
-      "initialAlt": "지방세포와 주변 조직이 함께 이루는 지방조직를 표현한 AI 의료 개념도",
+      "initialAlt": "지방세포와 주변 조직이 함께 이루는 지방조직을 표현한 AI 의료 개념도",
       "caption": "AI 의료 개념도 · 실제 세포·검체 사진이 아니며 세포의 크기·비율·순도·배양 상태를 나타내지 않습니다.",
       "tabLabel": "의료 원리 선택",
       "footnote": "색과 형태는 개념을 구분하기 위한 표현입니다. 실제 세포 구성과 준비 과정은 방법에 따라 다르며, 세포의 기능이나 치료 결과를 그림으로 판단할 수 없습니다."
@@ -360,12 +360,12 @@
   "assets": {
     "pageStyles": "<link rel=\"stylesheet\" href=\"fat-grafting-page.css?v=1.2-prp\">\n<link rel=\"stylesheet\" href=\"stem-cell-fat-grafting-v11.css?v=1.1\">",
     "galleryDataScript": null,
-    "pageAdapter": "<script src=\"fat-grafting-page.js?v=1.0\" defer></script>",
+    "pageAdapter": "<script src=\"fat-grafting-page.js?v=detail-hospital-v1\" defer></script>",
     "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/stem-cell-fat-grafting/hero-model.webp\">",
     "caseDataScript": "<script src=\"shared-case-data.js?v=grafting-v1-prp\" defer></script>",
-    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=calf-v1\" defer></script>",
-    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=grafting-v1-prp\"></script>",
-    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=1.4\">"
+    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=detail-hospital-v1\" defer></script>",
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=detail-hospital-v1\"></script>",
+    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=detail-hospital-v1\">"
   },
   "compressionGarmentName": "채취 부위 압박 관리",
   "version": "1.1"

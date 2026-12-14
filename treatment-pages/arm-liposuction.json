@@ -82,7 +82,7 @@
       },
       "content": {
         "headingHtml": "팔만이 아닌,<br><em>연결되는 상체의 라인.</em>",
-        "introHtml": "팔뚝과 주변 부위를 함께 살펴<br>개인의 체형에 맞는 방향을 이야기합니다."
+        "introHtml": "팔뚝에서 고민하는 부위를 먼저 살펴봅니다.<br>지방 분포와 피부 상태, 어깨·겨드랑이·등으로 이어지는 형태를 함께 확인하고<br>상담에서 필요한 범위와 진료 방향을 정합니다."
       },
       "templateFile": "treatment-pages/templates/design.html",
       "initialAlt": "양팔을 들어 올린 뒷모습의 성인 여성 AI 모델, 팔뚝 상담 영역 표시",
@@ -119,7 +119,7 @@
       "usePrinciple": true,
       "content": {
         "headingHtml": "체형을 읽고,<br><em>손의 움직임으로 세밀하게.</em>",
-        "introHtml": "팔과 상체의 연결을 고려하며,<br>개인의 상태에 맞는 수술 과정을 상담합니다."
+        "introHtml": "팔과 주변 부위의 연결을 살핀 내용을 바탕으로<br>개인의 지방 분포와 피부 상태에 맞는 수술 과정을 상담합니다."
       },
       "templateFile": "treatment-pages/templates/system.html"
     },
@@ -319,8 +319,8 @@
   "galleryHtml": "  <section class=\"p8-section before-section s5-gallery sy-gallery\" id=\"cases\" aria-labelledby=\"cases-title\" data-case-page=\"arm-liposuction\">\n    <div class=\"s5-heading\"><h2 id=\"cases-title\">팔의 변화,<br><em>직접 살펴보세요.</em></h2><p>촬영 방향과 체형의 차이까지 살피며 상담을 준비해 보세요.</p><button class=\"s5-more\" type=\"button\" disabled title=\"팔 지방흡입 전후사진 게시판 연결 준비 중\">VIEW MORE →</button></div>\n    <div class=\"s5-carousel\" role=\"region\" aria-roledescription=\"캐러셀\" aria-label=\"팔 지방흡입 전후사진\"><div class=\"s5-viewport\"><div class=\"s5-track\"></div></div><div class=\"s5-controls\"><button class=\"s5-prev\" type=\"button\" aria-label=\"이전 전후사진\">←</button><button class=\"s5-next\" type=\"button\" aria-label=\"다음 전후사진\">→</button></div></div>\n    <p class=\"sy-gallery-notice\">AI 배치 예시이며 실제 수술 결과가 아닙니다. 실제 사례는 공개 범위 확인 후 반영합니다.<br><a href=\"?clinicalReview=1#cases\" data-clinical-review hidden>실제 사례 로컬 검토 열기</a></p>\n  </section>",
   "compressionGarmentName": "팔 압박복",
   "assets": {
-    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=1.4\">",
-    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=1.4\" defer></script>",
-    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=grafting-v1-prp\"></script>"
+    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=detail-hospital-v1\">",
+    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=detail-hospital-v1\" defer></script>",
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=detail-hospital-v1\"></script>"
   }
 }

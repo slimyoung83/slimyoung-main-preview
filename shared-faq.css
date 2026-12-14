@@ -1,0 +1,13 @@
+/* Shared FAQ presentation; treatment layout values remain approved V1.4. */
+:is(.arm-faq,:where(.hospital-page) .answers){display:grid;grid-template-columns:.8fr 1.2fr;gap:100px;background:var(--treatment-faq,#efeaf3);}:is(.arm-faq-list,:where(.hospital-page) .answer-list){border-top:1px solid #c9bbd1;}:is(.arm-faq,:where(.hospital-page) .answers) details{border-bottom:1px solid #d6ccd9;}:is(.arm-faq,:where(.hospital-page) .answers) summary{list-style:none;cursor:pointer;padding:23px 40px 23px 0;font-size:18px;font-weight:500;position:relative;}:is(.arm-faq,:where(.hospital-page) .answers) summary::-webkit-details-marker{display:none;}:is(.arm-faq,:where(.hospital-page) .answers) summary:after{content:'+';position:absolute;right:4px;color:#6a17b9;font-size:24px;font-weight:300;}:is(.arm-faq,:where(.hospital-page) .answers) details[open] summary:after{content:'−';}:is(.arm-faq,:where(.hospital-page) .answers) details p{padding:0 30px 25px 0;font-size:16px;color:#716575;}
+:is(.arm-faq,:where(.hospital-page) .answers) details p{white-space:pre-line;}
+.hospital-page .answers{min-height:0;padding:130px max(7vw,calc((100vw - 1460px)/2));text-align:left;color:#241e2c;}
+.hospital-page .answers-heading{margin:0;}
+.hospital-page .answers h2{margin:0;font:400 52px/1.5 'Noto Serif KR',serif;letter-spacing:-.055em;}
+.hospital-page .answer-list details{background:none;margin:0;border-radius:0;padding:0;}
+.hospital-page .answer-list summary{display:block;min-height:0;margin:0;line-height:1.8;color:#241e2c;}
+.hospital-page .answer-list summary strong{font:inherit;}
+.hospital-page .answer-list details p{margin:0;line-height:1.8;}
+.hospital-page .answer-list summary:focus-visible{outline:2px solid #b579d9;outline-offset:5px;}
+@media(max-width:1199px){.hospital-page .answers{gap:50px;padding:80px 6%;}.hospital-page .answers h2{font-size:40px;}}
+@media(max-width:760px){.hospital-page .answers{grid-template-columns:1fr;gap:35px;padding:64px 6%;}.hospital-page .answers h2{font-size:34px;}.hospital-page .answer-list summary{font-size:16px;}}

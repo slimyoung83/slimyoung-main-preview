@@ -223,7 +223,7 @@
             "id": "hip-fat-grafting/hip-principle-v11",
             "title": "힙업 지방이식의 원리",
             "text": "힙 주변의 피부·피하지방·근육 등 조직의 관계를 구분한 개념도입니다. 둔부 지방이식은 중대한 위험을 고려한 진료가 필요하며 그림은 시술을 따라 하는 지침이 아닙니다.",
-            "alt": "힙업 지방이식의 원리의 AI 3D 의료 설명 개념도"
+            "alt": "힙업 지방이식의 원리를 표현한 AI 3D 의료 개념도"
           },
           {
             "id": "stem-cell-fat-grafting/microvascular-environment",
@@ -373,7 +373,7 @@
       "enabled": true,
       "templateFile": "treatment-pages/templates/stories.html",
       "content": {
-        "headingHtml": "힙업 지방이식,<br><em>과정과 경과를 살펴보다.</em>",
+        "headingHtml": "힙업·골반 지방이식,<br><em>수술 후 주의사항을 살펴보다.</em>",
         "introHtml": "슬림블 공식 영상에서 수술 후 관리 설명을 확인해 보세요.<br>영상은 일반 정보이며 개인별 수술 후 안내를 대신하지 않습니다."
       },
       "items": [
@@ -505,12 +505,12 @@
   "assets": {
     "pageStyles": "<link rel=\"stylesheet\" href=\"fat-grafting-page.css?v=1.2-prp\">\n<link rel=\"stylesheet\" href=\"hip-fat-grafting-v11.css?v=1.1\">",
     "galleryDataScript": null,
-    "pageAdapter": "<script src=\"fat-grafting-page.js?v=1.0\" defer></script>",
+    "pageAdapter": "<script src=\"fat-grafting-page.js?v=detail-hospital-v1\" defer></script>",
     "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/hip-fat-grafting/hero-model.webp\">",
     "caseDataScript": "<script src=\"shared-case-data.js?v=grafting-v1-prp\" defer></script>",
-    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=calf-v1\" defer></script>",
-    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=grafting-v1-prp\"></script>",
-    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=1.4\">"
+    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=detail-hospital-v1\" defer></script>",
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=detail-hospital-v1\"></script>",
+    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=detail-hospital-v1\">"
   },
   "compressionGarmentName": "채취 부위 압박 관리",
   "version": "1.1"

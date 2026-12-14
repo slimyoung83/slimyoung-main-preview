@@ -7,14 +7,15 @@
   <title>안전마취시스템 | 슬림영의원 명동</title>
   <meta name="description" content="슬림영의원의 수술 전 진료, 수술 중 상태 확인, 수술 후 경과 관리 과정을 소개하는 안전마취시스템 로컬 시안입니다.">
   <link rel="stylesheet" href="safety-system.css?v=1.2">
-  <link rel="stylesheet" href="shared-ui.css?v=shared-lower-v1.2.1-review">
+  <link rel="stylesheet" href="shared-ui.css?v=detail-hospital-v1">
   <link rel="stylesheet" href="safety-system-v13.css?v=1.3">
   <script src="safety-system.js" defer></script>
 <link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
 <script defer src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
 <script defer src="smooth-scroll.js?v=grafting-v1"></script>
+<link rel="stylesheet" href="hospital-pages.css?v=detail-hospital-v1">
 </head>
-<body class="ui-detail safety-page safety-v13" id="top">
+<body class="ui-detail safety-page safety-v13 hospital-page" id="top">
   <a class="safety-skip" href="#safety-content">본문으로 이동</a>
   <div data-shared-ui="header"></div>
   <main id="safety-content">
@@ -22,11 +23,11 @@
       <img class="safety-hero-photo" src="assets/images/section04/operating-room-cap.png" width="1974" height="797" alt="수술복과 마스크를 착용한 의료진의 모습 — 기존 슬림영 메인 이미지" fetchpriority="high">
       <div class="safety-hero-shade" aria-hidden="true"></div>
       <div class="safety-hero-inner safety-container">
-        <nav class="safety-breadcrumb" aria-label="현재 위치"><a href="index.html">HOME</a><span aria-hidden="true">/</span><span>슬림영의원</span><span aria-hidden="true">/</span><span aria-current="page">안전마취시스템</span></nav>
+        <nav class="safety-breadcrumb hospital-breadcrumb" aria-label="현재 위치"><a href="index.html">HOME</a><span aria-hidden="true">/</span><span>슬림영의원</span><span aria-hidden="true">/</span><span aria-current="page">안전마취시스템</span></nav>
         <div class="safety-hero-copy">
           <p class="safety-eyebrow">SAFETY ANESTHESIA SYSTEM</p>
-          <h1 id="safety-title">안전을 위한 준비는<br><em>보이지 않는 곳에서</em><br>시작됩니다.</h1>
-          <p class="safety-hero-sub">슬림영의원의 수술 안전관리 시스템</p>
+          <h1 class="hospital-hero-title" id="safety-title">안전을 위한 준비는<br><em>보이지 않는 곳에서</em><br>시작됩니다.</h1>
+          <p class="safety-hero-sub hospital-hero-lead">슬림영의원의 수술 안전관리 시스템</p>
           <a class="safety-discover" href="#safety-intro">안전관리 과정 살펴보기 <span aria-hidden="true">↓</span></a>
         </div>
         <div class="safety-hero-foot"><span>SLIMYOUNG CLINIC · MYEONGDONG</span><span>수술 전부터 수술 후까지 <i aria-hidden="true"></i> 01 — 06</span></div>
@@ -36,7 +37,7 @@
     <section class="safety-surface safety-intro safety-container" id="safety-intro" aria-labelledby="safety-intro-title">
       <p class="safety-eyebrow">A CONTINUOUS PROCESS OF CARE</p>
       <h2 id="safety-intro-title">안전을 위한<br><em>체계적인 준비</em></h2>
-      <p class="safety-intro-body">슬림영의원은 수술 전 진료부터 수술 중 환자 상태 확인,<br>수술 후 경과 관리까지 각 단계의 안전관리를 중요하게 생각합니다.</p>
+      <p class="safety-intro-body">수술 전에는 진료를 통해 상태와 계획을 확인하고,<br>수술 중에는 환자 상태를 관찰하며,<br>수술 후에는 회복과 경과 안내로 이어집니다.</p>
       <nav class="safety-index" aria-label="안전관리 항목 바로가기">
         <a href="#safety-01"><span>01</span>책임진료</a>
         <a href="#safety-02"><span>02</span>수술 환경</a>
@@ -70,7 +71,7 @@
     <section class="safety-surface safety-section safety-room" id="safety-02" aria-labelledby="safety-heading-02">
       <div class="safety-container safety-split">
         <figure class="safety-figure safety-concept">
-          <div class="safety-concept-window"><img src="assets/images/safety-system/concept-cctv-v12.png" width="1727" height="911" alt="CCTV가 설치된 수술실을 표현한 시안용 AI 이미지 — 실제 슬림영의원 시설 사진 아님" loading="lazy"></div>
+          <div class="safety-concept-window"><img src="assets/images/safety-system/concept-cctv-v12.webp" width="1727" height="911" alt="CCTV가 설치된 수술실을 표현한 시안용 AI 이미지 — 실제 슬림영의원 시설 사진 아님" loading="lazy"></div>
           <figcaption>시안용 AI 이미지 · 실제 슬림영의원 시설·보유 장비 사진이 아닙니다.</figcaption>
         </figure>
         <div class="safety-copy">
@@ -100,7 +101,7 @@
     <section class="safety-surface safety-section safety-power" id="safety-04" aria-labelledby="safety-heading-04">
       <div class="safety-container safety-split">
         <figure class="safety-figure safety-concept">
-          <div class="safety-concept-window"><img src="assets/images/safety-system/concept-ups-v12.png" width="1729" height="910" alt="전원 백업 장비를 표현한 시안용 AI 이미지 — 실제 보유 UPS의 모델·사양을 나타내지 않음" loading="lazy"></div>
+          <div class="safety-concept-window"><img src="assets/images/safety-system/concept-ups-v12.webp" width="1729" height="910" alt="전원 백업 장비를 표현한 시안용 AI 이미지 — 실제 보유 UPS의 모델·사양을 나타내지 않음" loading="lazy"></div>
           <figcaption>시안용 AI 이미지 · 실제 슬림영의원 시설·보유 장비 사진이 아닙니다.</figcaption>
         </figure>
         <div class="safety-copy">
@@ -115,7 +116,7 @@
     <section class="safety-surface safety-section safety-planning" id="safety-05" aria-labelledby="safety-heading-05">
       <div class="safety-container safety-split">
         <figure class="safety-figure safety-concept">
-          <div class="safety-concept-window"><img src="assets/images/safety-system/concept-ultrasound-v12.png" width="1727" height="911" alt="팔 부위 초음파 진료를 표현한 시안용 AI 이미지 — 실제 의료진·환자·장비·검사 결과가 아님" loading="lazy"></div>
+          <div class="safety-concept-window"><img src="assets/images/safety-system/concept-ultrasound-v12.webp" width="1727" height="911" alt="팔 부위 초음파 진료를 표현한 시안용 AI 이미지 — 실제 의료진·환자·장비·검사 결과가 아님" loading="lazy"></div>
           <figcaption>시안용 AI 이미지 · 실제 의료진·환자·장비·검사 결과가 아닙니다.</figcaption>
         </figure>
         <div class="safety-copy">
@@ -149,7 +150,7 @@
   <div data-shared-ui="quick"></div>
   <div data-shared-ui="consultbar"></div>
   <div data-shared-ui="consult-dialog"></div>
-  <script src="shared-ui-templates.js?v=grafting-v1-prp"></script>
-  <script src="shared-ui.js?v=shared-lower-v1"></script>
+  <script src="shared-ui-templates.js?v=detail-hospital-v1"></script>
+  <script src="shared-ui.js?v=detail-hospital-v1"></script>
 </body>
 </html>

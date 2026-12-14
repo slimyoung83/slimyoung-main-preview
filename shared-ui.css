@@ -649,3 +649,10 @@ body:has(.consult-bar-02):where(.shared-ui,.shared-ui *,body.shared-ui-active){p
     pointer-events:none;
   }
 }
+
+/* Current destination/category, shared across hospital and treatment navigation. */
+.site-header .desktop-nav > button[data-current-category="true"]:where(.shared-ui,.shared-ui *,body.shared-ui-active),
+.site-header .mega-group a[aria-current="page"]:where(.shared-ui,.shared-ui *,body.shared-ui-active),
+.mobile-menu a[aria-current="page"]:where(.shared-ui,.shared-ui *,body.shared-ui-active){color:#dea1f2;}
+.site-header .desktop-nav > button[data-current-category="true"]:where(.shared-ui,.shared-ui *,body.shared-ui-active)::after,
+.site-header .mega-group a[aria-current="page"]:where(.shared-ui,.shared-ui *,body.shared-ui-active)::after{transform:scaleX(1);}

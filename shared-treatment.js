@@ -5,7 +5,6 @@
   const settings=JSON.parse(document.querySelector('#treatment-settings').textContent);
   const $ = s => document.querySelector(s);
   if(settings.mountGallery){window.SLIMYOUNG_CASE_GALLERY.mount(document.querySelector('[data-case-page]'),{page:settings.page});}
-  document.querySelectorAll('.shared-ui a[href]').forEach(a=>{if(new URL(a.href).pathname===location.pathname)a.setAttribute('aria-current','page');});
 
   const regionData=settings.regions||{};
   const regionTabs=[...document.querySelectorAll('[data-region]')];

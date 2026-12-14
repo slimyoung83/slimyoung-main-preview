@@ -175,7 +175,7 @@
         {
           "id": "thigh-faq-2",
           "question": "360도 허벅지와 허벅지전체의 차이는 무엇인가요?",
-          "answer": "앞·뒤·안쪽·바깥쪽의 피하지방 분포와 골반·무릎으로 이어지는 형태를 살핍니다. 피부 탄력과 주변 조직 상태를 함께 확인하며, 실제 수술 범위와 주변 부위의 포함 여부는 개인별 계획에 따라 달라집니다. 상품 이름만으로 앞·뒤·안쪽·바깥쪽 또는 추가 부위의 포함 범위를 판단할 수는 없습니다. 안내받은 수술 계획과 견적에서 각 방향의 범위, 엉밑살·무릎 등의 포함 여부와 추가 비용을 나누어 확인하세요. 두 명칭을 같은 구성으로 단정하지 않습니다.",
+          "answer": "앞·뒤·안쪽·바깥쪽의 피하지방 분포와 골반·무릎으로 이어지는 형태를 살핍니다. 피부 탄력과 주변 조직 상태를 함께 확인하며, 실제 수술 범위와 주변 부위의 포함 여부는 개인별 계획에 따라 달라집니다.\n\n상품 이름만으로 앞·뒤·안쪽·바깥쪽 또는 추가 부위의 포함 범위를 판단할 수는 없습니다. 안내받은 수술 계획과 견적에서 각 방향의 범위, 엉밑살·무릎 등의 포함 여부와 추가 비용을 나누어 확인하세요. 두 명칭을 같은 구성으로 단정하지 않습니다.",
           "order": 0,
           "published": true,
           "procedureCategory": "thigh-liposuction",
@@ -189,7 +189,7 @@
         {
           "id": "thigh-faq-3",
           "question": "허벅지 안쪽·승마살·엉밑살·무릎도 지방흡입이 가능한가요?",
-          "answer": "안쪽처럼 국소 부위에 대해서도 상담할 수 있습니다. 지방의 분포와 좌우 차이, 주변 부위와의 연결을 살펴 범위를 정합니다. 허벅지 사이의 공간은 골격과 근육의 영향도 받으므로 지방 제거만으로 특정 모양이나 간격을 보장하지 않습니다. 허벅지 바깥쪽과 엉덩이 밑선의 조직 상태, 연결되는 형태를 함께 살펴볼 수 있습니다. 엉밑살 부위는 지방 외 피부와 주변 조직 상태도 고려해야 합니다. 기본 포함 또는 추가 수술 여부는 계획에서 구분합니다. 무릎 주변에 분포한 피하지방과 피부 상태를 확인한 뒤 적용 가능 여부를 판단합니다. 뼈와 관절의 형태는 지방흡입의 대상이 아니며, 무릎 주변이 허벅지 수술에 자동으로 포함되는 것은 아닙니다.",
+          "answer": "안쪽처럼 국소 부위에 대해서도 상담할 수 있습니다. 지방의 분포와 좌우 차이, 주변 부위와의 연결을 살펴 범위를 정합니다. 허벅지 사이의 공간은 골격과 근육의 영향도 받으므로 지방 제거만으로 특정 모양이나 간격을 보장하지 않습니다.\n\n허벅지 바깥쪽과 엉덩이 밑선의 조직 상태, 연결되는 형태를 함께 살펴볼 수 있습니다. 엉밑살 부위는 지방 외 피부와 주변 조직 상태도 고려해야 합니다. 기본 포함 또는 추가 수술 여부는 계획에서 구분합니다. 무릎 주변에 분포한 피하지방과 피부 상태를 확인한 뒤 적용 가능 여부를 판단합니다. 뼈와 관절의 형태는 지방흡입의 대상이 아니며, 무릎 주변이 허벅지 수술에 자동으로 포함되는 것은 아닙니다.",
           "order": 1,
           "published": true,
           "procedureCategory": "thigh-liposuction",
@@ -347,9 +347,9 @@
     "pageAdapter": null,
     "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/thigh-liposuction/front.webp\">",
     "caseDataScript": "<script src=\"shared-case-data.js?v=grafting-v1-prp\" defer></script>",
-    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=1.4\" defer></script>",
-    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=grafting-v1-prp\"></script>",
-    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=1.4\">"
+    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=detail-hospital-v1\" defer></script>",
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=detail-hospital-v1\"></script>",
+    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=detail-hospital-v1\">"
   },
   "compressionGarmentName": "허벅지 압박복"
 }

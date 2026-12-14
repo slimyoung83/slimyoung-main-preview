@@ -125,7 +125,7 @@
       },
       "content": {
         "headingHtml": "같은 자가지방,<br><em>서로 다른 준비 과정.</em>",
-        "introHtml": "지방을 준비하는 과정과 추가로 활용하는 성분은 구분해서 이해합니다.<br>관련 진료를 살펴보며 자신의 상태에 맞는 이식 계획을 상담해 보세요.<br><a class=\"arm-link\" href=\"face-fat-grafting.html\">얼굴 지방이식 ↗</a> · <a class=\"arm-link\" href=\"breast-fat-grafting.html\">가슴 지방이식 ↗</a> · <a class=\"arm-link\" href=\"hip-fat-grafting.html\">힙업 지방이식 ↗</a> · <a class=\"arm-link\" href=\"stem-cell-fat-grafting.html\">줄기세포 지방이식 ↗</a>"
+        "introHtml": "자가혈에서 준비한 PRP와 이식할 지방의 역할을 나누어 살펴봅니다.<br>아래 비교 내용을 바탕으로 자신의 상태에 맞는 이식 계획을 상담해 보세요.<br><a class=\"arm-link\" href=\"face-fat-grafting.html\">얼굴 지방이식 ↗</a> · <a class=\"arm-link\" href=\"breast-fat-grafting.html\">가슴 지방이식 ↗</a> · <a class=\"arm-link\" href=\"hip-fat-grafting.html\">힙업 지방이식 ↗</a> · <a class=\"arm-link\" href=\"stem-cell-fat-grafting.html\">줄기세포 지방이식 ↗</a>"
       },
       "items": [
         {
@@ -360,12 +360,12 @@
   "assets": {
     "pageStyles": "<link rel=\"stylesheet\" href=\"fat-grafting-page.css?v=1.2-prp\">",
     "galleryDataScript": null,
-    "pageAdapter": "<script src=\"fat-grafting-page.js?v=1.0\" defer></script>",
+    "pageAdapter": "<script src=\"fat-grafting-page.js?v=detail-hospital-v1\" defer></script>",
     "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/prp-fat-grafting/hero-model.webp\">",
     "caseDataScript": "<script src=\"shared-case-data.js?v=grafting-v1-prp\" defer></script>",
-    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=calf-v1\" defer></script>",
-    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=grafting-v1-prp\"></script>",
-    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=1.4\">"
+    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=detail-hospital-v1\" defer></script>",
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=detail-hospital-v1\"></script>",
+    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=detail-hospital-v1\">"
   },
   "compressionGarmentName": "채취 부위 압박 관리",
   "version": "1.0"

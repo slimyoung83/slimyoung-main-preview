@@ -179,7 +179,7 @@
       },
       "content": {
         "headingHtml": "가슴의 볼륨부터,<br><em>전체적인 체형의 균형까지.</em>",
-        "introHtml": "가슴의 형태와 좌우 균형,<br>지방을 채취할 수 있는 부위 등을 살펴<br>개인별 수술 방향을 계획합니다."
+        "introHtml": "희망하는 볼륨과 가슴의 형태·좌우 균형을 먼저 이야기합니다.<br>채취 가능한 지방과 가슴 조직·피부 상태를 함께 살펴<br>기대하는 변화와 가능한 수술 방향을 구분해 상담합니다."
       },
       "templateFile": "treatment-pages/templates/design.html",
       "initialAlt": "정면의 성인 여성 AI 설명용 모델, 윗가슴 상담 영역",
@@ -412,12 +412,12 @@
   "assets": {
     "pageStyles": "<link rel=\"stylesheet\" href=\"fat-grafting-page.css?v=1.2-prp\">",
     "galleryDataScript": null,
-    "pageAdapter": "<script src=\"fat-grafting-page.js?v=1.0\" defer></script>",
+    "pageAdapter": "<script src=\"fat-grafting-page.js?v=detail-hospital-v1\" defer></script>",
     "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/breast-fat-grafting/hero-model.webp\">",
     "caseDataScript": "<script src=\"shared-case-data.js?v=grafting-v1-prp\" defer></script>",
-    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=calf-v1\" defer></script>",
-    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=grafting-v1-prp\"></script>",
-    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=1.4\">"
+    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=detail-hospital-v1\" defer></script>",
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=detail-hospital-v1\"></script>",
+    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=detail-hospital-v1\">"
   },
   "compressionGarmentName": "채취 부위 압박 관리",
   "version": "1.0"

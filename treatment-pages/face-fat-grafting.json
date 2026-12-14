@@ -222,7 +222,7 @@
       },
       "content": {
         "headingHtml": "필요한 곳에 볼륨을,<br><em>얼굴 전체에는 균형을.</em>",
-        "introHtml": "얼굴의 전체적인 비율과<br>부위별 볼륨을 살펴<br>개인의 얼굴형에 맞는 방향을 계획합니다."
+        "introHtml": "볼륨이 부족해 보이는 부위와 원하는 변화를 먼저 이야기합니다.<br>얼굴 전체의 비율과 부위별 볼륨을 함께 살펴<br>필러와 지방이식의 차이, 생착과 추가 이식에 관한 궁금증을 상담합니다."
       },
       "templateFile": "treatment-pages/templates/design.html",
       "initialAlt": "정면의 성인 여성 AI 설명용 모델, 이마 볼륨 상담 영역",
@@ -405,12 +405,12 @@
   "assets": {
     "pageStyles": "<link rel=\"stylesheet\" href=\"fat-grafting-page.css?v=1.2-prp\">",
     "galleryDataScript": null,
-    "pageAdapter": "<script src=\"fat-grafting-page.js?v=1.0\" defer></script>",
+    "pageAdapter": "<script src=\"fat-grafting-page.js?v=detail-hospital-v1\" defer></script>",
     "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/face-fat-grafting/model-front.webp\">",
     "caseDataScript": "<script src=\"shared-case-data.js?v=grafting-v1-prp\" defer></script>",
-    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=calf-v1\" defer></script>",
-    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=grafting-v1-prp\"></script>",
-    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=1.4\">"
+    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=detail-hospital-v1\" defer></script>",
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=detail-hospital-v1\"></script>",
+    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=detail-hospital-v1\">"
   },
   "compressionGarmentName": "채취 부위 압박 관리",
   "version": "1.0"
