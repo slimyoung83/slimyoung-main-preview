@@ -172,7 +172,7 @@
     "galleryDataScript": "",
     "caseDataScript": "",
     "pageAdapter": "",
-    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=detail-hospital-v1\" defer></script>",
-    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=detail-hospital-v1\"></script>"
+    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=lifting-v1\" defer></script>",
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=lifting-v1\"></script>"
   }
 }

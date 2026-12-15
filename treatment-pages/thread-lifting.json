@@ -1,0 +1,625 @@
+{
+  "page": "thread-lifting",
+  "version": "1.0",
+  "shellFile": "treatment-pages/lifting-detail-shell.html",
+  "metadata": {
+    "title": "명동 실리프팅 | 슬림영의원 리프팅센터",
+    "description": "슬림영의원 리프팅센터에서 볼·입가·턱선의 처짐과 볼륨을 함께 살펴보세요. 실리프팅 원리, 상담 부위, 다른 시술과의 차이, 회복 안내와 자주 묻는 질문을 확인할 수 있습니다.",
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://slimyoung83.github.io/slimyoung-main-preview/thread-lifting.html#webpage",
+          "name": "명동 실리프팅 | 슬림영의원 리프팅센터",
+          "url": "https://slimyoung83.github.io/slimyoung-main-preview/thread-lifting.html",
+          "inLanguage": "ko-KR",
+          "about": {
+            "@type": "MedicalProcedure",
+            "name": "실리프팅"
+          },
+          "breadcrumb": {
+            "@id": "https://slimyoung83.github.io/slimyoung-main-preview/thread-lifting.html#breadcrumb"
+          },
+          "description": "슬림영의원 리프팅센터에서 볼·입가·턱선의 처짐과 볼륨을 함께 살펴보세요. 실리프팅 원리, 상담 부위, 다른 시술과의 차이, 회복 안내와 자주 묻는 질문을 확인할 수 있습니다.",
+          "publisher": {
+            "@id": "https://slimyoung83.github.io/slimyoung-main-preview/#clinic"
+          }
+        },
+        {
+          "@type": "MedicalClinic",
+          "@id": "https://slimyoung83.github.io/slimyoung-main-preview/#clinic",
+          "name": "슬림영의원",
+          "telephone": "02-318-2350",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "명동8나길 9, 4층(충무로1가)",
+            "addressLocality": "서울특별시 중구",
+            "addressCountry": "KR"
+          },
+          "employee": {
+            "@id": "https://slimyoung83.github.io/slimyoung-main-preview/medical-director.html#doctor"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://slimyoung83.github.io/slimyoung-main-preview/medical-director.html#doctor",
+          "name": "전인성",
+          "jobTitle": "대표원장",
+          "url": "https://slimyoung83.github.io/slimyoung-main-preview/medical-director.html",
+          "worksFor": {
+            "@id": "https://slimyoung83.github.io/slimyoung-main-preview/#clinic"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://slimyoung83.github.io/slimyoung-main-preview/thread-lifting.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "홈",
+              "item": "https://slimyoung83.github.io/slimyoung-main-preview/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "리프팅센터"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "실리프팅",
+              "item": "https://slimyoung83.github.io/slimyoung-main-preview/thread-lifting.html"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://slimyoung83.github.io/slimyoung-main-preview/thread-lifting.html#faq",
+          "isPartOf": {
+            "@id": "https://slimyoung83.github.io/slimyoung-main-preview/thread-lifting.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "어떤 얼굴 고민에 실리프팅을 고려하나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "볼이나 턱선의 처짐이 고민일 때 상담할 수 있습니다. 피부 상태와 조직의 위치, 꺼짐이나 지방 분포를 함께 살펴 적합성과 기대할 수 있는 변화를 확인합니다."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "실은 몇 줄 넣고, 어떤 종류를 선택하나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "필요한 실의 종류와 개수는 고민 부위, 조직 상태, 원하는 변화에 따라 달라집니다. 사용할 제품과 선택 이유를 상담에서 함께 안내받는 것이 좋습니다."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "실이 흡수되는 기간과 효과가 유지되는 기간은 같은가요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "실이 분해·흡수되는 과정과 눈으로 확인하는 변화의 유지기간은 같은 의미가 아닙니다. 사용하는 제품과 개인의 피부·조직 상태에 따라 경과가 달라질 수 있습니다."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "시술 직후 모습이 최종 결과인가요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "초기에는 붓기나 당김 등 회복 반응이 함께 보일 수 있습니다. 안내받은 경과 확인 시점에 변화와 회복 상태를 함께 살펴봅니다."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "볼살이나 이중턱 지방도 줄어드나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "실리프팅은 처진 조직을 지지하는 접근이며 지방을 직접 제거하는 시술과 목적이 다릅니다. 지방량과 처짐 등 고민의 원인에 따라 상담 방향이 달라질 수 있습니다."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "레이저리프팅이나 지방흡입과 함께 받을 수 있나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "피부 상태와 고민의 원인에 따라 다른 접근을 함께 검토할 수 있습니다. 병행이 꼭 필요한 것은 아니며 적합성·순서·간격은 현재 상태와 이전 시술을 확인해 결정합니다."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "이전에 필러나 실리프팅을 받았어도 상담할 수 있나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "이전 시술의 종류·부위·시기·사용 제품을 알고 있다면 알려주세요. 현재 상태와 남아 있는 재료를 고려해 추가 시술 여부와 방법을 판단합니다."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "통증과 마취는 어떻게 안내하나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "시술 범위와 개인의 상태에 따라 마취와 통증 관리 방법을 안내합니다. 시술 후 당김이나 불편감이 생길 수 있으며 느끼는 정도에도 차이가 있습니다. 예정된 과정과 회복 중 확인할 사항을 상담에서 설명받습니다."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "세안·화장·운동·마사지는 언제 할 수 있나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "활동 재개 시점은 시술 범위와 회복 상태에 따라 달라집니다. 시술 후 받은 안내를 따르고, 얼굴에 압박이나 자극이 가해질 수 있는 활동은 재개 전에 확인합니다."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "어떤 증상이 있으면 병원에 연락해야 하나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "통증이나 붓기가 점점 심해지거나 실이 밖으로 보이는 경우, 감염이 의심되는 경우에는 병원에 연락해 상태를 확인해야 합니다. 불편이 예상 경과인지 판단하기 어려울 때도 안내받으세요."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "heroHtml": "<section class=\"arm-hero\" id=\"top\" aria-labelledby=\"page-title\">\n  <div class=\"arm-hero-photo\"><img src=\"assets/images/face-liposuction/hero-45.webp\" width=\"1122\" height=\"1402\" alt=\"볼에서 턱으로 이어지는 얼굴선을 보여 주는 성인 여성 AI 모델의 사선 모습\" fetchpriority=\"high\" decoding=\"async\"></div>\n  <nav class=\"arm-breadcrumb\" aria-label=\"현재 위치\"><a href=\"index.html\">홈</a><span aria-hidden=\"true\">›</span><span>리프팅센터</span><span aria-hidden=\"true\">›</span><span aria-current=\"page\">실리프팅</span></nav>\n  <div class=\"arm-hero-copy\">\n    <p class=\"arm-signature\">리프팅센터</p>\n    <h1 id=\"page-title\">실리프팅</h1>\n    <p class=\"arm-hero-message\">원래의 인상까지 고려하는,<br><em>슬림영 실리프팅.</em></p>\n    <p class=\"arm-hero-description\">볼과 턱선의 처짐, 피부 탄력과 볼륨을 함께 살펴<br>얼굴에 어울리는 리프팅 방향을 상담합니다.</p>\n    <div class=\"tl-actions\"><a class=\"arm-link arm-link-light\" href=\"#design\">내 고민 부위 살펴보기 <span aria-hidden=\"true\">↓</span></a><a class=\"arm-link arm-link-light\" href=\"#consultation\">실리프팅 상담하기 <span aria-hidden=\"true\">↗</span></a></div>\n  </div>\n  <p class=\"arm-hero-note\">AI로 제작한 설명용 모델 이미지입니다.</p>\n</section>",
+  "sectionNavigationHtml": "<nav class=\"arm-section-nav\" aria-label=\"실리프팅 페이지 안내\"><a href=\"#overview\">시술 소개</a><a href=\"#design\">고민 부위</a><a href=\"#criteria\">상담 기준</a><a href=\"#system\">실리프팅 원리</a><a href=\"#materials\">실의 선택</a><a href=\"#compare\">시술 비교</a><a href=\"#recovery\">회복 안내</a><a href=\"#stories\">의료진과 영상</a><a href=\"#faq\">자주 묻는 질문</a></nav>",
+  "galleryHtml": "",
+  "mountGallery": false,
+  "sections": {
+    "overview": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/editorial-content.html",
+      "content": {
+        "bodyHtml": "  <section class=\"arm-section tl-pair tl-overview\" id=\"overview\" aria-labelledby=\"overview-title\">\n    <div>\n      <h2 id=\"overview-title\">얼굴선의 변화,<br><em>처짐과 볼륨을 함께 살펴봅니다.</em></h2>\n      <p>실리프팅은 의료용 실을 이용해 처진 얼굴 조직을 지지하고 윤곽 개선을 도모하는 시술입니다. 고민 부위와 피부 상태, 원하는 변화에 따라 적합성을 살펴봅니다.</p>\n    </div>\n    <dl class=\"tl-list\">\n      <div><dt>고민 부위</dt><dd>볼·입가·턱선의 처짐</dd></div>\n      <div><dt>진료 시 확인</dt><dd>피부 상태와 조직의 위치, 지방과 볼륨의 분포</dd></div>\n      <div><dt>함께 정할 내용</dt><dd>사용할 실과 시술 범위, 예상 경과</dd></div>\n    </dl>\n  </section>"
+      }
+    },
+    "design": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/design.html",
+      "regions": {
+        "cheek": {
+          "title": "볼과 팔자 주변이 만나는 부분",
+          "text": "볼이 아래로 처지거나 팔자 주변의 볼륨이 줄면 접히는 부분이 더 도드라져 보일 수 있습니다. 볼의 위치와 꺼진 곳을 함께 살펴봅니다.",
+          "image": "face-liposuction/regions-front",
+          "view": "정면",
+          "shape": [
+            445,
+            590,
+            52,
+            62,
+            -22
+          ],
+          "shapes": [
+            [
+              445,
+              590,
+              52,
+              62,
+              -22
+            ],
+            [
+              666,
+              590,
+              52,
+              62,
+              22
+            ]
+          ],
+          "caption": "정면 · AI로 제작한 설명용 모델 이미지입니다.",
+          "alt": "성인 여성 AI 모델의 정면에 표시한 볼·팔자 주변 상담 부위"
+        },
+        "lower": {
+          "title": "아래볼이 무겁게 느껴진다면",
+          "text": "볼 아래쪽이 도톰해 보이는 이유는 사람마다 다릅니다. 지방이 어디에 모여 있는지, 조직이 처져 턱선과 겹쳐 보이는지 살펴봅니다.",
+          "image": "face-liposuction/hero-45",
+          "view": "사선",
+          "shape": [
+            600,
+            661,
+            59,
+            52,
+            -15
+          ],
+          "shapes": [
+            [
+              600,
+              661,
+              59,
+              52,
+              -15
+            ]
+          ],
+          "caption": "사선 · AI로 제작한 설명용 모델 이미지입니다.",
+          "alt": "성인 여성 AI 모델의 사선에 표시한 아래볼·심부볼 주변 상담 부위"
+        },
+        "mouth": {
+          "title": "표정을 지을 때 달라지는 입가",
+          "text": "가만히 있을 때와 웃을 때 입가의 선이 어떻게 달라지는지 비교합니다. 입꼬리 주변의 처짐과 볼륨이 부족한 곳도 확인합니다.",
+          "image": "face-liposuction/regions-front",
+          "view": "정면",
+          "shape": [
+            473,
+            695,
+            22,
+            33,
+            -12
+          ],
+          "shapes": [
+            [
+              473,
+              695,
+              22,
+              33,
+              -12
+            ],
+            [
+              643,
+              695,
+              22,
+              33,
+              12
+            ]
+          ],
+          "caption": "정면 · AI로 제작한 설명용 모델 이미지입니다.",
+          "alt": "성인 여성 AI 모델의 정면에 표시한 입가 상담 부위"
+        },
+        "jaw": {
+          "title": "볼에서 턱까지 이어지는 윤곽",
+          "text": "정면에서는 좌우의 균형을, 사선과 측면에서는 볼에서 턱으로 이어지는 선을 봅니다. 여러 각도에서 살펴야 처짐이 두드러진 위치를 알 수 있습니다.",
+          "image": "face-liposuction/hero-45",
+          "view": "사선",
+          "shape": [
+            602,
+            746,
+            105,
+            21,
+            -31
+          ],
+          "shapes": [
+            [
+              602,
+              746,
+              105,
+              21,
+              -31
+            ]
+          ],
+          "caption": "사선 · AI로 제작한 설명용 모델 이미지입니다.",
+          "alt": "성인 여성 AI 모델의 사선에 표시한 턱선 상담 부위"
+        },
+        "chin": {
+          "title": "턱밑의 볼륨과 피부 처짐",
+          "text": "고개를 움직일 때 턱밑이 어떻게 변하는지 살펴봅니다. 지방량과 피부 처짐 중 어느 쪽이 주된 고민인지에 따라 상담 방향이 달라집니다.",
+          "image": "face-liposuction/regions-side",
+          "view": "측면",
+          "shape": [
+            395,
+            762,
+            67,
+            20,
+            -10
+          ],
+          "shapes": [
+            [
+              395,
+              762,
+              67,
+              20,
+              -10
+            ]
+          ],
+          "caption": "측면 · AI로 제작한 설명용 모델 이미지입니다.",
+          "alt": "성인 여성 AI 모델의 측면에 표시한 턱밑 상담 부위"
+        }
+      },
+      "imageBase": "assets/images/",
+      "imageWidth": 1122,
+      "imageHeight": 1402,
+      "labels": {
+        "cheek": "볼·팔자 주변",
+        "lower": "아래볼·심부볼 주변",
+        "mouth": "입가",
+        "jaw": "턱선",
+        "chin": "턱밑"
+      },
+      "content": {
+        "headingHtml": "어느 부분의 변화가<br><em>가장 신경 쓰이시나요?</em>",
+        "introHtml": "부위를 선택해 상담에서 무엇을 살피는지 알아보세요."
+      },
+      "tabLabel": "고민 부위 선택",
+      "footnote": "표시는 상담 부위의 예시입니다. 시술 적합성과 범위는 진료 후 결정합니다.",
+      "initialAlt": "성인 여성 AI 모델의 정면에 표시한 볼·팔자 주변 상담 부위",
+      "caption": "정면 · AI로 제작한 설명용 모델 이미지입니다."
+    },
+    "criteria": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/editorial-content.html",
+      "content": {
+        "bodyHtml": "  <section class=\"arm-section tl-pair tl-criteria\" id=\"criteria\" aria-labelledby=\"criteria-title\">\n    <div>\n      <h2 id=\"criteria-title\">같은 턱선 고민에도,<br><em>확인할 내용은 달라집니다.</em></h2>\n      <h3>슬림영의 듀얼 실리프팅</h3>\n      <p>슬림영이 ‘듀얼 실리프팅’으로 소개해 온 시술에 관해 상담할 때도, 먼저 얼굴에서 달라진 부분을 짚어 봅니다. 어떤 인상은 지키고 싶은지, 어느 부분을 바꾸고 싶은지 들려주세요.</p>\n    </div>\n    <dl class=\"tl-list\">\n      <div><dt>피부와 처짐</dt><dd>피부의 두께와 탄력, 처짐이 눈에 띄는 위치를 확인합니다.</dd></div>\n      <div><dt>지방과 볼륨</dt><dd>볼륨이 모인 곳과 꺼진 곳을 구분해 살핍니다.</dd></div>\n      <div><dt>얼굴 방향과 균형</dt><dd>고개를 돌려 보며 좌우 윤곽과 표정의 차이를 봅니다.</dd></div>\n      <div><dt>이전 시술과 원하는 변화</dt><dd>이전 시술의 종류와 시기를 듣고 기대하는 변화와 한계를 함께 이야기합니다.</dd></div>\n    </dl>\n  </section>"
+      }
+    },
+    "system": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/system.html",
+      "usePrinciple": true,
+      "principleConfig": {
+        "label": "실리프팅의 원리",
+        "imageBase": "assets/images/thread-lifting/",
+        "caption": "AI로 제작한 개념도입니다. 실제 해부 구조와 실의 모양은 그림과 다를 수 있습니다.",
+        "steps": [
+          {
+            "id": "tissue",
+            "title": "얼굴 조직 살펴보기",
+            "text": "피부 아래에는 지방과 결합조직 등 여러 조직이 있습니다. 이들이 어느 부위에 얼마나 분포하는지에 따라 얼굴선이 달라집니다.",
+            "alt": "얼굴 옆에 피부와 그 아래 연부조직을 층으로 구분해 확대한 그림"
+          },
+          {
+            "id": "direction",
+            "title": "처짐과 방향 이해",
+            "text": "조직이 처진 위치를 살피고 어느 방향에서 받쳐 주면 좋을지 상담합니다. 화살표는 조직을 지지하는 방향의 예시입니다.",
+            "alt": "얼굴과 연부조직 모형 위에 넓은 화살표로 지지 방향을 표현한 그림"
+          },
+          {
+            "id": "support",
+            "title": "실의 지지 이해",
+            "text": "돌기가 있는 실을 예로 들면, 작은 돌기가 주변 조직에 걸려 조직을 받쳐 줍니다. 실의 구조에 따라 조직과 맞닿는 방식이 다릅니다.",
+            "alt": "돌기가 있는 실과 주변 조직이 맞닿는 모습을 확대한 그림"
+          },
+          {
+            "id": "follow-up",
+            "title": "경과 함께 살펴보기",
+            "text": "시술 직후에는 부기와 당김이 얼굴선에 영향을 줄 수 있습니다. 불편감과 윤곽이 시간에 따라 어떻게 달라지는지 의료진과 확인합니다.",
+            "alt": "시계와 조직 모형으로 시간에 따른 경과 관찰을 나타낸 그림"
+          }
+        ]
+      },
+      "content": {
+        "headingHtml": "실은 얼굴 조직을 <em>어떻게 지지할까요?</em>",
+        "introHtml": "네 장면은 원리를 설명하기 위한 그림입니다. 실제 시술 순서나 횟수를 나타내지 않습니다."
+      },
+      "items": []
+    },
+    "materials": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/editorial-content.html",
+      "content": {
+        "bodyHtml": "  <section class=\"arm-section tl-materials\" id=\"materials\" aria-labelledby=\"materials-title\">\n    <h2 id=\"materials-title\">실의 특성도, <em>얼굴에 맞는 선택이 필요합니다.</em></h2>\n    <div class=\"tl-columns\">\n      <article><h3>재질</h3><p>PDO·PLLA·PCL은 의료용 실에 쓰이는 재료의 예입니다. 실이 흡수되는 시간과 얼굴선의 변화가 유지되는 시간은 다를 수 있습니다.</p></article>\n      <article><h3>구조</h3><p>표면이 매끄러운 실도 있고, 작은 돌기가 있는 실도 있습니다. 같은 재료로 만든 실이라도 모양과 조직을 지지하는 방식이 다를 수 있습니다.</p></article>\n      <article><h3>선택 이유</h3><p>피부의 두께와 처진 부위, 원하는 변화에 맞춰 실을 검토합니다. 상담할 때 어떤 제품을 왜 권하는지, 어떤 한계가 있는지 물어보세요.</p></article>\n    </div>\n  </section>"
+      }
+    },
+    "compare": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/editorial-content.html",
+      "content": {
+        "bodyHtml": "  <section class=\"arm-section tl-compare\" id=\"compare\" aria-labelledby=\"compare-title\">\n    <h2 id=\"compare-title\">내 고민에 맞는 <em>접근을 함께 살펴보세요.</em></h2>\n    <p>비슷해 보이는 고민도 원인이 다를 수 있습니다. 여러 시술을 함께 받아야 하는 것은 아닙니다.</p>\n    <table aria-labelledby=\"compare-title\">\n      <thead><tr><th scope=\"col\">주된 고민</th><th scope=\"col\">상담에서 살펴볼 내용</th><th scope=\"col\">관련 안내</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\">조직의 처짐</th><td>처진 조직을 실로 지지하는 방법이 적합한지 살펴봅니다.</td><td><a href=\"#system\">실리프팅 원리</a></td></tr>\n        <tr><th scope=\"row\">피부 탄력과 상태</th><td>피부의 두께와 탄력을 확인하고 장비를 이용한 리프팅을 상담합니다.</td><td><a href=\"#consultation\">리프팅 상담</a></td></tr>\n        <tr><th scope=\"row\">국소 지방량과 분포</th><td>지방이 모인 부위와 양에 따라 흡입과 주사 방식의 차이를 알아봅니다.</td><td><a href=\"face-liposuction.html\">얼굴 지방흡입</a><a href=\"dual-cut-injection.html\">듀얼컷주사</a></td></tr>\n        <tr><th scope=\"row\">볼륨 부족과 꺼짐</th><td>꺼진 곳의 위치와 주변 윤곽을 보고 볼륨을 보완할 방법을 상담합니다.</td><td><a href=\"face-fat-grafting.html\">얼굴 지방이식</a></td></tr>\n      </tbody>\n    </table>\n  </section>"
+      }
+    },
+    "recovery": {
+      "sharedRef": "recoverySection",
+      "content": {
+        "headingHtml": "시술 후의 변화와<br><em>회복 과정을 살펴봅니다.</em>",
+        "introHtml": "회복 속도는 개인마다 다릅니다. 예상한 경과인지 판단하기 어려울 때도 시술받은 병원에 문의하세요."
+      },
+      "items": [
+        {
+          "id": "response",
+          "order": 0,
+          "title": "초기 반응",
+          "text": "붓기나 멍이 생기고 표정을 지을 때 당김이나 불편감이 느껴질 수 있습니다. 언제부터 어떻게 달라졌는지 살펴보세요."
+        },
+        {
+          "id": "daily",
+          "order": 1,
+          "title": "생활 안내",
+          "text": "세안·화장·운동·마사지의 재개 시점은 시술 범위와 회복 상태에 따라 다릅니다. 얼굴을 누르거나 자극하는 활동은 미리 의료진에게 확인하세요."
+        },
+        {
+          "id": "follow-up",
+          "order": 2,
+          "title": "경과 확인",
+          "text": "안내받은 일정에 맞춰 상태를 확인합니다. 통증이나 붓기가 심해지거나 실이 밖으로 보일 때, 감염이 의심될 때는 기다리지 말고 바로 병원에 연락하세요."
+        }
+      ],
+      "relatedLink": {
+        "href": "tel:02-318-2350",
+        "label": "슬림영의원 문의  02-318-2350"
+      },
+      "photo": {
+        "src": "assets/images/clinic-tour/room_03.webp",
+        "width": 1400,
+        "height": 762,
+        "alt": "책상과 의자가 놓인 슬림영의원 상담실"
+      }
+    },
+    "stories": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/editorial-content.html",
+      "content": {
+        "bodyHtml": "  <section class=\"arm-section arm-stories tl-doctor\" id=\"stories\" aria-labelledby=\"stories-title\">\n    <figure><img src=\"assets/images/medical-director/230906_0471.webp\" width=\"1600\" height=\"2400\" alt=\"의자에 앉아 있는 슬림영의원 전인성 대표원장\" loading=\"lazy\" decoding=\"async\"></figure>\n    <div>\n      <h2 id=\"stories-title\">상담에서 함께 확인할 이야기</h2>\n      <p>어떤 표정이나 각도에서 변화가 가장 눈에 띄나요? 고민 부위와 원하는 변화를 들려주세요. 이전 시술을 받은 부위와 시기, 중요한 일정도 미리 알려주시면 회복 과정까지 고려해 상담할 수 있습니다.</p>\n      <a class=\"arm-link\" href=\"medical-director.html\">전인성 대표원장 소개 <span aria-hidden=\"true\">↗</span></a>\n      {{items}}\n    </div>\n  </section>\n<dialog class=\"arm-modal arm-video-modal\" id=\"arm-video-dialog\" aria-label=\"슬림영 영상 재생\"><div class=\"arm-modal-head\"><h2>슬림영 공식 영상</h2><button type=\"button\" data-close-dialog aria-label=\"영상 닫기\">닫기 ×</button></div><iframe id=\"arm-video-frame\" title=\"슬림영 공식 유튜브 영상\" allow=\"autoplay; encrypted-media; picture-in-picture\" allowfullscreen></iframe><a id=\"arm-video-source\" href=\"https://www.youtube.com/@slimble\" target=\"_blank\" rel=\"noopener noreferrer\">유튜브에서 보기 ↗</a></dialog>"
+      },
+      "items": [
+        {
+          "id": "thread-video-1",
+          "order": 0,
+          "procedureCategory": "lifting",
+          "pageExposure": {
+            "thread-lifting": {
+              "enabled": true,
+              "order": 0
+            }
+          },
+          "published": true,
+          "youtubeId": "V7_WKJg2aL8",
+          "title": "나에게 맞는 리프팅은?",
+          "description": "슬림블 공식 영상 · 2분 15초부터 모노실과 코그실의 차이를 설명합니다.",
+          "thumbnail": "assets/images/thread-lifting/support.webp",
+          "alt": "실의 돌기와 조직의 관계를 보여 주는 AI 설명도",
+          "playLabel": "슬림블 리프팅 총정리 영상 재생"
+        }
+      ]
+    },
+    "faq": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/faq.html",
+      "content": {
+        "headingHtml": "실리프팅,<br>자주 묻는 질문."
+      },
+      "items": [
+        {
+          "id": "thread-faq-1",
+          "order": 0,
+          "procedureCategory": "lifting",
+          "pageExposure": {
+            "thread-lifting": {
+              "enabled": true,
+              "order": 0
+            }
+          },
+          "published": true,
+          "question": "어떤 얼굴 고민에 실리프팅을 고려하나요?",
+          "answer": "볼이나 턱선의 처짐이 고민일 때 상담할 수 있습니다. 피부 상태와 조직의 위치, 꺼짐이나 지방 분포를 함께 살펴 적합성과 기대할 수 있는 변화를 확인합니다."
+        },
+        {
+          "id": "thread-faq-2",
+          "order": 1,
+          "procedureCategory": "lifting",
+          "pageExposure": {
+            "thread-lifting": {
+              "enabled": true,
+              "order": 1
+            }
+          },
+          "published": true,
+          "question": "실은 몇 줄 넣고, 어떤 종류를 선택하나요?",
+          "answer": "필요한 실의 종류와 개수는 고민 부위, 조직 상태, 원하는 변화에 따라 달라집니다. 사용할 제품과 선택 이유를 상담에서 함께 안내받는 것이 좋습니다."
+        },
+        {
+          "id": "thread-faq-3",
+          "order": 2,
+          "procedureCategory": "lifting",
+          "pageExposure": {
+            "thread-lifting": {
+              "enabled": true,
+              "order": 2
+            }
+          },
+          "published": true,
+          "question": "실이 흡수되는 기간과 효과가 유지되는 기간은 같은가요?",
+          "answer": "실이 분해·흡수되는 과정과 눈으로 확인하는 변화의 유지기간은 같은 의미가 아닙니다. 사용하는 제품과 개인의 피부·조직 상태에 따라 경과가 달라질 수 있습니다."
+        },
+        {
+          "id": "thread-faq-4",
+          "order": 3,
+          "procedureCategory": "lifting",
+          "pageExposure": {
+            "thread-lifting": {
+              "enabled": true,
+              "order": 3
+            }
+          },
+          "published": true,
+          "question": "시술 직후 모습이 최종 결과인가요?",
+          "answer": "초기에는 붓기나 당김 등 회복 반응이 함께 보일 수 있습니다. 안내받은 경과 확인 시점에 변화와 회복 상태를 함께 살펴봅니다."
+        },
+        {
+          "id": "thread-faq-5",
+          "order": 4,
+          "procedureCategory": "lifting",
+          "pageExposure": {
+            "thread-lifting": {
+              "enabled": true,
+              "order": 4
+            }
+          },
+          "published": true,
+          "question": "볼살이나 이중턱 지방도 줄어드나요?",
+          "answer": "실리프팅은 처진 조직을 지지하는 접근이며 지방을 직접 제거하는 시술과 목적이 다릅니다. 지방량과 처짐 등 고민의 원인에 따라 상담 방향이 달라질 수 있습니다."
+        },
+        {
+          "id": "thread-faq-6",
+          "order": 5,
+          "procedureCategory": "lifting",
+          "pageExposure": {
+            "thread-lifting": {
+              "enabled": true,
+              "order": 5
+            }
+          },
+          "published": true,
+          "question": "레이저리프팅이나 지방흡입과 함께 받을 수 있나요?",
+          "answer": "피부 상태와 고민의 원인에 따라 다른 접근을 함께 검토할 수 있습니다. 병행이 꼭 필요한 것은 아니며 적합성·순서·간격은 현재 상태와 이전 시술을 확인해 결정합니다."
+        },
+        {
+          "id": "thread-faq-7",
+          "order": 6,
+          "procedureCategory": "lifting",
+          "pageExposure": {
+            "thread-lifting": {
+              "enabled": true,
+              "order": 6
+            }
+          },
+          "published": true,
+          "question": "이전에 필러나 실리프팅을 받았어도 상담할 수 있나요?",
+          "answer": "이전 시술의 종류·부위·시기·사용 제품을 알고 있다면 알려주세요. 현재 상태와 남아 있는 재료를 고려해 추가 시술 여부와 방법을 판단합니다."
+        },
+        {
+          "id": "thread-faq-8",
+          "order": 7,
+          "procedureCategory": "lifting",
+          "pageExposure": {
+            "thread-lifting": {
+              "enabled": true,
+              "order": 7
+            }
+          },
+          "published": true,
+          "question": "통증과 마취는 어떻게 안내하나요?",
+          "answer": "시술 범위와 개인의 상태에 따라 마취와 통증 관리 방법을 안내합니다. 시술 후 당김이나 불편감이 생길 수 있으며 느끼는 정도에도 차이가 있습니다. 예정된 과정과 회복 중 확인할 사항을 상담에서 설명받습니다."
+        },
+        {
+          "id": "thread-faq-9",
+          "order": 8,
+          "procedureCategory": "lifting",
+          "pageExposure": {
+            "thread-lifting": {
+              "enabled": true,
+              "order": 8
+            }
+          },
+          "published": true,
+          "question": "세안·화장·운동·마사지는 언제 할 수 있나요?",
+          "answer": "활동 재개 시점은 시술 범위와 회복 상태에 따라 달라집니다. 시술 후 받은 안내를 따르고, 얼굴에 압박이나 자극이 가해질 수 있는 활동은 재개 전에 확인합니다."
+        },
+        {
+          "id": "thread-faq-10",
+          "order": 9,
+          "procedureCategory": "lifting",
+          "pageExposure": {
+            "thread-lifting": {
+              "enabled": true,
+              "order": 9
+            }
+          },
+          "published": true,
+          "question": "어떤 증상이 있으면 병원에 연락해야 하나요?",
+          "answer": "통증이나 붓기가 점점 심해지거나 실이 밖으로 보이는 경우, 감염이 의심되는 경우에는 병원에 연락해 상태를 확인해야 합니다. 불편이 예상 경과인지 판단하기 어려울 때도 안내받으세요."
+        }
+      ]
+    }
+  },
+  "assets": {
+    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=detail-hospital-v1\">",
+    "pageStyles": "<link rel=\"stylesheet\" href=\"thread-lifting.css?v=1.0\">",
+    "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/face-liposuction/hero-45.webp\">",
+    "galleryDataScript": null,
+    "caseDataScript": null,
+    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=lifting-v1\" defer></script>",
+    "pageAdapter": null,
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=lifting-v1\"></script>"
+  }
+}

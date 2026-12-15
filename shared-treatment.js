@@ -28,7 +28,7 @@
 
   const allowedVideos=new Set(settings.videoIds||[]);
   document.querySelectorAll('[data-arm-video]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.armVideo;if(!allowedVideos.has(id)||! /^[A-Za-z0-9_-]{11}$/.test(id))return;$('#arm-video-frame').src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;$('#arm-video-source').href=`https://www.youtube.com/watch?v=${id}`;$('#arm-video-dialog').showModal();}));
-  $('#arm-video-dialog').addEventListener('close',()=>$('#arm-video-frame').removeAttribute('src'));
+  $('#arm-video-dialog')?.addEventListener('close',()=>$('#arm-video-frame').removeAttribute('src'));
   document.querySelectorAll('.arm-modal').forEach(d=>{d.querySelector('[data-close-dialog]').addEventListener('click',()=>d.close());d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();}});});
   // Native details preserves keyboard/summary/Escape-independent FAQ behavior.
   document.querySelectorAll('.arm-faq details').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)document.querySelectorAll('.arm-faq details').forEach(other=>{if(other!==d)other.open=false;});}));

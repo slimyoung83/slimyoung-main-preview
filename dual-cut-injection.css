@@ -1,0 +1,102 @@
+/* Loaded by the Dual Cut shell only. The shared treatment controls keep their own styles. */
+[data-treatment-page="dual-cut-injection"] {
+  --dc-ink: #55495c;
+  --dc-line: #d9cfda;
+}
+.dc-actions { display:flex; flex-wrap:wrap; column-gap:36px }
+.dc-actions a:first-child { color:#edceff!important; border-color:#dc9efa }
+[data-treatment-page="dual-cut-injection"] .arm-section-nav { gap:clamp(22px,2.3vw,46px); overflow-x:auto; white-space:nowrap }
+[data-treatment-page="dual-cut-injection"] .arm-section-nav a:is(:hover,:focus-visible) { color:var(--arm-purple) }
+[data-treatment-page="dual-cut-injection"] #arm-main #cases { scroll-margin-top:104px }
+/* Each region has its own image. Do not interpolate between unrelated photo coordinates. */
+[data-treatment-page="dual-cut-injection"] #region-highlight { transition:none }
+@media (min-width:1200px) {
+  [data-treatment-page="dual-cut-injection"] .arm-hero-copy { top:240px }
+  [data-treatment-page="dual-cut-injection"] .arm-hero-photo { inset:0 4% 0 41% }
+  [data-treatment-page="dual-cut-injection"] .arm-hero-photo img {
+    mask-image:linear-gradient(to right, transparent 17%,#000 33% 71%,transparent 83%);
+  }
+  [data-treatment-page="dual-cut-injection"] .arm-hero-photo:after { background:linear-gradient(0deg,#241e2c,transparent 12%) }
+  [data-treatment-page="dual-cut-injection"] :is(#design,#faq) { padding-block:65px; scroll-margin-top:96px }
+  [data-treatment-page="dual-cut-injection"] #arm-main #system { padding-top:62px; scroll-margin-top:44px }
+}
+
+.dc-overview,.dc-patent,.dc-criteria {
+  display:grid; grid-template-columns:1fr 1.08fr; align-items:center; gap:clamp(55px,6vw,130px);
+}
+.dc-overview { align-items:start; padding-bottom:84px }
+.dc-overview p,.dc-patent p,.dc-criteria dd { color:var(--dc-ink); line-height:1.95 }
+.dc-overview strong,.dc-layers strong { font-weight:500; color:var(--arm-purple) }
+#arm-main .dc-overview p+p { margin-top:18px }
+.dc-overview .arm-link,.dc-criteria .arm-link { margin-top:22px }
+.dc-patent { padding-top:82px; position:relative }
+.dc-patent:before { content:""; position:absolute; inset:0 max(7%,calc((100% - 1460px)/2)) auto; height:1px; background:var(--dc-line) }
+#arm-main .dc-patent h2+p { margin-top:24px }
+.dc-patent dl,.dc-criteria dl { margin:32px 0 20px }
+.dc-patent dl>div,.dc-criteria dl>div { display:flex; align-items:baseline; column-gap:20px; border-top:1px solid var(--dc-line); padding:18px 0 }
+.dc-patent dd,.dc-criteria dd { margin:0 }
+.dc-layers { border-bottom:1px solid var(--dc-line) }
+.dc-layers dt,.dc-criteria dt { font-weight:500; flex:0 0 25% }
+.dc-record {
+  padding:60px clamp(40px,3.7vw,74px); border-radius:0 62px 0 0; color:#faf5fc;
+  background:radial-gradient(ellipse at 100% 0%,#5d416d,transparent 72%),#2a2233;
+}
+.dc-record>p,.dc-record dt { color:#dcbbea; font-size:16px }
+#arm-main .dc-record h3 { margin-top:21px; line-height:1.55; font-size:clamp(25px,1.85vw,36px) }
+.dc-record dl>div { justify-content:space-between; border-color:#ffffff38; padding:13px 0; font-size:17px }
+.dc-record dd { font-variant-numeric:tabular-nums }
+.dc-record .arm-link { margin-top:6px; border-color:#d8b4f0 }
+.dc-criteria { grid-template-columns:1.2fr 1fr; background:#f6f1ec; padding-block:92px }
+.dc-criteria dd { font-size:17px }
+.dc-criteria dt { color:var(--arm-purple) }
+.dc-criteria img { width:100%; height:680px; object-fit:contain; background:#e6ecf2; border-radius:0 64px 0 0 }
+.dc-criteria figure { max-width:453px; justify-self:center }
+
+/* Each transparent layer follows the same model coordinates. The explanation also lives in the tab panel and ALT. */
+[data-treatment-page="dual-cut-injection"] #system { padding-block:90px 36px }
+[data-treatment-page="dual-cut-injection"] #system .arm-heading { margin:0 }
+[data-treatment-page="dual-cut-injection"] #system .arm-process:empty { display:none }
+[data-treatment-page="dual-cut-injection"] .sy-lipo-media {
+  background: #fbefe3 url("assets/images/shared-lipo/structure.webp") center / contain no-repeat;
+}
+[data-treatment-page="dual-cut-injection"] .sy-lipo-media:after {
+  content:var(--dc-layer); position:absolute; right:5%; bottom:5%; color:#fff;
+  padding:.38em 1.2em; font-size:clamp(13px,1vw,18px); line-height:1.5; background:#4b2f60;
+  border-radius:24px;
+}
+#system [data-step="1"] { --dc-layer:"피하지방층" }
+#system [data-step="2"] { --dc-layer:"깊은 층" }
+#system [data-step="3"] { --dc-layer:"중간층" }
+#system [data-step="4"] { --dc-layer:"경과 관찰" }
+
+.dc-choice { background:#f0e9f3; padding-block:96px }
+.dc-table { overflow-x:auto; margin-block:44px 28px }
+.dc-table:focus-visible { outline:2px solid var(--arm-purple); outline-offset:4px }
+.dc-table table { table-layout:fixed; width:100%; min-width:840px; border-collapse:collapse; text-align:left; font-size:17px; line-height:1.85 }
+.dc-table thead { color:#faf7f1; background:var(--arm-dark) }
+.dc-table :is(th,td) { padding:22px 28px; border-bottom:1px solid #d6c8dc; vertical-align:top }
+.dc-table th { font-weight:500; width:16% }
+.dc-table th+th { width:28%; font-size:19px }
+.dc-table thead th:nth-child(2) { background:#643788 }
+.dc-table td:nth-child(2) { background:#e8dff0 }
+.dc-table nav { display:flex; gap:4px 19px; flex-wrap:wrap }
+#arm-main .dc-choice a { color:#642893; text-decoration:underline; text-underline-offset:.3em }
+.dc-choice>p { font-size:16px }
+.dc-choice p>a { margin-left:14px }
+[data-treatment-page="dual-cut-injection"] .arm-recovery img { width:100%; height:auto }
+[data-treatment-page="dual-cut-injection"] .arm-video-grid { display:block }
+[data-treatment-page="dual-cut-injection"] .arm-video-card {
+  display:grid; grid-template-columns:minmax(0,1.3fr) 1fr; justify-items:start; align-content:center; column-gap:70px;
+}
+[data-treatment-page="dual-cut-injection"] .arm-video-card>button { grid-row:1/5; width:100%; aspect-ratio:16/9 }
+[data-treatment-page="dual-cut-injection"] .arm-video-card>button img { object-fit:contain }
+[data-treatment-page="dual-cut-injection"] .arm-video-card>h3 { align-self:end }
+@media (max-width:1000px) {
+  .dc-overview,.dc-patent,.dc-criteria,[data-treatment-page="dual-cut-injection"] .arm-video-card { grid-template-columns:1fr; gap:30px }
+  .dc-criteria img { height:auto }
+  .dc-record { padding:35px 26px }
+  .dc-patent dl>div,.dc-criteria dl>div { flex-wrap:wrap }
+  .dc-layers dt,.dc-criteria dt { flex-basis:auto }
+  .dc-choice p>a { margin-left:0; display:block }
+  [data-treatment-page="dual-cut-injection"] .arm-section-nav { justify-content:flex-start }
+}

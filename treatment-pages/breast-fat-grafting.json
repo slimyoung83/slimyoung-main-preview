@@ -415,8 +415,8 @@
     "pageAdapter": "<script src=\"fat-grafting-page.js?v=detail-hospital-v1\" defer></script>",
     "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/breast-fat-grafting/hero-model.webp\">",
     "caseDataScript": "<script src=\"shared-case-data.js?v=grafting-v1-prp\" defer></script>",
-    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=detail-hospital-v1\" defer></script>",
-    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=detail-hospital-v1\"></script>",
+    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=lifting-v1\" defer></script>",
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=lifting-v1\"></script>",
     "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=detail-hospital-v1\">"
   },
   "compressionGarmentName": "채취 부위 압박 관리",

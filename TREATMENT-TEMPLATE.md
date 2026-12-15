@@ -158,3 +158,16 @@ Hospital pages `medical-director.html`, `brand-story.html`, `safety-system.html`
 `clinic-information` is a shared UI slot built from the existing `location` template's hours/address/phone. Edit the `location` source in `shared-ui-templates.js` once to update both the clinic information panel and all shared maps. Do not maintain a second time/address/phone list in page HTML. Existing consultation destinations and location links remain in shared templates. `clinic-tour.html` uses optimized derivatives of the ten real clinic photos from the official legacy tour; originals/source hashes are in the external review archive. Current facility verification is deferred, not a new patient banner.
 
 Current totals: 20 root HTML /20 smooth-scroll consumers /13 principle instances /14 treatment build configs. Rebuild only the changed configs and any consumers affected by shared asset reference/template changes with the existing builder. A common reference update is the only dedicated one-day HTML/JSON change. `review/deferred-review-checklist.md` is an internal handoff source; it must not be placed under the deploy payload. No admin/API/submission, production redirect, canonical, sitemap or tracking changes are introduced.
+
+## 듀얼컷주사 V1.0 및 사진 보류 반영 (2026-12-14)
+
+- 현재 기준은 아래와 같다. 위 원데이 초기 기록의 사례·게시판과 둘러보기 10장 중 진료 공간 한 장은 보류되었다. 원데이·듀얼컷은 각 3개 빈 카드와 비활성 VIEW MORE를 사용한다. 기존 원데이 사례 3장과 clinic-tour/view07.webp는 보관 전용이며 인계 파일에서 제외한다.
+- 듀얼컷은 treatment-pages/dual-cut-injection.json과 전용 순서용 shell을 사용한다. tools/build-treatment.py --config treatment-pages/dual-cut-injection.json --output dual-cut-injection.html 명령으로 출력한다. FAQ를 편집할 때 metadata.jsonLd의 FAQPage와 본문을 일치시킨다.
+- 부위는 공통 design, 3D는 공통 system과 shared-lipo-principle, 경과·영상·FAQ는 공통 섹션을 사용한다. 전용 CSS가 공통 단면 structure.webp 위에 각 단계의 투명 WebP 표시를 같은 좌표로 겹친다. 각 표시는 단독 사진이 아니다. 단면을 교체하면 위치를 재확인한다.
+- 헤더는 shared-ui-templates.js의 그룹 4, 갤러리는 shared-case-data.js에서 관리한다. 현행 합계는 HTML 21개, 상세 설정 15개, FAQ 120개(브랜드 3개 포함)이다. 후속 검수는 review/deferred-review-checklist.md에만 기록한다.
+## 리프팅센터 · 실리프팅 V1.0 (2026-12-14)
+
+- 새 리프팅·쁘띠 상세페이지의 기본 구성은 전후사진 없음이다. treatment-pages/lifting-detail-shell.html을 사용하면 갤러리·사례 스크립트·게시판·전용 모달이 출력되지 않는다. galleryHtml은 빈 문자열, mountGallery는 false, galleryDataScript·caseDataScript·pageAdapter는 null로 둔다. 기존 페이지 설정에는 영향을 주지 않는다.
+- thread-lifting.json에서 순서에 맞춰 원고와 이미지 경로를 관리한다. 부위는 sections.design, 단면은 sections.system.principleConfig, 실 선택은 sections.materials, FAQ는 sections.faq.items와 metadata.jsonLd를 함께 관리한다. 빌드는 저장소 루트에서 python tools/build-treatment.py --config treatment-pages/thread-lifting.json --output thread-lifting.html 명령으로 실행한다.
+- 상단은 shared-ui-templates.js의 5번 그룹을 재사용한다. 종합 메뉴 경로가 정해지기 전까지 경로의 중간 항목은 텍스트다. 관련 영상이 없을 때 공통 JS는 영상 대화상자 없이 초기화된다. 기존 영상·갤러리 페이지는 기존 셸과 설정을 유지한다.
+- 의료진 및 운영 후속 사항은 review/deferred-review-checklist.md의 29~34번에 있다. 공용 상담창구·지도·전화 및 푸터는 shared-ui 템플릿에서 관리한다.

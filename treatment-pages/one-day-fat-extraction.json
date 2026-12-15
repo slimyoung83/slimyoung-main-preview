@@ -430,9 +430,9 @@
     "pageStyles": "<link rel=\"stylesheet\" href=\"one-day-fat-extraction.css?v=1.0\">",
     "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/abdomen-liposuction/front.webp\">",
     "galleryDataScript": null,
-    "caseDataScript": "<script src=\"shared-case-data.js?v=oneday-v1\" defer></script>",
-    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=detail-hospital-v1\" defer></script>",
+    "caseDataScript": "<script src=\"shared-case-data.js?v=dualcut-v1\" defer></script>",
+    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=lifting-v1\" defer></script>",
     "pageAdapter": "<script src=\"one-day-fat-extraction.js?v=1.0\" defer></script>",
-    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=detail-hospital-v1\"></script>"
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=lifting-v1\"></script>"
   }
 }
