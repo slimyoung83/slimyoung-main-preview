@@ -21,6 +21,47 @@ def ordered(items, page):
     return sorted((x for x in items if x.get('published', True) and exposed(x)['enabled']), key=lambda x: exposed(x)['order'])
 
 
+def device_sections(items, markup):
+    """One data set for the overview, navigation and static, linkable articles."""
+    cards, tabs, panels = [], [], []
+    seen = set()
+    for device in items:
+        key = device['id']
+        if key in seen or not re.fullmatch(r'[a-z][a-z0-9-]*', key):
+            raise ValueError('Invalid or duplicate device id: '+key)
+        seen.add(key)
+        name, energy = esc(device['name']), esc(device['energy'])
+        image = (f'<img src="{esc(device["image"])}" width="456" height="286" '
+                 f'alt="{name} 장비" loading="lazy" decoding="async">')
+        cards.append(
+            f'<a class="ll-card" href="#{key}"><span class="ll-product">{image}</span>'
+            f'<div><span class="ll-energy">{energy}</span><h3>{name}</h3>'
+            f'<p>{esc(device["summary"])}</p><span class="ll-view">원리·특징 보기 '
+            '<span aria-hidden="true">↘</span></span></div></a>')
+        tabs.append(f'<a id="select-{key}" href="#{key}">{name}</a>')
+        features = ''.join('<li>'+esc(x)+'</li>' for x in device['features'])
+        checks = ''.join('<li>'+esc(x)+'</li>' for x in device['checks'])
+        panels.append(
+            f'<article id="{key}" class="ll-panel" aria-labelledby="title-{key}">'
+            f'<figure class="ll-product">{image}</figure><div>'
+            f'<p class="ll-energy">{energy}</p><h3 id="title-{key}" tabindex="-1">{name}</h3>'
+            f'<p class="ll-lead">{esc(device["lead"])}</p><p>{esc(device["principle"])}</p>'
+            f'<div class="ll-notes"><div><h4>장비 특징</h4><ul>{features}</ul></div>'
+            f'<div><h4>상담 확인점</h4><ul>{checks}</ul></div></div>'
+            '<a class="arm-link" href="#consultation">리프팅 상담하기 <span aria-hidden="true">↓</span></a>'
+            '</div></article>')
+    for key, parts in [('cards', cards), ('tabs', tabs), ('panels', panels)]:
+        markup = markup.replace('{{'+key+'}}', '\n      '.join(parts))
+    return markup
+
+
+def device_rows(items):
+    return '\n        '.join(
+        f'<tr><th scope="row"><a href="#{esc(x["id"])}">{esc(x["name"])}</a></th>'
+        f'<td>{esc(x["energy"])}</td><td>{esc(x["feature"])}</td><td>{esc(x["consult"])}</td></tr>'
+        for x in items)
+
+
 def build(config):
     common = json.loads((ROOT / 'treatment-pages/common-content.json').read_text(encoding='utf-8'))
     def resolve(value):
@@ -68,6 +109,11 @@ def build(config):
                     '<details><summary>'+esc(x['question'])+'</summary><p>'+esc(x['answer'])+'</p></details>' for x in items))
                 if not items:
                     result = ''
+            elif name == 'devices':
+                result = device_sections(items, result)
+            elif name == 'compare' and '{{deviceRows}}' in result:
+                devices = ordered(config['sections']['devices']['items'], config['page'])
+                result = result.replace('{{deviceRows}}', device_rows(devices))
             elif name == 'stories':
                 cards = []
                 for x in items:
@@ -75,7 +121,21 @@ def build(config):
                     if not re.fullmatch(r'[A-Za-z0-9_-]{11}', video):
                         raise ValueError('Invalid YouTube ID: '+video)
                     runtime['videoIds'].append(video)
-                    cards.append('<article class="arm-video-card"><button type="button" data-arm-video="'+esc(video)+'" aria-label="'+esc(x['playLabel'])+'"><img src="'+esc(x['thumbnail'])+'" width="480" height="360" alt="'+esc(x['alt'])+'" loading="lazy"><span aria-hidden="true">▶</span></button><h3>'+esc(x['title'])+'</h3><p>'+esc(x['description'])+'</p><a href="https://www.youtube.com/watch?v='+video+'" target="_blank" rel="noopener noreferrer">유튜브 원문 보기 ↗</a></article>')
+                    start = x.get('startSeconds', 0)
+                    if type(start) is not int or start < 0:
+                        raise ValueError('Invalid video start time')
+                    offset = f' data-start="{start}"' if start else ''
+                    watch = 'https://www.youtube.com/watch?v='+video+(f'&amp;t={start}s' if start else '')
+                    width, height = x.get('thumbnailSize', [480, 360])
+                    if not all(type(n) is int and n > 0 for n in (width, height)):
+                        raise ValueError('Invalid video thumbnail dimensions')
+                    cards.append(
+                        f'<article class="arm-video-card"><button type="button" data-arm-video="{esc(video)}"{offset} '
+                        f'aria-label="{esc(x["playLabel"])}"><img src="{esc(x["thumbnail"])}" '
+                        f'width="{width}" height="{height}" alt="{esc(x["alt"])}" loading="lazy">'
+                        f'<span aria-hidden="true">▶</span></button><h3>{esc(x["title"])}</h3>'
+                        f'<p>{esc(x["description"])}</p><a href="{watch}" target="_blank" '
+                        'rel="noopener noreferrer">유튜브 원문 보기 ↗</a></article>')
                 result = result.replace('{{items}}', ''.join(cards))
                 if not items:
                     result = ''

@@ -171,3 +171,11 @@ Current totals: 20 root HTML /20 smooth-scroll consumers /13 principle instances
 - thread-lifting.json에서 순서에 맞춰 원고와 이미지 경로를 관리한다. 부위는 sections.design, 단면은 sections.system.principleConfig, 실 선택은 sections.materials, FAQ는 sections.faq.items와 metadata.jsonLd를 함께 관리한다. 빌드는 저장소 루트에서 python tools/build-treatment.py --config treatment-pages/thread-lifting.json --output thread-lifting.html 명령으로 실행한다.
 - 상단은 shared-ui-templates.js의 5번 그룹을 재사용한다. 종합 메뉴 경로가 정해지기 전까지 경로의 중간 항목은 텍스트다. 관련 영상이 없을 때 공통 JS는 영상 대화상자 없이 초기화된다. 기존 영상·갤러리 페이지는 기존 셸과 설정을 유지한다.
 - 의료진 및 운영 후속 사항은 review/deferred-review-checklist.md의 29~34번에 있다. 공용 상담창구·지도·전화 및 푸터는 shared-ui 템플릿에서 관리한다.
+
+## 레이저리프팅 장비 안내
+
+- treatment-pages/laser-lifting.json의 sections.devices.items에서 고유 id, 표시 순서, 사진, 에너지, 카드·상세·비교표를 함께 관리한다. 이미 공유한 id는 유지한다.
+- laser-lifting-shell.html과 기존 빌더로 HTML을 생성한다. 카드와 표는 같은 장비 앵커로 연결된다. laser-lifting.js가 실행되지 않아도 정적 설명을 읽을 수 있다.
+- sections.system.principleConfig.steps 길이에 따라 공통 원리 모듈이 스크롤을 분할한다. 기존 4단계 설정은 유지한다.
+- stories.items에서 startSeconds(0 이상의 정수)와 thumbnailSize([가로, 세로])를 생략하면 기존 재생 방식과 480×360 규격을 쓴다. 이 페이지는 사례 갤러리를 사용하지 않는다.
+- 저장소 루트에서 python tools/build-treatment.py --config treatment-pages/laser-lifting.json --output laser-lifting.html 명령으로 재생성한다.

@@ -620,6 +620,6 @@
     "caseDataScript": null,
     "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=lifting-v1\" defer></script>",
     "pageAdapter": null,
-    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=lifting-v1\"></script>"
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=laser-v1\"></script>"
   }
 }
