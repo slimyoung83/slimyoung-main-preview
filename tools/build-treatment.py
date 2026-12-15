@@ -21,6 +21,32 @@ def ordered(items, page):
     return sorted((x for x in items if x.get('published', True) and exposed(x)['enabled']), key=lambda x: exposed(x)['order'])
 
 
+def consultation_sections(items, markup):
+    """Generate linked, readable articles before enhancing the list into tabs."""
+    links, panels, seen = [], [], set()
+    for number, item in enumerate(items, 1):
+        key = item['id']
+        if key in seen or not re.fullmatch(r'[a-z][a-z0-9-]*', key):
+            raise ValueError('Invalid or duplicate consultation id: '+key)
+        seen.add(key)
+        name = esc(item['name'])
+        image = item['image']
+        links.append(
+            f'<a href="#{key}" id="select-{key}"><span aria-hidden="true">{number:02}</span>'
+            f'<span>{name}<small>{esc(item["summary"])}</small></span><span aria-hidden="true">→</span></a>')
+        checks = ''.join('<li>'+esc(point)+'</li>' for point in item['checks'])
+        panels.append(
+            f'<article class="bt-panel" id="{key}" aria-labelledby="title-{key}">'
+            f'<figure><img src="{esc(image["src"])}" width="{int(image["width"])}" height="{int(image["height"])}" '
+            f'alt="{esc(image["alt"])}" loading="lazy" decoding="async"></figure>'
+            f'<div><p class="bt-label">{name}</p><h3 id="title-{key}">{esc(item["heading"])}</h3>'
+            f'<p>{esc(item["concern"])}</p><p>{esc(item["role"])}</p>'
+            f'<h4>상담에서 확인할 점</h4><ul>{checks}</ul>'
+            f'<a class="arm-link" href="#consultation">{name} 상담하기 <span aria-hidden="true">↓</span></a>'
+            '</div></article>')
+    return markup.replace('{{options}}', '\n        '.join(links)).replace('{{panels}}', '\n        '.join(panels))
+
+
 def device_sections(items, markup):
     """One data set for the overview, navigation and static, linkable articles."""
     cards, tabs, panels = [], [], []
@@ -109,6 +135,8 @@ def build(config):
                     '<details><summary>'+esc(x['question'])+'</summary><p>'+esc(x['answer'])+'</p></details>' for x in items))
                 if not items:
                     result = ''
+            elif name == 'consultations':
+                result = consultation_sections(items, result)
             elif name == 'devices':
                 result = device_sections(items, result)
             elif name == 'compare' and '{{deviceRows}}' in result:

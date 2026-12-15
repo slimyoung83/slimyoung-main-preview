@@ -381,7 +381,7 @@
     "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/face-liposuction/hero-45.webp\">",
     "caseDataScript": "<script src=\"shared-case-data.js?v=grafting-v1-prp\" defer></script>",
     "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=lifting-v1\" defer></script>",
-    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=laser-v1\"></script>",
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=botox-v1\"></script>",
     "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=detail-hospital-v1\">"
   },
   "compressionGarmentName": "얼굴 압박밴드"

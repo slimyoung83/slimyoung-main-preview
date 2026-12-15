@@ -1,10 +1,10 @@
 {
   "page": "laser-lifting",
-  "version": "1.0",
+  "version": "1.1",
   "shellFile": "treatment-pages/laser-lifting-shell.html",
   "metadata": {
     "title": "명동 레이저리프팅 | 써마지·울쎄라피·온다 | 슬림영의원",
-    "description": "슬림영의원 리프팅센터에서 써마지 FLX, 울쎄라피 프라임, 온다, 올리지오, 슈링크 유니버스, 인모드의 원리와 특징을 비교하고 상담 과정과 시술 후 확인할 점을 살펴보세요.",
+    "description": "슬림영의원 리프팅센터에서 써마지 FLX, 울쎄라피 프라임, 온다, 올리지오, 슈링크 유니버스, 인모드, 실펌엑스의 원리와 특징을 비교하고 상담 과정과 시술 후 확인할 점을 살펴보세요.",
     "jsonLd": {
       "@context": "https://schema.org",
       "@graph": [
@@ -21,7 +21,7 @@
           "breadcrumb": {
             "@id": "https://slimyoung83.github.io/slimyoung-main-preview/laser-lifting.html#breadcrumb"
           },
-          "description": "슬림영의원 리프팅센터에서 써마지 FLX, 울쎄라피 프라임, 온다, 올리지오, 슈링크 유니버스, 인모드의 원리와 특징을 비교하고 상담 과정과 시술 후 확인할 점을 살펴보세요.",
+          "description": "슬림영의원 리프팅센터에서 써마지 FLX, 울쎄라피 프라임, 온다, 올리지오, 슈링크 유니버스, 인모드, 실펌엑스의 원리와 특징을 비교하고 상담 과정과 시술 후 확인할 점을 살펴보세요.",
           "publisher": {
             "@id": "https://slimyoung83.github.io/slimyoung-main-preview/#clinic"
           }
@@ -160,6 +160,14 @@
                 "@type": "Answer",
                 "text": "귀가 전 세안·화장과 운동 각각의 재개 시점을 확인하세요. 피부가 붉거나 열감이 남아 있다면 마찰이나 열을 더하는 활동은 피하고, 불편감이 심해지면 병원에 문의하세요."
               }
+            },
+            {
+              "@type": "Question",
+              "name": "실펌엑스는 다른 고주파 장비와 무엇이 다른가요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "실펌엑스는 미세침을 통해 피부층에 고주파 에너지를 전달합니다. 피부 표면에 팁을 접촉하는 장비와 에너지 전달 방식이 다르며, 피부 상태와 시술 목적에 맞춰 팁과 모드를 선택합니다. 상담할 때 고민 부위와 피부 반응, 통증 조절 및 시술 후 안내를 함께 확인해 주세요."
+              }
             }
           ]
         }
@@ -182,7 +190,7 @@
       "enabled": true,
       "templateFile": "treatment-pages/templates/editorial-content.html",
       "content": {
-        "bodyHtml": "  <section class=\"arm-section ll-devices\" id=\"devices\" aria-labelledby=\"devices-title\">\n    <div class=\"ll-head\">\n      <h2 id=\"devices-title\">여섯 가지 <em>리프팅 장비</em></h2>\n      <a class=\"arm-link\" href=\"#compare\">장비 비교표 보기 <span aria-hidden=\"true\">↓</span></a>\n    </div>\n    <div class=\"ll-grid\">\n      {{cards}}\n    </div>\n  </section>\n\n  <section class=\"arm-section ll-detail\" id=\"device-detail\" aria-labelledby=\"detail-title\">\n    <h2 id=\"detail-title\" class=\"ll-sr\">장비별 원리와 특징</h2>\n    <nav class=\"ll-tabs\" aria-label=\"상세 장비 선택\">\n      {{tabs}}\n    </nav>\n    <div class=\"ll-panels\">\n      {{panels}}\n    </div>\n  </section>"
+        "bodyHtml": "  <section class=\"arm-section ll-devices\" id=\"devices\" aria-labelledby=\"devices-title\">\n    <div class=\"ll-head\">\n      <h2 id=\"devices-title\">일곱 가지 <em>리프팅 장비</em></h2>\n      <a class=\"arm-link\" href=\"#compare\">장비 비교표 보기 <span aria-hidden=\"true\">↓</span></a>\n    </div>\n    <div class=\"ll-grid\">\n      {{cards}}\n    </div>\n  </section>\n\n  <section class=\"arm-section ll-detail\" id=\"device-detail\" aria-labelledby=\"detail-title\">\n    <h2 id=\"detail-title\" class=\"ll-sr\">장비별 원리와 특징</h2>\n    <nav class=\"ll-tabs\" aria-label=\"상세 장비 선택\">\n      {{tabs}}\n    </nav>\n    <div class=\"ll-panels\">\n      {{panels}}\n    </div>\n  </section>"
       },
       "items": [
         {
@@ -352,6 +360,34 @@
           ],
           "feature": "핸드피스별로 다른 작용 방식",
           "consult": "사용할 핸드피스의 이름과 목적"
+        },
+        {
+          "id": "sylfirm-x",
+          "order": 6,
+          "procedureCategory": "lifting",
+          "pageExposure": {
+            "laser-lifting": {
+              "enabled": true,
+              "order": 6
+            }
+          },
+          "published": true,
+          "name": "실펌엑스",
+          "energy": "미세침 고주파 RF",
+          "image": "assets/images/laser-lifting/sylfirm-x.webp",
+          "summary": "미세침을 통해 피부층에 고주파 에너지를 전달합니다.",
+          "lead": "피부결과 탄력 고민을 함께 살피는 미세침 고주파",
+          "principle": "실펌엑스는 미세침 전극을 통해 피부층에 고주파 에너지를 전달합니다. 연속형(CW)은 에너지를 이어서 보내고, 펄스형(PW)은 짧게 나누어 보냅니다.",
+          "features": [
+            "연속형과 펄스형을 갖춘 듀얼 웨이브",
+            "표면 접촉 방식과 달리 미세침으로 전달"
+          ],
+          "checks": [
+            "고민 부위와 피부 상태에 맞는 팁과 모드",
+            "통증 조절 방법과 시술 후 관리"
+          ],
+          "feature": "미세침 전달·연속형/펄스형 모드",
+          "consult": "피부 상태·사용 팁과 모드·시술 후 안내"
         }
       ]
     },
@@ -373,8 +409,8 @@
           {
             "id": "rf",
             "title": "고주파",
-            "text": "조직에 고주파 전류가 흐를 때 생기는 저항으로 열이 발생합니다. 전극을 배치하는 방식에 따라 전류가 흐르는 경로가 달라집니다.",
-            "alt": "피부 모형에 고주파 전류가 흐르며 열이 생기는 모습을 금빛으로 표현한 개념도"
+            "text": "그림은 피부 표면에 팁을 대는 고주파 방식의 예입니다. 조직에 고주파 전류가 흐르면 저항으로 열이 생깁니다. 실펌엑스는 미세침 전극으로 피부층에 고주파를 전달합니다.",
+            "alt": "피부 표면에 닿는 팁에서 고주파 전류가 흐르며 열이 생기는 과정을 보여 주는 표면 접촉 방식 개념도"
           },
           {
             "id": "microwave",
@@ -582,18 +618,32 @@
           "published": true,
           "question": "시술 후 화장·운동·일상생활은 어떻게 하나요?",
           "answer": "귀가 전 세안·화장과 운동 각각의 재개 시점을 확인하세요. 피부가 붉거나 열감이 남아 있다면 마찰이나 열을 더하는 활동은 피하고, 불편감이 심해지면 병원에 문의하세요."
+        },
+        {
+          "id": "laser-faq-11",
+          "order": 10,
+          "procedureCategory": "lifting",
+          "pageExposure": {
+            "laser-lifting": {
+              "enabled": true,
+              "order": 10
+            }
+          },
+          "published": true,
+          "question": "실펌엑스는 다른 고주파 장비와 무엇이 다른가요?",
+          "answer": "실펌엑스는 미세침을 통해 피부층에 고주파 에너지를 전달합니다. 피부 표면에 팁을 접촉하는 장비와 에너지 전달 방식이 다르며, 피부 상태와 시술 목적에 맞춰 팁과 모드를 선택합니다. 상담할 때 고민 부위와 피부 반응, 통증 조절 및 시술 후 안내를 함께 확인해 주세요."
         }
       ]
     }
   },
   "assets": {
     "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=detail-hospital-v1\">",
-    "pageStyles": "<link rel=\"stylesheet\" href=\"laser-lifting.css?v=1.0\">",
+    "pageStyles": "<link rel=\"stylesheet\" href=\"laser-lifting.css?v=1.1\">",
     "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/face-liposuction/regions-side.webp\">",
     "galleryDataScript": null,
     "caseDataScript": null,
     "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=laser-v1\" defer></script>",
-    "pageAdapter": "<script src=\"laser-lifting.js?v=1.0\" defer></script>",
-    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=laser-v1\"></script>"
+    "pageAdapter": "<script src=\"laser-lifting.js?v=1.1\" defer></script>",
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=botox-v1\"></script>"
   }
 }

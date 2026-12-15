@@ -1,0 +1,614 @@
+{
+  "page": "botox",
+  "version": "1.0",
+  "shellFile": "treatment-pages/botox-shell.html",
+  "metadata": {
+    "title": "명동 보톡스 | 주름·턱·스킨·바디 상담 — 슬림영의원",
+    "description": "서울 명동 슬림영의원의 주름·턱·스킨·다한증·특수부위·바디·목주름 보톡스 상담 안내입니다. 고민별 차이와 원리, 제품 선택 기준, 시술 전후 주의사항을 확인하세요.",
+    "jsonLd": {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebPage",
+          "@id": "https://slimyoung83.github.io/slimyoung-main-preview/botox.html#webpage",
+          "name": "명동 보톡스 | 주름·턱·스킨·바디 상담 — 슬림영의원",
+          "url": "https://slimyoung83.github.io/slimyoung-main-preview/botox.html",
+          "inLanguage": "ko-KR",
+          "about": {
+            "@type": "MedicalProcedure",
+            "name": "보톡스"
+          },
+          "breadcrumb": {
+            "@id": "https://slimyoung83.github.io/slimyoung-main-preview/botox.html#breadcrumb"
+          },
+          "description": "서울 명동 슬림영의원의 주름·턱·스킨·다한증·특수부위·바디·목주름 보톡스 상담 안내입니다. 고민별 차이와 원리, 제품 선택 기준, 시술 전후 주의사항을 확인하세요.",
+          "publisher": {
+            "@id": "https://slimyoung83.github.io/slimyoung-main-preview/#clinic"
+          }
+        },
+        {
+          "@type": "MedicalClinic",
+          "@id": "https://slimyoung83.github.io/slimyoung-main-preview/#clinic",
+          "name": "슬림영의원",
+          "telephone": "02-318-2350",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "명동8나길 9, 4층(충무로1가)",
+            "addressLocality": "서울특별시 중구",
+            "addressCountry": "KR"
+          },
+          "employee": {
+            "@id": "https://slimyoung83.github.io/slimyoung-main-preview/medical-director.html#doctor"
+          }
+        },
+        {
+          "@type": "Person",
+          "@id": "https://slimyoung83.github.io/slimyoung-main-preview/medical-director.html#doctor",
+          "name": "전인성",
+          "jobTitle": "대표원장",
+          "url": "https://slimyoung83.github.io/slimyoung-main-preview/medical-director.html",
+          "worksFor": {
+            "@id": "https://slimyoung83.github.io/slimyoung-main-preview/#clinic"
+          }
+        },
+        {
+          "@type": "BreadcrumbList",
+          "@id": "https://slimyoung83.github.io/slimyoung-main-preview/botox.html#breadcrumb",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "홈",
+              "item": "https://slimyoung83.github.io/slimyoung-main-preview/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "쁘띠시술"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "보톡스",
+              "item": "https://slimyoung83.github.io/slimyoung-main-preview/botox.html"
+            }
+          ]
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://slimyoung83.github.io/slimyoung-main-preview/botox.html#faq",
+          "isPartOf": {
+            "@id": "https://slimyoung83.github.io/slimyoung-main-preview/botox.html#webpage"
+          },
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "보톡스는 어떤 고민을 상담할 수 있나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "이마·미간·눈가의 표정 주름, 턱과 몸의 근육으로 인한 윤곽, 피부결과 목주름, 땀으로 인한 불편 등을 상담할 수 있습니다. 부위와 원인에 따라 시술이 적합한지 먼저 살핍니다."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "보톡스와 필러·레이저리프팅은 어떻게 다른가요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "보톡스는 주로 근육의 움직임을 일시적으로 줄이는 데, 필러는 볼륨과 형태를 보완하는 데 사용합니다. 레이저리프팅은 장비별 에너지를 이용해 피부 탄력과 처짐을 상담하는 분야입니다."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "사각턱이나 바디의 라인 고민은 모두 보톡스로 해결되나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "턱이나 종아리가 도드라져 보여도 근육, 뼈, 지방이 차지하는 비중은 사람마다 다릅니다. 근육이 주된 원인인지, 씹거나 걷는 데 불편은 없는지부터 확인합니다."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "스킨보톡스는 일반 근육 보톡스와 무엇이 다른가요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "일반 근육 보톡스는 특정 근육의 움직임을 줄이는 것이 주된 목적입니다. 스킨보톡스는 피부결이나 잔주름 등 피부 고민에 초점을 둡니다. 피부 상태에 따라 반응이 다르며 여러 고민이 한꺼번에 개선된다고 예측하기는 어렵습니다."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "목주름과 특수부위도 같은 방식으로 상담하나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "목은 힘을 줄 때 생기는 세로 근육띠와 가로 주름을 구분합니다. 광대·관자·침샘·콧볼 등은 각각 주변 구조와 움직임, 씹기나 침 분비처럼 일상에 필요한 기능을 함께 확인합니다."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "변화는 언제부터 보이고 얼마나 유지되나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "표정 주름은 보통 며칠에 걸쳐 변화가 나타나며 수개월 지속되기도 합니다. 근육의 윤곽이나 땀 분비는 경과가 다를 수 있습니다. 제품과 부위, 이전 반응에 맞춰 언제 다시 상태를 살필지 상담하세요."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "표정이 어색해지거나 부작용이 생길 수 있나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "멍이나 붓기, 뻐근함이 생길 수 있고 부위에 따라 표정의 비대칭, 눈꺼풀 처짐, 씹을 때 힘이 빠지는 느낌이 생길 수 있습니다. 불편이 지속되면 의료진에게 알리세요. 숨쉬기·삼키기·말하기가 어려우면 즉시 응급진료를 받으세요."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "제품이나 유닛 수는 어떻게 비교하나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "유닛은 해당 제품의 작용 강도를 나타내는 단위입니다. 제품마다 측정 기준이 달라 서로 다른 제품의 유닛을 단순 환산할 수 없습니다. 제품명과 시술 목적, 해당 부위에 맞는 계획을 함께 확인하세요."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "반복해서 받으면 내성이 생기나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "반복 시술 후에도 반응은 사람마다 다릅니다. 중화항체가 생겨 반응이 줄어드는 경우가 있지만, 효과가 약해졌다는 느낌만으로 내성을 판단할 수는 없습니다. 이전 제품과 부위, 시기, 변화가 유지된 기간을 의료진과 검토하세요."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "시술 전후 어떤 내용을 꼭 알려야 하나요?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "기존 질환과 복용 약, 알레르기, 임신·수유 여부, 이전 보툴리눔 톡신 시술 시기와 반응을 미리 알려 주세요. 시술 후 새로 생긴 증상은 시작 시점과 변화를 함께 설명하세요. 호흡·삼킴·말하기에 어려움이 생기면 즉시 응급진료를 받으세요."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "heroHtml": "<section class=\"arm-hero\" id=\"top\" aria-labelledby=\"page-title\">\n  <div class=\"arm-hero-photo\"><img src=\"assets/images/botox/hero.webp\" width=\"1536\" height=\"1024\" alt=\"웃을 때 눈가에 자연스러운 표정선이 생기는 성인 AI 모델\" fetchpriority=\"high\" decoding=\"async\"></div>\n  <nav class=\"arm-breadcrumb\" aria-label=\"현재 위치\"><a href=\"index.html\">홈</a><span aria-hidden=\"true\">›</span><span>쁘띠시술</span><span aria-hidden=\"true\">›</span><span aria-current=\"page\">보톡스</span></nav>\n  <div class=\"arm-hero-copy\">\n    <p class=\"arm-signature\">쁘띠시술</p>\n    <h1 id=\"page-title\"><span>표정의 균형을 생각하는</span>슬림영 보톡스</h1>\n    <p class=\"arm-hero-description\">표정 주름부터 턱 근육, 피부결과 바디의 고민까지.<br>부위와 목적에 따라 달라지는 보톡스 상담을 안내합니다.</p>\n    <div class=\"bt-actions\"><a class=\"arm-link arm-link-light\" href=\"#types\">보톡스 종류 살펴보기 <span aria-hidden=\"true\">↓</span></a><a class=\"arm-link arm-link-light\" href=\"#consultation\">내 고민 상담하기 <span aria-hidden=\"true\">↓</span></a></div>\n  </div>\n  <p class=\"arm-hero-note\">AI로 제작한 설명용 모델 이미지입니다.</p>\n</section>",
+  "sectionNavigationHtml": "<nav class=\"arm-section-nav\" aria-label=\"보톡스 페이지 안내\"><a href=\"#overview\">보톡스 이해</a><a href=\"#types\">고민별 보톡스</a><a href=\"#system\">작용 원리</a><a href=\"#plan\">제품과 시술 계획</a><a href=\"#compare\">시술별 차이</a><a href=\"#doctor\">의료진 상담</a><a href=\"#care\">시술 전후 안내</a><a href=\"#faq\">자주 묻는 질문</a></nav>",
+  "galleryHtml": "",
+  "mountGallery": false,
+  "sections": {
+    "overview": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/editorial-content.html",
+      "content": {
+        "bodyHtml": "  <section class=\"arm-section bt-overview\" id=\"overview\" aria-labelledby=\"overview-title\">\n    <h2 id=\"overview-title\">어떤 순간이<br><em>가장 신경 쓰이나요?</em></h2>\n    <div><p>환하게 웃을 때 생기는 눈가 주름, 사진을 찍을 때 눈에 띄는 턱선, 악수를 망설이게 하는 손바닥의 땀. 같은 보톡스 상담이라도 먼저 살펴볼 부분은 다릅니다.</p>\n    <p>보톡스는 보툴리눔 톡신 시술을 일상에서 부르는 이름입니다. 표정과 근육의 움직임, 피부 상태, 땀이 나는 양상을 구분해 나에게 맞는 상담 주제를 찾아보세요.</p></div>\n  </section>"
+      },
+      "items": []
+    },
+    "consultations": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/editorial-content.html",
+      "content": {
+        "bodyHtml": "  <section class=\"arm-section bt-types\" id=\"types\" aria-labelledby=\"types-title\">\n    <div class=\"bt-types-heading\"><h2 id=\"types-title\">고민별 <em>보톡스</em></h2>\n      <a class=\"arm-link\" href=\"#compare\">다른 시술과 비교하기 <span aria-hidden=\"true\">↓</span></a>\n    </div>\n    <div class=\"bt-selector\">\n      <nav class=\"bt-options\" aria-label=\"보톡스 종류 선택\">\n        {{options}}\n      </nav>\n      <div class=\"bt-panels\">\n        {{panels}}\n      </div>\n    </div>\n    <p class=\"bt-caption\">부위별 이해를 돕기 위해 AI로 제작한 모델 이미지입니다.</p>\n  </section>"
+      },
+      "items": [
+        {
+          "id": "wrinkle",
+          "order": 0,
+          "procedureCategory": "petit",
+          "pageExposure": {
+            "botox": {
+              "enabled": true,
+              "order": 0
+            }
+          },
+          "published": true,
+          "name": "주름 보톡스",
+          "summary": "웃거나 찡그릴 때 잡히는 선",
+          "image": {
+            "src": "assets/images/botox/wrinkle.webp",
+            "width": 880,
+            "height": 1100,
+            "alt": "웃을 때 눈가에 가는 주름이 잡히는 성인 AI 모델"
+          },
+          "heading": "웃을 때, 눈가에 어떤 선이 생기나요?",
+          "concern": "웃거나 눈썹을 올릴 때 생기는 선과 표정을 풀어도 남는 선을 구분합니다. 눈가와 이마, 미간은 표정을 지을 때 함께 움직입니다.",
+          "role": "보톡스는 근육의 움직임을 일시적으로 줄여 표정 주름을 완화할 수 있습니다. 이미 깊게 자리한 선은 남을 수 있습니다.",
+          "checks": [
+            "어떤 표정에서 주름이 두드러지는지",
+            "눈꺼풀의 무거움과 양쪽 눈썹의 높이 차이",
+            "자연스럽게 유지하고 싶은 표정"
+          ]
+        },
+        {
+          "id": "jaw",
+          "order": 1,
+          "procedureCategory": "petit",
+          "pageExposure": {
+            "botox": {
+              "enabled": true,
+              "order": 1
+            }
+          },
+          "published": true,
+          "name": "턱 보톡스",
+          "summary": "턱 근육과 얼굴선의 관계",
+          "image": {
+            "src": "assets/images/botox/jaw.webp",
+            "width": 880,
+            "height": 1100,
+            "alt": "귀 아래 턱선에 손을 댄 성인 AI 모델"
+          },
+          "heading": "얼굴선의 원인, 턱 근육부터 살펴봅니다.",
+          "concern": "같은 얼굴선 고민도 근육·골격·지방 등 원인은 다를 수 있습니다. 이를 가볍게 물었을 때 턱 양쪽이 어떻게 움직이는지 살펴봅니다.",
+          "role": "씹는 근육이 발달했다면 근육의 활동을 줄이는 방법을 상담할 수 있습니다. 뼈의 모양이나 지방의 양은 별도로 살펴야 합니다.",
+          "checks": [
+            "턱 근육이 얼마나 발달했는지",
+            "좌우 움직임과 씹는 기능은 어떤지",
+            "이전 시술에서 어떤 변화가 있었는지"
+          ]
+        },
+        {
+          "id": "skin",
+          "order": 2,
+          "procedureCategory": "petit",
+          "pageExposure": {
+            "botox": {
+              "enabled": true,
+              "order": 2
+            }
+          },
+          "published": true,
+          "name": "스킨 보톡스",
+          "summary": "피부결과 잔주름",
+          "image": {
+            "src": "assets/images/face-fat-grafting/model-front.webp",
+            "width": 1024,
+            "height": 1536,
+            "alt": "볼과 눈가의 피부가 보이는 성인 AI 모델의 정면"
+          },
+          "heading": "피부결과 잔주름, 무엇이 더 신경 쓰이나요?",
+          "concern": "화장이 끼는 잔주름과 손끝에 느껴지는 피부결처럼 평소 불편한 순간을 이야기해 주세요. 건조함이나 예민함도 함께 살핍니다.",
+          "role": "스킨보톡스는 피부결과 잔주름을 중심으로 상담한다는 점에서 큰 근육의 움직임을 줄이는 목적과 다릅니다. 고민마다 기대할 수 있는 변화도 다릅니다.",
+          "checks": [
+            "변화를 원하는 부위와 가장 불편한 점",
+            "현재 피부의 건조함과 자극에 대한 반응",
+            "이전 피부 시술의 종류와 경과"
+          ]
+        },
+        {
+          "id": "sweat",
+          "order": 3,
+          "procedureCategory": "petit",
+          "pageExposure": {
+            "botox": {
+              "enabled": true,
+              "order": 3
+            }
+          },
+          "published": true,
+          "name": "다한증 보톡스",
+          "summary": "생활에 불편을 주는 땀",
+          "image": {
+            "src": "assets/images/botox/palms.webp",
+            "width": 880,
+            "height": 1100,
+            "alt": "손바닥에 맺힌 땀을 보여 주는 성인 AI 모델의 손"
+          },
+          "heading": "땀 때문에 일상이 불편한 순간이 있나요?",
+          "concern": "악수할 때 손이 젖거나 옷에 땀 자국이 남는 등 생활 속 불편을 알려 주세요. 어느 부위에서 언제부터 땀이 났는지 살펴봅니다.",
+          "role": "다한증에서는 땀샘에 전달되는 신경 신호를 일시적으로 줄이는 원리를 이용합니다. 갑자기 땀이 늘었거나 온몸에 땀이 난다면 원인 평가가 먼저입니다.",
+          "checks": [
+            "땀이 나는 부위와 시간대, 생활에 미치는 영향",
+            "기존에 사용한 제품이나 치료와 반응",
+            "손을 많이 쓰는 직업이나 운동, 복용 중인 약"
+          ]
+        },
+        {
+          "id": "special",
+          "order": 4,
+          "procedureCategory": "petit",
+          "pageExposure": {
+            "botox": {
+              "enabled": true,
+              "order": 4
+            }
+          },
+          "published": true,
+          "name": "특수부위 보톡스",
+          "summary": "광대·관자·침샘·콧볼",
+          "image": {
+            "src": "assets/images/face-liposuction/hero-45.webp",
+            "width": 1122,
+            "height": 1402,
+            "alt": "광대와 관자, 턱 주변이 보이는 성인 AI 모델의 비스듬한 얼굴"
+          },
+          "heading": "비슷해 보이는 윤곽도 원인은 다릅니다.",
+          "concern": "광대나 관자, 침샘 주변의 볼륨과 표정을 지을 때 움직이는 콧볼은 살펴볼 구조와 기능이 다릅니다.",
+          "role": "근육의 움직임을 줄이는 목적과 침샘의 분비 기능에 영향을 주는 목적을 구분합니다. 불편한 점과 주변 기능을 고려해 시술이 적절한지 확인합니다.",
+          "checks": [
+            "가만히 있을 때와 움직일 때의 차이",
+            "씹거나 웃을 때 느끼는 불편과 입마름 여부",
+            "기존 질환과 이전 시술 후 달라진 점"
+          ]
+        },
+        {
+          "id": "body",
+          "order": 5,
+          "procedureCategory": "petit",
+          "pageExposure": {
+            "botox": {
+              "enabled": true,
+              "order": 5
+            }
+          },
+          "published": true,
+          "name": "바디 보톡스",
+          "summary": "승모근·종아리·팔뚝 라인",
+          "image": {
+            "src": "assets/images/arm-liposuction/regions-v11.webp",
+            "width": 1122,
+            "height": 1402,
+            "alt": "어깨와 팔의 윤곽이 보이는 성인 AI 모델의 뒷모습"
+          },
+          "heading": "라인과 함께 평소 쓰는 근육을 봅니다.",
+          "concern": "승모근·종아리·팔뚝은 운동 습관과 자세, 근육 발달과 지방 분포에 따라 윤곽이 달라집니다.",
+          "role": "근육의 활동을 줄이는 방법이 적절한지 상담할 때는 일상에서 필요한 힘을 고려합니다. 지방이 주된 원인이라면 상담 방향이 달라집니다.",
+          "checks": [
+            "힘을 주었을 때와 풀었을 때의 윤곽",
+            "직업과 운동 습관, 걷거나 물건을 들 때의 불편",
+            "근육과 지방이 각각 차지하는 비중"
+          ]
+        },
+        {
+          "id": "neck",
+          "order": 6,
+          "procedureCategory": "petit",
+          "pageExposure": {
+            "botox": {
+              "enabled": true,
+              "order": 6
+            }
+          },
+          "published": true,
+          "name": "목주름 보톡스",
+          "summary": "세로 근육띠와 가로 주름",
+          "image": {
+            "src": "assets/images/botox/neck.webp",
+            "width": 880,
+            "height": 1100,
+            "alt": "턱 아래와 목의 선이 보이는 성인 AI 모델"
+          },
+          "heading": "목에 힘을 줄 때 도드라지는 선인가요?",
+          "concern": "고개를 움직일 때 세로로 드러나는 근육띠와 평소 남아 있는 가로 주름, 피부 처짐을 나누어 살핍니다.",
+          "role": "근육이 수축할 때 생기는 세로 띠는 근육의 움직임을 줄이는 방법을 상담할 수 있습니다. 가로 주름이나 피부 처짐은 같은 변화를 기대하기 어렵습니다.",
+          "checks": [
+            "선을 가장 뚜렷하게 느끼는 자세와 방향",
+            "피부의 탄력과 목 근육의 움직임",
+            "음식을 삼키거나 말할 때 불편했던 경험"
+          ]
+        }
+      ]
+    },
+    "system": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/system.html",
+      "usePrinciple": true,
+      "principleConfig": {
+        "label": "보툴리눔 톡신 작용 원리",
+        "imageBase": "assets/images/botox/",
+        "caption": "이해를 돕기 위해 AI로 만든 개념도입니다. 조직의 색과 비율은 실제와 다를 수 있습니다.",
+        "steps": [
+          {
+            "id": "expression",
+            "title": "표정 주름",
+            "text": "웃거나 찡그리면 표정 근육이 움직이면서 피부가 접힙니다. 보툴리눔 톡신은 근육에 전해지는 신경 신호를 일시적으로 줄여 움직일 때 생기는 주름을 완화할 수 있습니다.",
+            "alt": "표정 근육의 움직임과 피부 표면에 생긴 주름의 관계를 보여 주는 모형"
+          },
+          {
+            "id": "contour",
+            "title": "근육과 윤곽",
+            "text": "근육과 지방, 뼈가 함께 윤곽을 만듭니다. 보툴리눔 톡신은 근육의 활동에 영향을 줍니다. 지방 분포나 뼈의 모양이 윤곽에 미치는 영향은 따로 살펴야 합니다.",
+            "alt": "피부 밑 지방과 근육, 뼈의 위치를 층별로 구분한 모형"
+          },
+          {
+            "id": "sweat",
+            "title": "땀 분비",
+            "text": "땀샘은 신경에서 신호를 받으면 땀을 만듭니다. 다한증에 사용하는 보툴리눔 톡신은 이 신호를 일시적으로 줄여 해당 부위의 땀 분비를 줄일 수 있습니다.",
+            "alt": "땀샘에 닿는 신경과 땀이 피부 표면으로 나오는 통로를 보여 주는 모형"
+          }
+        ]
+      },
+      "content": {
+        "headingHtml": "보톡스는 <em>어떻게 작용할까요?</em>",
+        "introHtml": "피부 아래에서 일어나는 일을 세 가지 그림으로 살펴보세요."
+      },
+      "items": []
+    },
+    "plan": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/editorial-content.html",
+      "content": {
+        "bodyHtml": "  <section class=\"arm-section bt-plan\" id=\"plan\" aria-labelledby=\"plan-title\">\n    <h2 id=\"plan-title\">제품을 정하기 전에<br><em>함께 살펴볼 세 가지</em></h2>\n    <ol class=\"bt-steps\">\n      <li><h3>지금 가장 신경 쓰이는 부위</h3><p>평소 어떤 표정이나 동작에서 불편한지, 어떤 변화는 원하고 어떤 움직임은 지키고 싶은지 알려 주세요.</p></li>\n      <li><h3>이전 시술과 그때의 반응</h3><p>알고 있는 제품명과 시술 시기, 부위를 말씀해 주세요. 처음 변화가 보인 때와 불편했던 점도 계획을 세우는 데 도움이 됩니다.</p></li>\n      <li><h3>제품의 특성과 시술 계획</h3><p>제품마다 유닛을 측정하는 기준이 달라 숫자를 그대로 환산하기 어렵습니다. 사용할 제품의 특성과 선택 이유, 경과를 확인할 시점을 함께 논의합니다.</p></li>\n    </ol>\n  </section>"
+      },
+      "items": []
+    },
+    "compare": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/editorial-content.html",
+      "content": {
+        "bodyHtml": "  <section class=\"arm-section bt-compare\" id=\"compare\" aria-labelledby=\"compare-title\">\n    <h2 id=\"compare-title\">같은 얼굴선 고민도 <em>원인에 따라 다르게</em></h2>\n    <table aria-labelledby=\"compare-title\">\n      <thead><tr><th scope=\"col\">상담 분야</th><th scope=\"col\">살펴보는 부분</th><th scope=\"col\">상담할 때 물어보세요</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\"><a href=\"#jaw\">보톡스 <span aria-hidden=\"true\">↗</span></a></th><td>표정과 근육의 움직임</td><td>이를 물 때 턱이 도드라지는 건 근육 때문인가요?</td></tr>\n        <tr><th scope=\"row\">필러</th><td>볼륨과 형태의 보완</td><td>꺼져 보이는 부분에 볼륨을 보완하는 방법이 있나요?</td></tr>\n        <tr><th scope=\"row\"><a href=\"laser-lifting.html\">레이저리프팅 <span aria-hidden=\"true\">↗</span></a></th><td>장비별 에너지와 피부 탄력</td><td>피부 처짐이 고민이라면 어떤 장비를 고려할 수 있나요?</td></tr>\n        <tr><th scope=\"row\"><a href=\"face-liposuction.html\">지방 관련 시술 <span aria-hidden=\"true\">↗</span></a></th><td>지방의 양과 분포, 얼굴선</td><td>턱 아래 볼륨은 지방 분포와 어떤 관련이 있나요?</td></tr>\n      </tbody>\n    </table>\n  </section>"
+      },
+      "items": []
+    },
+    "doctor": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/editorial-content.html",
+      "content": {
+        "bodyHtml": "  <section class=\"arm-section bt-doctor\" id=\"doctor\" aria-labelledby=\"doctor-title\">\n    <figure><img src=\"assets/images/medical-director/230906_0471.webp\" width=\"1600\" height=\"2400\" alt=\"슬림영의원 전인성 대표원장\" loading=\"lazy\" decoding=\"async\"></figure>\n    <div><p class=\"bt-label\">슬림영의원 전인성 대표원장</p>\n      <h2 id=\"doctor-title\">어떤 표정을<br><em>그대로 지키고 싶으세요?</em></h2>\n      <p>눈가에 잡히는 선은 옅어지길 바라면서도 웃을 때의 인상은 그대로 지키고 싶을 수 있습니다.</p>\n      <ol class=\"bt-journey\">\n        <li><strong>상태 확인</strong>표정을 지을 때와 힘을 뺄 때 어떻게 달라지는지 살핍니다.</li>\n        <li><strong>계획 설명</strong>유지하고 싶은 움직임과 기대할 수 있는 변화를 함께 짚어봅니다.</li>\n        <li><strong>이후 안내</strong>시술 후 살펴볼 반응과 다시 진료가 필요한 때를 확인합니다.</li>\n      </ol>\n      <a class=\"arm-link\" href=\"medical-director.html\">의료진 소개 <span aria-hidden=\"true\">↗</span></a>\n    </div>\n  </section>"
+      },
+      "items": []
+    },
+    "care": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/editorial-content.html",
+      "content": {
+        "bodyHtml": "  <section class=\"arm-section bt-care\" id=\"care\" aria-labelledby=\"care-title\">\n    <h2 id=\"care-title\">시술 전후, <em>기억할 점</em></h2>\n    <div class=\"bt-care-grid\">\n      <div><h3>상담 전 알려 주세요</h3><p>치료 중인 질환, 복용하는 약, 알레르기, 임신·수유 여부를 알려 주세요. 최근 다른 부위에 받은 시술과 이전에 겪은 불편도 중요합니다. 처방약은 임의로 중단하지 마세요.</p></div>\n      <div><h3>시술 후 살펴보세요</h3><p>일시적인 멍, 붓기나 통증이 생길 수 있습니다. 시술 부위를 문지르지 말고, 운동과 일상 복귀 시점은 진료 시 확인하세요. 불편이 심해지거나 예상과 다른 변화가 있다면 의료진에게 알리세요.</p></div>\n    </div>\n    <p class=\"bt-safety\"><strong>즉시 진료가 필요한 경우</strong>시술 후 숨쉬기, 삼키기 또는 말하기가 어려워지면 즉시 119에 연락하거나 응급진료를 받으세요.</p>\n  </section>"
+      },
+      "items": []
+    },
+    "faq": {
+      "enabled": true,
+      "templateFile": "treatment-pages/templates/faq.html",
+      "content": {
+        "headingHtml": "보톡스,<br>자주 묻는 질문."
+      },
+      "items": [
+        {
+          "id": "botox-faq-01",
+          "order": 0,
+          "procedureCategory": "petit",
+          "pageExposure": {
+            "botox": {
+              "enabled": true,
+              "order": 0
+            }
+          },
+          "published": true,
+          "question": "보톡스는 어떤 고민을 상담할 수 있나요?",
+          "answer": "이마·미간·눈가의 표정 주름, 턱과 몸의 근육으로 인한 윤곽, 피부결과 목주름, 땀으로 인한 불편 등을 상담할 수 있습니다. 부위와 원인에 따라 시술이 적합한지 먼저 살핍니다."
+        },
+        {
+          "id": "botox-faq-02",
+          "order": 1,
+          "procedureCategory": "petit",
+          "pageExposure": {
+            "botox": {
+              "enabled": true,
+              "order": 1
+            }
+          },
+          "published": true,
+          "question": "보톡스와 필러·레이저리프팅은 어떻게 다른가요?",
+          "answer": "보톡스는 주로 근육의 움직임을 일시적으로 줄이는 데, 필러는 볼륨과 형태를 보완하는 데 사용합니다. 레이저리프팅은 장비별 에너지를 이용해 피부 탄력과 처짐을 상담하는 분야입니다."
+        },
+        {
+          "id": "botox-faq-03",
+          "order": 2,
+          "procedureCategory": "petit",
+          "pageExposure": {
+            "botox": {
+              "enabled": true,
+              "order": 2
+            }
+          },
+          "published": true,
+          "question": "사각턱이나 바디의 라인 고민은 모두 보톡스로 해결되나요?",
+          "answer": "턱이나 종아리가 도드라져 보여도 근육, 뼈, 지방이 차지하는 비중은 사람마다 다릅니다. 근육이 주된 원인인지, 씹거나 걷는 데 불편은 없는지부터 확인합니다."
+        },
+        {
+          "id": "botox-faq-04",
+          "order": 3,
+          "procedureCategory": "petit",
+          "pageExposure": {
+            "botox": {
+              "enabled": true,
+              "order": 3
+            }
+          },
+          "published": true,
+          "question": "스킨보톡스는 일반 근육 보톡스와 무엇이 다른가요?",
+          "answer": "일반 근육 보톡스는 특정 근육의 움직임을 줄이는 것이 주된 목적입니다. 스킨보톡스는 피부결이나 잔주름 등 피부 고민에 초점을 둡니다. 피부 상태에 따라 반응이 다르며 여러 고민이 한꺼번에 개선된다고 예측하기는 어렵습니다."
+        },
+        {
+          "id": "botox-faq-05",
+          "order": 4,
+          "procedureCategory": "petit",
+          "pageExposure": {
+            "botox": {
+              "enabled": true,
+              "order": 4
+            }
+          },
+          "published": true,
+          "question": "목주름과 특수부위도 같은 방식으로 상담하나요?",
+          "answer": "목은 힘을 줄 때 생기는 세로 근육띠와 가로 주름을 구분합니다. 광대·관자·침샘·콧볼 등은 각각 주변 구조와 움직임, 씹기나 침 분비처럼 일상에 필요한 기능을 함께 확인합니다."
+        },
+        {
+          "id": "botox-faq-06",
+          "order": 5,
+          "procedureCategory": "petit",
+          "pageExposure": {
+            "botox": {
+              "enabled": true,
+              "order": 5
+            }
+          },
+          "published": true,
+          "question": "변화는 언제부터 보이고 얼마나 유지되나요?",
+          "answer": "표정 주름은 보통 며칠에 걸쳐 변화가 나타나며 수개월 지속되기도 합니다. 근육의 윤곽이나 땀 분비는 경과가 다를 수 있습니다. 제품과 부위, 이전 반응에 맞춰 언제 다시 상태를 살필지 상담하세요."
+        },
+        {
+          "id": "botox-faq-07",
+          "order": 6,
+          "procedureCategory": "petit",
+          "pageExposure": {
+            "botox": {
+              "enabled": true,
+              "order": 6
+            }
+          },
+          "published": true,
+          "question": "표정이 어색해지거나 부작용이 생길 수 있나요?",
+          "answer": "멍이나 붓기, 뻐근함이 생길 수 있고 부위에 따라 표정의 비대칭, 눈꺼풀 처짐, 씹을 때 힘이 빠지는 느낌이 생길 수 있습니다. 불편이 지속되면 의료진에게 알리세요. 숨쉬기·삼키기·말하기가 어려우면 즉시 응급진료를 받으세요."
+        },
+        {
+          "id": "botox-faq-08",
+          "order": 7,
+          "procedureCategory": "petit",
+          "pageExposure": {
+            "botox": {
+              "enabled": true,
+              "order": 7
+            }
+          },
+          "published": true,
+          "question": "제품이나 유닛 수는 어떻게 비교하나요?",
+          "answer": "유닛은 해당 제품의 작용 강도를 나타내는 단위입니다. 제품마다 측정 기준이 달라 서로 다른 제품의 유닛을 단순 환산할 수 없습니다. 제품명과 시술 목적, 해당 부위에 맞는 계획을 함께 확인하세요."
+        },
+        {
+          "id": "botox-faq-09",
+          "order": 8,
+          "procedureCategory": "petit",
+          "pageExposure": {
+            "botox": {
+              "enabled": true,
+              "order": 8
+            }
+          },
+          "published": true,
+          "question": "반복해서 받으면 내성이 생기나요?",
+          "answer": "반복 시술 후에도 반응은 사람마다 다릅니다. 중화항체가 생겨 반응이 줄어드는 경우가 있지만, 효과가 약해졌다는 느낌만으로 내성을 판단할 수는 없습니다. 이전 제품과 부위, 시기, 변화가 유지된 기간을 의료진과 검토하세요."
+        },
+        {
+          "id": "botox-faq-10",
+          "order": 9,
+          "procedureCategory": "petit",
+          "pageExposure": {
+            "botox": {
+              "enabled": true,
+              "order": 9
+            }
+          },
+          "published": true,
+          "question": "시술 전후 어떤 내용을 꼭 알려야 하나요?",
+          "answer": "기존 질환과 복용 약, 알레르기, 임신·수유 여부, 이전 보툴리눔 톡신 시술 시기와 반응을 미리 알려 주세요. 시술 후 새로 생긴 증상은 시작 시점과 변화를 함께 설명하세요. 호흡·삼킴·말하기에 어려움이 생기면 즉시 응급진료를 받으세요."
+        }
+      ]
+    }
+  },
+  "assets": {
+    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=detail-hospital-v1\">",
+    "pageStyles": "<link rel=\"stylesheet\" href=\"botox.css?v=1.0\">",
+    "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/botox/hero.webp\">",
+    "galleryDataScript": null,
+    "caseDataScript": null,
+    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=laser-v1\" defer></script>",
+    "pageAdapter": "<script src=\"botox.js?v=1.0\" defer></script>",
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=botox-v1\"></script>"
+  }
+}
