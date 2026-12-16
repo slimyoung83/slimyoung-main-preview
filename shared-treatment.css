@@ -75,3 +75,107 @@
 
 
 @media(min-width:1200px){.arm-hero-copy{top:280px;}.arm-video-card h3{margin-top:24px!important;}}
+
+/* Desktop treatment heroes. All measurements use the existing 940px hero and 96px header. */
+@media (min-width: 1800px) {
+  #arm-main > .arm-hero {
+    --hero-ink: var(--treatment-hero);
+    --hero-width: 675px;
+    --hero-center: 71%;
+    --hero-light: #39243a;
+    --hero-edge: 18%;
+    --hero-align: 50% top;
+  }
+
+  /* Align the copy optically between the header and the fixed booking bar. */
+  #arm-main > .arm-hero .arm-hero-copy {
+    top: clamp(442px, calc(50svh + 12px), 500px);
+    left: 12%;
+    transform: translateY(-50%);
+  }
+  #arm-main > .arm-hero .arm-hero-message { font-size: 40px; line-height: 1.5; }
+  #arm-main > .arm-hero .arm-hero-description { font-size: 20px; line-height: 1.75; color: #e1d9e6; }
+  #arm-main > .arm-hero .arm-link { font-size: 17px; margin-top: 30px; }
+  #arm-main > .arm-hero .arm-hero-note {
+    bottom: clamp(24px, calc(940px + 116px - 100svh), 320px);
+    padding: 3px 10px;
+    color: #f2edf4;
+    font-size: 13px;
+    background: rgb(36 30 44 / 72%);
+    border-radius: 3px;
+  }
+  [data-treatment-page="one-day-fat-extraction"] #arm-main .arm-hero h1 { font-size: 77px; }
+  [data-treatment-page="medical-pt"] #arm-main .arm-hero h1 { font-size: 66px; line-height: 1.38; }
+
+  /* Keep the three original landscape compositions. Match the mask to
+     the actual edges of the portrait photos, never to a letterboxed image. */
+  #arm-main > .arm-hero[data-hero-layout="portrait"] {
+    background: radial-gradient(ellipse 38% 78% at var(--hero-center) 55%, var(--hero-light), var(--hero-ink) 98%);
+  }
+  #arm-main > .arm-hero[data-hero-layout="portrait"] .arm-hero-photo {
+    inset: 96px auto 0 var(--hero-center);
+    width: var(--hero-width);
+    transform: translateX(-50%);
+    background: none;
+    mask-image: linear-gradient(90deg, transparent, #000 var(--hero-left, var(--hero-edge)), #000 calc(100% - var(--hero-edge)), transparent);
+  }
+  #arm-main > .arm-hero[data-hero-layout="portrait"] .arm-hero-photo > img {
+    padding: 0;
+    object-fit: cover;
+    object-position: var(--hero-align);
+    mask-image: none;
+  }
+  #arm-main > .arm-hero[data-hero-layout="portrait"] .arm-hero-photo::after {
+    background: linear-gradient(0deg, var(--hero-ink), transparent 12%),
+                linear-gradient(180deg, rgb(36 30 44 / 46%), transparent 3%);
+  }
+  :is([data-treatment-page="arm-liposuction"], [data-treatment-page="dual-cut-injection"]) #arm-main > .arm-hero {
+    --hero-center: 70%; --hero-edge: 9%; --hero-left: 14%; --hero-width: min(46vw, 904px); --hero-light: #291c2d;
+  }
+  :is([data-treatment-page="abdomen-liposuction"], [data-treatment-page="one-day-fat-extraction"]) #arm-main > .arm-hero {
+    --hero-width: 742px; --hero-edge: 23%; --hero-light: #4a3441;
+  }
+  [data-treatment-page="gynecomastia-liposuction"] #arm-main > .arm-hero {
+    --hero-edge: 11%; --hero-width: 804px; --hero-light: #30152a;
+  }
+  :is([data-treatment-page="thigh-liposuction"], [data-treatment-page="calf-liposuction"]) #arm-main > .arm-hero {
+    --hero-edge: 30%; --hero-light: #382038;
+  }
+  [data-treatment-page="thigh-liposuction"] #arm-main > .arm-hero { --hero-width: 739px; }
+  [data-treatment-page="hip-fat-grafting"] #arm-main > .arm-hero { --hero-width: 637px; --hero-edge: 24%; }
+  [data-treatment-page="breast-fat-grafting"] #arm-main > .arm-hero { --hero-width: 692px; --hero-light: #321832; }
+  [data-treatment-page="stem-cell-fat-grafting"] #arm-main > .arm-hero { --hero-width: 732px; --hero-light: #301c30; }
+  [data-treatment-page="prp-fat-grafting"] #arm-main > .arm-hero { --hero-width: 722px; --hero-edge: 9%; --hero-light: #281b25; }
+  [data-treatment-page="face-fat-grafting"] #arm-main > .arm-hero { --hero-width: 658px; --hero-light: #2c182e; }
+  :is([data-treatment-page="face-liposuction"], [data-treatment-page="thread-lifting"], [data-treatment-page="laser-lifting"]) #arm-main > .arm-hero {
+    --hero-width: 807px; --hero-light: #301b30; --hero-edge: 16%;
+  }
+
+  /* Extend the two lighter studio backdrops up to the edge of the viewport. */
+  [data-treatment-page="body-contouring"] #arm-main > .arm-hero {
+    --hero-center: 69%; --hero-width: 765px;
+    background: linear-gradient(90deg, var(--hero-ink) 36%, #322936 44%, #9b8886 57%, #e2cfc5 69%);
+  }
+  [data-treatment-page="body-contouring"] #arm-main > .arm-hero .arm-hero-photo {
+    mask-image: linear-gradient(90deg, transparent, #000 37% 91%, transparent);
+  }
+  [data-treatment-page="medical-pt"] #arm-main > .arm-hero {
+    --hero-align: 50% 30%;
+  }
+  [data-treatment-page="medical-pt"] #arm-main > .arm-hero .arm-hero-photo {
+    inset: 96px 0 0 43%;
+    width: auto;
+    transform: none;
+    mask-image: linear-gradient(90deg, transparent, rgb(0 0 0 / 10%) 9%, #000 36%);
+  }
+  :is([data-treatment-page="body-contouring"], [data-treatment-page="medical-pt"]) #arm-main > .arm-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, var(--hero-ink) 0 96px, transparent 96px, transparent 85%, rgb(36 30 44 / 76%));
+  }
+  :is([data-treatment-page="body-contouring"], [data-treatment-page="medical-pt"]) #arm-main > .arm-hero .arm-hero-photo::after {
+    background: none;
+  }
+}

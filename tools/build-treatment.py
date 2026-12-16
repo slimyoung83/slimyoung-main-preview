@@ -275,7 +275,12 @@ def build(config):
         shell = product_sections(ordered(config['products'], config['page']), shell)
     if re.search(r'\{\{[^}]+\}\}', shell):
         raise ValueError('Unresolved template placeholder')
-    return shell
+    # Load desktop type after the page-specific rules. Narrow layouts retain their font stack.
+    typography = """<link rel="preload" href="assets/fonts/pretendard/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 1800px)">
+<link rel="preload" href="assets/fonts/cormorant/cormorant-garamond-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 1800px)">
+<link rel="stylesheet" href="site-typography.css?v=c1" media="(min-width: 1800px)">
+"""
+    return shell.replace('</head>', typography + '</head>')
 
 
 if __name__ == '__main__':

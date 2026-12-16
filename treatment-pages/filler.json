@@ -166,7 +166,7 @@
       ]
     }
   },
-  "heroHtml": "<section class=\"arm-hero\" id=\"top\" aria-labelledby=\"page-title\">\n  <div class=\"arm-hero-photo\"><img src=\"assets/images/filler/hero.webp\" width=\"1536\" height=\"1024\" alt=\"코와 입술, 턱끝까지 옆선이 보이는 성인 AI 모델\" fetchpriority=\"high\" decoding=\"async\"></div>\n  <nav class=\"arm-breadcrumb\" aria-label=\"현재 위치\"><a href=\"index.html\">홈</a><span aria-hidden=\"true\">›</span><span>쁘띠시술</span><span aria-hidden=\"true\">›</span><span aria-current=\"page\">필러</span></nav>\n  <div class=\"arm-hero-copy\">\n    <p class=\"arm-signature\">쁘띠시술</p>\n    <h1 id=\"page-title\"><span>볼륨과 얼굴선의 조화,</span>슬림영 필러</h1>\n    <p class=\"arm-hero-description\">입술의 형태부터 볼의 볼륨, 턱끝의 옆선까지.<br>부위별 특징과 얼굴 전체의 인상을 함께 살펴봅니다.</p>\n    <div class=\"bt-actions\"><a class=\"arm-link arm-link-light\" href=\"#areas\">부위별 필러 살펴보기 <span aria-hidden=\"true\">↓</span></a><a class=\"arm-link arm-link-light\" href=\"#consultation\">내 고민 상담하기 <span aria-hidden=\"true\">↓</span></a></div>\n  </div>\n  <p class=\"arm-hero-note\">AI로 제작한 설명용 모델 이미지입니다.</p>\n</section>",
+  "heroHtml": "<section class=\"arm-hero\" id=\"top\" aria-labelledby=\"page-title\">\n  <div class=\"arm-hero-photo\"><img src=\"assets/images/filler/hero.webp\" width=\"1536\" height=\"1024\" alt=\"코와 입술, 턱끝까지 옆선이 보이는 성인 AI 모델\" fetchpriority=\"high\" decoding=\"async\"></div>\n  <nav class=\"arm-breadcrumb\" aria-label=\"현재 위치\"><a href=\"index.html\">홈</a><span aria-hidden=\"true\">›</span><span>쁘띠시술</span><span aria-hidden=\"true\">›</span><span aria-current=\"page\">필러</span></nav>\n  <div class=\"arm-hero-copy\">\n    <p class=\"arm-signature\">쁘띠시술</p>\n    <span class=\"sy-type-en\" lang=\"en\" aria-hidden=\"true\" hidden>Dermal Filler</span><h1 id=\"page-title\"><span>볼륨과 얼굴선의 조화,</span>슬림영 필러</h1>\n    <p class=\"arm-hero-description\">입술의 형태부터 볼의 볼륨, 턱끝의 옆선까지.<br>부위별 특징과 얼굴 전체의 인상을 함께 살펴봅니다.</p>\n    <div class=\"bt-actions\"><a class=\"arm-link arm-link-light\" href=\"#areas\">부위별 필러 살펴보기 <span aria-hidden=\"true\">↓</span></a><a class=\"arm-link arm-link-light\" href=\"#consultation\">내 고민 상담하기 <span aria-hidden=\"true\">↓</span></a></div>\n  </div>\n  <p class=\"arm-hero-note\">AI로 제작한 설명용 모델 이미지입니다.</p>\n</section>",
   "sectionNavigationHtml": "<nav class=\"arm-section-nav\" aria-label=\"필러 페이지 안내\"><a href=\"#overview\">필러 이해</a><a href=\"#areas\">부위별 필러</a><a href=\"#angles\">얼굴의 세 관점</a><a href=\"#system\">필러 원리</a><a href=\"#plan\">제품과 계획</a><a href=\"#compare\">시술별 차이</a><a href=\"#doctor\">의료진 상담</a><a href=\"#care\">시술 전후 안내</a><a href=\"#faq\">자주 묻는 질문</a></nav>",
   "galleryHtml": "",
   "mountGallery": false,
@@ -639,7 +639,7 @@
     }
   },
   "assets": {
-    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=detail-hospital-v1\">",
+    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=hero-v1\">",
     "pageStyles": "<link rel=\"stylesheet\" href=\"botox.css?v=1.0\">\n  <link rel=\"stylesheet\" href=\"filler.css?v=1.0\">",
     "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/filler/hero.webp\">",
     "galleryDataScript": null,

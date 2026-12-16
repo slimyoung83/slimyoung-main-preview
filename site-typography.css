@@ -1,0 +1,149 @@
+/* Slimyoung / Type C. Display fonts and the accompanying labels are for the
+   wide desktop composition. Other breakpoints keep their existing styles. */
+@font-face {
+  font-family: "Pretendard Variable";
+  src: url("assets/fonts/pretendard/PretendardVariable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 45 920;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("assets/fonts/cormorant/cormorant-garamond-latin-wght-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 300 700;
+  font-display: swap;
+}
+@media (min-width: 1800px) {
+  :root {
+    --sy-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+                "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+    --sy-italic: "Cormorant Garamond", Georgia, serif;
+    --sy-serif: "Noto Serif KR", Batang, serif;
+  }
+
+  /* Page type, native controls and reusable components */
+  body, body .shared-ui, body :is(button, input, select, textarea, option, dialog),
+  body .ui-detail, body.arm-page, body.hospital-page,
+  body .arm-section-nav, #visit.shared-location, #visit.shared-location .location-info address,
+  #visit.shared-location .location-hours, body .shared-closing.shared-ui .shared-closing-copy > p,
+  body .shared-closing.shared-ui .shared-closing-actions a, body .shared-closing.shared-ui figcaption,
+  .location-footer.shared-ui :is(.location-footer-details, .location-copyright),
+  body .location-footer.shared-ui .location-footer-links :is(a, span),
+  body .consult-bar-02 :is(input, select, button), body .quick-phone :is(.phone-label, .phone-number),
+  body .site-header :is(.desktop-nav > button, .mega-group h3, .mega-group > a, .header-tool),
+  body .dialog-head h2, body .video-topic, body .video-caption strong {
+    font-family: var(--sy-sans);
+  }
+
+  body .site-header .desktop-nav > button { font-weight: 600; }
+  body .site-header .mega-group h3, .consult-bar-02 button.db-reserve { font-weight: 700; }
+  body .arm-section-nav a, body .arm-link, body .hospital-link, .shared-closing .shared-closing-actions a {
+    font-weight: 600;
+  }
+
+  body :is(h1,h2,h3,h4):where(:not(.hero-html-preview *)), .ui-detail :is(h1,h2,h3,h4),
+  #arm-main > :is(.arm-hero,.arm-section) :is(h1,h2,h3,h4),
+  .hospital-utility .hospital-utility-hero h1, .hospital-utility h2,
+  .safety-v13 .safety-v13-sticky h2, .hospital-page .answers h2,
+  :is(#before-after,.sy-gallery) .s5-heading h2,
+  #reviews.pc-gallery-mode .pc-gallery-title, #visit.shared-location h3,
+  #arm-main .sb-question, .hero-copy .doctor-name span, .profile-name span {
+    font-family: var(--sy-sans);
+    font-weight: 700;
+    letter-spacing: -.04em;
+  }
+  body :is(h1,h2,h3) :is(strong,em):where(:not(.hero-html-preview *)),
+  .ui-detail :is(h1,h2,h3) :is(strong,em) {
+    font-family: inherit;
+    font-weight: inherit;
+    font-style: normal;
+  }
+  /* These title rules override older component-level !important shorthand. */
+  #arm-main :is(.arm-case-meta,.arm-process,.arm-recovery li,.pt-steps,.sy-lipo-panel) h3 {
+    font-family: var(--sy-sans) !important;
+    font-weight: 600 !important;
+  }
+  #arm-main .arm-section h3, body summary, body .sy-video-header h2 { font-weight: 600; }
+
+  /* Slide 1 keeps its original type from hero-html-preview.css and hero-02.css.
+     Restore the inherited body face here only. Slides 2 and 3 use .hero-copy. */
+  .hero .hero-html-preview { font-family: "Noto Sans KR", sans-serif; }
+
+  .hero.has-models .hero-copy > .eyebrow,
+  #arm-main > .arm-hero .sy-type-en, .hospital-page .sy-type-en,
+  #hero.hero .hero-copy .eyebrow, .safety-page .safety-hero-copy .safety-eyebrow {
+    display: block;
+    font: italic 500 35px/1.15 var(--sy-italic);
+    letter-spacing: -.022em;
+    color: #e7c4f1;
+    text-transform: none;
+  }
+  .hero.has-models .hero-copy > .eyebrow,
+  #hero.hero .hero-copy .eyebrow, .safety-page .safety-hero-copy .safety-eyebrow {
+    font-size: 27px;
+    letter-spacing: .025em;
+  }
+  .hero.has-models .hero-copy h1 { font-weight: 700; letter-spacing: -.045em; line-height: 1.32; }
+  .hero.has-models .hero-copy > .eyebrow { margin-bottom: 22px; }
+
+  /* Each treatment has a unique English label. Category remains in the breadcrumb. */
+  #arm-main > .arm-hero .arm-hero-copy > .arm-signature { display: none; }
+  #arm-main > .arm-hero .arm-hero-copy h1 {
+    font-size: 104px;
+    letter-spacing: -.055em;
+    line-height: 1.17;
+    margin: 15px 0 32px;
+  }
+  [data-treatment-page="arm-liposuction"] #arm-main > .arm-hero .arm-hero-copy h1 { font-size: 112px; }
+  :is([data-treatment-page="skinbooster"], [data-treatment-page="stem-cell-fat-grafting"])
+  #arm-main > .arm-hero .arm-hero-copy h1 { font-size: 96px; }
+  [data-treatment-page="one-day-fat-extraction"] #arm-main > .arm-hero .arm-hero-copy h1 { font-size: 84px; }
+  [data-treatment-page="medical-pt"] #arm-main > .arm-hero .arm-hero-copy h1 { font-size: 72px; }
+  [data-treatment-page="body-contouring"] #arm-main > .arm-hero .arm-hero-copy h1 { font-size: 94px; }
+  #arm-main .arm-hero .arm-hero-copy h1:has(> span) { display: flex; flex-direction: column; }
+  #arm-main .arm-hero .arm-hero-copy h1 > span {
+    order: 1; margin: 25px 0 0; font-size: 38px; line-height: 1.35; font-weight: 600;
+  }
+  #arm-main > .arm-hero .arm-hero-message {
+    font: 600 38px/1.45 var(--sy-sans); letter-spacing: -.038em;
+  }
+  #arm-main > .arm-hero .arm-hero-description { letter-spacing: -.018em; }
+  #arm-main > .arm-hero .arm-link { font-weight: 600; }
+  #hero.hero .hero-copy h1, .safety-page .safety-hero-copy h1,
+  .brand-v21 .hero-copy .hospital-hero-title { font-weight: 700; letter-spacing: -.052em; }
+  .hospital-page .sy-type-en { margin: 0 0 16px; }
+  .hospital-utility .hospital-utility-hero .sy-type-en { color: #e7c4f1; }
+  .hospital-utility .hospital-utility-hero h1 { font-size: 82px; line-height: 1.22; }
+  .hospital-page #hero.hero .hero-rule { margin: 24px 0 34px; }
+
+  /* Keep the brand statements in the existing serif. */
+  #philosophy-doctor h2, .shared-closing.shared-ui h2,
+  .brand-editorial .editorial-quote, .brand-editorial .philosophy-statement {
+    font-family: var(--sy-serif);
+    font-weight: 400;
+  }
+  #visit.shared-location .location-info h2,
+  #reviews.pc-gallery-mode .pc-gallery-title em {
+    font-family: var(--sy-italic);
+    font-weight: 500;
+    font-style: italic;
+    letter-spacing: -.025em;
+  }
+
+  /* Legacy caption, breadcrumb, modal and video styles declare their own type. */
+  body.hospital-page .hospital-breadcrumb, .site-header :is(.mega-group,.header-country,.menu-open),
+  body .consult-bar-02 .db-brand span, body .hero-lifting-label, body .safety-power-word,
+  body .principle h3, body .sy-youtube .sy-video-header h2, body .sy-youtube .sy-featured-caption h3,
+  #reviews.pc-gallery-mode .pc-gallery-more, #philosophy-doctor .s4-body,
+  #philosophy-doctor .s4-stat strong, #philosophy-doctor .s4-stat strong small,
+  body .sy-gallery .s5-card figcaption, body .sy-gallery .sy-gallery-notice,
+  body .sy-case-pair figcaption, body .sy-case-dialog, body .sy-case-dialog h2,
+  body .sy-lipo-figure figcaption, body .sy-lipo-tabs button, .sy-lipo-panel p, .sy-lipo-notice,
+  body .arm-small, body .arm-modal h2, #arm-main .ll-notes h4,
+  #arm-main :is(.ll-card,.sb-card)[aria-current]::before, #arm-main .sb-panel h3 {
+    font-family: var(--sy-sans);
+  }
+  body .sy-youtube .sy-video-header h2, #arm-main .sb-panel h3,
+  body .sy-youtube .sy-featured-caption h3 { font-weight: 600; }
+}
