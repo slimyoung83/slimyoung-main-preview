@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:image" content="https://slimyoung83.github.io/slimyoung-main-preview/assets/images/skinbooster/hero.webp">
+  <meta property="og:image:alt" content="눈가와 볼의 피부결을 보여주는 성인 AI 모델">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{title}}">
+  <meta name="twitter:description" content="{{description}}">
+  <meta name="twitter:image" content="https://slimyoung83.github.io/slimyoung-main-preview/assets/images/skinbooster/hero.webp">
+  <meta name="twitter:image:alt" content="눈가와 볼의 피부결을 보여주는 성인 AI 모델">
+  <meta property="og:locale" content="ko_KR">
+  <link rel="stylesheet" href="shared-ui.css?v=detail-hospital-v1">
+  {{sharedStyle}}
+  {{pageStyles}}
+  <link rel="stylesheet" href="shared-lipo-principle.css?v=1.2">
+  {{heroPreload}}
+  <script src="shared-lipo-principle.js?v=laser-v1" defer></script>
+  {{sharedTreatmentScript}}
+  {{pageAdapter}}
+  <script type="application/ld+json">{{jsonLd}}</script>
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.27/dist/lenis.css">
+<script defer src="https://unpkg.com/lenis@1.3.27/dist/lenis.min.js"></script>
+<script defer src="smooth-scroll.js?v=grafting-v1"></script>
+</head>
+<body class="ui-detail arm-page" data-treatment-page="{{page}}">
+<a class="arm-skip" href="#page-title">본문으로 이동</a>
+<div data-shared-ui="header"></div>
+<main id="arm-main">
+{{heroHtml}}
+{{sectionNavigationHtml}}
+
+  <section class="arm-section sb-products" id="products" aria-labelledby="products-title">
+    <div class="sb-heading">
+      <h2 id="products-title">슬림영 스킨부스터 <em>7종</em></h2>
+      <p>스킨부스터는 피부결과 잔주름 등 여러 피부 고민을 다루는 제품과 시술을 묶어 부르는 이름입니다. 관심 있는 제품을 선택해 재료의 차이와 상담할 내용을 살펴보세요.</p>
+    </div>
+    <div class="sb-grid">
+        {{cards}}
+    </div>
+  </section>
+  <section class="arm-section sb-detail" id="product-detail" aria-labelledby="detail-title">
+    <div class="sb-heading">
+      <h2 id="detail-title">제품별 <em>상세</em></h2>
+      <a class="arm-link" href="#products">제품 한눈에 보기 <span aria-hidden="true">↑</span></a>
+    </div>
+    <div class="sb-selector">
+      <div class="sb-options" aria-label="스킨부스터 제품 선택">
+        {{options}}
+      </div>
+      <div class="sb-panels">
+        {{panels}}
+      </div>
+    </div>
+  </section>
+{{section:system}}
+  <section class="arm-section bt-compare" id="compare" aria-labelledby="compare-title">
+    <h2 id="compare-title">제품마다 <em>어떤 점이 다를까요?</em></h2>
+    <table aria-labelledby="compare-title">
+      <thead><tr><th scope="col">제품</th><th scope="col">살펴볼 차이</th><th scope="col">상담 질문</th></tr></thead>
+      <tbody>
+        {{productRows}}
+      </tbody>
+    </table>
+  </section>
+{{section:concerns}}
+{{section:doctor}}
+{{section:care}}
+{{section:faq}}
+  <div data-shared-ui="closing"></div><div data-shared-ui="location"></div><div data-shared-ui="footer"></div>
+</main>
+<script type="application/json" id="treatment-settings">{{runtime}}</script>
+<div data-shared-ui="quick"></div><div data-shared-ui="consultbar"></div><div data-shared-ui="consult-dialog"></div>
+{{uiTemplateScript}}<script src="shared-ui.js?v=detail-hospital-v1"></script>
+</body></html>

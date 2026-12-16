@@ -1,0 +1,62 @@
+/* Filler shares the petite treatment selector and base layout in botox.css. */
+[data-treatment-page="filler"] {
+  --bt-copy:#574d5e;
+  --bt-line:#ddd5df;
+  --bt-row:76px;
+  --treatment-system:var(--arm-dark);
+}
+.bt-panel figure { overflow:hidden; border-radius:0 54px 0 0 }
+.bt-panel img { height:calc(8 * var(--bt-row) + 1px); border-radius:0 }
+.bt-panel:focus-visible { outline:2px solid #9d55c8; outline-offset:6px }
+.bt-options a[aria-selected="true"] > span:last-child { transform:translateX(3px) }
+#arm-main .bt-panel h3 { text-wrap:balance }
+.bt-panel ul { margin-top:12px }
+.bt-panel li { padding-block:2px }
+#arm-main .bt-panel h4 { margin-top:28px; padding-top:24px }
+/* The same approved views are framed for the topic. No retouching or markers. */
+#nasolabial img { transform:scale(1.68); transform-origin:41% 46% }
+#chin img { transform:scale(1.45); transform-origin:34% 54% }
+#cheeks img { transform:scale(1.22); transform-origin:48% 33% }
+#under-eyes img { transform:scale(1.88); transform-origin:50% 32% }
+#nose img { transform:scale(1.46); transform-origin:35% 31% }
+.fl-angles { background:#f5f0ec }
+.fl-angles > div { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4%; margin-top:42px }
+.fl-angles figure { display:grid; grid-template-columns:40% 1fr; gap:clamp(14px,1.6vw,32px); align-items:center }
+.fl-angles img { width:100%; height:auto; border-radius:0 32px 0 0 }
+.fl-angles figcaption { border-top:1px solid #b9a7c1; padding-top:18px }
+#arm-main .fl-angles h3 { color:var(--arm-purple); font-size:30px }
+.fl-angles figcaption p { padding-top:9px; font-size:17px; color:var(--bt-copy); text-wrap:balance }
+
+#system { color:#fffaf6 }
+#arm-main #system h2 em { color:#e4b6f9 }
+#system .arm-heading p,#system .sy-lipo-panel p { color:#e0d8e2 }
+#system :is(figcaption,.sy-lipo-tabs button) { color:#cbbdd4 }
+#system .sy-lipo-tabs,#system .sy-lipo-tabs button { border-color:#62526d }
+#system .sy-lipo-tabs button[aria-selected="true"] { color:#f0c6ff; border-color:#d492ea; font-weight:600 }
+#system .sy-lipo-tabs button:hover { color:#fff }
+#system .sy-lipo-panel p { font-size:18px; text-wrap:balance }
+#system .sy-lipo-panel { min-height:150px }
+#system dt { color:#f0c6ff; margin-top:1em }
+#system dd { margin:0 }
+.bt-compare tbody th { width:40% }
+.bt-compare th a { white-space:nowrap }
+.bt-journey li { grid-template-columns:165px 1fr }
+.bt-safety { display:grid; grid-template-columns:235px 1fr; align-items:start }
+.bt-safety span { max-width:960px }
+@media (min-width:1200px) {
+  .bt-overview,.fl-angles { padding-block:78px }
+  .bt-overview > div { padding-left:36px; border-left:1px solid #d6cbd7 }
+  .bt-types { padding-block:48px 54px }
+  .arm-section-nav { gap:clamp(18px,2.4vw,50px) }
+  .bt-panel h3 { max-width:12em }
+}
+@media (max-width:1199px) {
+  .bt-panel img { height:auto }
+  .fl-angles figure { grid-template-columns:1fr; align-content:start }
+}
+@media (max-width:760px) {
+  .fl-angles > div { grid-template-columns:1fr; gap:28px }
+  .fl-angles figure { grid-template-columns:35% 1fr }
+  .bt-safety,.bt-journey li { grid-template-columns:1fr }
+  .bt-compare th a { white-space:normal }
+}

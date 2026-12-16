@@ -35,12 +35,13 @@ def consultation_sections(items, markup):
             f'<a href="#{key}" id="select-{key}"><span aria-hidden="true">{number:02}</span>'
             f'<span>{name}<small>{esc(item["summary"])}</small></span><span aria-hidden="true">→</span></a>')
         checks = ''.join('<li>'+esc(point)+'</li>' for point in item['checks'])
+        paragraphs = ''.join('<p>'+esc(item[k])+'</p>' for k in ('concern', 'role') if item.get(k))
         panels.append(
             f'<article class="bt-panel" id="{key}" aria-labelledby="title-{key}">'
             f'<figure><img src="{esc(image["src"])}" width="{int(image["width"])}" height="{int(image["height"])}" '
             f'alt="{esc(image["alt"])}" loading="lazy" decoding="async"></figure>'
             f'<div><p class="bt-label">{name}</p><h3 id="title-{key}">{esc(item["heading"])}</h3>'
-            f'<p>{esc(item["concern"])}</p><p>{esc(item["role"])}</p>'
+            f'{paragraphs}'
             f'<h4>상담에서 확인할 점</h4><ul>{checks}</ul>'
             f'<a class="arm-link" href="#consultation">{name} 상담하기 <span aria-hidden="true">↓</span></a>'
             '</div></article>')
@@ -86,6 +87,44 @@ def device_rows(items):
         f'<tr><th scope="row"><a href="#{esc(x["id"])}">{esc(x["name"])}</a></th>'
         f'<td>{esc(x["energy"])}</td><td>{esc(x["feature"])}</td><td>{esc(x["consult"])}</td></tr>'
         for x in items)
+
+
+def product_sections(items, markup):
+    """Render four representations from the same ordered product list."""
+    parts = {slot: [] for slot in ('cards', 'options', 'panels', 'productRows')}
+    seen = set()
+    for item in items:
+        key = item['id']
+        if not re.fullmatch(r'[a-z][a-z0-9-]*', key) or key in seen:
+            raise ValueError('Invalid or duplicate product id: ' + key)
+        seen.add(key)
+        name = esc(item['name'])
+        photo = item['image']
+        image = (f'<img src="{esc(photo["src"])}" width="{int(photo["width"])}" height="{int(photo["height"])}" '
+                 f'alt="{esc(photo["alt"])}" loading="lazy" decoding="async">')
+        parts['cards'].append(
+            f'<a class="sb-card" href="#{key}"><span class="sb-photo">{image}</span>'
+            f'<h3>{name}</h3><p>{esc(item["summary"])}</p>'
+            '<span class="sb-view">원리와 특징 보기 <span aria-hidden="true">↘</span></span></a>')
+        parts['options'].append(
+            f'<a id="select-{key}" href="#{key}">{name}<span aria-hidden="true">→</span></a>')
+        parts['panels'].append(
+            f'<article id="{key}" class="sb-panel" aria-labelledby="title-{key}">'
+            f'<figure class="sb-photo">{image}<figcaption>{esc(photo["caption"])}</figcaption></figure>'
+            f'<div class="sb-copy"><h3 id="title-{key}" tabindex="-1">{name}</h3>'
+            f'<p class="sb-question">{esc(item["heading"])}</p><p>{esc(item["description"])}</p>'
+            f'<dl><dt>상담 질문</dt><dd>{esc(item["question"])}</dd>'
+            f'<dt>시술 전 확인</dt><dd>{esc(item["precaution"])}</dd></dl>'
+            '<div class="sb-actions"><a class="arm-link" href="#consultation">스킨부스터 상담하기 '
+            '<span aria-hidden="true">↓</span></a><a class="arm-link" href="#system">시술 원리 보기 '
+            '<span aria-hidden="true">↓</span></a><a class="arm-link" href="#compare">7종 비교하기 '
+            '<span aria-hidden="true">↓</span></a></div></div></article>')
+        parts['productRows'].append(
+            f'<tr><th scope="row"><a href="#{key}">{name} <span aria-hidden="true">↗</span></a></th>'
+            f'<td>{esc(item["difference"])}</td><td>{esc(item["consult"])}</td></tr>')
+    for slot, rows in parts.items():
+        markup = markup.replace('{{'+slot+'}}', '\n        '.join(rows))
+    return markup
 
 
 def build(config):
@@ -173,7 +212,12 @@ def build(config):
                 if name == 'system':
                     principle = section.get('principleConfig')
                     attrs = ' data-principle-config="'+esc(json.dumps(principle, ensure_ascii=False, separators=(',', ':')))+'"' if principle else ''
-                    result = result.replace('{{principle}}', '<div data-lipo-principle'+attrs+'></div>' if section.get('usePrinciple') else '')
+                    fallback = ''
+                    if principle and section.get('principleFallback'):
+                        topics = ''.join('<dt>'+esc(step['title'])+'</dt><dd>'+esc(step['text'])+'</dd>'
+                                         for step in principle['steps'])
+                        fallback = '<noscript><dl>'+topics+'</dl></noscript>'
+                    result = result.replace('{{principle}}', '<div data-lipo-principle'+attrs+'>'+fallback+'</div>' if section.get('usePrinciple') else '')
                     editorial = []
                     for block in section.get('editorialBlocks', []):
                         image = block['image']
@@ -227,6 +271,8 @@ def build(config):
         if not result:
             shell = re.sub(r'<a href="#'+name+r'">.*?</a>', '', shell)
     shell = shell.replace('{{runtime}}', json.dumps(runtime, ensure_ascii=False).replace('<', '\\u003c'))
+    if 'products' in config:
+        shell = product_sections(ordered(config['products'], config['page']), shell)
     if re.search(r'\{\{[^}]+\}\}', shell):
         raise ValueError('Unresolved template placeholder')
     return shell

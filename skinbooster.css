@@ -1,0 +1,121 @@
+/* Shared petite typography, header, doctor, aftercare, table and footer live in the
+   treatment stylesheets. All selectors below apply to the skinbooster document. */
+[data-treatment-page="skinbooster"] {
+  --bt-copy:#574d5e;
+  --bt-line:#ddd5df;
+  --treatment-system:var(--arm-dark);
+  --sb-muted:#65586c;
+}
+#arm-main .arm-hero h1 { font-size:clamp(64px,4.6vw,92px); line-height:1.46 }
+#arm-main .arm-hero h1 span { margin-bottom:8px }
+.arm-hero-description { max-width:640px; text-wrap:pretty }
+.arm-hero-note { padding:3px 9px; background:rgba(36,30,44,.75); color:#efe9f2 }
+/* Leave the fixed consultation bar and its bottom inset clear on shorter desktop windows. */
+@media (min-width:1200px) {
+  .arm-hero .arm-hero-note { bottom:clamp(24px,calc(940px + 116px - 100svh),200px) }
+}
+.sb-heading { display:flex; justify-content:space-between; gap:32px; align-items:center; margin-bottom:30px }
+.sb-heading p { max-width:665px; font-size:17px; color:var(--bt-copy); text-wrap:pretty }
+.sb-products { padding-block:54px 64px }
+.sb-grid { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap:20px }
+.sb-card {
+  grid-column:span 2; display:flex; flex-direction:column; align-items:center; text-align:center;
+  border:1px solid #e2dbd7; border-radius:0 28px 0 0; padding:18px 12px 17px;
+  background:white; position:relative; transition:border-color .18s,box-shadow .18s;
+}
+.sb-card:nth-child(4n+1):nth-last-child(3) { grid-column:2 / span 2 }
+.sb-card:is(:hover,:focus-visible) { border-color:#b794cb }
+.sb-card[aria-current] { border-color:var(--arm-purple); box-shadow:inset 0 0 0 1px var(--arm-purple) }
+.sb-card[aria-current]::before { content:'✓'; position:absolute; right:19px; top:16px; font:600 17px/24px sans-serif; color:var(--arm-purple) }
+.sb-photo img { width:100%; height:auto; aspect-ratio:456/286; border-radius:0 40px 0 0 }
+.sb-card .sb-photo { width:174px; max-width:82% }
+.sb-card img { border-radius:0 18px 0 0 }
+#arm-main .sb-card h3 { font-size:25px; margin:9px 0 3px }
+#arm-main .sb-card p { color:var(--sb-muted); font-size:15px; letter-spacing:-.035em; line-height:1.55; padding-bottom:12px }
+.sb-view { margin-top:auto; display:inline-flex; align-items:center; gap:22px; font-size:14px; border-bottom:1px solid #beacc7; padding-bottom:3px }
+.sb-view span { color:var(--arm-purple); font-size:16px }
+.sb-detail { background:white; padding-block:48px 72px; overflow-anchor:none }
+.sb-selector { display:grid; grid-template-columns:minmax(224px,19%) minmax(0,1fr); gap:3.6%; align-items:start }
+.sb-options { border-top:1px solid #b5a5bc }
+.sb-options a { display:flex; align-items:center; justify-content:space-between; min-height:73px; padding:10px 22px; border-bottom:1px solid var(--bt-line); font-size:20px; font-weight:500; letter-spacing:-.04em }
+.sb-options span { color:#856c90; font-size:18px }
+#arm-main .sb-options a:is(:hover,:focus-visible) { color:var(--arm-purple); background:#faf6fc }
+#arm-main .sb-options a[aria-selected="true"] { color:var(--arm-purple); background:#f4ecfa; box-shadow:inset 3px 0 var(--arm-purple) }
+.sb-options a[aria-selected="true"] span { color:inherit }
+.sb-panel { scroll-margin-top:120px; align-items:start; min-height:521px; grid-template-columns:minmax(0,42%) 1fr; gap:4%; outline-offset:6px }
+.sb-panel:not([hidden]) { display:grid }
+.sb-panel:focus-visible { outline:2px solid #b579d9 }
+.sb-panel:not([hidden]) + .sb-panel:not([hidden]) { margin-top:72px }
+.sb-panel figcaption { font-size:13px; color:var(--sb-muted); padding-top:12px }
+#arm-main .sb-panel h3 { color:var(--arm-purple); font:500 19px/1.5 'Noto Sans KR',sans-serif; letter-spacing:-.025em }
+.sb-panel h3:focus { outline:none }
+.sb-copy { color:var(--bt-copy); font-size:17px; letter-spacing:-.018em; line-height:1.82 }
+#arm-main .sb-question { color:var(--arm-dark); font:400 31px/1.5 'Noto Serif KR',serif; letter-spacing:-.05em; margin:9px 0 15px; text-wrap:balance }
+.sb-copy dl { display:grid; grid-template-columns:99px 1fr; gap:11px 10px; margin:22px 0 12px; border-top:1px solid var(--bt-line); padding-top:18px; font-size:16px; line-height:1.75 }
+.sb-copy dt { font-weight:500; color:#59386a }
+.sb-copy dd,.sb-concerns dd { margin:0 }
+.sb-actions { display:flex; flex-wrap:wrap; gap:8px 30px }
+#arm-main .sb-actions a:first-child { color:var(--arm-purple); border-color:#9561bb }
+.sb-actions a { gap:25px }
+#system { color:#fffaf6; scroll-margin-top:96px }
+#arm-main #system h2 em { color:#e4b6f9 }
+#system .sy-lipo-stage { padding-block:16px }
+#system .sy-lipo-media { background:radial-gradient(ellipse,#49334755,transparent 69%); aspect-ratio:13/11; max-height:calc(100svh - 376px); margin:auto; max-width:100% }
+#system .sy-lipo-media img[aria-hidden="true"] { pointer-events:none }
+#system figcaption { text-align:center; color:#cfc2d4; font-size:14px }
+#system .sy-lipo-tabs,#system .sy-lipo-tabs button { border-color:#62526d; color:#d1c4d8 }
+#system .sy-lipo-tabs button[aria-selected="true"] { color:#f0c6ff; border-color:#d492ea; font-weight:600 }
+#system .sy-lipo-tabs button:hover { color:#fff }
+#system .sy-lipo-panel p { font-size:18px; text-wrap:pretty; color:#e0d8e2 }
+#system .sy-lipo-panel { min-height:188px }
+@media (min-width:1200px) {
+  #system { padding-block:36px 72px }
+  #system .sy-lipo-stage { min-height:calc(100svh - 300px) }
+}
+#system dt { color:#f0c6ff; margin-top:1em }
+#system dd { margin:0 }
+#compare { padding-block:56px 70px; background:var(--arm-ivory) }
+#compare table { margin-top:30px }
+#compare :is(th,td) { padding-block:18px }
+#compare tbody tr:has(a:is(:hover,:focus-visible)) { background:#f1e9f1 }
+.sb-concerns { display:grid; grid-template-columns:1fr 2fr; align-items:center; gap:5%; padding-block:76px; background:#f2edf4 }
+.sb-concerns dl { margin:0 }
+.sb-concerns dl div { display:grid; grid-template-columns:155px 1fr; align-items:baseline; padding:17px 0; border-bottom:1px solid #d4cad8 }
+.sb-concerns dt { font-size:19px; font-weight:500 }
+.sb-concerns dd { font-size:17px; color:var(--bt-copy) }
+#arm-main .sb-concerns dd a { color:#642695; border-bottom:1px solid #b79bc9 }
+.sb-concerns .arm-link { margin-top:22px }
+.bt-journey { counter-reset:point }
+.bt-journey li { grid-template-columns:48px 1fr; align-items:baseline; counter-increment:point }
+.bt-journey li::before { content:counter(point,decimal-leading-zero); color:var(--arm-purple); font:italic 19px Georgia,serif }
+#doctor .arm-link { margin-top:24px }
+.bt-safety { display:grid; grid-template-columns:max-content 1fr; gap:16px }
+@media (min-width:1200px) and (max-width:1599px) {
+  .sb-selector { gap:2.5% }
+  .sb-panel { grid-template-columns:34% 1fr; gap:4% }
+  .sb-copy { font-size:16px }
+  .sb-heading p,.arm-hero-description { max-width:46vw }
+  #arm-main .sb-question { font-size:26px }
+  .sb-options a { font-size:18px; padding-inline:14px }
+  #arm-main .sb-heading h2 { font-size:44px }
+}
+@media (max-width:1199px) {
+  .sb-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,278px),1fr)) }
+  .sb-grid .sb-card,.sb-grid .sb-card:nth-child(5) { grid-column:auto }
+  .sb-heading { flex-wrap:wrap; gap:14px }
+  .sb-selector,.sb-concerns,.bt-safety { grid-template-columns:1fr; gap:26px }
+  .sb-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr)) }
+  .sb-panel { min-height:0 }
+  #system .sy-lipo-media { max-height:none }
+}
+@media (max-width:760px) {
+  #arm-main .arm-hero h1 { font-size:clamp(33px,10vw,59px) }
+  .arm-hero-description { font-size:15px }
+  .sb-panel,.sb-concerns dl div,.sb-copy dl { grid-template-columns:1fr; gap:12px }
+  #arm-main .sb-question { font-size:24px }
+  .sb-copy { font-size:16px }
+  .bt-journey li { grid-template-columns:36px 1fr }
+}
+@media (prefers-reduced-motion:reduce) {
+  .sb-card { transition:none }
+}

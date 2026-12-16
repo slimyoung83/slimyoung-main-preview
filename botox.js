@@ -1,7 +1,7 @@
 /* Static fragment links and articles remain available when scripting is off. */
 (() => {
   'use strict';
-  const section = document.getElementById('types');
+  const section = document.querySelector('.bt-types');
   const list = section.querySelector('.bt-options');
   const tabs = [...list.querySelectorAll('a')];
   const panels = tabs.map(a => document.getElementById(a.hash.slice(1)));
@@ -63,7 +63,7 @@
   function sync() {
     const n = selected();
     if (n < 0) {
-      if (location.hash === '#types') show(0);
+      if (location.hash === '#' + section.id) show(0);
       return;
     }
     show(n);

@@ -431,7 +431,7 @@
       "enabled": true,
       "templateFile": "treatment-pages/templates/editorial-content.html",
       "content": {
-        "bodyHtml": "  <section class=\"arm-section bt-compare\" id=\"compare\" aria-labelledby=\"compare-title\">\n    <h2 id=\"compare-title\">같은 얼굴선 고민도 <em>원인에 따라 다르게</em></h2>\n    <table aria-labelledby=\"compare-title\">\n      <thead><tr><th scope=\"col\">상담 분야</th><th scope=\"col\">살펴보는 부분</th><th scope=\"col\">상담할 때 물어보세요</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\"><a href=\"#jaw\">보톡스 <span aria-hidden=\"true\">↗</span></a></th><td>표정과 근육의 움직임</td><td>이를 물 때 턱이 도드라지는 건 근육 때문인가요?</td></tr>\n        <tr><th scope=\"row\">필러</th><td>볼륨과 형태의 보완</td><td>꺼져 보이는 부분에 볼륨을 보완하는 방법이 있나요?</td></tr>\n        <tr><th scope=\"row\"><a href=\"laser-lifting.html\">레이저리프팅 <span aria-hidden=\"true\">↗</span></a></th><td>장비별 에너지와 피부 탄력</td><td>피부 처짐이 고민이라면 어떤 장비를 고려할 수 있나요?</td></tr>\n        <tr><th scope=\"row\"><a href=\"face-liposuction.html\">지방 관련 시술 <span aria-hidden=\"true\">↗</span></a></th><td>지방의 양과 분포, 얼굴선</td><td>턱 아래 볼륨은 지방 분포와 어떤 관련이 있나요?</td></tr>\n      </tbody>\n    </table>\n  </section>"
+        "bodyHtml": "  <section class=\"arm-section bt-compare\" id=\"compare\" aria-labelledby=\"compare-title\">\n    <h2 id=\"compare-title\">같은 얼굴선 고민도 <em>원인에 따라 다르게</em></h2>\n    <table aria-labelledby=\"compare-title\">\n      <thead><tr><th scope=\"col\">상담 분야</th><th scope=\"col\">살펴보는 부분</th><th scope=\"col\">상담할 때 물어보세요</th></tr></thead>\n      <tbody>\n        <tr><th scope=\"row\"><a href=\"#jaw\">보톡스 <span aria-hidden=\"true\">↗</span></a></th><td>표정과 근육의 움직임</td><td>이를 물 때 턱이 도드라지는 건 근육 때문인가요?</td></tr>\n        <tr><th scope=\"row\"><a href=\"filler.html\">필러 <span aria-hidden=\"true\">↗</span></a></th><td>볼륨과 형태의 보완</td><td>꺼져 보이는 부분에 볼륨을 보완하는 방법이 있나요?</td></tr>\n        <tr><th scope=\"row\"><a href=\"laser-lifting.html\">레이저리프팅 <span aria-hidden=\"true\">↗</span></a></th><td>장비별 에너지와 피부 탄력</td><td>피부 처짐이 고민이라면 어떤 장비를 고려할 수 있나요?</td></tr>\n        <tr><th scope=\"row\"><a href=\"face-liposuction.html\">지방 관련 시술 <span aria-hidden=\"true\">↗</span></a></th><td>지방의 양과 분포, 얼굴선</td><td>턱 아래 볼륨은 지방 분포와 어떤 관련이 있나요?</td></tr>\n      </tbody>\n    </table>\n  </section>"
       },
       "items": []
     },
@@ -609,6 +609,6 @@
     "caseDataScript": null,
     "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=laser-v1\" defer></script>",
     "pageAdapter": "<script src=\"botox.js?v=1.0\" defer></script>",
-    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=botox-v1\"></script>"
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=skinbooster-v1\"></script>"
   }
 }
