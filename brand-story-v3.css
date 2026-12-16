@@ -1,0 +1,294 @@
+/* The legacy hospital page and its shared UI keep their original breakpoints. */
+.story-v3 { display: contents; }
+.story-wide { display: none; }
+
+@media (min-width: 1800px) {
+  .story-v3 {
+    --bs-deep: #241e2c;
+    --bs-paper: #faf7f1;
+    --bs-light: #fcf9f4;
+    --bs-lavender: #dfaaef;
+    --bs-purple: #663391;
+    --bs-width: min(76vw, 1540px);
+    --bs-full: max(800px, 100svh);
+    --bs-half: clamp(492px, 50svh, 640px);
+    --bs-accent: var(--bs-lavender);
+    --bs-text: #dfd8e6;
+    display: block;
+    background: var(--bs-deep);
+    color: var(--bs-light);
+    font-family: var(--sy-sans);
+    letter-spacing: -.025em;
+  }
+  .story-v3 .story-legacy,
+  .story-v3 .brand-breadcrumb,
+  .story-v3 > section.answers.section-light,
+  .story-v3 > section:not(.hero) > :not(.story-wide) { display: none; }
+  .story-v3 .story-wide { display: block; }
+  .story-v3 :is(h1,h2,h3,p,figure) { margin: 0; }
+  .story-v3 .bs-sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .story-v3 > section:not(.hero) {
+    display: grid;
+    grid-template-columns: 100%;
+    align-items: center;
+    justify-items: center;
+    gap: 0;
+    min-height: var(--bs-full);
+    padding: 0;
+    scroll-margin-top: 0;
+    background: var(--bs-deep);
+    color: var(--bs-light);
+  }
+  .story-v3 > section.section-light {
+    --bs-text: #51495a;
+    --bs-accent: var(--bs-purple);
+    min-height: var(--bs-half);
+    background: var(--bs-paper);
+    color: #251d2d;
+    scroll-margin-top: 100px;
+  }
+  .story-v3 .bs-frame {
+    display: grid;
+    width: var(--bs-width);
+    align-items: center;
+  }
+  .story-v3 .bs-frame h2 {
+    margin: 0;
+    color: inherit;
+    font: 710 54px/1.22 var(--sy-sans);
+    letter-spacing: -.054em;
+  }
+  .story-v3 .bs-frame h2 em,
+  .story-v3 .hero h1 em {
+    color: var(--bs-accent);
+    font: inherit;
+    letter-spacing: inherit;
+  }
+  .story-v3 .bs-frame p:not(.bs-script) {
+    margin-top: 22px;
+    font-size: 20px;
+    font-weight: 440;
+    line-height: 1.68;
+    color: var(--bs-text);
+    letter-spacing: -.024em;
+  }
+  .story-v3 .bs-frame p + p:not(.bs-script) { margin-top: 12px; }
+  .story-v3 .bs-script {
+    color: var(--bs-accent);
+    font: italic 500 36px/1.06 var(--sy-italic);
+    letter-spacing: -.04em;
+    margin-bottom: 16px;
+  }
+  .story-v3 a:focus-visible { outline: 3px solid var(--bs-accent); outline-offset: 6px; }
+  .story-v3 .bs-frame a { scroll-margin-block: 138px; }
+  .story-v3 .bs-frame img { object-fit: cover; width: 100%; height: 100%; }
+  .story-v3 .bs-frame > :nth-child(2).reveal { transition-delay: .09s; }
+
+  /* Let the reception wall and the title share the first viewport. */
+  .story-v3 .hero {
+    isolation: isolate;
+    min-height: var(--bs-full);
+    background: var(--bs-deep);
+  }
+  .story-v3 .hero-image { left: 36%; overflow: hidden; top: 80px; }
+  .story-v3 .hero-image picture { display: block; height: 100%; }
+  .story-v3 .hero-image img {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: left center;
+    filter: none;
+    animation: none;
+    transform: none;
+  }
+  .story-v3 .hero-shade {
+    background:
+      linear-gradient(90deg, var(--bs-deep) 36%, rgb(36 30 44 / 95%) 40%, rgb(36 30 44 / 74%) 46%, rgb(36 30 44 / 15%) 57%, transparent 66%),
+      linear-gradient(0deg, rgb(36 30 44 / 88%), transparent 24%, transparent 77%, rgb(36 30 44 / 58%) 96%),
+      linear-gradient(270deg, rgb(36 30 44 / 18%), transparent 27%);
+  }
+  .story-v3 .hero-grid {
+    display: flex;
+    width: var(--bs-width);
+    min-height: var(--bs-full);
+    margin-inline: auto;
+    align-items: center;
+    padding: 104px 0 112px;
+  }
+  .story-v3 .hero-copy { padding: 0; }
+  .story-v3 .hero-copy .bs-script { font-size: 48px; margin-bottom: 27px; color: #ead0ee; }
+  .story-v3 .hero-copy .hospital-hero-title {
+    margin: 0;
+    font-size: clamp(86px, 4.9vw, 100px);
+    font-weight: 720;
+    letter-spacing: -.057em;
+    line-height: 1.18;
+  }
+  .story-v3 .hero-lead {
+    margin-top: 45px;
+    font-size: 24px;
+    font-weight: 440;
+    line-height: 1.75;
+    color: #f1ebf5;
+  }
+
+  /* Compact consultation spread. */
+  .story-v3 .bs-intro {
+    grid-template-columns: 48% 1fr;
+    column-gap: 8%;
+    padding-block: 42px;
+  }
+  .story-v3 .bs-intro figure {
+    height: clamp(356px, 36svh, 440px);
+    overflow: hidden;
+  }
+  .story-v3 .bs-intro img { object-position: 33% center; }
+  .story-v3 .bs-intro .bs-copy { justify-self: start; }
+
+  /* Full-height portrait of the two areas of practice. */
+  .story-v3 .bs-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 5.2%;
+    align-items: start;
+    padding-block: 108px;
+  }
+  .bs-field-photo {
+    position: relative;
+    height: clamp(215px, 31svh, 405px);
+    isolation: isolate;
+    overflow: hidden;
+  }
+  .bs-field-photo img { object-position: 50% 43%; }
+  .bs-field-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(24deg, #241e2cc7, transparent 50%);
+  }
+  .story-v3 .bs-field-photo .bs-script {
+    position: absolute;
+    z-index: 1;
+    bottom: 6%;
+    left: 5%;
+    margin: 0;
+    color: #fff;
+    font-size: 76px;
+  }
+  .story-v3 .bs-fields h2 { margin-top: 36px; font-size: 42px; }
+  .story-v3 .bs-fields p:not(.bs-script) { font-size: 21px; }
+  .story-v3 .bs-fields a {
+    text-decoration: underline;
+    text-underline-offset: .23em;
+    text-decoration-thickness: 1px;
+    text-decoration-color: #b49cc1;
+    transition: color .2s ease;
+  }
+  .story-v3 .bs-fields a:hover { color: var(--bs-accent); text-decoration-color: currentColor; }
+
+  /* The entire model stays visible in the shorter, light section. */
+  .story-v3 .bs-design { grid-template-columns: 55% 45%; padding-block: 28px; }
+  .story-v3 .bs-design .bs-copy { padding-left: 4%; }
+  .story-v3 .bs-design h2 { font-size: 50px; }
+  .story-v3 .bs-design figure {
+    position: relative;
+    justify-self: center;
+    width: 100%;
+    height: calc(var(--bs-half) - 56px);
+    text-align: center;
+    background: radial-gradient(ellipse closest-side, #ebd7dd, #f6e9e6 68%, transparent);
+  }
+  .story-v3 .bs-design img {
+    display: block;
+    width: auto;
+    max-width: 100%;
+    height: calc(100% - 28px);
+    object-fit: contain;
+    margin: auto;
+    mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent),
+      linear-gradient(transparent, #000 2%, #000 98%, transparent);
+    mask-composite: intersect;
+  }
+  .bs-design figcaption { margin-top: 8px; color: #68606d; font-size: 14px; }
+  .story-v3 .bs-more {
+    display: inline-flex;
+    gap: 34px;
+    align-items: center;
+    color: var(--bs-purple);
+    font-size: 18px;
+    font-weight: 620;
+    line-height: 1.5;
+    padding-block: 5px;
+    margin-top: 19px;
+    border-bottom: 1px solid;
+  }
+  .bs-more span { transition: transform .2s ease; }
+  .bs-more:hover span { transform: translate(3px,-3px); }
+
+  /* An actual portrait and a separate room photograph. */
+  .story-v3 > section.care {
+    background: radial-gradient(ellipse at 79% 66%,#3d2d49 0%,#2a2033 39%,#241e2c 76%);
+  }
+  .story-v3 .bs-visit {
+    grid-template-columns: 51% 49%;
+    padding-block: 105px;
+  }
+  .story-v3 .bs-visit h2 { font-size: clamp(51px,2.98vw,61px); }
+  .story-v3 .bs-visit .bs-script { font-size: 41px; margin-bottom: 25px; }
+  .story-v3 .bs-visit p:not(.bs-script) { font-size: 22px; }
+  .story-v3 .bs-visit p.bs-reply {
+    margin: 37px 0 24px;
+    color: var(--bs-light);
+    font-size: 25px;
+    font-weight: 620;
+  }
+  .story-v3 .bs-pair { position: relative; height: clamp(550px, 62svh, 700px); }
+  .story-v3 .bs-pair .bs-room {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 85%;
+    height: 68%;
+    object-position: 54% center;
+  }
+  .story-v3 .bs-pair .bs-doctor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 36%;
+    height: 53%;
+    object-position: center 8%;
+    outline: 9px solid #32263c;
+  }
+  .bs-pair figcaption {
+    position: absolute;
+    top: 84%;
+    left: 43%;
+    transform: translateY(-50%);
+    color: var(--bs-text);
+    font-size: 18px;
+  }
+  .bs-pair figcaption b {
+    display: block;
+    font-size: 33px;
+    letter-spacing: -.04em;
+    color: var(--bs-light);
+    margin-bottom: 6px;
+  }
+  @media (max-height: 900px) {
+    .story-v3 .bs-fields { padding-block: 90px; }
+    .story-v3 .bs-fields h2 { margin-top: 25px; }
+    .story-v3 .bs-fields p:not(.bs-script) { margin-top: 12px; font-size: 20px; }
+    .story-v3 .bs-pair { height: 525px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .story-v3 .reveal, .story-v3 .bs-more span { transition: none; transform: none; }
+  }
+}
