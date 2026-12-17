@@ -24,6 +24,9 @@
         lerp: 0.1,
         syncTouch: false,
         anchors: false,
+        // The home-page wheel handler runs first. Do not add the same wheel
+        // delta to the destination it already chose.
+        virtualScroll: ({event}) => !(videos && event.type === 'wheel' && event.defaultPrevented),
         prevent: (node) => node.matches?.('dialog, .mega-panel'),
       });
       root.dataset.syScrollInstances = '1';
@@ -38,7 +41,7 @@
   new MutationObserver(syncModalLock).observe(root, {subtree: true, attributes: true, attributeFilter: ['open']});
   syncScrollMode();
 
-// Homepage section 02 only. A document-wide CSS snap would also affect other
+  // Homepage section 02 only. A document-wide CSS snap would also affect other
   // anchors and compete with Lenis while it is animating the wheel destination.
   function enableVideoSnap(section) {
     const heading = section.querySelector('.sy-video-header');
@@ -52,10 +55,13 @@
     let lastY = scrollY;
     let timer;
     let touching = false;
+    let crossing;
+    let lastWheel = 0;
 
     function cancel() {
       clearTimeout(timer);
       input = null;
+      crossing = null;
     }
 
     function blocked() {
@@ -73,7 +79,38 @@
       const end = (stacked ? featured : grid).getBoundingClientRect().bottom;
       const spare = bottom - top - (end - title.top);
       const inset = stacked ? 10 : Math.max(8, spare / 2);
-      return Math.round(scrollY + Math.max(section.getBoundingClientRect().top, title.top - top - inset));
+      const bounds = section.getBoundingClientRect();
+      const aligned = Math.max(bounds.top, title.top - top - inset);
+      // A full-height section should not expose a strip of the next section.
+      return Math.round(scrollY + (stacked ? aligned : Math.min(aligned, bounds.bottom - innerHeight)));
+    }
+
+    // Only the hero and YouTube form a pair. A new downward gesture at the
+    // video section continues into the reviews with ordinary scrolling.
+    function stepFromHero(event, direction) {
+      if (!event.cancelable || touching || blocked()) return false;
+      const now = performance.now();
+      const continued = now - lastWheel < 100;
+      lastWheel = now;
+      if (crossing && now < crossing.until && direction === crossing.direction &&
+          (continued || Math.abs(scrollY - crossing.y) > 2)) {
+        event.preventDefault();
+        return true;
+      }
+      crossing = null;
+      if (section.getBoundingClientRect().bottom <= 0) return false;
+      const landing = targetY();
+      if (scrollY > landing + 2 || (direction > 0 ? scrollY >= landing - 2 : scrollY <= 2)) return false;
+      const y = direction > 0 ? landing : 0;
+      event.preventDefault();
+      cancel();
+      crossing = {direction, y, until: now + 1050};
+      if (lenis) {
+        lenis.scrollTo(y, {duration: .78, easing: t => (1 - Math.cos(Math.PI * t)) / 2});
+      } else {
+        window.scrollTo({top: y, behavior: 'smooth'});
+      }
+      return true;
     }
 
     function settle() {
@@ -103,8 +140,8 @@
       timer = setTimeout(settle, delay);
     }
     function excluded(event) {
-      return event.ctrlKey || event.metaKey || event.target.closest?.(
-        'input, textarea, select, [contenteditable], dialog, .mega-panel, [data-lenis-prevent]'
+      return event.ctrlKey || event.metaKey || event.shiftKey || event.defaultPrevented || event.target.closest?.(
+        'input, textarea, select, [contenteditable], dialog, .mega-panel, [data-lenis-prevent], [data-lenis-prevent-wheel]'
       );
     }
     window.addEventListener('wheel', event => {
@@ -113,6 +150,7 @@
         return;
       }
       const direction = Math.sign(event.deltaY);
+      if (stepFromHero(event, direction)) return;
       if (!input?.wheel || input.direction !== direction) {
         // In native mode the compositor may already have applied this wheel tick.
         input = {wheel: true, start: lenis ? scrollY : lastY, direction};
@@ -120,7 +158,7 @@
       // Let Lenis handle the input first. Use its projected end rather than
       // waiting for the long tail of desktop inertia to finish.
       schedule(135);
-    }, {passive: true});
+    }, {passive: false});
     window.addEventListener('touchstart', event => {
       cancel();
       touching = true;
@@ -137,7 +175,7 @@
       lastY = scrollY;
       if (input && !touching && !(input.wheel && lenis)) schedule(130);
     }, {passive: true});
-    for (const type of ['keydown', 'pointerdown', 'hashchange', 'pagehide', 'blur']) {
+    for (const type of ['keydown', 'pointerdown', 'hashchange', 'pagehide', 'blur', 'resize']) {
       window.addEventListener(type, cancel, {passive: true});
     }
     reduced.addEventListener('change', cancel);

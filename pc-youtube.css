@@ -1,4 +1,4 @@
-/* PC section 02 only. No change below 1200px. */
+/* Section 02 video presentation. */
 .sy-pc-thumb,.sy-pc-video-title {display:none;}
 @media (min-width:1200px) {
   .sy-youtube {background:var(--charcoal);}
@@ -39,9 +39,17 @@
     align-content:center;
   }
 }
+@media (min-width:901px) and (max-width:1199px) {
+  /* The consultation bar wraps on tablets. Keep the caption above it and
+     the three choices clear of the right-hand quick menu. */
+  #philosophy.sy-youtube {padding-bottom:164px;}
+  #philosophy.sy-youtube .sy-video-container {
+    max-width:min(calc(100% - 168px),max(680px,calc((100svh - 420px) * 2.73 + 22px)));
+  }
+}
 @media (min-width:1200px) {
   #philosophy.sy-youtube .sy-video-container {
     /* Featured height = (row width - gap) × 13/21 × 9/16. */
-    max-width:min(calc(100% - 168px),max(1024px,calc((100svh - 320px) * 2.87 + clamp(28px,2.5vw,48px))));
+    max-width:min(calc(100% - 168px),max(830px,calc((100svh - 320px) * 2.87 + clamp(28px,2.5vw,48px))));
   }
 }
