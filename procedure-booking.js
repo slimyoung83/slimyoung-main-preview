@@ -129,6 +129,7 @@ function renderCart(){
  const selecting=step===0;
  const summary=consult?'상담 후 결정':money(total());
  const action=['예약일 선택','예약 내용 확인','모의 예약 신청'][step];
+ const waiting=step===2&&!sms.ready();
  const items=[...cart.values()].map(it=>`<div class="bk-line"><div><b>${it.p.name}</b>${selecting?`<button data-del="${it.key}" aria-label="${it.p.name} ${it.p.options[it.i].name} 삭제">${icon('x')}</button>`:''}</div>
  <div class="bk-variant"><span>${it.p.options[it.i].name}</span>${selecting?`<button class="bk-link" data-edit="${it.key}">옵션 변경</button>`:''}</div>
  <div>${selecting?stepper(it,'cart'):`<small>수량 ${it.qty}${it.p.unit||''}</small>`}<strong>${money(amount(it))}</strong></div></div>`).join('');
@@ -137,13 +138,14 @@ function renderCart(){
  ${[...cart.values()].some(it=>it.p.id==='sylfirm')?`<p class="bk-notice">${find('sylfirm').note}</p>`:''}
  <div class="bk-bottom"><div class="bk-sum"><span>예상 금액${consult?'':'<small>부가세 포함</small>'}</span><strong>${summary}</strong></div>
  <p class="bk-payment">${icon('check')}결제는 내원 후 진행됩니다.</p>
- <button class="bk-primary" data-action="proceed" ${(selecting&&!cart.size)||(step===2&&!$('#confirm').checked)?'disabled':''}>${action}${icon('arrow')}</button>
+ <button class="bk-primary" data-action="proceed" ${(selecting&&!cart.size)||waiting?'disabled':''}>${action}${icon('arrow')}</button>
+ ${waiting?'<p class="bk-need">'+(sms.fresh()?'필수 항목을 모두 확인해 주세요.':'휴대폰을 다시 인증해 주세요.')+'</p>':''}
  ${selecting&&!cart.size?'<button class="bk-text" data-action="consult">시술을 정하지 않고 상담만 예약 '+icon('right')+'</button>':''}
  ${!selecting?'<button class="bk-text" data-action="browse">시술 다시 선택하기</button>':''}
  <p class="bk-caution">미리보기 · 실제 예약 접수 및 결제 없음</p></div>`;
  $('#summary').innerHTML=body;
  $('#basket').innerHTML=cross('close-basket')+body;
- $('#dock').innerHTML=`<span>${icon('bag')} ${consult?'상담':cart.size+'개'} ${!consult?money(total()):''}</span><b>${selecting?'장바구니':action} ${icon('right')}</b>`;
+ $('#dock').innerHTML=`<span>${icon('bag')} ${consult?'상담':cart.size+'개'} ${!consult?money(total()):''}</span><b>${selecting?'장바구니':waiting?(sms.fresh()?'필수 항목 확인':'다시 인증하기'):action} ${icon('right')}</b>`;
 }
 function refreshMap(target,button){
  const zone=button.closest('aside,dialog');
@@ -199,12 +201,13 @@ function renderTimes(){
  $('#times').innerHTML=slots||`<div class="bk-wait">${icon('calendar')}먼저 날짜를 선택해 주세요.</div>`;
 }
 function resetVisit(){
- day=0;time='';month=monthStart(today());$('#confirm').checked=false;
+ day=0;time='';month=monthStart(today());sms.clearReview();
 }
 function resetContact(){
- $('#guest').value='';$('#phone').value='';$('#review-info').replaceChildren();$('#confirm').checked=false;
+ $('#guest').value='';$('#phone').value='';$('#review-info').replaceChildren();sms.reset(true);
 }
 function renderReview(){
+ $('#review-total').textContent=consult?'상담 후 결정':money(total());
  const phone=$('#phone').value.replace(/\D/g,'');
  const name=$('#guest').value.trim();
  $('#review-info').innerHTML= `<div class="bk-detail"><h3>방문 일정</h3><b>${new Date(day).getUTCFullYear()}년 ${dateName(day)} ${time}</b>
@@ -228,7 +231,7 @@ function go(next){
    el.classList.toggle('past',i<next);
  });
  ['browse','schedule','review'].forEach((id,i)=>$('#'+id).hidden=i!==step);
- $('#confirm').checked=false;
+ sms.clearReview();
  $('#error').textContent='';
  if(step===1){if(day&&!availableDay(day))resetVisit();renderDates()}
  if(step===2)renderReview();else $('#review-info').replaceChildren();
@@ -252,6 +255,13 @@ function problem(msg,el){
  el.focus({preventScroll:true});el.scrollIntoView({block:'center'});
  notify(msg);
 }
+const sms=window.createBookingSms({app,show,close,render:renderCart,clearError(){
+ $('#error').textContent='';hideNotice();
+}});
+$('#verify-again').addEventListener('click',()=>{
+ go(1);$('#contact').scrollIntoView({block:'center',behavior:'instant'});
+ $('#phone').focus({preventScroll:true});
+});
 function proceed(){
  if($('#basket').open)close($('#basket'));
  if(!step){if(cart.size)go(1);return}
@@ -262,10 +272,10 @@ function proceed(){
  if(step===1){
    if(!/^[가-힣a-zA-Z][가-힣a-zA-Z .'-]+$/.test($('#guest').value.trim()))return problem('예시 이름을 두 글자 이상 입력해 주세요.',$('#guest'));
    if(!/^010-?\d{4}-?\d{4}$/.test($('#phone').value.trim()))return problem('010으로 시작하는 예시 번호 11자리를 입력해 주세요.',$('#phone'));
+   if(!sms.guard())return;
    go(2);return;
  }
- if(!$('#confirm').checked){problem('예약 내용과 결제 방식을 먼저 확인해 주세요.',$('#confirm'));return}
- resetContact();show($('#finished'));
+ sms.submit(()=>{resetContact();show($('#finished'))});
 }
 $('#guest').addEventListener('input',()=>{$('#error').textContent='';hideNotice()});
 $('#phone').addEventListener('input',()=>{$('#error').textContent='';hideNotice()});
@@ -273,7 +283,6 @@ function resetAll(){
  cart.clear();liked.clear();resetVisit();resetContact();clearFilters();position=0;go(0);
 }
 $('#finished').addEventListener('close',resetAll);
-$('#confirm').addEventListener('change',()=>{hideNotice();$('#error').textContent='';renderCart()});
 $('#query').addEventListener('input',()=>{hideNotice();renderCards()});
 $('#sort').addEventListener('change',renderCards);
 $('#limit').addEventListener('change',renderCards);
@@ -327,7 +336,7 @@ app.addEventListener('click',e=>{
    case 'browse':go(0);break;
    case 'consult':consult=true;go(1);break;
    case 'schedule':go(1);break;
-   case 'example':hideNotice();$('#guest').value='홍길동';$('#phone').value='010-0000-0000';$('#error').textContent='';break;
+   case 'example':hideNotice();$('#guest').value='홍길동';$('#phone').value='010-0000-0000';sms.reset();break;
    case 'proceed':proceed();break;
    case 'reset':close($('#finished'));break;
  }
