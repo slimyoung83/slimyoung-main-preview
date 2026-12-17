@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com">
+  <title>시술예약 | 슬림영의원 명동</title>
+  <meta name="description" content="슬림영의원 시술의 옵션과 부가세 포함 예상 금액을 비교하고 방문 희망 일정을 선택해 보세요.">
+  <link rel="stylesheet" href="shared-ui.css?v=booking-v11q">
+  <link rel="stylesheet" href="site-typography.css?v=c1" media="(min-width:1800px)">
+  <link rel="stylesheet" href="procedure-booking.css?v=booking-v11q">
+</head>
+<body class="ui-detail booking-page" id="top">
+  <a class="bk-skip" href="#booking">시술예약 바로가기</a>
+  <div data-shared-ui="header"></div>
+  <main id="booking" class="bk" tabindex="-1">
+    <div class="bk-hero">
+      <div class="bk-width">
+        <h1>시술예약</h1>
+        <ol class="bk-progress" aria-label="예약 단계">
+          <li aria-current="step"><span>1</span>시술 선택</li>
+          <li><span>2</span>방문 일정</li>
+          <li><span>3</span>예약 확인</li>
+        </ol>
+      </div>
+    </div>
+    <div class="bk-width bk-layout">
+      <section id="browse" aria-label="시술 선택">
+        <div class="bk-tools">
+          <label class="bk-search"><span data-i="search"></span><input type="search" id="query" autocomplete="off" maxlength="60" placeholder="시술명, 부위, 제품명 검색" aria-label="시술명, 부위, 제품명 검색"></label>
+          <button id="saved" class="bk-plain" aria-pressed="false"><span data-i="heart"></span>찜한 시술 <b>0</b></button>
+        </div>
+        <div class="bk-tabs" id="categories" role="group" aria-label="시술 분류"></div>
+        <div class="bk-results">
+          <h2 id="result-count" aria-live="polite"></h2>
+          <div class="bk-filters">
+            <label><span data-i="filter"></span><select id="limit" aria-label="옵션 금액 상한"><option value="0">금액 전체</option><option value="100000">10만원 이하</option><option value="200000">20만원 이하</option><option value="300000">30만원 이하</option><option value="500000">50만원 이하</option><option value="1000000">100만원 이하</option></select><span data-i="down"></span></label>
+            <label><select id="sort" aria-label="시술 정렬"><option value="default">기본순</option><option value="asc">낮은 가격순</option><option value="desc">높은 가격순</option><option value="name">가나다순</option></select><span data-i="down"></span></label>
+          </div>
+        </div>
+        <div id="cards" class="bk-cards"></div>
+      </section>
+      <section id="schedule" hidden aria-labelledby="schedule-title">
+        <button class="bk-back" data-action="browse"><span data-i="left"></span>시술 선택으로</button>
+        <h2 class="bk-title" id="schedule-title" tabindex="-1">언제 방문하고 싶으세요?</h2>
+        <div class="bk-calendar-box">
+          <div>
+            <div class="bk-month"><button data-action="prev" aria-label="이전 달"><span data-i="left"></span></button><h3 id="month-title" aria-live="polite"></h3><button data-action="next" aria-label="다음 달"><span data-i="right"></span></button></div>
+            <div class="bk-week" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+            <div id="days" class="bk-days" role="group" aria-label="희망 방문일"></div>
+          </div>
+          <div class="bk-time"><h3 id="time-title">방문 희망 시간</h3><div id="times" role="group" aria-labelledby="time-title"></div></div>
+        </div>
+        <p class="bk-mute">평일 10:00–20:00 · 토요일 10:00–16:00 · 일요일 및 공휴일 휴진</p>
+        <p class="bk-notice">예시 일정입니다. 실제 예약 가능 시간과 다를 수 있습니다.</p>
+        <div class="bk-contact">
+          <div><h3>예약자 정보</h3><button class="bk-link" data-action="example">예시 정보 채우기</button></div>
+          <p>미리보기에서는 예시 정보를 사용해 주세요. 입력 내용은 전송하거나 저장하지 않습니다.</p>
+          <div class="bk-fields">
+            <label>이름<input id="guest" type="text" autocomplete="off" maxlength="35" placeholder="예시 이름"></label>
+            <label>휴대폰 번호<input id="phone" type="tel" inputmode="tel" autocomplete="off" maxlength="13" placeholder="010-0000-0000"></label>
+          </div>
+        </div>
+        <p id="error" role="alert"></p>
+      </section>
+      <section id="review" hidden aria-labelledby="review-title">
+        <button class="bk-back" data-action="schedule"><span data-i="left"></span>방문 일정으로</button>
+        <h2 class="bk-title" id="review-title" tabindex="-1">예약 내용을 확인해 주세요</h2>
+        <div id="review-info"></div>
+        <p class="bk-notice">방문 후 상담에 따라 시술과 용량, 실제 결제 금액이 달라질 수 있습니다.</p>
+        <label class="bk-check"><input type="checkbox" id="confirm">선택한 내용과 내원 후 결제 방식을 확인했습니다.</label>
+      </section>
+      <aside id="summary" aria-label="장바구니"></aside>
+    </div>
+    <button class="bk-dock" id="dock"></button>
+    <div class="bk-toast" role="status" id="toast"></div>
+    <dialog id="options" aria-labelledby="option-title"></dialog>
+    <dialog id="basket" aria-label="담은 시술"></dialog>
+    <dialog id="finished" aria-labelledby="finish-title">
+      <span data-i="check"></span><h2 id="finish-title">예약 체험이 끝났습니다</h2>
+      <p>실제 예약이 접수되거나 결제되지 않았습니다.<br>입력한 예약자 정보는 지웠습니다.</p>
+      <button class="bk-primary" data-action="reset">처음으로 돌아가기</button>
+    </dialog>
+  </main>
+  <div data-shared-ui="footer"></div>
+  <div data-shared-ui="quick"></div>
+  <div data-shared-ui="consultbar"></div>
+  <div data-shared-ui="consult-dialog"></div>
+  <script src="shared-ui-templates.js?v=booking-v11q"></script>
+  <script src="shared-ui.js?v=booking-v11q"></script>
+  <script src="procedure-catalog.js?v=1.1"></script>
+  <script src="procedure-booking.js?v=booking-v11q"></script>
+</body>
+</html>

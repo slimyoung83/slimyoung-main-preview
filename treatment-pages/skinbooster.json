@@ -388,7 +388,7 @@
     "caseDataScript": null,
     "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=laser-v1\" defer></script>",
     "pageAdapter": "<script src=\"skinbooster.js?v=1.1\" defer></script>",
-    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=skinbooster-v1\"></script>"
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=booking-v11q\"></script>"
   },
   "products": [
     {

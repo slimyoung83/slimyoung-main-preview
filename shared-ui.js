@@ -194,7 +194,7 @@
   let pinned = false;
   function expand(value) { rail.classList.toggle('is-expanded', value); toggle.setAttribute('aria-expanded', String(value)); }
   toggle.addEventListener('click', () => { pinned = !pinned; expand(pinned); });
-  panel.addEventListener('click', event => { if (!hoverQuery.matches && !rail.classList.contains('is-expanded')) { event.preventDefault(); event.stopImmediatePropagation(); pinned = true; expand(true); } }, true);
+  panel.addEventListener('click', event => { if (!event.target.closest('a.quick-booking') && !hoverQuery.matches && !rail.classList.contains('is-expanded')) { event.preventDefault(); event.stopImmediatePropagation(); pinned = true; expand(true); } }, true);
   panel.addEventListener('pointerenter', () => { if (hoverQuery.matches) expand(true); });
   rail.addEventListener('pointerleave', () => { if (hoverQuery.matches && !pinned) expand(false); });
   rail.addEventListener('focusin', event => { if (event.target !== toggle && (hoverQuery.matches || event.target.matches(':focus-visible'))) expand(true); });

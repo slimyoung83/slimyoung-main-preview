@@ -416,7 +416,7 @@
     "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/breast-fat-grafting/hero-model.webp\">",
     "caseDataScript": "<script src=\"shared-case-data.js?v=grafting-v1-prp\" defer></script>",
     "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=lifting-v1\" defer></script>",
-    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=skinbooster-v1\"></script>",
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=booking-v11q\"></script>",
     "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=hero-v2\">"
   },
   "compressionGarmentName": "채취 부위 압박 관리",

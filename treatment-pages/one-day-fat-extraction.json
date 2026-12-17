@@ -433,6 +433,6 @@
     "caseDataScript": "<script src=\"shared-case-data.js?v=dualcut-v1\" defer></script>",
     "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=lifting-v1\" defer></script>",
     "pageAdapter": "<script src=\"one-day-fat-extraction.js?v=1.0\" defer></script>",
-    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=skinbooster-v1\"></script>"
+    "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=booking-v11q\"></script>"
   }
 }

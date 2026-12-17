@@ -656,3 +656,23 @@ body:has(.consult-bar-02):where(.shared-ui,.shared-ui *,body.shared-ui-active){p
 .mobile-menu a[aria-current="page"]:where(.shared-ui,.shared-ui *,body.shared-ui-active){color:#dea1f2;}
 .site-header .desktop-nav > button[data-current-category="true"]:where(.shared-ui,.shared-ui *,body.shared-ui-active)::after,
 .site-header .mega-group a[aria-current="page"]:where(.shared-ui,.shared-ui *,body.shared-ui-active)::after{transform:scaleX(1);}
+
+@media(max-width:760px){.hero-quick:has(.quick-booking) .quick-items .quick-action{height:34px;padding-block:0}}
+.hero-quick .quick-booking .quick-icon{background:#d9b7ff;color:#451b6b}
+@media(min-width:761px) and (min-height:651px){
+.hero-quick:not(.is-expanded) .quick-booking{justify-content:center;position:relative;padding-bottom:20px}
+.hero-quick:not(.is-expanded) .quick-booking .quick-icon{width:29px;height:29px;flex-basis:29px}
+.hero-quick:not(.is-expanded) .quick-booking .quick-icon svg{width:20px;height:20px}
+.hero-quick:not(.is-expanded) .quick-booking .quick-label{position:absolute;bottom:4px;opacity:1;max-width:100%;transform:none;font-size:11px;font-weight:600}
+}
+@media(max-width:760px){
+body:not(.booking-page) .hero-quick:not(.is-expanded) .quick-booking{padding:0 0 11px;justify-content:center}
+body:not(.booking-page) .hero-quick:not(.is-expanded) .quick-booking .quick-label{position:absolute;bottom:0;opacity:1;max-width:100%;transform:none;font:600 10px/1.2 sans-serif}
+body:not(.booking-page) .hero-quick:not(.is-expanded) .quick-booking .quick-icon{width:20px;height:20px;flex-basis:20px}
+body:not(.booking-page) .hero-quick:not(.is-expanded) .quick-booking svg{width:16px;height:16px}
+}
+@media(max-width:600px){
+#visit.shared-location .location-map{max-width:100%}
+.bc-region-grid > *{min-width:0}
+.arm-graft-comparison{overflow-x:auto}
+}
