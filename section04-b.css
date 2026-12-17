@@ -91,4 +91,33 @@
     #philosophy-doctor.s4-cinema .s4-body {margin-top:16px;line-height:1.7;}
     #philosophy-doctor.s4-cinema .s4-signature {margin-top:11px;width:min(100%,180px);}
   }
+
+  /* Track the moving section boundary, not the fixed photograph. The first
+     line and signature stay sharp. After entry the image has no filter. */
+  @supports (animation-timeline: --doctor-entry) and (animation-range:entry max(0px, 100svh - 109vw) entry calc(100% - 100px)) {
+    @media (prefers-reduced-motion:no-preference) {
+      #philosophy-doctor.s4-cinema {
+        view-timeline:--doctor-entry block;
+        view-timeline-inset:0;
+      }
+      #philosophy-doctor.s4-cinema .s4-image img {
+        animation:doctor-focus auto linear backwards;
+        animation-timeline:--doctor-entry;
+        /* Reach full focus when only 100px of the review section remain. */
+        animation-range:entry max(0px, 100svh - 109vw) entry calc(100% - 100px);
+      }
+    }
+    @media (prefers-reduced-motion:no-preference) and (max-width:760px) {
+      /* The portrait mask ends 34svh from the top on narrow screens. */
+      #philosophy-doctor.s4-cinema .s4-image img {
+        animation-range:entry 66% entry 91%;
+        --doctor-blur:12px;
+      }
+    }
+    @keyframes doctor-focus {
+      from {filter:blur(var(--doctor-blur,22px));opacity:.14;}
+      72% {opacity:1;}
+      to {filter:blur(0);opacity:1;}
+    }
+  }
 }
