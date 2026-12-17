@@ -166,7 +166,7 @@
       ]
     }
   },
-  "heroHtml": "<section class=\"arm-hero\" id=\"top\" aria-labelledby=\"page-title\">\n  <div class=\"arm-hero-photo\"><img src=\"assets/images/botox/hero.webp\" width=\"1536\" height=\"1024\" alt=\"웃을 때 눈가에 자연스러운 표정선이 생기는 성인 AI 모델\" fetchpriority=\"high\" decoding=\"async\"></div>\n  <div class=\"arm-hero-copy\">\n    <p class=\"arm-signature\">쁘띠시술</p>\n    <span class=\"sy-type-en\" lang=\"en\" aria-hidden=\"true\" hidden>Botox</span><h1 id=\"page-title\"><span>표정의 균형을 생각하는</span>슬림영 보톡스</h1>\n    <p class=\"arm-hero-description\">표정 주름부터 턱 근육, 피부결과 바디의 고민까지.<br>부위와 목적에 따라 달라지는 보톡스 상담을 안내합니다.</p>\n  </div>\n  <p class=\"arm-hero-note\">AI로 제작한 설명용 모델 이미지입니다.</p>\n</section>",
+  "heroHtml": "<section class=\"arm-hero\" id=\"top\" aria-labelledby=\"page-title\">\n  <div class=\"arm-hero-photo\"><img src=\"assets/images/botox/hero.webp\" width=\"1536\" height=\"1024\" alt=\"웃을 때 눈가에 자연스러운 표정선이 생기는 성인 AI 모델\" fetchpriority=\"high\" decoding=\"async\"></div>\n  <div class=\"arm-hero-copy\">\n    <p class=\"arm-signature\">쁘띠시술</p>\n    <span class=\"sy-type-en\" lang=\"en\" aria-hidden=\"true\" hidden>Botox</span><h1 id=\"page-title\"><span>표정의 균형을 생각하는</span>슬림영 보톡스</h1>\n    <p class=\"arm-hero-description\">표정 주름부터 턱 근육, 피부결과 바디의 고민까지.<br>부위와 목적에 따라 달라지는 보톡스 상담을 안내합니다.</p>\n  </div>\n</section>",
   "sectionNavigationHtml": "<nav class=\"arm-section-nav\" aria-label=\"보톡스 페이지 안내\"><a href=\"#overview\">보톡스 이해</a><a href=\"#types\">고민별 보톡스</a><a href=\"#system\">작용 원리</a><a href=\"#plan\">제품과 시술 계획</a><a href=\"#compare\">시술별 차이</a><a href=\"#doctor\">의료진 상담</a><a href=\"#care\">시술 전후 안내</a><a href=\"#faq\">자주 묻는 질문</a></nav>",
   "galleryHtml": "",
   "mountGallery": false,
@@ -183,7 +183,7 @@
       "enabled": true,
       "templateFile": "treatment-pages/templates/editorial-content.html",
       "content": {
-        "bodyHtml": "  <section class=\"arm-section bt-types\" id=\"types\" aria-labelledby=\"types-title\">\n    <div class=\"bt-types-heading\"><h2 id=\"types-title\">고민별 <em>보톡스</em></h2>\n      <a class=\"arm-link\" href=\"#compare\">다른 시술과 비교하기 <span aria-hidden=\"true\">↓</span></a>\n    </div>\n    <div class=\"bt-selector\">\n      <nav class=\"bt-options\" aria-label=\"보톡스 종류 선택\">\n        {{options}}\n      </nav>\n      <div class=\"bt-panels\">\n        {{panels}}\n      </div>\n    </div>\n    <p class=\"bt-caption\">부위별 이해를 돕기 위해 AI로 제작한 모델 이미지입니다.</p>\n  </section>"
+        "bodyHtml": "  <section class=\"arm-section bt-types\" id=\"types\" aria-labelledby=\"types-title\">\n    <div class=\"bt-types-heading\"><h2 id=\"types-title\">고민별 <em>보톡스</em></h2>\n      <a class=\"arm-link\" href=\"#compare\">다른 시술과 비교하기 <span aria-hidden=\"true\">↓</span></a>\n    </div>\n    <div class=\"bt-selector\">\n      <nav class=\"bt-options\" aria-label=\"보톡스 종류 선택\">\n        {{options}}\n      </nav>\n      <div class=\"bt-panels\">\n        {{panels}}\n      </div>\n    </div>\n  </section>"
       },
       "items": [
         {

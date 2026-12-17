@@ -23,10 +23,6 @@
     "photo": {
       "sharedRef": "recoveryPhoto"
     },
-    "relatedLink": {
-      "href": "safety-system.html",
-      "label": "안전마취시스템 살펴보기"
-    },
     "items": [
       {
         "id": "consultation",
@@ -92,10 +88,6 @@
     },
     "photo": {
       "sharedRef": "recoveryPhoto"
-    },
-    "relatedLink": {
-      "href": "safety-system.html",
-      "label": "안전마취시스템 살펴보기"
     },
     "items": [
       {

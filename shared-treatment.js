@@ -8,11 +8,13 @@
 
   const regionData=settings.regions||{};
   const regionTabs=[...document.querySelectorAll('[data-region]')];
+  const regionCaption=$('#region-caption');
+  const defaultCaption=regionCaption?.textContent||'';
   function selectRegion(button,focus=false){
     const d=regionData[button.dataset.region];regionTabs.forEach(b=>{const on=b===button;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;});
     $('#region-panel').setAttribute('aria-labelledby',button.id);$('#region-title').textContent=d.title;$('#region-description').textContent=d.text;
     $('#region-image').src=`${settings.imageBase}${d.image}.webp`;$('#region-image').alt=d.alt||`${d.view}의 성인 여성 AI 모델, ${button.textContent}의 개념적 상담 위치`;
-    $('#region-caption').textContent=d.caption||'AI로 제작한 설명용 모델 이미지입니다.';
+    if(regionCaption)regionCaption.textContent=d.caption||defaultCaption;
     $('#region-highlight').style.visibility=d.highlight===false?'hidden':'visible';
     document.querySelectorAll('[data-region-extra-highlight]').forEach(e=>e.remove());
     (d.shapes||[d.shape]).forEach((shape,i)=>{

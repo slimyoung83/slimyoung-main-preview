@@ -9,11 +9,7 @@
 #arm-main .arm-hero h1 { font-size:clamp(64px,4.6vw,92px); line-height:1.46 }
 #arm-main .arm-hero h1 span { margin-bottom:8px }
 .arm-hero-description { max-width:640px; text-wrap:pretty }
-.arm-hero-note { padding:3px 9px; background:rgba(36,30,44,.75); color:#efe9f2 }
-/* Leave the fixed consultation bar and its bottom inset clear on shorter desktop windows. */
-@media (min-width:1200px) {
-  .arm-hero .arm-hero-note { bottom:clamp(24px,calc(940px + 116px - 100svh),200px) }
-}
+
 .sb-heading { display:flex; justify-content:space-between; gap:32px; align-items:center; margin-bottom:30px }
 .sb-heading p { max-width:665px; font-size:17px; color:var(--bt-copy); text-wrap:pretty }
 .sb-products { padding-block:54px 64px }

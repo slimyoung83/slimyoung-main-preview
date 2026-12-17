@@ -8,7 +8,6 @@
           "image": "regions-front",
           "view": "정면",
           "alt": "동일 성인 여성 AI 모델, 윗가슴의 개념적 상담 영역",
-          "caption": "AI 설명용 모델 · 보라색은 상담·분석 영역이며 실제 주입 위치·깊이·경로를 나타내지 않습니다.",
           "title": "쇄골 아래에서 가슴으로 이어지는 곡선",
           "text": "쇄골 아래부터 가슴으로 이어지는 볼륨과 곡선을 살핍니다. 필요한 범위와 적용 여부는 개인별 진료 후 결정합니다.",
           "shape": [
@@ -39,7 +38,6 @@
           "image": "regions-front",
           "view": "정면",
           "alt": "동일 성인 여성 AI 모델, 가슴 안쪽의 개념적 상담 영역",
-          "caption": "AI 설명용 모델 · 보라색은 상담·분석 영역이며 실제 주입 위치·깊이·경로를 나타내지 않습니다.",
           "title": "가슴 안쪽의 볼륨과 좌우 균형",
           "text": "가슴 안쪽의 볼륨과 좌우 균형을 함께 살핍니다. 상담 영역 전체에 이식하거나 특정 가슴골 모양을 보장한다는 의미는 아닙니다.",
           "shape": [
@@ -70,7 +68,6 @@
           "image": "regions-front",
           "view": "정면",
           "alt": "동일 성인 여성 AI 모델, 가슴 바깥쪽의 개념적 상담 영역",
-          "caption": "AI 설명용 모델 · 보라색은 상담·분석 영역이며 실제 주입 위치·깊이·경로를 나타내지 않습니다.",
           "title": "겨드랑이에서 이어지는 바깥쪽 실루엣",
           "text": "겨드랑이에서 가슴 바깥쪽으로 이어지는 형태를 확인합니다. 주변 조직과 피부 상태를 구분해 개인별 계획을 상담합니다.",
           "shape": [
@@ -101,7 +98,6 @@
           "image": "regions-front",
           "view": "정면",
           "alt": "동일 성인 여성 AI 모델, 아랫가슴의 개념적 상담 영역",
-          "caption": "AI 설명용 모델 · 보라색은 상담·분석 영역이며 실제 주입 위치·깊이·경로를 나타내지 않습니다.",
           "title": "아랫가슴의 윤곽과 전체 볼륨 균형",
           "text": "가슴 아래쪽의 윤곽과 전체적인 볼륨 균형을 확인합니다. 처짐이나 피부 상태에 따라 지방이식만으로 가능한 범위는 다릅니다.",
           "shape": [
@@ -132,7 +128,6 @@
           "image": "regions-front",
           "view": "정면",
           "alt": "동일 성인 여성 AI 모델, 지방 채취 부위의 개념적 상담 영역",
-          "caption": "AI 설명용 모델 · 보라색은 상담·분석 영역이며 실제 주입 위치·깊이·경로를 나타내지 않습니다.",
           "title": "복부·허벅지의 지방 채취 후보 영역",
           "text": "복부와 허벅지 등은 일반적인 지방 채취 후보입니다. 가슴에 이식하는 영역과 구분하며, 실제 채취 부위와 범위는 개인별 지방 분포 및 수술 계획에 따라 결정합니다.",
           "shape": [
@@ -182,8 +177,7 @@
         "introHtml": "희망하는 볼륨과 가슴의 형태·좌우 균형을 먼저 이야기합니다.<br>채취 가능한 지방과 가슴 조직·피부 상태를 함께 살펴<br>기대하는 변화와 가능한 수술 방향을 구분해 상담합니다."
       },
       "templateFile": "treatment-pages/templates/design.html",
-      "initialAlt": "정면의 성인 여성 AI 설명용 모델, 윗가슴 상담 영역",
-      "caption": "AI 설명용 모델 · 보라색은 상담·분석 영역이며 실제 주입 위치·깊이·경로를 나타내지 않습니다."
+      "initialAlt": "정면의 성인 여성 AI 설명용 모델, 윗가슴 상담 영역"
     },
     "system": {
       "enabled": true,
@@ -405,7 +399,7 @@
       ]
     }
   },
-  "heroHtml": "<section class=\"arm-hero\" data-hero-layout=\"portrait\" id=\"top\" aria-labelledby=\"page-title\"><div class=\"arm-hero-photo\"><img src=\"assets/images/breast-fat-grafting/hero-model.webp\" width=\"1024\" height=\"1536\" alt=\"가슴과 허리의 자연스러운 실루엣을 표현한 성인 여성 AI 설명용 모델 — 실제 환자나 수술 결과 아님\" fetchpriority=\"high\" decoding=\"async\"></div><div class=\"arm-hero-copy\"><span class=\"sy-type-en\" lang=\"en\" aria-hidden=\"true\" hidden>Breast Fat Grafting</span><h1 id=\"page-title\">가슴 지방이식</h1><p class=\"arm-hero-message\">나의 지방으로 채우는,<br><em>자연스러운 볼륨의 균형.</em></p><p class=\"arm-hero-description\">자가지방을 이용하여<br>가슴의 볼륨과 전체적인<br>체형의 조화를 고려합니다.</p></div><p class=\"arm-hero-note\">AI로 제작한 설명용 모델 이미지입니다.</p></section>",
+  "heroHtml": "<section class=\"arm-hero\" data-hero-layout=\"portrait\" id=\"top\" aria-labelledby=\"page-title\"><div class=\"arm-hero-photo\"><img src=\"assets/images/breast-fat-grafting/hero-model.webp\" width=\"1024\" height=\"1536\" alt=\"가슴과 허리의 자연스러운 실루엣을 표현한 성인 여성 AI 설명용 모델 — 실제 환자나 수술 결과 아님\" fetchpriority=\"high\" decoding=\"async\"></div><div class=\"arm-hero-copy\"><span class=\"sy-type-en\" lang=\"en\" aria-hidden=\"true\" hidden>Breast Fat Grafting</span><h1 id=\"page-title\">가슴 지방이식</h1><p class=\"arm-hero-message\">나의 지방으로 채우는,<br><em>자연스러운 볼륨의 균형.</em></p><p class=\"arm-hero-description\">자가지방을 이용하여<br>가슴의 볼륨과 전체적인<br>체형의 조화를 고려합니다.</p></div></section>",
   "sectionNavigationHtml": "  <nav class=\"arm-section-nav\" aria-label=\"가슴 지방이식 페이지 안내\"><a href=\"#cases\">전후사진</a><a href=\"#design\">볼륨 디자인</a><a href=\"#system\">수술 방식</a><a href=\"#recovery\">회복 관리</a><a href=\"#stories\">후기·영상</a><a href=\"#faq\">자주 묻는 질문</a></nav>",
   "galleryHtml": "  <section class=\"p8-section before-section s5-gallery sy-gallery\" id=\"cases\" aria-labelledby=\"cases-title\" data-case-page=\"breast-fat-grafting\">\n    <div class=\"s5-heading\"><h2 id=\"cases-title\">가슴의 변화,<br><em>직접 살펴보세요.</em></h2><p>촬영 방향과 체형의 차이까지 살피며 상담을 준비해 보세요.</p><button class=\"s5-more\" type=\"button\" disabled title=\"가슴 지방이식 전후사진 게시판 연결 준비 중\">VIEW MORE →</button></div>\n    <div class=\"s5-carousel\" role=\"region\" aria-roledescription=\"캐러셀\" aria-label=\"가슴 지방이식 전후사진\"><div class=\"s5-viewport\"><div class=\"s5-track\"></div></div><div class=\"s5-controls\"><button class=\"s5-prev\" type=\"button\" aria-label=\"이전 전후사진\">←</button><button class=\"s5-next\" type=\"button\" aria-label=\"다음 전후사진\">→</button></div></div>\n    <p class=\"sy-gallery-notice\">레이아웃 검토용 자리표시자입니다. 실제 가슴 지방이식 사례는 공개 승인 후 반영합니다.</p>\n  </section>",
   "mountGallery": true,
@@ -415,7 +409,7 @@
     "pageAdapter": "<script src=\"fat-grafting-page.js?v=detail-hospital-v1\" defer></script>",
     "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/breast-fat-grafting/hero-model.webp\">",
     "caseDataScript": "<script src=\"shared-case-data.js?v=grafting-v1-prp\" defer></script>",
-    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=lifting-v1\" defer></script>",
+    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=region-notes-v2\" defer></script>",
     "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=booking-v11q\"></script>",
     "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=hero-v2\">"
   },

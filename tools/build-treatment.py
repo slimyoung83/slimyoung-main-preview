@@ -100,6 +100,7 @@ def product_sections(items, markup):
         seen.add(key)
         name = esc(item['name'])
         photo = item['image']
+        caption = f'<figcaption>{esc(photo["caption"])}</figcaption>' if photo.get('caption') else ''
         image = (f'<img src="{esc(photo["src"])}" width="{int(photo["width"])}" height="{int(photo["height"])}" '
                  f'alt="{esc(photo["alt"])}" loading="lazy" decoding="async">')
         parts['cards'].append(
@@ -110,7 +111,7 @@ def product_sections(items, markup):
             f'<a id="select-{key}" href="#{key}">{name}<span aria-hidden="true">→</span></a>')
         parts['panels'].append(
             f'<article id="{key}" class="sb-panel" aria-labelledby="title-{key}">'
-            f'<figure class="sb-photo">{image}<figcaption>{esc(photo["caption"])}</figcaption></figure>'
+            f'<figure class="sb-photo">{image}{caption}</figure>'
             f'<div class="sb-copy"><h3 id="title-{key}" tabindex="-1">{name}</h3>'
             f'<p class="sb-question">{esc(item["heading"])}</p><p>{esc(item["description"])}</p>'
             f'<dl><dt>상담 질문</dt><dd>{esc(item["question"])}</dd>'
@@ -259,7 +260,9 @@ def build(config):
                 else:
                     key, item = next(iter(section['regions'].items()))
                     result = re.sub(r'(id="region-image"[^>]*alt=")[^"]*', lambda m:m[1]+esc(section.get('initialAlt', item['view']+'의 AI 설명용 모델')), result)
-                    result = re.sub(r'(<p class="arm-small" id="region-caption">).*?(</p>)', lambda m:m[1]+esc(section.get('caption', item['view']))+m[2], result)
+                    caption = section.get('caption') or item.get('caption')
+                    note = f'<p class="arm-small" id="region-caption">{esc(caption)}</p>' if caption else ''
+                    result = result.replace('{{regionCaption}}', note)
                     result = result.replace('viewBox="0 0 1122 1402"', 'viewBox="0 0 '+str(section['imageWidth'])+' '+str(section['imageHeight'])+'"').replace('width="1122" height="1402"', 'width="'+str(section['imageWidth'])+'" height="'+str(section['imageHeight'])+'"')
                     result = re.sub(r'(<h3 id="region-title">).*?(</h3>)', lambda m:m[1]+esc(item['title'])+m[2], result)
                     result = re.sub(r'(<p id="region-description">).*?(</p>)', lambda m:m[1]+esc(item['text'])+m[2], result)

@@ -166,7 +166,7 @@
       ]
     }
   },
-  "heroHtml": "<section class=\"arm-hero\" data-hero-layout=\"portrait\" id=\"top\" aria-labelledby=\"page-title\">\n  <div class=\"arm-hero-photo\"><img src=\"assets/images/face-liposuction/hero-45.webp\" width=\"1122\" height=\"1402\" alt=\"볼에서 턱으로 이어지는 얼굴선을 보여 주는 성인 여성 AI 모델의 사선 모습\" fetchpriority=\"high\" decoding=\"async\"></div>\n  <div class=\"arm-hero-copy\">\n    <p class=\"arm-signature\">리프팅센터</p>\n    <span class=\"sy-type-en\" lang=\"en\" aria-hidden=\"true\" hidden>Thread Lifting</span><h1 id=\"page-title\">실리프팅</h1>\n    <p class=\"arm-hero-message\">원래의 인상까지 고려하는,<br><em>슬림영 실리프팅.</em></p>\n    <p class=\"arm-hero-description\">볼과 턱선의 처짐, 피부 탄력과 볼륨을 함께 살펴<br>얼굴에 어울리는 리프팅 방향을 상담합니다.</p>\n  </div>\n  <p class=\"arm-hero-note\">AI로 제작한 설명용 모델 이미지입니다.</p>\n</section>",
+  "heroHtml": "<section class=\"arm-hero\" data-hero-layout=\"portrait\" id=\"top\" aria-labelledby=\"page-title\">\n  <div class=\"arm-hero-photo\"><img src=\"assets/images/face-liposuction/hero-45.webp\" width=\"1122\" height=\"1402\" alt=\"볼에서 턱으로 이어지는 얼굴선을 보여 주는 성인 여성 AI 모델의 사선 모습\" fetchpriority=\"high\" decoding=\"async\"></div>\n  <div class=\"arm-hero-copy\">\n    <p class=\"arm-signature\">리프팅센터</p>\n    <span class=\"sy-type-en\" lang=\"en\" aria-hidden=\"true\" hidden>Thread Lifting</span><h1 id=\"page-title\">실리프팅</h1>\n    <p class=\"arm-hero-message\">원래의 인상까지 고려하는,<br><em>슬림영 실리프팅.</em></p>\n    <p class=\"arm-hero-description\">볼과 턱선의 처짐, 피부 탄력과 볼륨을 함께 살펴<br>얼굴에 어울리는 리프팅 방향을 상담합니다.</p>\n  </div>\n</section>",
   "sectionNavigationHtml": "<nav class=\"arm-section-nav\" aria-label=\"실리프팅 페이지 안내\"><a href=\"#overview\">시술 소개</a><a href=\"#design\">고민 부위</a><a href=\"#criteria\">상담 기준</a><a href=\"#system\">실리프팅 원리</a><a href=\"#materials\">실의 선택</a><a href=\"#compare\">시술 비교</a><a href=\"#recovery\">회복 안내</a><a href=\"#stories\">의료진과 영상</a><a href=\"#faq\">자주 묻는 질문</a></nav>",
   "galleryHtml": "",
   "mountGallery": false,
@@ -210,7 +210,6 @@
               22
             ]
           ],
-          "caption": "정면 · AI로 제작한 설명용 모델 이미지입니다.",
           "alt": "성인 여성 AI 모델의 정면에 표시한 볼·팔자 주변 상담 부위"
         },
         "lower": {
@@ -234,7 +233,6 @@
               -15
             ]
           ],
-          "caption": "사선 · AI로 제작한 설명용 모델 이미지입니다.",
           "alt": "성인 여성 AI 모델의 사선에 표시한 아래볼·심부볼 주변 상담 부위"
         },
         "mouth": {
@@ -265,7 +263,6 @@
               12
             ]
           ],
-          "caption": "정면 · AI로 제작한 설명용 모델 이미지입니다.",
           "alt": "성인 여성 AI 모델의 정면에 표시한 입가 상담 부위"
         },
         "jaw": {
@@ -289,7 +286,6 @@
               -31
             ]
           ],
-          "caption": "사선 · AI로 제작한 설명용 모델 이미지입니다.",
           "alt": "성인 여성 AI 모델의 사선에 표시한 턱선 상담 부위"
         },
         "chin": {
@@ -313,7 +309,6 @@
               -10
             ]
           ],
-          "caption": "측면 · AI로 제작한 설명용 모델 이미지입니다.",
           "alt": "성인 여성 AI 모델의 측면에 표시한 턱밑 상담 부위"
         }
       },
@@ -333,8 +328,7 @@
       },
       "tabLabel": "고민 부위 선택",
       "footnote": "표시는 상담 부위의 예시입니다. 시술 적합성과 범위는 진료 후 결정합니다.",
-      "initialAlt": "성인 여성 AI 모델의 정면에 표시한 볼·팔자 주변 상담 부위",
-      "caption": "정면 · AI로 제작한 설명용 모델 이미지입니다."
+      "initialAlt": "성인 여성 AI 모델의 정면에 표시한 볼·팔자 주변 상담 부위"
     },
     "criteria": {
       "enabled": true,
@@ -618,7 +612,7 @@
     "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/face-liposuction/hero-45.webp\">",
     "galleryDataScript": null,
     "caseDataScript": null,
-    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=lifting-v1\" defer></script>",
+    "sharedTreatmentScript": "<script src=\"shared-treatment.js?v=region-notes-v2\" defer></script>",
     "pageAdapter": null,
     "uiTemplateScript": "<script src=\"shared-ui-templates.js?v=booking-v11q\"></script>"
   }

@@ -42,7 +42,7 @@
 .bt-panel ul { margin:0; padding:0 0 0 1.1em; font-size:16px; line-height:1.85; list-style:disc }
 .bt-panel li::marker { color:#9356b9; font-size:.81em }
 #arm-main .bt-panel .arm-link { margin-top:14px; color:var(--arm-purple) }
-.bt-caption { text-align:right; padding-top:16px; color:#746a78; font-size:13px }
+
 
 #system .arm-process:empty { display:none }
 .bt-plan,.bt-doctor { background:white }

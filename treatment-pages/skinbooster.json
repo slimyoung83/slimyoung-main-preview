@@ -166,7 +166,7 @@
       ]
     }
   },
-  "heroHtml": "<section class=\"arm-hero\" id=\"top\" aria-labelledby=\"page-title\">\n  <div class=\"arm-hero-photo\"><img src=\"assets/images/skinbooster/hero.webp\" width=\"1536\" height=\"1024\" alt=\"눈가와 볼의 피부결을 보여주는 성인 AI 모델\" fetchpriority=\"high\" decoding=\"async\"></div>\n  <div class=\"arm-hero-copy\">\n    <p class=\"arm-signature\">쁘띠시술</p>\n    <span class=\"sy-type-en\" lang=\"en\" aria-hidden=\"true\" hidden>Skin Booster</span><h1 id=\"page-title\"><span>피부결부터 잔주름까지,</span>슬림영 스킨부스터</h1>\n    <p class=\"arm-hero-description\">세안 뒤 당기는 볼, 웃을 때 더 선명해지는 눈가의 선.<br>제품마다 어떤 재료를 쓰는지, 상담할 때 무엇을 물어보면 좋을지 살펴보세요.</p>\n  </div>\n  <p class=\"arm-hero-note\">AI로 제작한 설명용 모델 이미지입니다.</p>\n</section>",
+  "heroHtml": "<section class=\"arm-hero\" id=\"top\" aria-labelledby=\"page-title\">\n  <div class=\"arm-hero-photo\"><img src=\"assets/images/skinbooster/hero.webp\" width=\"1536\" height=\"1024\" alt=\"눈가와 볼의 피부결을 보여주는 성인 AI 모델\" fetchpriority=\"high\" decoding=\"async\"></div>\n  <div class=\"arm-hero-copy\">\n    <p class=\"arm-signature\">쁘띠시술</p>\n    <span class=\"sy-type-en\" lang=\"en\" aria-hidden=\"true\" hidden>Skin Booster</span><h1 id=\"page-title\"><span>피부결부터 잔주름까지,</span>슬림영 스킨부스터</h1>\n    <p class=\"arm-hero-description\">세안 뒤 당기는 볼, 웃을 때 더 선명해지는 눈가의 선.<br>제품마다 어떤 재료를 쓰는지, 상담할 때 무엇을 물어보면 좋을지 살펴보세요.</p>\n  </div>\n</section>",
   "sectionNavigationHtml": "<nav class=\"arm-section-nav\" aria-label=\"스킨부스터 페이지 안내\"><a href=\"#products\">제품 한눈에 보기</a><a href=\"#product-detail\">제품별 상세</a><a href=\"#system\">시술 원리</a><a href=\"#compare\">제품 비교</a><a href=\"#care\">시술 안내</a><a href=\"#faq\">FAQ</a></nav>",
   "galleryHtml": "",
   "mountGallery": false,
@@ -404,8 +404,7 @@
         "src": "assets/images/skinbooster/rejuran-healer.webp",
         "width": 912,
         "height": 572,
-        "alt": "웃을 때 볼과 입가에 생기는 선을 보여주는 AI 모델",
-        "caption": "AI로 제작한 설명용 모델 이미지입니다."
+        "alt": "웃을 때 볼과 입가에 생기는 선을 보여주는 AI 모델"
       },
       "difference": "PN 계열과 여러 부위의 잔주름",
       "consult": "눈가와 볼은 어떻게 나눠 보나요?"
@@ -423,8 +422,7 @@
         "src": "assets/images/skinbooster/rejuran-i.webp",
         "width": 912,
         "height": 572,
-        "alt": "웃을 때 눈꼬리와 눈 아래에 생기는 잔주름을 보여주는 AI 모델",
-        "caption": "AI로 제작한 설명용 모델 이미지입니다."
+        "alt": "웃을 때 눈꼬리와 눈 아래에 생기는 잔주름을 보여주는 AI 모델"
       },
       "difference": "눈꼬리와 눈 아래의 차이",
       "consult": "웃을 때만 생기는 선도 상담할 수 있나요?"
@@ -442,8 +440,7 @@
         "src": "assets/images/skinbooster/rejuran-hb.webp",
         "width": 912,
         "height": 572,
-        "alt": "상담 중 설명에 귀 기울이는 AI 모델",
-        "caption": "AI로 제작한 설명용 모델 이미지입니다."
+        "alt": "상담 중 설명에 귀 기울이는 AI 모델"
       },
       "difference": "세부 모델과 함께 들어가는 성분",
       "consult": "통증 관리와 성분을 함께 확인할 수 있나요?"
@@ -499,8 +496,7 @@
         "src": "assets/images/skinbooster/juvelook-skin.webp",
         "width": 912,
         "height": 572,
-        "alt": "볼의 곡면과 피부결이 함께 보이는 AI 모델의 옆모습",
-        "caption": "AI로 제작한 설명용 모델 이미지입니다."
+        "alt": "볼의 곡면과 피부결이 함께 보이는 AI 모델의 옆모습"
       },
       "difference": "PDLLA와 히알루론산",
       "consult": "피부결과 볼륨은 어떻게 구분하나요?"
@@ -518,8 +514,7 @@
         "src": "assets/images/skinbooster/hiju.webp",
         "width": 912,
         "height": 572,
-        "alt": "세안 후 거울 앞에서 볼을 살펴보는 AI 모델",
-        "caption": "AI로 제작한 설명용 모델 이미지입니다."
+        "alt": "세안 후 거울 앞에서 볼을 살펴보는 AI 모델"
       },
       "difference": "당기는 부위와 피부 상태",
       "consult": "어떤 재료를 사용하고 무엇을 미리 확인하나요?"

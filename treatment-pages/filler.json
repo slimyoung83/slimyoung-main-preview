@@ -166,7 +166,7 @@
       ]
     }
   },
-  "heroHtml": "<section class=\"arm-hero\" id=\"top\" aria-labelledby=\"page-title\">\n  <div class=\"arm-hero-photo\"><img src=\"assets/images/filler/hero.webp\" width=\"1536\" height=\"1024\" alt=\"코와 입술, 턱끝까지 옆선이 보이는 성인 AI 모델\" fetchpriority=\"high\" decoding=\"async\"></div>\n  <div class=\"arm-hero-copy\">\n    <p class=\"arm-signature\">쁘띠시술</p>\n    <span class=\"sy-type-en\" lang=\"en\" aria-hidden=\"true\" hidden>Dermal Filler</span><h1 id=\"page-title\"><span>볼륨과 얼굴선의 조화,</span>슬림영 필러</h1>\n    <p class=\"arm-hero-description\">입술의 형태부터 볼의 볼륨, 턱끝의 옆선까지.<br>부위별 특징과 얼굴 전체의 인상을 함께 살펴봅니다.</p>\n  </div>\n  <p class=\"arm-hero-note\">AI로 제작한 설명용 모델 이미지입니다.</p>\n</section>",
+  "heroHtml": "<section class=\"arm-hero\" id=\"top\" aria-labelledby=\"page-title\">\n  <div class=\"arm-hero-photo\"><img src=\"assets/images/filler/hero.webp\" width=\"1536\" height=\"1024\" alt=\"코와 입술, 턱끝까지 옆선이 보이는 성인 AI 모델\" fetchpriority=\"high\" decoding=\"async\"></div>\n  <div class=\"arm-hero-copy\">\n    <p class=\"arm-signature\">쁘띠시술</p>\n    <span class=\"sy-type-en\" lang=\"en\" aria-hidden=\"true\" hidden>Dermal Filler</span><h1 id=\"page-title\"><span>볼륨과 얼굴선의 조화,</span>슬림영 필러</h1>\n    <p class=\"arm-hero-description\">입술의 형태부터 볼의 볼륨, 턱끝의 옆선까지.<br>부위별 특징과 얼굴 전체의 인상을 함께 살펴봅니다.</p>\n  </div>\n</section>",
   "sectionNavigationHtml": "<nav class=\"arm-section-nav\" aria-label=\"필러 페이지 안내\"><a href=\"#overview\">필러 이해</a><a href=\"#areas\">부위별 필러</a><a href=\"#angles\">얼굴의 세 관점</a><a href=\"#system\">필러 원리</a><a href=\"#plan\">제품과 계획</a><a href=\"#compare\">시술별 차이</a><a href=\"#doctor\">의료진 상담</a><a href=\"#care\">시술 전후 안내</a><a href=\"#faq\">자주 묻는 질문</a></nav>",
   "galleryHtml": "",
   "mountGallery": false,
@@ -183,7 +183,7 @@
       "enabled": true,
       "templateFile": "treatment-pages/templates/editorial-content.html",
       "content": {
-        "bodyHtml": "  <section class=\"arm-section bt-types\" id=\"areas\" aria-labelledby=\"areas-title\">\n    <div class=\"bt-types-heading\">\n      <h2 id=\"areas-title\">부위별 <em>필러</em></h2>\n      <a class=\"arm-link\" href=\"#compare\">다른 시술과 비교하기 <span aria-hidden=\"true\">↓</span></a>\n    </div>\n    <div class=\"bt-selector\">\n      <nav class=\"bt-options\" aria-label=\"필러 상담 부위 선택\">\n        {{options}}\n      </nav>\n      <div class=\"bt-panels\">\n        {{panels}}\n      </div>\n    </div>\n    <p class=\"bt-caption\">상담 부위의 이해를 돕기 위해 AI로 제작한 모델 이미지입니다.</p>\n  </section>"
+        "bodyHtml": "  <section class=\"arm-section bt-types\" id=\"areas\" aria-labelledby=\"areas-title\">\n    <div class=\"bt-types-heading\">\n      <h2 id=\"areas-title\">부위별 <em>필러</em></h2>\n      <a class=\"arm-link\" href=\"#compare\">다른 시술과 비교하기 <span aria-hidden=\"true\">↓</span></a>\n    </div>\n    <div class=\"bt-selector\">\n      <nav class=\"bt-options\" aria-label=\"필러 상담 부위 선택\">\n        {{options}}\n      </nav>\n      <div class=\"bt-panels\">\n        {{panels}}\n      </div>\n    </div>\n  </section>"
       },
       "items": [
         {
@@ -416,7 +416,7 @@
       "enabled": true,
       "templateFile": "treatment-pages/templates/editorial-content.html",
       "content": {
-        "bodyHtml": "  <section class=\"arm-section fl-angles\" id=\"angles\" aria-labelledby=\"angles-title\">\n    <h2 id=\"angles-title\">정면에서 옆모습까지, <em>함께 살펴봅니다.</em></h2>\n    <div>\n      <figure><img src=\"assets/images/face-liposuction/regions-front.webp\" alt=\"같은 AI 모델의 정면 모습\" width=\"1122\" height=\"1402\" loading=\"lazy\" decoding=\"async\"><figcaption><h3>정면</h3><p>좌우 형태와 부위 사이의 관계</p></figcaption></figure>\n      <figure><img src=\"assets/images/face-liposuction/hero-45.webp\" alt=\"같은 AI 모델의 사선 모습\" width=\"1122\" height=\"1402\" loading=\"lazy\" decoding=\"async\"><figcaption><h3>사선</h3><p>볼과 입가 등 곡면이 이어지는 모습</p></figcaption></figure>\n      <figure><img src=\"assets/images/face-liposuction/regions-side.webp\" alt=\"같은 AI 모델의 측면 모습\" width=\"1122\" height=\"1402\" loading=\"lazy\" decoding=\"async\"><figcaption><h3>측면</h3><p>코·입술·턱끝의 옆선</p></figcaption></figure>\n    </div>\n    <p class=\"bt-caption\">같은 AI 모델을 세 각도에서 본 모습입니다.</p>\n  </section>"
+        "bodyHtml": "  <section class=\"arm-section fl-angles\" id=\"angles\" aria-labelledby=\"angles-title\">\n    <h2 id=\"angles-title\">정면에서 옆모습까지, <em>함께 살펴봅니다.</em></h2>\n    <div>\n      <figure><img src=\"assets/images/face-liposuction/regions-front.webp\" alt=\"같은 AI 모델의 정면 모습\" width=\"1122\" height=\"1402\" loading=\"lazy\" decoding=\"async\"><figcaption><h3>정면</h3><p>좌우 형태와 부위 사이의 관계</p></figcaption></figure>\n      <figure><img src=\"assets/images/face-liposuction/hero-45.webp\" alt=\"같은 AI 모델의 사선 모습\" width=\"1122\" height=\"1402\" loading=\"lazy\" decoding=\"async\"><figcaption><h3>사선</h3><p>볼과 입가 등 곡면이 이어지는 모습</p></figcaption></figure>\n      <figure><img src=\"assets/images/face-liposuction/regions-side.webp\" alt=\"같은 AI 모델의 측면 모습\" width=\"1122\" height=\"1402\" loading=\"lazy\" decoding=\"async\"><figcaption><h3>측면</h3><p>코·입술·턱끝의 옆선</p></figcaption></figure>\n    </div>\n  </section>"
       },
       "items": []
     },
