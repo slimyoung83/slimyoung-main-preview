@@ -27,3 +27,21 @@
 .sy-youtube .sy-featured-caption {padding-bottom:0;}
 .sy-youtube .sy-featured-caption:has(h3:empty) {display:none;}
 @media(min-width:1200px){.sy-youtube .sy-video-grid {grid-template-rows:auto auto;}.sy-youtube .sy-featured-caption {padding:0;}}
+
+/* Section 02 landing area. Keep the existing 16:9 column proportions and
+   reserve the sides for the fixed quick menu when the page is aligned. */
+#philosophy.sy-youtube {padding-top:108px;}
+@media (min-width:901px) {
+  #philosophy.sy-youtube {
+    min-height:100svh;
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    align-content:center;
+  }
+}
+@media (min-width:1200px) {
+  #philosophy.sy-youtube .sy-video-container {
+    /* Featured height = (row width - gap) × 13/21 × 9/16. */
+    max-width:min(calc(100% - 168px),max(1024px,calc((100svh - 320px) * 2.87 + clamp(28px,2.5vw,48px))));
+  }
+}

@@ -1,171 +1,134 @@
-/* User-supplied concept images; original bytes and approved slot geometry preserved. */
+/* Section 03. Original concept images, with intrinsic sizes for layout before loading. */
 window.SLIMYOUNG_PC_REVIEW_GALLERY = {
   "viewMoreUrl": null,
-  "showPlaceholders": false,
   "topItems": [
     {
-      "column": 1,
-      "order": 0,
-      "type": "square",
       "src": "assets/images/reviews/batch02/review-13.png",
+      "thumb": "assets/images/reviews/masonry/review-13.webp",
       "alt": "콘셉트 이미지 13",
-      "fit": "cover",
-      "position": "50% 35%"
+      "width": 1639,
+      "height": 959
     },
     {
-      "column": 2,
-      "order": 0,
-      "type": "square",
       "src": "assets/images/reviews/batch02/review-05.jpg",
+      "thumb": "assets/images/reviews/masonry/review-05.webp",
       "alt": "콘셉트 이미지 5",
-      "fit": "cover",
-      "position": "50% 60%"
+      "width": 1024,
+      "height": 1024
     },
     {
-      "column": 3,
-      "order": 0,
-      "type": "square",
       "src": "assets/images/reviews/batch02/review-17.png",
+      "thumb": "assets/images/reviews/masonry/review-17.webp",
       "alt": "콘셉트 이미지 17",
-      "fit": "cover",
-      "position": "50% 35%"
+      "width": 1278,
+      "height": 1230
     },
     {
-      "column": 4,
-      "order": 0,
-      "type": "square",
       "src": "assets/images/reviews/batch02/review-12.png",
+      "thumb": "assets/images/reviews/masonry/review-12.webp",
       "alt": "콘셉트 이미지 12",
-      "fit": "cover",
-      "position": "55% 45%"
+      "width": 1339,
+      "height": 1174
     },
     {
-      "column": 5,
-      "order": 0,
-      "type": "square",
       "src": "assets/images/reviews/batch02/review-16.png",
+      "thumb": "assets/images/reviews/masonry/review-16.webp",
       "alt": "콘셉트 이미지 16",
-      "fit": "cover",
-      "position": "50% 35%"
+      "width": 1254,
+      "height": 1254
     }
   ],
   "items": [
     {
-      "column": 1,
-      "order": 1,
-      "type": "portrait",
       "src": "assets/images/reviews/batch02/review-07.png",
+      "thumb": "assets/images/reviews/masonry/review-07.webp",
       "alt": "콘셉트 이미지 7",
-      "fit": "cover",
-      "position": "50% 30%"
+      "width": 1024,
+      "height": 1536
     },
     {
-      "column": 1,
-      "order": 2,
-      "type": "portrait",
-      "src": "assets/images/reviews/batch02/review-03.jpg",
-      "alt": "콘셉트 이미지 3",
-      "fit": "cover",
-      "position": "50% 50%"
-    },
-    {
-      "column": 2,
-      "order": 1,
-      "type": "square",
       "src": "assets/images/reviews/batch02/review-01.jpg",
+      "thumb": "assets/images/reviews/masonry/review-01.webp",
       "alt": "콘셉트 이미지 1",
-      "fit": "cover",
-      "position": "50% 50%"
+      "width": 1024,
+      "height": 1024
     },
     {
-      "column": 2,
-      "order": 2,
-      "type": "portrait",
-      "src": "assets/images/reviews/batch02/review-11.png",
-      "alt": "콘셉트 이미지 11",
-      "fit": "cover",
-      "position": "50% 25%"
-    },
-    {
-      "column": 2,
-      "order": 3,
-      "type": "square",
-      "src": "assets/images/reviews/batch02/review-18.png",
-      "alt": "콘셉트 이미지 18",
-      "fit": "cover",
-      "position": "50% 50%"
-    },
-    {
-      "column": 3,
-      "order": 1,
-      "type": "portrait",
       "src": "assets/images/reviews/batch02/review-14.png",
+      "thumb": "assets/images/reviews/masonry/review-14.webp",
       "alt": "콘셉트 이미지 14",
-      "fit": "cover",
-      "position": "50% 45%"
+      "width": 992,
+      "height": 1586
     },
     {
-      "column": 3,
-      "order": 2,
-      "type": "square",
-      "src": "assets/images/reviews/batch02/review-15.png",
-      "alt": "콘셉트 이미지 15",
-      "fit": "cover",
-      "position": "65% 40%"
-    },
-    {
-      "column": 3,
-      "order": 3,
-      "type": "portrait",
-      "src": "assets/images/reviews/batch02/review-09.png",
-      "alt": "콘셉트 이미지 9",
-      "fit": "cover",
-      "position": "50% 35%"
-    },
-    {
-      "column": 4,
-      "order": 1,
-      "type": "square",
       "src": "assets/images/reviews/batch02/review-06.jpg",
+      "thumb": "assets/images/reviews/masonry/review-06.webp",
       "alt": "콘셉트 이미지 6",
-      "fit": "cover",
-      "position": "50% 35%"
+      "width": 1024,
+      "height": 1024
     },
     {
-      "column": 4,
-      "order": 2,
-      "type": "portrait",
-      "src": "assets/images/reviews/batch02/review-02.jpg",
-      "alt": "콘셉트 이미지 2",
-      "fit": "cover",
-      "position": "50% 50%"
-    },
-    {
-      "column": 4,
-      "order": 3,
-      "type": "square",
-      "src": "assets/images/reviews/batch02/review-04.jpg",
-      "alt": "콘셉트 이미지 4",
-      "fit": "cover",
-      "position": "50% 45%"
-    },
-    {
-      "column": 5,
-      "order": 1,
-      "type": "portrait",
       "src": "assets/images/reviews/batch02/review-08.png",
+      "thumb": "assets/images/reviews/masonry/review-08.webp",
       "alt": "콘셉트 이미지 8",
-      "fit": "cover",
-      "position": "50% 35%"
+      "width": 1086,
+      "height": 1448
     },
     {
-      "column": 5,
-      "order": 2,
-      "type": "portrait",
+      "src": "assets/images/reviews/batch02/review-03.jpg",
+      "thumb": "assets/images/reviews/masonry/review-03.webp",
+      "alt": "콘셉트 이미지 3",
+      "width": 1024,
+      "height": 1024
+    },
+    {
       "src": "assets/images/reviews/batch02/review-10.png",
+      "thumb": "assets/images/reviews/masonry/review-10.webp",
       "alt": "콘셉트 이미지 10",
-      "fit": "cover",
-      "position": "50% 45%"
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "src": "assets/images/reviews/batch02/review-02.jpg",
+      "thumb": "assets/images/reviews/masonry/review-02.webp",
+      "alt": "콘셉트 이미지 2",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "src": "assets/images/reviews/batch02/review-09.png",
+      "thumb": "assets/images/reviews/masonry/review-09.webp",
+      "alt": "콘셉트 이미지 9",
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "src": "assets/images/reviews/batch02/review-11.png",
+      "thumb": "assets/images/reviews/masonry/review-11.webp",
+      "alt": "콘셉트 이미지 11",
+      "width": 1086,
+      "height": 1448
+    },
+    {
+      "src": "assets/images/reviews/batch02/review-04.jpg",
+      "thumb": "assets/images/reviews/masonry/review-04.webp",
+      "alt": "콘셉트 이미지 4",
+      "width": 1024,
+      "height": 1024
+    },
+    {
+      "src": "assets/images/reviews/batch02/review-15.png",
+      "thumb": "assets/images/reviews/masonry/review-15.webp",
+      "alt": "콘셉트 이미지 15",
+      "width": 1470,
+      "height": 1070
+    },
+    {
+      "src": "assets/images/reviews/batch02/review-18.png",
+      "thumb": "assets/images/reviews/masonry/review-18.webp",
+      "alt": "콘셉트 이미지 18",
+      "width": 1536,
+      "height": 1024
     }
   ]
 };
