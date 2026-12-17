@@ -146,7 +146,7 @@
       ]
     }
   },
-  "heroHtml": "<section class=\"arm-hero\" data-hero-layout=\"portrait\" id=\"top\" aria-labelledby=\"page-title\">\n  <div class=\"arm-hero-photo\"><img src=\"assets/images/arm-liposuction/hero-v11.webp\" width=\"1122\" height=\"1402\" alt=\"얼굴과 팔의 윤곽을 보여 주는 성인 여성 AI 모델\" fetchpriority=\"high\" decoding=\"async\"></div>\n  <div class=\"arm-hero-copy\">\n    <span class=\"sy-type-en\" lang=\"en\" aria-hidden=\"true\" hidden>Dual Cut Injection</span><h1 id=\"page-title\">듀얼컷주사</h1>\n    <p class=\"arm-hero-message\">고민되는 군살,<br><em>지방층까지 살펴 섬세하게.</em></p>\n    <p class=\"arm-hero-description\">슬림영의 두 솔루션 설계에서 시작한 지방분해주사.<br>얼굴과 바디의 고민 부위를 살펴, 나에게 맞는 시술 방향을 상담합니다.</p>\n    <div class=\"dc-actions\"><a class=\"arm-link arm-link-light\" href=\"#design\">내 고민 부위 살펴보기 <span aria-hidden=\"true\">↓</span></a><a class=\"arm-link arm-link-light\" href=\"#consultation\">듀얼컷 상담하기 <span aria-hidden=\"true\">↗</span></a></div>\n  </div>\n  <p class=\"arm-hero-note\">AI로 제작한 설명용 모델 이미지입니다.</p>\n</section>",
+  "heroHtml": "<section class=\"arm-hero\" data-hero-layout=\"portrait\" id=\"top\" aria-labelledby=\"page-title\">\n  <div class=\"arm-hero-photo\"><img src=\"assets/images/arm-liposuction/hero-v11.webp\" width=\"1122\" height=\"1402\" alt=\"얼굴과 팔의 윤곽을 보여 주는 성인 여성 AI 모델\" fetchpriority=\"high\" decoding=\"async\"></div>\n  <div class=\"arm-hero-copy\">\n    <span class=\"sy-type-en\" lang=\"en\" aria-hidden=\"true\" hidden>Dual Cut Injection</span><h1 id=\"page-title\">듀얼컷주사</h1>\n    <p class=\"arm-hero-message\">고민되는 군살,<br><em>지방층까지 살펴 섬세하게.</em></p>\n    <p class=\"arm-hero-description\">슬림영의 두 솔루션 설계에서 시작한 지방분해주사.<br>얼굴과 바디의 고민 부위를 살펴, 나에게 맞는 시술 방향을 상담합니다.</p>\n  </div>\n  <p class=\"arm-hero-note\">AI로 제작한 설명용 모델 이미지입니다.</p>\n</section>",
   "sectionNavigationHtml": "<nav class=\"arm-section-nav\" aria-label=\"듀얼컷주사 페이지 안내\"><a href=\"#overview\">시술 소개</a><a href=\"#patent\">두 솔루션</a><a href=\"#design\">상담 부위</a><a href=\"#criteria\">상담 기준</a><a href=\"#system\">지방층 이해</a><a href=\"#choice\">시술 비교</a><a href=\"#recovery\">경과와 관리</a><a href=\"#cases\">전후사진</a><a href=\"#stories\">공식 영상</a><a href=\"#faq\">자주 묻는 질문</a></nav>",
   "galleryHtml": "  <section class=\"p8-section before-section s5-gallery sy-gallery\" id=\"cases\" aria-labelledby=\"cases-title\" data-case-page=\"dual-cut-injection\">\n    <div class=\"s5-heading\"><h2 id=\"cases-title\">듀얼컷주사<br><em>전후사진</em></h2><p>듀얼컷주사 사례 준비 중</p><button class=\"s5-more\" type=\"button\" disabled title=\"듀얼컷주사 전후사진 게시판 연결 준비 중\">VIEW MORE →</button></div>\n    <div class=\"s5-carousel\" role=\"region\" aria-roledescription=\"캐러셀\" aria-label=\"듀얼컷주사 전후사진\"><div class=\"s5-viewport\"><div class=\"s5-track\"></div></div><div class=\"s5-controls\"><button class=\"s5-prev\" type=\"button\" aria-label=\"이전 전후사진\">←</button><button class=\"s5-next\" type=\"button\" aria-label=\"다음 전후사진\">→</button></div></div>\n    <p class=\"sy-gallery-notice\">현재 실제 환자 사진이 게시되어 있지 않습니다.</p>\n  </section>",
   "mountGallery": true,
@@ -615,7 +615,7 @@
     }
   },
   "assets": {
-    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=hero-v1\">",
+    "sharedStyle": "<link rel=\"stylesheet\" href=\"shared-treatment.css?v=hero-v2\">",
     "pageStyles": "<link rel=\"stylesheet\" href=\"dual-cut-injection.css?v=1.0\">",
     "heroPreload": "<link rel=\"preload\" as=\"image\" href=\"assets/images/arm-liposuction/hero-v11.webp\">",
     "galleryDataScript": null,

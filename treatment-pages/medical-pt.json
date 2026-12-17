@@ -43,7 +43,7 @@
       ]
     }
   },
-  "heroHtml": "<section class=\"arm-hero pt-hero\" data-hero-layout=\"portrait\" id=\"top\" aria-labelledby=\"page-title\"><div class=\"arm-hero-photo\"><img src=\"assets/images/medical-pt/director-standing.webp\" width=\"1200\" height=\"1800\" alt=\"슬림영의원 전인성 대표원장 전신 사진\" fetchpriority=\"high\"></div><div class=\"arm-hero-copy\"><span class=\"sy-type-en\" lang=\"en\" aria-hidden=\"true\" hidden>Medical Personal Training</span><h1 id=\"page-title\">메디컬 PT &amp;<br>특별한 비만약처방</h1><p class=\"arm-hero-message\">체중 너머의 변화를,<br><em>건강한 일상까지 설계하다.</em></p><p class=\"arm-hero-description\">개인의 체형과 건강 상태,<br>생활습관을 살펴 나에게 맞는<br>체중관리 방향을 계획합니다.</p><a class=\"arm-link arm-link-light\" href=\"#medical-pt\">슬림영 체중관리 프로그램 살펴보기 <span aria-hidden=\"true\">↗</span></a></div></section>",
+  "heroHtml": "<section class=\"arm-hero pt-hero\" data-hero-layout=\"portrait\" id=\"top\" aria-labelledby=\"page-title\"><div class=\"arm-hero-photo\"><img src=\"assets/images/medical-pt/director-standing.webp\" width=\"1200\" height=\"1800\" alt=\"슬림영의원 전인성 대표원장 전신 사진\" fetchpriority=\"high\"></div><div class=\"arm-hero-copy\"><span class=\"sy-type-en\" lang=\"en\" aria-hidden=\"true\" hidden>Medical Personal Training</span><h1 id=\"page-title\">메디컬 PT &amp;<br>특별한 비만약처방</h1><p class=\"arm-hero-message\">체중 너머의 변화를,<br><em>건강한 일상까지 설계하다.</em></p><p class=\"arm-hero-description\">개인의 체형과 건강 상태,<br>생활습관을 살펴 나에게 맞는<br>체중관리 방향을 계획합니다.</p></div></section>",
   "sectionNavigationHtml": "<nav class=\"arm-section-nav\" aria-label=\"페이지 목차\"><a href=\"#medical-pt\">메디컬 PT</a><a href=\"#prescription\">비만 진료</a><a href=\"#process\">진료 과정</a><a href=\"#faq\">자주 묻는 질문</a></nav>",
   "galleryHtml": "",
   "sections": {
