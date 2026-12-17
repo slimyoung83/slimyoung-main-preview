@@ -68,18 +68,44 @@
     grid.style.height = Math.max(0, Math.max(...heights) - gap) + 'px';
   }
 
-  const reveal = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
-    let delay = 0;
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      reveal.unobserve(entry.target);
-      if (!reduced.matches && entry.target.animate) {
-        entry.target.animate([{opacity: .4, transform: 'translateY(15px)'}, {opacity: 1, transform: 'none'}],
-          {duration: 540, delay, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards'});
-        delay = Math.min(160, delay + 40);
-      }
+  // Share a single cadence across observer batches. Leave the layout and tab order intact.
+  const waiting = new Set();
+  let reveal, timer;
+  function showCard(button) {
+    waiting.delete(button);
+    reveal?.unobserve(button);
+    button.style.opacity = '';
+    button.style.pointerEvents = '';
+  }
+  function revealNext() {
+    timer = null;
+    for (const button of waiting) {
+      const rect = button.getBoundingClientRect();
+      showCard(button);
+      if (rect.top < 0 || !button.isConnected) continue;
+      const rise = Math.min(128, Math.round(rect.height * .45));
+      button.animate([{opacity: 0, transform: 'translateY(' + rise + 'px)'}, {opacity: 1, transform: 'none'}],
+        {duration: 590, easing: 'cubic-bezier(.2,.7,.2,1)'});
+      timer = setTimeout(revealNext, Math.min(275, 1900 / Math.max(1, waiting.size)));
+      break;
     }
-  }, {rootMargin: '0px 0px -5% 0px'});
+  }
+  function observeCards() {
+    reveal?.disconnect();
+    if (reduced.matches) return;
+    const bar = document.querySelector('.consult-bar-02')?.getBoundingClientRect();
+    const inset = bar?.height ? Math.min(innerHeight * .5, innerHeight - bar.top) : 0;
+    reveal = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting, boundingClientRect} of entries) {
+        if (!target.style.opacity) continue;
+        if (boundingClientRect.top < 0) showCard(target);
+        else if (isIntersecting) waiting.add(target);
+        else waiting.delete(target);
+      }
+      if (!timer) revealNext();
+    }, {rootMargin: '0px 0px -' + Math.max(0, Math.round(inset)) + 'px 0px'});
+    for (const {button} of cards) if (button.style.opacity) reveal.observe(button);
+  }
   for (const item of items) {
     const button = create('button', 'pc-gallery-card', grid);
     button.type = 'button';
@@ -107,9 +133,29 @@
     });
     image.src = item.thumb || item.src;
     button.addEventListener('click', () => openPhoto(card, button));
-    if (reveal) reveal.observe(button);
   }
   layout();
+  if (!reduced.matches && 'IntersectionObserver' in window && grid.animate) {
+    for (const {button} of cards) {
+      button.style.opacity = '0';
+      button.style.pointerEvents = 'none';
+    }
+    grid.addEventListener('focusin', ({target}) => {
+      showCard(target);
+      target.getAnimations().forEach(animation => animation.cancel());
+    });
+    observeCards();
+    window.addEventListener('resize', observeCards, {passive: true});
+    reduced.addEventListener('change', () => {
+      if (!reduced.matches) return;
+      clearTimeout(timer);
+      reveal.disconnect();
+      for (const {button} of cards) {
+        showCard(button);
+        button.getAnimations().forEach(animation => animation.cancel());
+      }
+    });
+  }
   if ('ResizeObserver' in window) {
     let lastWidth = 0;
     new ResizeObserver(([entry]) => {
@@ -147,7 +193,7 @@
   function removeCard(card) {
     const index = cards.indexOf(card);
     if (index < 0) return;
-    if (reveal) reveal.unobserve(card.button);
+    showCard(card.button);
     card.button.remove();
     cards.splice(index, 1);
     layout();

@@ -19,6 +19,8 @@
     hero.classList.toggle('is-away', away);
     hero.classList.toggle('is-paused', paused);
     toggle.setAttribute('aria-label', paused ? '자동 전환과 움직임 재생' : '자동 전환과 움직임 일시정지');
+    // A pause or a manual selection while paused must leave all copy readable.
+    if (paused || reduced.matches) scenes[active].classList.remove('is-intro');
     stage.setAttribute('aria-live', paused ? 'polite' : 'off');
     perform?.(active, paused || away, reduced.matches);
     if (!paused && !away) timer = setTimeout(() => show(active + 1), delay);
@@ -28,6 +30,12 @@
     active = (index + scenes.length) % scenes.length;
     hero.dataset.scene = String(active + 1);
     scenes.forEach((scene, i) => {
+      // Pressing the current dot replays the lettering without restarting the portrait.
+      if (i === active && scene.classList.contains('is-intro')) {
+        scene.classList.remove('is-intro');
+        void scene.offsetWidth;
+      }
+      scene.classList.toggle('is-intro', i === active && !paused && !reduced.matches);
       scene.classList.toggle('is-active', i === active);
       scene.setAttribute('aria-hidden', String(i !== active));
       if (i === active) buttons[i].setAttribute('aria-current', 'true');

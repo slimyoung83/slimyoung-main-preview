@@ -53,8 +53,8 @@
       height:auto;
       min-height:0;
       overflow:visible;
-      padding-block:54vh 100vh;
-      padding-block:54svh 100lvh;
+      padding-block:54vh 0;
+      padding-block:54svh 0;
     }
     #philosophy-doctor.s4-cinema :is(.s4-image,.s4-shade) {
       position:fixed;
@@ -63,7 +63,13 @@
       height:100lvh;
       pointer-events:none;
     }
-    #philosophy-doctor.s4-cinema .s4-copy {height:auto;min-height:0;}
+    /* The next panel reaches the bottom edge as the first line starts to clip.
+       Measure from the heading, independently of wrapped text and signature height. */
+    #philosophy-doctor.s4-cinema .s4-copy {
+      height:auto;
+      min-height:calc(100vh + 30px);
+      min-height:calc(100svh + clamp(17px,1.59vw,32px));
+    }
     #philosophy-doctor.s4-cinema .s4-philosophy {position:relative;inset:auto;}
     #philosophy-doctor.s4-cinema #doctor-heading {scroll-margin-top:calc(24svh - 90px);}
   }
@@ -71,8 +77,9 @@
     #philosophy-doctor.s4-cinema .s4-image {height:min(100lvh,109vw);}
   }
   @media (prefers-reduced-motion:no-preference) and (max-width:760px) {
-    /* Let the text disappear under the portrait before it crosses the face. */
-    #philosophy-doctor.s4-cinema .s4-stage {padding-block:34svh 75lvh;}
+    /* On phones the portrait's lower fade is the top edge for the text. */
+    #philosophy-doctor.s4-cinema .s4-stage {padding-block:34svh 0;}
+    #philosophy-doctor.s4-cinema .s4-copy {min-height:72svh;}
     #philosophy-doctor.s4-cinema .s4-image {
       z-index:1;
       height:46svh;

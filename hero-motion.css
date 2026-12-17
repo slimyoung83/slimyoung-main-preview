@@ -259,3 +259,76 @@ body:has(.sy-hero) .site-header[data-header-state="top-transparent"] .desktop-na
   pointer-events:none;
 }
 .sy-portrait:has(> .sy-performance) img { visibility:hidden; animation:none }
+
+/* Each entrance finishes well before the next portrait. The heading keeps
+   its existing layout transform and remains ordinary, selectable text. */
+.sy-line > .sy-phrase { display:inline-block }
+.sy-lilac .sy-line > .sy-tagline { display:block }
+.sy-lilac .sy-signature { width:fit-content; margin-inline:auto; padding-inline:.07em }
+@media (prefers-reduced-motion:no-preference) {
+  .sy-scene:not(.is-active) .sy-line { opacity:0; transition:opacity .24s ease-out }
+  .sy-hero .sy-scene.is-intro .sy-line > span {
+    animation:sy-type-rise .95s cubic-bezier(.20,.72,.26,1) .20s backwards;
+  }
+  .sy-hero .sy-scene.is-intro .sy-line > span:last-child { animation-delay:.52s }
+
+  /* A gradual focus pull for the darker portrait. */
+  .sy-hero .sy-plum.is-intro .sy-line > span {
+    animation-name:sy-type-focus;
+    animation-duration:1.13s;
+  }
+
+  .sy-hero .sy-rose.is-intro .sy-line > span {
+    --from-x:clamp(-52px,-2.7vw,-20px);
+    animation:sy-type-pair 1.16s cubic-bezier(.2,.68,.24,1) .26s backwards;
+  }
+  .sy-hero .sy-rose.is-intro .sy-line > span:last-child {
+    --from-x:clamp(20px,2.7vw,52px); animation-delay:.43s;
+  }
+
+  /* Confine the passing reflection to the letters. White is the default
+     and the resting colour, even without support for text clipping. */
+  .sy-hero .sy-lilac.is-intro .sy-line > .sy-signature {
+    animation:sy-type-logo 1.18s cubic-bezier(.18,.7,.22,1) .17s backwards;
+  }
+  .sy-hero .sy-lilac.is-intro .sy-line > .sy-tagline { animation-delay:.64s }
+  @supports (background-clip:text) or (-webkit-background-clip:text) {
+    @media (forced-colors:none) {
+      .sy-hero .sy-lilac.is-intro .sy-line > .sy-signature {
+        background-image:linear-gradient(112deg,
+          #fff 36%, #e7d6ff 41%, #c197ef 46%, #f7f1ff 49%,
+          #fff 50%, #fff 52%, #e0c5ff 55%, #fff 63%);
+        background-size:280% 100%;
+        background-repeat:no-repeat;
+        -webkit-background-clip:text;
+        background-clip:text;
+        animation:sy-type-logo 1.18s cubic-bezier(.18,.7,.22,1) .17s backwards,
+                  sy-type-light 1.57s cubic-bezier(.37,.05,.28,1) 1.08s;
+      }
+    }
+  }
+  .sy-hero.is-away .sy-scene.is-intro .sy-line > span { animation-play-state:paused }
+}
+@keyframes sy-type-rise {
+  from { transform:translateY(.43em); clip-path:inset(0 -12% 96%); opacity:0 }
+  to   { transform:translateY(0); clip-path:inset(-22% -12% -22%); opacity:1 }
+}
+@keyframes sy-type-focus {
+  from { transform:translateX(.26em); filter:blur(.125em); opacity:0 }
+  75%  { filter:blur(0); opacity:1 }
+  to   { transform:translateX(0); filter:blur(0); opacity:1 }
+}
+@keyframes sy-type-pair {
+  from { transform:translateX(var(--from-x)); opacity:0 }
+  to   { transform:translateX(0); opacity:1 }
+}
+@keyframes sy-type-logo {
+  from { opacity:0; transform:translateY(.15em) scale(.96); filter:blur(.055em) }
+  to   { opacity:1; transform:none; filter:blur(0) }
+}
+@keyframes sy-type-light {
+  0%   { background-position:100% 50%; color:white }
+  14%  { color:transparent; text-shadow:0 0 .1em #fffbff45 }
+  85%  { color:transparent; text-shadow:0 0 .1em #fffbff45 }
+  100% { background-position:0% 50%; color:white }
+}
