@@ -513,6 +513,7 @@
   // Only approved paths on this trial site. Never concatenate arbitrary input into outbound links.
   function safeLink(link) {
     if (!link || link==='/home/' || link==='/procedure-booking.html') return true;
+    if (['/visit-booking.html','/online-consultation.html','/online-consultation.html?topic=cost','/faq.html'].includes(link)) return true;
     if (link==='/selfie-review.html'||link==='/selfie-review.html?view=story') return true;
     if (/^\/showcase\.html(?:#(?:beforeafter|selfie|notice|event|youtube))?$/.test(link)) return true;
     if (/^\/community\.html(?:#(?:login|join|qna|reviews))?$/.test(link)) return true;
@@ -865,7 +866,7 @@
       const tail=path.slice(6);
       return root+(tail && !/^[?#]/.test(tail)?tail:'home.html'+tail);
     }
-    if(/^\/(?:community|procedure-booking|showcase|selfie-review)\.html(?:[?#]|$)/.test(path))return root+path.slice(1);
+    if(/^\/(?:community|procedure-booking|showcase|selfie-review|visit-booking|online-consultation|faq)\.html(?:[?#]|$)/.test(path))return root+path.slice(1);
     return path;
   };
   window.demoFeeLabels=Object.freeze(['팔뚝','복부','허벅지','기타'].flatMap(area=>['A','B','C','D'].map(item=>area+' 예시 '+item)));

@@ -26,11 +26,12 @@ document.addEventListener('click', e=>{
  if(booking && opener) track('product',opener.dataset.open);
  const target=e.target.closest('a[href]');
  if(e.target.closest('[data-consult],a[href^="tel:"]') ||
+    (target && /\/admin\/(?:visit-booking|online-consultation)\.html$/.test(target.pathname)) ||
     (target?.pathname.endsWith('/slimyoung-main-preview/admin/community.html') && target.hash==='#qna'))track('consult');
 },true);
-// Keep the shared before-after link (and its current-page state). Relative
-// links are scoped to this preview and its selected language below.
-const targets={'온라인상담':'/slimyoung-main-preview/admin/community.html#qna','진료예약':'/slimyoung-main-preview/admin/procedure-booking.html','공지사항':'/slimyoung-main-preview/admin/showcase.html#notice','이벤트':'/slimyoung-main-preview/admin/showcase.html#event'};
+// Leave shared consultation and review links intact so their current-page
+// markers and click handlers survive. Scope them to this preview below.
+const targets={'공지사항':'/slimyoung-main-preview/admin/showcase.html#notice','이벤트':'/slimyoung-main-preview/admin/showcase.html#event'};
 for(const label of document.querySelectorAll('.mega-label, .mega-group a, .mobile-submenu a')){
   const path=targets[label.textContent.trim()];
   if(!path)continue;
@@ -154,6 +155,7 @@ if(code!=='ko'){
 셀피후기|自撮りレビュー|自拍评价|Selfie reviews
 리얼스토리|リアルストーリー|故事精选|Real stories
 상담/예약|相談・予約|咨询预约|Appointments
+상담·예약|相談・予約|咨询预约|Appointments
 커뮤니티|コミュニティ|社区|Community
 의료진소개|医師紹介|医生介绍|Our doctors
 슬림영만의 특별함|当院の特徴|诊所特色|About Slimyoung
@@ -185,9 +187,14 @@ PRP지방이식|PRP脂肪注入|PRP脂肪移植|PRP fat transfer
 지방분해주사|脂肪溶解注射|溶脂针|Fat-dissolving injections
 수액|点滴|静脉输液|IV therapy
 레이저|レーザー|激光|Laser
-시술예약|施術予約|项目预约|Book a visit
+시술예약|施術予約|项目预约|Book treatment
+내원상담예약|来院相談予約|到院咨询预约|Book a consult
+내원상담|来院相談|到院咨询|Consult
 온라인상담|オンライン相談|在线咨询|Online inquiries
-진료예약|診療予約|预约就诊|Appointments
+온라인 상담|オンライン相談|在线咨询|Ask online
+비용·온라인상담|料金・相談|费用及在线咨询|Pricing & advice
+자주 묻는 질문|よくある質問|常见问题|FAQ
+체험판 · 실제 접수 없음|体験用・送信なし|仅供体验，不会提交|Preview only · No submissions
 공지사항|お知らせ|公告|News
 이벤트|イベント|活动|Events
 회원 게시판|会員掲示板|会员社区|Member board
@@ -390,7 +397,8 @@ function update(node){
   if(code==='ko'||!node.parentElement||!/[가-힣]/.test(node.data))return;
   const el=node.parentElement;
   if(!el.closest(ui)||el.closest(protectedText))return;
-  const after=translate(node.data);
+  const after=code==='en'&&el.matches('.quick-booking .quick-label')&&node.data.trim()==='시술예약'
+    ?'Book':translate(node.data);
   if(after===node.data)return;
   if(el.tagName==='OPTION'&&!el.hasAttribute('value'))el.value=el.value;
   node.data=after;

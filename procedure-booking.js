@@ -334,7 +334,7 @@ app.addEventListener('click',e=>{
    case 'close-options':close($('#options'));break;
    case 'close-basket':close($('#basket'));break;
    case 'browse':go(0);break;
-   case 'consult':consult=true;go(1);break;
+   case 'consult':location.assign(document.querySelector('.cc-nav a[data-route="1"]').href);break;
    case 'schedule':go(1);break;
    case 'example':hideNotice();$('#guest').value='홍길동';$('#phone').value='010-0000-0000';sms.reset();break;
    case 'proceed':proceed();break;
