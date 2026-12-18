@@ -176,7 +176,6 @@ if(code!=='ko'){
 을지로입구역 6번 출구|乙支路入口駅 6番出口|乙支路入口站6号出口|Euljiro 1-ga Station, Exit 6
 도보 약 1분|徒歩約1分|步行约1分钟|1 min walk
 도보 약 9분|徒歩約9分|步行约9分钟|9 min walk
-주차 문의|駐車場のお問い合わせ|致电咨询停车|Call about parking
 네이버 지도|NAVERマップ|Naver地图|Naver Map
 카카오맵|カカオマップ|Kakao地图|Kakao Map
 구글 지도|Googleマップ|谷歌地图|Google Maps

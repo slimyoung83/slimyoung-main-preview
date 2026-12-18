@@ -22,7 +22,7 @@
 #visit.sy-directions h2{font:500 clamp(34px,2.6vw,44px)/1.38 "Noto Serif KR",serif;letter-spacing:-.065em;text-wrap:balance}
 #visit.sy-directions h3{font-size:20px;font-weight:680;margin:22px 0 2px}
 #visit.sy-directions address{display:inline;font:inherit;color:#514758;line-height:1.8;overflow-wrap:anywhere}
-#visit.sy-directions :is(.location-links a,.cv-parking,.cv-copy,.cv-tel,h4){display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:600}
+#visit.sy-directions :is(.location-links a,.cv-copy,.cv-tel,h4){display:inline-flex;align-items:center;justify-content:center;gap:9px;font-weight:600}
 #visit.sy-directions .cv-copy{color:var(--plum);font-size:14px;margin-left:8px;vertical-align:middle;min-height:36px;gap:5px}
 #visit.sy-directions .cv-schedule{margin-top:18px;padding:12px 0 16px;border-block:1px solid var(--hairline)}
 #visit.sy-directions .cv-schedule-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-bottom:5px}
@@ -41,8 +41,6 @@
 #visit.sy-directions .cv-rail li+li b{background:#07814a}
 #visit.sy-directions .cv-rail strong{font-weight:590;line-height:1.35}
 #visit.sy-directions .cv-rail span{margin-left:auto;flex:none;color:#716877;font-size:.91em}
-#visit.sy-directions .cv-parking{min-height:44px;color:#5b4b66;font-size:15px}
-#visit.sy-directions .cv-parking svg:last-child{width:15px}
 #visit.sy-directions .location-links{display:flex;margin-top:16px;gap:8px}
 #visit.sy-directions .location-links a{flex:1;min-height:48px;padding:10px 6px;font-size:15px;gap:5px;color:#3b2a45;border:1px solid var(--hairline);border-radius:9px;text-align:center;line-height:1.4}
 #visit.sy-directions .location-links a:hover{background:#402052;border-color:#402052;color:white}
@@ -61,7 +59,7 @@ body:not(.ui-detail) #visit.sy-directions{scroll-margin-top:0}
   #visit.sy-directions .cv-rail{padding:10px 0 0}
   #visit.sy-directions .location-links{margin-top:6px}
 }
-#visit.sy-directions :is(.cv-copy,.cv-tel,.cv-parking,.sc-link):hover{text-decoration:underline;text-underline-offset:4px}
+#visit.sy-directions :is(.cv-copy,.cv-tel,.sc-link):hover{text-decoration:underline;text-underline-offset:4px}
 @media(min-width:1200px){
   body.shared-ui-active:has(#visit.sy-directions){padding-bottom:0}
   body.shared-ui-active:has(#visit.sy-directions)::after{content:"";display:block;height:130px;background:#241e2c;pointer-events:none}
