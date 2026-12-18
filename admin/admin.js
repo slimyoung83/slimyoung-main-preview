@@ -656,7 +656,7 @@
       library.forEach((template,i)=>{
         const b=node('button','preset');
         b.type='button';
-        if(kind==='hero')b.append(image('../assets/images/hero/motion/muse-0'+(i+1)+'.webp',''));
+        if(kind==='hero')b.append(image('../assets/images/body-campaign/'+['01','02','05','09'][i]+'.webp',''));
         const caption=node('span');
         const detail=kind==='clinic'?template.phone:kind==='hero'?'기본 대문 '+(i+1):
           (template.featured?'대표 영상':'영상 '+(i+1))+' · '+template.youtube.split('/').pop();
