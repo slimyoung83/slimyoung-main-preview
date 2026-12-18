@@ -1,5 +1,7 @@
 'use strict';
 for(const product of window.SY_PROCEDURES) product.photo='../'+product.photo;
+window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].flatMap(area=>
+  ['A','B','C','D'].map(item=>area+' 예시 '+item)));
 // Browser demo only. Read a catalog snapshot, never the booking application's live cart.
 (() => {
   'use strict';
@@ -22,14 +24,32 @@ for(const product of window.SY_PROCEDURES) product.photo='../'+product.photo;
   const catalog = structuredClone(window.SY_PROCEDURES || []).flatMap(p =>
     p.options.map((opt, index) => ({
       id: p.id + ':' + index, productId: p.id, name: p.name, option: opt.name,
-      category: p.category, photo: p.photo, minimum: p.minimum ?? 1, original: amount(opt.price)
+      category: p.category, photo: p.photo, minimum: p.minimum ?? 1, original: amount(opt.price), note: p.note || ''
     }))
   );
   // Keep prices associated with the same named option even if the catalog order changes.
-  const itemKey = row => row.productId + ':' + row.option;
+  const itemKey = row => row.productId === 'demo-lipo' ? row.id : row.productId + ':' + row.option;
+  const markets = {promo:'한국', jp:'일본', cn:'중국'};
+  const blank = () => ({promo:null, jp:null, cn:null});
+  function priceOf(row) {
+    row.price = row.promo ?? row.base;
+    if (row.source && row.productId === 'thread') {
+      row.note = '1줄 ' + row.price.toLocaleString('ko-KR') + '원이며 ' + row.minimum + '줄부터 선택할 수 있습니다.';
+    }
+    return row;
+  }
 
   window.demoPrices = (path, query, body, state, today) => {
+    const fees = path === '/api/fees';
+    const labels = window.demoFeeLabels;
+    const enabled = Array.isArray(labels) && labels.length === 16 &&
+      Array.from(labels).every(label => typeof label === 'string' && label.trim());
+    if (fees && !enabled) fail('체험용 수가표를 사용할 수 없습니다.', 403);
     if (!catalog.length) fail('시술 목록을 불러오지 못했습니다.', 503);
+    const manual = fees ? labels.map((option, i) => ({
+      id:'demo-lipo:' + i, productId:'demo-lipo', category:'지방흡입', name:'지방흡입',
+      photo:'', option, minimum:1, note:'마취비 포함', original:null
+    })) : [];
     const kst = new Date(Date.now() + 9 * 3600000).toISOString();
     today = today ?? kst.slice(0, 10);
     const currentMonth = validateMonth(today.slice(0, 7));
@@ -39,12 +59,12 @@ for(const product of window.SY_PROCEDURES) product.photo='../'+product.photo;
     const keys = [...query.keys()];
     let month = currentMonth;
     if (write) {
-      if (path !== '/api/prices' || keys.length) fail('저장할 수 없는 경로입니다.', 405);
+      if ((!fees && path !== '/api/prices') || keys.length) fail('저장할 수 없는 경로입니다.', 405);
       if (!record(body) || Object.keys(body).sort().join(',') !== 'changes,month,revision') {
         fail('저장할 월과 변경 항목을 확인해 주세요.');
       }
       month = validateMonth(body.month);
-      if (!Array.isArray(body.changes) || !body.changes.length || body.changes.length > catalog.length) {
+      if (!Array.isArray(body.changes) || !body.changes.length || body.changes.length > catalog.length + manual.length) {
         fail('저장할 가격 변경 항목을 확인해 주세요.');
       }
       if (month < currentMonth) fail('지난달 이전의 가격은 조회만 가능합니다.');
@@ -53,7 +73,7 @@ for(const product of window.SY_PROCEDURES) product.photo='../'+product.photo;
       }
     } else if (path === '/api/quote') {
       if (keys.length) fail('예약 가격은 한국 시간 기준 신청일로 결정됩니다.');
-    } else if (path === '/api/prices') {
+    } else if (path === '/api/prices' || fees) {
       if (keys.length) {
         if (keys.length !== 1 || keys[0] !== 'month') fail('조회할 월을 하나만 선택해 주세요.');
         month = validateMonth(query.get('month'));
@@ -64,8 +84,8 @@ for(const product of window.SY_PROCEDURES) product.photo='../'+product.photo;
     const bases = new Map(), promos = new Map();
     for (const edit of entries) {
       validateMonth(edit.month);
-      amount(edit.beforeBase);
-      amount(edit.afterBase);
+      if (edit.beforeBase !== null) amount(edit.beforeBase);
+      if (edit.afterBase !== null) amount(edit.afterBase);
       if (edit.beforePromo !== null) amount(edit.beforePromo);
       if (edit.afterPromo !== null) amount(edit.afterPromo);
       const effective = validateMonth(edit.at.slice(0, 7));
@@ -76,17 +96,33 @@ for(const product of window.SY_PROCEDURES) product.photo='../'+product.photo;
       if (edit.beforePromo !== edit.afterPromo) {
         if (!promos.has(edit.key)) promos.set(edit.key, new Map());
         const schedule = promos.get(edit.key);
-        if (edit.afterPromo === null) schedule.delete(edit.month);
-        else schedule.set(edit.month, edit.afterPromo);
+        if (!schedule.has(edit.month)) schedule.set(edit.month, blank());
+        // Entries from the previous demo have no country and are Korean prices.
+        if (edit.country != null && !['jp','cn'].includes(edit.country)) fail('국가를 확인해 주세요.');
+        schedule.get(edit.month)[edit.country || 'promo'] = edit.afterPromo;
       }
     }
-    if (path === '/api/history') return {entries: entries.map(({key, ...entry}) => entry).reverse()};
+    if (path === '/api/history') {
+      const history = [];
+      for (const {key, ...entry} of entries) {
+        const extra = key.startsWith('demo-lipo:');
+        if (!enabled && (extra || entry.country)) continue;
+        if (extra) entry.option = labels[Number(key.split(':')[1])];
+        history.push(entry);
+      }
+      return {entries: history.reverse()};
+    }
 
-    const rows = catalog.map(row => {
+    const rows = catalog.concat(manual).map(({note, ...row}) => {
       const key = itemKey(row);
-      const base = bases.get(key)?.value ?? row.original;
-      const promo = promos.get(key)?.get(month) ?? null;
-      return {...row, base, promo, price: promo ?? base};
+      row.base = bases.has(key) ? bases.get(key).value : row.original;
+      const {promo, jp, cn} = promos.get(key)?.get(month) ?? blank();
+      row.promo = promo;
+      if (fees) {
+        const extra = row.productId === 'demo-lipo';
+        Object.assign(row, {note, jp, cn, source:extra?'manual':'booking', vat:extra?'excluded':'included'});
+      }
+      return priceOf(row);
     });
     const result = {month, currentMonth, today, revision, rows};
     if (path === '/api/quote') return result;
@@ -95,34 +131,57 @@ for(const product of window.SY_PROCEDURES) product.photo='../'+product.photo;
 
     const available = new Map(rows.map(row => [row.id, row]));
     const edits = [];
+    const fields = fees ? ['id','base','promo','jp','cn'] : ['id','base','promo'];
     for (const change of body.changes) {
       if (!record(change) || typeof change.id !== 'string' || Object.keys(change).length < 2 ||
-          Object.keys(change).some(field => !['id', 'base', 'promo'].includes(field))) {
+          Object.keys(change).some(field => !fields.includes(field))) {
         fail('가격 변경 항목의 형식이 잘못되었습니다.');
       }
       const row = available.get(change.id);
       if (!row) fail('존재하지 않거나 중복된 시술 옵션입니다.');
       available.delete(change.id);
-      const base = has(change, 'base') ? amount(change.base) : row.base;
-      const promo = has(change, 'promo') ? change.promo : row.promo;
+      const base = has(change, 'base') ? change.base : row.base;
+      if (base !== null || row.source !== 'manual') amount(base);
       const {name, option} = row;
-      if (promo !== null && amount(promo) >= base) {
-        fail(name + ' ' + option + '의 행사가는 기본가보다 낮아야 합니다.');
-      }
-      if (row.base === base && row.promo === promo) continue;
       const key = itemKey(row);
+      const schedule = new Map(promos.get(key));
+      const final = {...(schedule.get(month) || blank())};
+      const event = {key, at, month, name};
+      if (row.source !== 'manual') event.option = option;
+      for (const [field, label] of Object.entries(markets)) {
+        if (!has(change, field)) continue;
+        const value = change[field];
+        const subject = name + ' ' + option + '의 ' + month + ' ' + label + ' 행사가';
+        if (value !== null && base === null) fail(subject + '를 입력하려면 공통 정가를 먼저 입력해 주세요.');
+        if (value !== null && amount(value) >= base) fail(subject + '는 공통 정가보다 낮아야 합니다.');
+        if (field !== 'promo' && final[field] !== value) {
+          edits.push({...event, country:field, name:name + ' · ' + label, beforeBase:null, afterBase:null,
+            beforePromo:final[field], afterPromo:value});
+        }
+        final[field] = value;
+      }
+      schedule.set(month, final);
       if (row.base !== base) {
-        const schedule = promos.get(key) || new Map();
-        const conflict = [...schedule.keys()].sort().find(m =>
-          m >= currentMonth && m !== month && schedule.get(m) >= base);
-        if (conflict) {
-          fail(name + ' ' + option + '의 ' + conflict +
-            ' 행사가가 새 기본가 이상입니다. 해당 월의 행사가를 먼저 조정해 주세요.');
+        for (const m of [...schedule.keys()].sort()) {
+          for (const [field, label] of Object.entries(markets)) {
+            const price = schedule.get(m)[field];
+            if (price === null) continue;
+            const subject = name + ' ' + option + '의 ' + m + ' ' + label + ' 행사가';
+            if (base === null) {
+              fail(subject + (m < currentMonth ? ' 이력을 보존하기 위해 공통 정가를 비울 수 없습니다.' : '를 먼저 삭제해 주세요.'));
+            }
+            if (m >= currentMonth && price >= base) {
+              fail(subject + '가 새 공통 정가 이상입니다. 해당 월의 행사가를 먼저 조정해 주세요.');
+            }
+          }
         }
       }
-      edits.push({key, at, month, name, option, beforeBase: row.base, afterBase: base,
-        beforePromo: row.promo, afterPromo: promo});
-      Object.assign(row, {base, promo, price: promo ?? base});
+      if (row.base !== base || row.promo !== final.promo) {
+        edits.push({...event, beforeBase:row.base, afterBase:base, beforePromo:row.promo, afterPromo:final.promo});
+      }
+      row.base = base;
+      Object.assign(row, fees ? final : {promo:final.promo});
+      priceOf(row);
     }
     // Commit only after every edit passes. No-op saves preserve the revision.
     if (edits.length) {
@@ -341,10 +400,10 @@ for(const product of window.SY_PROCEDURES) product.photo='../'+product.photo;
     try {
       const u=new URL(input,location.origin);
       const post=opts.method==='POST';
-      if(u.origin!==location.origin||!/^\/api\/(content(\/delete)?|showcase|prices|quote|history)$/.test(u.pathname)||
+      if(u.origin!==location.origin||!/^\/api\/(content(\/delete)?|showcase|fees|prices|quote|history)$/.test(u.pathname)||
           (opts.method && !['GET','POST'].includes(opts.method)))return json({error:'지원하지 않는 경로입니다.'},404);
       const next=post?structuredClone(state):state;
-      const action=['/api/prices','/api/quote','/api/history'].includes(u.pathname)?window.demoPrices:window.demoContent;
+      const action=['/api/fees','/api/prices','/api/quote','/api/history'].includes(u.pathname)?window.demoPrices:window.demoContent;
       const result=action(u.pathname,u.searchParams,post?JSON.parse(opts.body):null,next,kst());
       if(post){
         try{sessionStorage.setItem(key,JSON.stringify(next))}

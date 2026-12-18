@@ -680,7 +680,7 @@
 const $ = (q, owner=document) => owner.querySelector(q);
 const main=$('#main'), modal=$('#apModal');
 const kinds={beforeafter:'전후사진',youtube:'유튜브',notice:'공지사항',event:'이벤트'};
-const titles={prices:'시술 가격 관리',history:'가격 변경 이력',inquiries:'접수 조회',...kinds};
+const titles={fees:'수가표',prices:'시술 가격 관리',history:'가격 변경 이력',inquiries:'접수 조회',...kinds};
 const icon = key => '<svg class="ico" aria-hidden="true"><use href="#icon-'+key+'"/></svg>';
 const esc = value => String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num = n=>n==null?'':typeof n==='number'?n.toLocaleString('ko-KR'):n;
@@ -722,7 +722,7 @@ function guard(callback){
  pop('저장하지 않은 변경사항', '<p>수정한 옵션 '+dirty.size+'개가 있어요. 변경을 취소하고 이동할까요?</p>','변경 취소 후 이동',callback);
 }
 function updateAddress(){
- const hash=route==='prices'&&data?'#prices?month='+data.month:'#'+route;
+ const hash='#'+route+((route==='prices'||route==='fees')&&data?'?month='+data.month:'');
  history.replaceState(null,'',hash);
 }
 function navOpen(show){
@@ -747,7 +747,10 @@ function jump(key,month){
  if(key===route&&(!month||month===data?.month))return;
  guard(()=>navigate(key,month));
 }
-for(const link of document.querySelectorAll('[data-route]'))link.onclick=e=>{e.preventDefault();jump(link.dataset.route)};
+for(const link of document.querySelectorAll('[data-route]'))link.onclick=e=>{
+ e.preventDefault();
+ jump(link.dataset.route,['prices','fees'].includes(link.dataset.route)?data?.month:undefined);
+};
 function hashRoute(first=false){
  const [key,q]=location.hash.slice(1).split('?');
  if(key==='main'){main.focus();return}
@@ -758,7 +761,8 @@ function hashRoute(first=false){
 }
 window.addEventListener('hashchange',()=>hashRoute());
 async function navigate(key,month){
- const version=++order;route=key;data=null;dirty.clear();tab='all';page=1;category=query='';
+ feeObserver.disconnect();
+ document.getElementById('trial-reset').disabled=false; const version=++order;route=key;data=null;dirty.clear();tab='all';page=1;category=query='';
  for(const a of document.querySelectorAll('[data-route]')){
    if(a.dataset.route===key)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
  }
@@ -778,9 +782,10 @@ async function navigate(key,month){
     if(order===version)drawHistory(historyData.entries);
     return;
    }
-   const result=await request('/api/prices'+(month?'?month='+month:''));
+   const result=await request((key==='fees'?'/api/fees':'/api/prices')+(month?'?month='+month:''));
    if(order!==version)return;
-   load(result);updateAddress();draw();
+   load(result);updateAddress();
+   if(key==='fees')drawFees();else draw();
  }catch(e){
    if(order!==version)return;
    main.innerHTML=alertBox('데이터를 불러오지 못했습니다. 탭을 새로고침해 주세요. '+e.message)+'<button class="btn" id="retry">다시 시도</button>';
@@ -791,7 +796,24 @@ function load(result){
  data=result;saved=new Map(result.rows.map(r=>[r.id,r]));
  rows=result.rows.map(r=>({...r}));dirty.clear();
 }
+const markets = {promo:'한국',jp:'일본',cn:'중국'};
+const marketKeys=Object.keys(markets);
+const feeKeys=['base',...marketKeys];
+function feeIssues(r){
+ const issues={};
+ if(r.base==null&&r.source==='manual'){
+  if(marketKeys.some(k=>r[k]!=null))issues.base='먼저 공통 정가를 입력해 주세요.';
+ }else if(!Number.isSafeInteger(r.base)||r.base<=0||r.base>999999999)issues.base='정가는 1~999,999,999원 사이 정수로 입력해 주세요.';
+ for(const k of marketKeys){
+  const v=r[k];
+  if(v==null)continue;
+  if(!Number.isSafeInteger(v)||v<=0||v>999999999)issues[k]=markets[k]+' 할인가는 1~999,999,999원 사이 정수로 입력해 주세요.';
+  else if(!issues.base&&v>=r.base)issues[k]=markets[k]+' 할인가는 정가보다 낮게 입력해 주세요.';
+ }
+ return issues;
+}
 function valid(row){
+ if(row.source)return Object.values(feeIssues(row))[0]||'';
  if(!Number.isSafeInteger(row.base)||row.base<=0||row.base>999999999)return '기본가는 1~999,999,999원 사이 정수로 입력해 주세요.';
  if(row.promo==null)return '';
  if(!Number.isSafeInteger(row.promo)||row.promo<=0||row.promo>999999999)return '행사가는 1~999,999,999원 사이 정수로 입력해 주세요.';
@@ -800,7 +822,7 @@ function valid(row){
 }
 function mark(row){
  const b=saved.get(row.id);
- if(row.base===b.base && row.promo===b.promo)dirty.delete(row.id);
+ if(feeKeys.every(k=>row[k]===b[k]))dirty.delete(row.id);
  else dirty.set(row.id,row);
 }
 function btn(id,text,glyph,cls=''){return '<button class="btn '+cls+'" id="'+id+'">'+icon(glyph)+text+'</button>'}
@@ -859,7 +881,7 @@ function draw(){
 
 
 function field(r,k){
- const promo=k==='promo',name=promo?'프로모션가':'기본가',bad=valid(r);
+ const promo=k==='promo',name=route==='fees'?(promo?'할인가':'정가'):(promo?'프로모션가':'기본가'),bad=valid(r);
  if(isPast())return '<span class="previous">'+(r[k]==null?'—':won(r[k]))+'</span>';
  return '<label class="money-field '+k+'"><input type="text" data-id="'+esc(r.id)+'" data-field="'+k+
  '" aria-label="'+esc([r.name,r.option,name].join(' '))+'" inputmode="numeric" autocomplete="off" maxlength="15" placeholder="'+(promo?'미설정':'입력')+'" value="'+esc(num(r[k]))+'" aria-invalid="'+!!bad+'"><span>원</span></label>';
@@ -929,6 +951,18 @@ function changePrice(e){
  mark(r);
  const tr=el.closest('tr'),error=valid(r);
  tr.classList.toggle('edited',dirty.has(r.id));tr.classList.toggle('invalid',!!error);
+ if(route==='fees'){
+  const issues=feeIssues(r);
+  $('.fee-error',tr).textContent=error;
+  for(const input of tr.querySelectorAll('input')){
+   input.setAttribute('aria-invalid',String(!!issues[input.dataset.field]));
+   input.classList.toggle('long',num(r[input.dataset.field]).length>=10);
+  }
+  tr.classList.toggle('discounted',marketKeys.some(k=>r[k]!=null));
+  if(r.minimum>1)$('.fee-note span',tr.closest('.fee-group')).textContent=feeNote(r);
+  feeCounts();
+  return;
+ }
  $('.ap-total',tr).innerHTML=total(r);
  $('.ap-rate',tr).innerHTML=rate(r);
  for(const input of tr.querySelectorAll('input'))input.setAttribute('aria-invalid',String(!!error));
@@ -939,22 +973,29 @@ function diff(k,old,val){
 }
 function confirmSave(){
  if(!dirty.size||isPast()||[...dirty.values()].some(r=>valid(r)))return;
+ const fees=route==='fees';
+ const linked=fees&&[...dirty.values()].some(r=>{
+  const b=saved.get(r.id);
+  return r.source==='booking'&&(b.base!==r.base||b.promo!==r.promo);
+ });
  const changes=[],list=[];
  for(const r of dirty.values()){
   const old=saved.get(r.id),item={id:r.id};
-  for(const k of ['base','promo'])if(r[k]!==old[k])item[k]=r[k];
+  for(const k of (fees?feeKeys:['base','promo']))if(r[k]!==old[k])item[k]=r[k];
   changes.push(item);
-  list.push('<li><strong>'+esc(r.name)+' · '+esc(r.option)+'</strong>'+diff('기본가',old.base,r.base)+diff('프로모션가',old.promo,r.promo)+'</li>');
+  list.push('<li><strong>'+esc(r.name)+' · '+esc(r.option)+'</strong>'+(fees?'<div class="fee-hint">'+(r.source==='booking'?'예약 연동 · 부가세 포함':'체험용 · 예시 품목')+'</div>':'')+diff(fees?'정가':'기본가',old.base,r.base)+(fees?marketKeys.map(k=>diff(markets[k]+' 할인가',old[k],r[k])).join(''):diff('프로모션가',old.promo,r.promo))+'</li>');
  }
  const base=changes.some(item=>'base' in item);
  pop('가격 변경 '+changes.length+'건 확인',
-   (changes.some(item=>'promo' in item)?'<p>프로모션가는 <b>'+label(data.month)+'</b>에 신청한 예약에만 적용됩니다. 한국 시간 기준입니다.</p>':'')+
+   (linked?'<p><b>정가와 한국 할인가</b>는 이 탭의 국내 예약 미리보기에만 반영됩니다.</p>':'')+
+   (changes.some(item=>marketKeys.some(k=>k in item))?'<p>할인가는 <b>'+label(data.month)+'</b> 신청분에만 적용됩니다. 한국 시간 기준입니다.</p>':'')+
    (base?alertBox('기본가는 저장 즉시 이번 달과 이후 모든 달에 반영됩니다.'):'')+
    '<ul class="changes">'+list.join('')+'</ul>','저장하기',async()=>{
-   const result=await request('/api/prices',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Token':data.token},body:JSON.stringify({month:data.month,revision:data.revision,changes})});
+   const result=await request(fees?'/api/fees':'/api/prices',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Token':data.token},body:JSON.stringify({month:data.month,revision:data.revision,changes})});
    load(result);
    if(tab==='draft')tab='all';
-   draw();notify('옵션 '+changes.length+'개의 가격을 저장했어요.');
+   if(fees)feeList();else draw();
+   notify('가격 '+changes.length+'건을 저장했어요.');
  });
 }
 async function copyLast(){
@@ -984,15 +1025,194 @@ function chooseMonth(){
    const v=year+'-'+String(i+1).padStart(2,'0');
    return '<button aria-pressed="'+(v===data.month)+'" data-month="'+v+'">'+(i+1)+'월'+(v===data.currentMonth?'<small>이번 달</small>':'')+'</button>';
   }).join('');
-  for(const b of modal.querySelectorAll('[data-month]'))b.onclick=()=>{modal.close();jump('prices',b.dataset.month)};
+  for(const b of modal.querySelectorAll('[data-month]'))b.onclick=()=>{modal.close();jump(route,b.dataset.month)};
  }
  $('#backYear').onclick=()=>{year--;render()};$('#nextYear').onclick=()=>{year++;render()};render();
+}
+function drawFees(){
+ const past=isPast(),month=data.month,current=month===data.currentMonth;
+ const cats=[...new Set(rows.map(r=>r.category))];
+ main.innerHTML='<section class="fees" aria-labelledby="feeTitle">'+
+ '<div class="fee-top"><h1 id="feeTitle">수가표 <small>'+icon('eye')+'체험용</small></h1>'+
+ '<div class="fee-period"><div class="month-switch" role="group" aria-label="예약 신청월">'+
+ iconBtn('prev','이전 달','left')+'<button class="month-label" id="choose" aria-haspopup="dialog">'+label(month)+icon('down')+'</button>'+iconBtn('next','다음 달','right')+
+ '</div>'+(past?'<span class="pill neutral">조회 전용</span>':current?'':'<span class="pill purple">예정</span>')+
+ (!current?'<button class="btn text" id="today">이번 달</button>':'')+'</div>'+
+ '<div class="fee-actions">'+btn('feePrint','인쇄','print')+(!past?btn('save','변경사항 저장','check','primary'):'')+'</div></div>'+
+ '<div class="fee-controls"><div class="ap-tabs" role="group" aria-label="품목 필터">'+
+ [['all','전체'],['linked','예약 연동'],['blank','정가 미입력'],['promo','할인']].map(([k,t])=>'<button data-tab="'+k+'">'+t+'<span id="count-'+k+'"></span></button>').join('')+'</div>'+
+ '<div class="ap-tools"><label class="select-wrap"><select aria-label="카테고리" id="category"><option value="">전체 분류</option>'+cats.map(c=>'<option>'+esc(c)+'</option>').join('')+'</select>'+icon('down')+'</label>'+
+ '<label class="search-wrap">'+icon('search')+'<input id="query" type="search" aria-label="품목 검색" placeholder="품목, 옵션 검색"></label></div></div>'+
+ '<div class="fee-caption"><span id="feeCount" role="status"></span><span>국가별 월 할인가(원) · 빈칸은 정가 적용 · 예약 연동 품목은 부가세 포함</span></div>'+
+ '<div class="fee-paper"><b>slimyoung</b><span>'+label(month)+' 수가표 · 체험용 · 원 단위 · 예약 연동 품목 부가세 포함</span></div>'+
+ '<div id="feeRows"></div>'+
+ '<div class="fee-guide">'+icon('info')+'<span>지방흡입은 화면 구성을 보기 위한 가상 품목입니다. '+(past?'지난달 가격은 조회와 인쇄만 가능합니다.':'정가는 저장 즉시 이번 달부터, 할인가는 선택한 달의 예약 신청분에만 적용됩니다.')+'</span></div>'+
+ '<div id="editbar" hidden><button class="dirty-label" title="수정한 품목만 보기"></button><button id="discard" class="btn text">변경 취소</button>'+btn('saveBottom','저장하기','check','primary')+'</div></section>';
+ $('#trial-reset').disabled=false;
+ $('#prev').onclick=()=>jump('fees',ym(month,-1));
+ $('#next').onclick=()=>jump('fees',ym(month,1));
+ $('#choose').onclick=chooseMonth;
+ $('#prev').disabled=month==='1000-01';$('#next').disabled=month==='9999-12';
+ if($('#today'))$('#today').onclick=()=>jump('fees',data.currentMonth);
+ if($('#save'))$('#save').onclick=confirmSave;
+ $('#saveBottom').onclick=confirmSave;
+ $('#discard').onclick=()=>pop('변경 취소','<p>수정한 '+dirty.size+'개 품목을 저장 전 상태로 되돌릴까요?</p>','되돌리기',()=>{
+  load(data);if(tab==='draft')tab='all';feeList();notify('저장 전 가격으로 되돌렸어요.');
+ });
+ $('#feePrint').onclick=()=>{if(!dirty.size)window.print()};
+ $('#query').oninput=e=>{query=e.target.value;feeList()};
+ $('#category').onchange=e=>{category=e.target.value;feeList()};
+ for(const b of main.querySelectorAll('[data-tab]'))b.onclick=()=>{tab=b.dataset.tab;feeList()};
+ $('.dirty-label').onclick=()=>{resetFees(tab==='draft'?'all':'draft');$('.fee-controls').scrollIntoView()};
+ const host=$('#feeRows');
+ host.addEventListener('input',changePrice);
+ host.addEventListener('focusin',e=>{if(e.target.matches('input'))e.target.select()});
+ host.addEventListener('focusout',e=>{
+  const el=e.target;if(!el.matches('input'))return;
+  const value=rows.find(r=>r.id===el.dataset.id)[el.dataset.field];
+  if(typeof value==='number')el.value=num(value);
+ });
+ host.addEventListener('keydown',feeMove);
+ feeObserver.observe(host);
+ feeList();
+}
+function resetFees(next='all'){
+ category=query=$('#category').value=$('#query').value='';tab=next;feeList();
+}
+function feeMatches(r,filter){
+ if(filter==='linked')return r.source==='booking';
+ if(filter==='promo')return marketKeys.some(k=>r[k]!=null)&&!valid(r);
+ if(filter==='blank')return r.base==null;
+ if(filter==='draft')return dirty.has(r.id);
+ return true;
+}
+function feeCounts(){
+ for(const b of main.querySelectorAll('[data-tab]')){
+  b.setAttribute('aria-pressed',String(b.dataset.tab===tab));
+  $('span',b).textContent=rows.filter(r=>feeMatches(r,b.dataset.tab)).length;
+ }
+ const errs=[...dirty.values()].filter(r=>valid(r)).length;
+ if($('#save'))$('#save').disabled=$('#saveBottom').disabled=!!errs||!dirty.size;
+ $('#editbar').hidden=!dirty.size;
+ $('#trial-reset').disabled=!!dirty.size;
+ $('#editbar').classList.toggle('has-error',!!errs);
+ $('.dirty-label').textContent=(tab==='draft'?'전체 보기':dirty.size+'건 수정 중')+(errs?' · 오류 '+errs+'건':'');
+ $('#feePrint').disabled=!!dirty.size||!$('#feeRows table');
+ $('#feePrint').title=dirty.size?'먼저 저장하거나 변경을 취소해 주세요.':'현재 표시한 품목만 인쇄합니다.';
+ $('.fees').classList.toggle('unsaved',!!dirty.size);
+}
+function feeNote(r){
+ if(r.minimum>1){
+  const summary='1줄 기준 · 최소 '+r.minimum+'줄';
+  if(valid(r))return summary;
+  const totals=marketKeys.map(k=>(r[k]??r.base)*r.minimum);
+  const quote=new Set(totals).size===1?won(totals[0]):totals.map((n,i)=>markets[marketKeys[i]]+' '+won(n)).join(' / ');
+  return summary+' · '+quote;
+ }
+ return r.source==='manual'?'':r.note;
+}
+function feeField(r,key){
+ const name=key==='base'?'정가':markets[key]+' 할인가';
+ const amount=esc(num(r[key]));
+ const size=num(r[key]).length>=10?'long':'';
+ if(isPast())return '<span class="fee-previous '+size+'">'+amount+'</span>';
+ return '<input type="text" class="'+size+'" inputmode="numeric" autocomplete="off" maxlength="15" value="'+amount+'" '+
+  'data-id="'+esc(r.id)+'" data-field="'+key+'" aria-label="'+esc([r.name,r.option,name].join(' '))+'" '+
+  'aria-invalid="'+!!feeIssues(r)[key]+'" aria-describedby="feeError-'+esc(r.id)+'">'+
+  '<span class="fee-paper">'+num(saved.get(r.id)[key])+'</span>';
+}
+function feeGroup(items){
+ const first=items[0],manual=first.source==='manual';
+ const terms=manual?'예시 품목':'';
+ const groupName=esc(first.category);
+ const noted=items.find(r=>feeNote(r));
+ return '<section class="fee-group'+(manual?' manual':'')+'"><table aria-label="'+groupName+'"><colgroup><col><col class="fee-money"><col class="fee-sep"><col class="fee-money" span="3"></colgroup>'+
+ '<thead><tr><th class="fee-band" scope="col"><strong>'+groupName+'</strong>'+(terms?'<small>'+terms+'</small>':'')+'</th>'+
+ '<th scope="col">정가</th><th aria-hidden="true">→</th><th scope="col" title="한국 월별 할인가">한국</th><th scope="col" title="일본 월별 할인가">일본</th><th scope="col" title="중국 월별 할인가">중국</th></tr></thead><tbody>'+
+ items.map((r,i)=>{
+  const area=!manual?'':r.option.includes('팔뚝')?' arm':r.option.startsWith('복부')?' abdomen':r.option.includes('허벅지')?' thigh':'';
+  const nextProduct=i&&r.productId!==items[i-1].productId;
+  const classes=(nextProduct?'group-start ':'')+(dirty.has(r.id)?'edited ':'')+(valid(r)?'invalid ':'')+(marketKeys.some(k=>r[k]!=null)?'discounted':'')+area;
+  return '<tr data-key="'+esc(r.id)+'" class="'+classes+'"><th scope="row">'+
+  (r.name===first.category?'':'<strong>'+esc(r.name)+'</strong> ')+ '<span>'+esc(r.option)+'</span>'+
+  '<small class="fee-error" id="feeError-'+esc(r.id)+'" role="alert">'+esc(valid(r))+'</small></th>'+
+  '<td>'+feeField(r,'base')+'</td><td class="fee-arrow" aria-hidden="true">▸</td>'+marketKeys.map(k=>'<td>'+feeField(r,k)+'</td>').join('')+'</tr>';
+ }).join('')+'</tbody></table>'+
+ (noted?'<div class="fee-note"><span>'+esc(feeNote(noted))+'</span><span class="fee-paper">'+esc(feeNote(saved.get(noted.id)))+'</span></div>':'')+'</section>';
+}
+// Reorder table nodes only at breakpoints. Preserve the edited value and focus.
+const feeLayouts={
+ 3:[['스킨부스터','지방분해주사','보톡스·필러'],['지방흡입','수액','실리프팅'],['레이저 리프팅','실펌엑스']],
+ 2:[['스킨부스터','지방분해주사','보톡스·필러','수액','실펌엑스'],['지방흡입','레이저 리프팅','실리프팅']],
+ 1:[['지방흡입','지방분해주사','스킨부스터','보톡스·필러','레이저 리프팅','실리프팅','실펌엑스','수액']]
+};
+function layoutFees(){
+ const board=$('#feeRows');
+ if(!board||!board.querySelector('table'))return;
+ const cols=board.clientWidth>=1406?3:board.clientWidth>=926?2:1;
+ if(board.dataset.layout===String(cols))return;
+ const tables=new Map([...board.querySelectorAll('.fee-group')].map(node=>[$('table',node).getAttribute('aria-label'),node]));
+ const active=board.contains(document.activeElement)?document.activeElement:null;
+ const selection=active?[active.selectionStart,active.selectionEnd]:null;
+ const stacks=feeLayouts[cols].map(names=>{
+  const stack=document.createElement('div');
+  stack.className='fee-stack';
+  for(const name of names){
+   if(!tables.has(name))continue;
+   stack.append(tables.get(name));tables.delete(name);
+  }
+  return stack;
+ });
+ for(const table of tables.values()){
+  stacks.reduce((a,b)=>a.childElementCount<=b.childElementCount?a:b).append(table);
+ }
+ const visible=stacks.filter(el=>el.childElementCount);
+ board.dataset.layout=cols;
+ board.dataset.stacks=visible.length;
+ board.replaceChildren(...visible);
+ if(active){active.focus({preventScroll:true});active.setSelectionRange(...selection)}
+}
+const feeObserver=new ResizeObserver(layoutFees);
+function feeMove(e){
+ const el=e.target;
+ if(!el.matches('input')||e.isComposing||e.ctrlKey||e.altKey||e.metaKey)return;
+ const key=e.key;
+ const field=el.dataset.field;
+ let next;
+ if(key==='Enter'||key==='ArrowDown'||key==='ArrowUp'){
+  const fields=[...el.closest('table').querySelectorAll('input[data-field="'+field+'"]')];
+  const direction=key==='ArrowUp'||(key==='Enter'&&e.shiftKey)?-1:1;
+  next=fields[fields.indexOf(el)+direction];
+ }else if((key==='ArrowLeft'||key==='ArrowRight')&&!e.shiftKey&&el.selectionStart===0&&el.selectionEnd===el.value.length){
+  const dest=feeKeys[feeKeys.indexOf(field)+(key==='ArrowLeft'?-1:1)];
+  if(dest)next=el.closest('tr').querySelector('input[data-field="'+dest+'"]');
+ }else return;
+ if(next){e.preventDefault();next.focus();next.select()}
+ else if(key==='Enter'){e.preventDefault();el.blur()}
+}
+function feeList(){
+ const groups=new Map(),search=normalize(query);
+ let count=0;
+ for(const r of rows){
+  if(category&&category!==r.category||!feeMatches(r,tab))continue;
+  if(search&&!normalize([r.category,r.name,r.option].join('')).includes(search))continue;
+  if(!groups.has(r.category))groups.set(r.category,[]);
+  groups.get(r.category).push(r);count++;
+ }
+ $('#feeCount').innerHTML=(tab==='draft'?'수정 중 · ':'')+groups.size+'개 분류 · <b>'+count+'개 품목</b>'+
+  (category||query||tab!=='all'?'<button id="feeReset">전체 보기</button>':'');
+ if($('#feeReset'))$('#feeReset').onclick=()=>resetFees();
+ const board=$('#feeRows');
+ board.innerHTML=count?[...groups.values()].map(feeGroup).join(''):'<p class="fee-empty">조건에 맞는 품목이 없습니다.</p>';
+ delete board.dataset.layout;
+ layoutFees();
+ feeCounts();
 }
 function drawHistory(entries){
  main.innerHTML='<div class="heading"><div><h1>가격 변경 이력</h1><p>한국 시간 기준으로 최근 저장한 항목부터 표시합니다.</p></div>'+btn('reload','새로고침','refresh')+'</div>'+
  '<section class="ap-grid log-grid">'+(entries.length?entries.map(e=>
-  '<article class="log"><div><time>'+esc(e.at.slice(0,19).replace('T',' '))+'</time><small>'+(e.beforePromo!==e.afterPromo?label(e.month)+' 프로모션':'기본가 변경')+'</small></div>'+
-  '<strong>'+esc(e.name)+' · '+esc(e.option)+'</strong><div>'+diff('기본가',e.beforeBase,e.afterBase)+diff('프로모션가',e.beforePromo,e.afterPromo)+'</div></article>'
+  '<article class="log"><div><time>'+esc(e.at.slice(0,19).replace('T',' '))+'</time><small>'+(e.beforePromo!==e.afterPromo?label(e.month)+' '+(markets[e.country]||'한국')+' 할인가':'기본가 변경')+'</small></div>'+
+  '<strong>'+esc(e.name)+' · '+esc(e.option)+'</strong><div>'+diff('기본가',e.beforeBase,e.afterBase)+diff((markets[e.country]||'한국')+' 할인가',e.beforePromo,e.afterPromo)+'</div></article>'
  ).join(''):'<div class="empty-history">'+icon('history')+'<strong>저장된 변경 이력이 없습니다.</strong><p>기본가나 프로모션가를 변경하면 여기에 기록됩니다.</p></div>')+'</section>';
  $('#reload').onclick=()=>navigate('history');
 }
