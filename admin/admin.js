@@ -1,3 +1,95 @@
+// This static trial never asks for an original photo. Both halves use one preset mannequin.
+(() => {
+  'use strict';
+  const {types,regions:areas}=window.SYBoard;
+  const labels={side:'측면',front:'정면',back:'후면','45':'45도'};
+  const {allowed,directions,photo,matchingPage}=window.demoCaseSpec;
+  function field(label,name,tag='select'){
+    const wrapper=document.createElement('label');
+    wrapper.append(label);
+    const element=document.createElement(tag);
+    element.name=name;
+    wrapper.append(element);
+    return {wrapper,element};
+  }
+  function editor(form,item){
+    const control=name=>form.elements.namedItem(name);
+    const host=form.querySelector('.case-edit');
+    const type=field('시술 종류','type'),area=field('부위','area'),period=field('경과 기간 (개월)','period','input');
+    Object.assign(period.element,{min:1,max:600,step:1,type:'number',inputMode:'numeric',placeholder:'예) 3',value:item?.period??''});
+    const row=document.createElement('div');
+    row.className='case-group';
+    host.append(row);
+    row.append(type.wrapper,area.wrapper,period.wrapper);
+    for(const [key,label] of Object.entries(types))type.element.add(new Option(label,key));
+    type.element.value=item?.type||'liposuction';
+    const legend=document.createElement('strong');
+    legend.textContent='노출할 촬영 각도';
+    const angles=document.createElement('div');
+    angles.className='case-angles';
+    angles.setAttribute('role','group');
+    angles.setAttribute('aria-label',legend.textContent);
+    const hint=document.createElement('p');
+    hint.className='ed-hint';
+    hint.textContent='체험판에서는 같은 모형으로 구성과 각도만 확인할 수 있어요.';
+    host.append(legend,angles,hint);
+    control('board').checked=item?.board??true;
+    const selected=()=>[...angles.querySelectorAll('input:checked')].map(n=>n.value);
+    function renderAngles(){
+      const available=directions(area.element.value);
+      const previous=angles.childElementCount?selected():(item?.angles||available);
+      const order=[...new Set([...previous,...available])].filter(a=>available.includes(a));
+      angles.replaceChildren();
+      for(const angle of order){
+        const box=document.createElement('label'),thumb=new Image();
+        const input=document.createElement('input');
+        thumb.src=photo(area.element.value,angle);
+        thumb.alt='';
+        input.type='checkbox';input.value=angle;input.name='angles';input.checked=previous.includes(angle);
+        const caption=document.createElement('span');
+        caption.append(input,labels[angle]);
+        box.append(thumb,caption);angles.append(box);
+      }
+      if(!selected().length)angles.querySelector('input').checked=true;
+    }
+    function renderAreas(){
+      const previous=area.element.value||item?.area;
+      const choices=allowed[type.element.value];
+      area.element.replaceChildren(...choices.map(key=>new Option(areas[key],key)));
+      if(choices.includes(previous))area.element.value=previous;
+      renderAngles();
+    }
+    renderAreas();
+    let automatic;
+    function suggest(){
+      const a=area.element.value,t=type.element.value;
+      const title=areas[a]+' '+types[t];
+      const slug=matchingPage(t,a);
+      if(!control('title').value.trim()||control('title').value===automatic?.title)control('title').value=title;
+      const show=automatic?!!control('slug').value:!item||!!item.slug;
+      control('slug').replaceChildren(new Option('상세페이지에는 표시 안 함',''),new Option(window.syCmsPages[slug],slug));
+      control('slug').value=show?slug:'';
+      automatic={title,slug};
+    }
+    suggest();
+    type.element.onchange=()=>{renderAreas();suggest()};
+    area.element.onchange=()=>{renderAngles();suggest()};
+    return ()=>({
+      type:type.element.value,area:area.element.value,period:period.element.value===''?null:period.element.valueAsNumber,
+      angles:selected(),board:control('board').checked
+    });
+  }
+  function photos(item,angle=item.angles?.[0]){
+    const src=photo(item.area,angle);
+    return src?[src,src]:[];
+  }
+  function info(item){
+    return [areas[item.area],types[item.type],item.period?item.period+'개월 후':'',item.board?'게시판':''].filter(Boolean).join(' · ');
+  }
+  const url=code=>window.SYMarket.url('/slimyoung-main-preview/admin/before-after.html',code);
+  window.caseEditor={editor,photos,info,url,labels};
+})();
+
 (() => {
   'use strict';
   const types = {
@@ -6,7 +98,7 @@
     popup:['팝업','분류','예) 진료 안내','팝업 이미지'],
     clinic:['병원 정보','분류','예) 본원','위치 또는 약도'],
     detail:['상세페이지','분류','예) 체형성형','상세페이지 이미지'],
-    beforeafter: ['전후사진', '시술 부위', '예) 팔, 복부', '시술 전', '시술 후'],
+    beforeafter: ['전후사진', '관리용 분류', '선택 입력'],
     youtube: ['유튜브', '분류', '예) 원장님 인터뷰', '영상 썸네일'],
     notice: ['공지사항', '분류', '예) 진료 일정', '첨부 이미지'],
     event: ['이벤트', '분류', '예) 월간 프로모션', '이벤트 배너']
@@ -105,6 +197,7 @@
         '<p class="ed-hint">실제 환자 사진, 이름, 개인 연락처는 입력하지 마세요. 체험용으로만 저장되며 연결 링크는 사이트 내부 주소만 지원합니다.</p>'+
         (kind==='hero'?'<p class="ed-hint">가로형 배경 이미지를 올려 주세요. 공개 시 기본 모션 대문 전체가 등록한 전체 배경 슬라이드로 바뀝니다. 공개된 슬라이드가 없으면 기본 모션이 복구됩니다.</p>':'')+
         (video?'<p class="ed-hint">공개와 메인 노출을 함께 켜면 등록한 영상으로 기본 목록을 교체합니다. 노출 중인 영상이 없으면 기본 목록을 다시 표시합니다.</p>':'')+
+        (pair?'<section class="case-edit"></section>':'')+
         '<div class="ed-row"><label>제목 '+required+'<input name="title" autofocus required maxlength="100" placeholder="제목을 입력하세요"></label>'+
         '<label>'+categoryLabel+'<input name="category" maxlength="40" placeholder="'+hint+'"></label></div>'+
         (video?'<label>유튜브 주소 '+required+'<input name="youtube" type="url" maxlength="2048" required placeholder="https://www.youtube.com/watch?v=…"></label>':'')+
@@ -113,18 +206,19 @@
         '<div class="ed-position"><label>표시 순서<input type="number" min="0" max="9999" name="rank" required></label>'+
         '<div><p class="ed-hint">작은 번호부터 표시합니다. 같은 번호는 최근 수정 순입니다.</p>'+
         (useMain?'<label class="ed-flag"><input type="checkbox" name="main"> 메인에 노출</label>':'')+
+        (pair?'<label class="ed-flag"><input type="checkbox" name="board"> 게시판에 노출</label>':'')+
         (video?'<label class="ed-flag"><input type="checkbox" name="featured"> 대표 영상 우선 노출</label>':'')+'</div></div>'+
         ((extras[kind]||[]).map(row=>editField(row)).join(''))+
         (kind==='detail'?'<p class="ed-hint">질문을 첫 줄에, 답변을 다음 줄에 쓰세요. 질문 사이는 빈 줄로 나눕니다.</p>':'')+
         (['hero','event','notice','popup','clinic'].includes(kind)?'<label>연결 링크<input name="link" maxlength="2048" placeholder="/showcase.html#event 또는 /home/"></label>':'')+
-        '<section class="ed-pictures" aria-label="이미지 등록"><div class="ed-slots">'+
+        (pair?'':'<section class="ed-pictures" aria-label="이미지 등록"><div class="ed-slots">'+
         captions.map(caption=>
           '<div class="ed-slot"><div class="ed-caption"><strong>'+caption+(needsImage?' '+required:'')+'</strong>'+
           '<button type="button" class="ed-remove" hidden aria-label="'+caption+' 삭제">삭제</button></div>'+
           '<input type="file" accept="image/jpeg,image/png,image/webp" aria-label="'+caption+' 파일" hidden>'+
           '<button type="button" class="ed-picker"><img hidden alt="'+caption+' 미리보기">'+
           '<span class="ed-pick-label"></span></button></div>'
-        ).join('')+'</div><p class="ed-hint">JPG, PNG, WebP · 긴 변 최대 1,200px · 변환 후 장당 1MB 이내</p></section>'+
+        ).join('')+'</div><p class="ed-hint">JPG, PNG, WebP · 긴 변 최대 1,200px · 변환 후 장당 1MB 이내</p></section>')+
         (protect?'<label class="ed-consent"><input type="checkbox" name="consent" required><span>실제 환자 사진과 개인정보가 없는 체험용 이미지입니다. '+required+'</span></label>':'')+
         '<label><span class="ed-caption">내용 <small class="ed-count"></small></span>'+
         '<textarea name="body" maxlength="5000" rows="4" placeholder="내용을 입력하세요"></textarea></label>'+
@@ -155,6 +249,7 @@
     if(useMain)field('main').checked=item?.main??true;
     if(video)field('featured').checked=!!defaults?.featured;
     if (protect) field('consent').checked = !!item?.consent;
+    const caseFields=pair?window.caseEditor.editor(form,defaults):null;
     const setLang=code=>{
       for(const b of form.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',String(b.dataset.lang===code));
       for(const block of form.querySelectorAll('[data-locale]'))block.hidden=block.dataset.locale!==code;
@@ -187,6 +282,7 @@
       const value = name=>trim ? field(name).value.trim() : field(name).value;
       return {
         ...(item ? {id:item.id,revision:item.revision} : {}), kind,
+        ...(pair?caseFields():{}),
         title:value('title'), category:value('category'), body:value('body'),
         youtube:video?value('youtube'):'', start:value('start'), end:value('end'),
         visible:field('visible').checked, consent:protect && field('consent').checked,
@@ -276,6 +372,9 @@
       if (saving || busy.size || !confirm.hidden) return;
       const payload = data(true);
       if (!payload.title) return message('제목을 입력해 주세요.',field('title'));
+      if(pair&&!payload.angles.length)return message('표시할 촬영 각도를 한 개 이상 선택해 주세요.',find('.case-angles input'));
+      if(pair&&(!field('period').validity.valid||(payload.visible&&!payload.period)))
+        return message('공개할 때는 경과 기간을 개월 단위로 입력해 주세요.',field('period'));
       if (video && !validVideo(payload.youtube)) return message('유튜브 영상 주소를 확인해 주세요.',field('youtube'));
       const missing = images.findIndex(image=>!image);
       if (needsImage && missing!==-1) return message(captions[missing]+' 파일을 선택해 주세요.',dialog.querySelectorAll('.ed-picker')[missing]);
@@ -345,7 +444,7 @@
     clinic: ['병원 정보','진료시간과 위치, 연락처를 관리하세요. 공개 항목 중 가장 앞선 정보를 모든 페이지에 표시합니다.'],
     detail: ['상세페이지','기존 페이지에 추가할 안내 문구, 이미지, 주의사항과 자주 묻는 질문을 등록하세요.'],
     translations: ['다국어 관리','각 항목에서 번역할 언어를 선택하세요. 미번역 문구에는 한국어 원문이 표시됩니다.'],
-    beforeafter: ['전후사진', '사진 한 쌍을 올리고 메인과 시술 상세페이지 노출 위치, 순서를 지정하세요.'],
+    beforeafter: ['전후사진', '모형 사례의 부위, 촬영 각도, 경과 기간과 게시판·메인·상세 노출을 설정하세요.'],
     youtube: ['유튜브', '공개 중인 메인 영상이 있으면 기본 영상 대신 등록한 영상이 대표 영상부터 최대 4개까지 나옵니다. 나머지는 더 보기에서 확인할 수 있어요. 메인 노출 영상이 없으면 기본 영상이 복구됩니다.'],
     notice: ['공지사항', '진료 일정이나 휴진 안내를 작성하고 공개할 기간을 지정해 보세요.'],
     event: ['이벤트', '이벤트 이미지와 내용을 등록하고 시작일과 종료일을 설정해 보세요.']
@@ -440,7 +539,7 @@
     return img;
   }
   // Only request media hosted by the local admin server, including in previews.
-  const media = item => item.images.filter(src => /^\/media\/[a-f\d-]+$/i.test(src));
+  const media = item => item.kind==='beforeafter'?window.caseEditor.photos(item):item.images.filter(src => /^\/media\/[a-f\d-]+$/i.test(src));
   const normalize = value => value.toLowerCase().replace(/\s+/g, '');
 
   window.renderContent = function (main, kind) {
@@ -456,6 +555,11 @@
     const view = node('a','site-link','홈페이지 확인 ↗');
     view.href='/slimyoung-main-preview/admin/home.html';  view.rel='noopener';
     note.append(view);
+    if(kind==='beforeafter'){
+      const board=node('a','site-link','게시판 미리보기 ↗');
+      board.href=window.caseEditor.url(scope);
+      note.append('　',board);
+    }
     const panel = node('div', 'panel');
     const feedback = node('p', 'feedback');
     feedback.setAttribute('role', 'status');
@@ -535,6 +639,7 @@
       countries.previewCountries(body,record,c,code=>{box.close();preview(record,code)});
       meta.append(status(item), node('span', '', period(item) + ' (한국 시간)'));
       if (item.category) meta.append(node('span', 'category', item.category));
+      if(item.kind==='beforeafter'&&item.type)meta.append(node('span','category',window.caseEditor.info(item)));
       body.append(meta, node('h3', '', item.title));
       const photos = media(item);
       if (photos.length) {
@@ -542,12 +647,25 @@
         const gallery = node('div', compare ? 'compare' : 'gallery');
         photos.forEach((src, index) => {
           const fig = node('figure');
-          const caption = index === 0 ? '시술 전' : '시술 후';
+          const caption = index === 0 ? '시술 전' : item.period?'시술 '+item.period+'개월 후':'시술 후';
           if (compare) fig.append(node('figcaption', '', caption));
           fig.append(image(src, compare ? caption : item.title + ' 이미지 ' + (index + 1)));
           gallery.append(fig);
         });
         body.append(gallery);
+        if(compare&&item.angles?.length){
+          const chooser=node('div','case-picker');
+          for(const a of item.angles){
+            const pick=button(window.caseEditor.labels[a],()=>{
+              const sources=window.caseEditor.photos(item,a);
+              gallery.querySelectorAll('img').forEach((img,i)=>img.src=sources[i]);
+              for(const btn of chooser.children)btn.setAttribute('aria-pressed',String(btn===pick));
+            });
+            pick.setAttribute('aria-pressed',String(a===item.angles[0]));
+            chooser.append(pick);
+          }
+          body.append(chooser,node('p','local','같은 모형으로 구성한 체험 화면입니다.'));
+        }
       }
       for(const key of ['body','phone','address','hours','faq','cautions','link'])
         if(item[key]) body.append(node('p', 'body', item[key]));
@@ -564,6 +682,11 @@
       destination.href=countries.page(record,c);
       destination.rel='noopener';
       body.append(node('p', 'local', '공개 항목은 이 탭의 홈페이지 미리보기에만 표시됩니다.'),destination);
+      if(item.kind==='beforeafter'&&item.board&&item.slug){
+        const board=node('a','site-link','게시판 미리보기 ↗');
+        board.href=window.caseEditor.url(c);
+        body.append('　',board);
+      }
       box.append(body);
       box.showModal();
     }
@@ -614,6 +737,7 @@
       else thumbnail.append(icon(item.kind));
       const summary = node('span', 'summary');
       const placement = [translate?sections[item.kind][0]:'#'+item.rank,item.category,
+        item.kind==='beforeafter'?window.caseEditor.info(item):'',
         item.featured?'대표 영상':'',item.main&&['selfie','youtube','beforeafter','notice','event'].includes(item.kind)?'메인':'',
         window.syCmsPages[item.slug]].filter(Boolean).join(' · ');
       summary.append(node('small', '', placement));
@@ -643,7 +767,7 @@
       const keyword = normalize(search.value);
       const shown = items.filter(record=>(scope==='all'?countries.active(record):[scope]).some(c=>{
         const item=countries.localized(record,c);
-        return (!filter.value||badge(item,today)===filter.value)&&normalize([sections[item.kind][0],record.title,item.title,item.category,item.body,window.syCmsPages[item.slug]].join(' ')).includes(keyword);
+        return (!filter.value||badge(item,today)===filter.value)&&normalize([sections[item.kind][0],record.title,item.title,item.category,item.body,window.syCmsPages[item.slug],item.kind==='beforeafter'?window.caseEditor.info(item):''].join(' ')).includes(keyword);
       }));
       count.textContent = shown.length + '건';
       list.replaceChildren(...shown.map(row));
@@ -1470,6 +1594,7 @@ const M=window.SYMarket,{names,codes}=M;
 const short={ko:'KR',ja:'JP',zh:'CN',en:'EN'};
 const words={hero:'메인 대문',selfie:'셀피 후기',popup:'팝업',youtube:'유튜브',notice:'공지사항',event:'이벤트',beforeafter:'전후사진',clinic:'병원 정보',detail:'상세페이지'};
 const labels={title:'제목',body:'내용',category:'분류',images:'이미지',start:'시작일',end:'종료일',visible:'공개',main:'메인 노출',featured:'대표 영상',rank:'순서',slug:'노출 위치',youtube:'영상',link:'링크',address:'주소',phone:'전화',hours:'진료시간',cautions:'주의사항',faq:'FAQ',consent:'게시 동의'};
+Object.assign(labels,{board:'게시판 노출',type:'시술',area:'부위',period:'경과 기간',angles:'촬영 각도'});
 const keys=Object.keys(labels);
 const active=item=>item?.sites||codes;
 const each=arr=>arr.map(c=>names[c]).join(' · ');
@@ -1489,6 +1614,7 @@ function mode(i,c){
 }
 function page(i,c){
  const v=localized(i,c);
+ if(v.kind==='beforeafter'&&!v.slug)return v.board?window.caseEditor.url(c):M.url('/home/',c);
  return M.url(v.slug?'/home/'+v.slug+'.html':['hero','popup','clinic'].includes(v.kind)?'/home/':'/showcase.html#'+v.kind,c);
 }
 function scope(key,content,change){
@@ -1895,6 +2021,7 @@ async function navigate(key,month){
    const content=Object.hasOwn(kinds,key);
    window.syCountries.scope(key,content,change=>guard(()=>{change();navigate(key,data?.month)}));
    $('.site-view').href=['hero','detail','clinic','popup','translations'].includes(key)?'/slimyoung-main-preview/admin/home.html':'/slimyoung-main-preview/admin/showcase.html'+(content?'#'+key:'');
+   if(key==='beforeafter')$('.site-view').href=window.caseEditor.url(window.SYMarket.admin());
    $('.topline').classList.toggle('content-view',content);
    if(key==='sites'){
      const mount=document.createElement('div');

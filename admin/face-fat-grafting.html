@@ -12,12 +12,12 @@
   <link rel="stylesheet" href="shared-ui.css?v=nav-1218a">
   <link rel="stylesheet" href="shared-treatment.css?v=hero-v2">
   <link rel="stylesheet" href="fat-grafting-page.css?v=1.2-prp">
-  <link rel="stylesheet" href="shared-case-gallery.css?v=grafting-v1">
+  <link rel="stylesheet" href="shared-case-gallery.css?v=cases-1218">
   <link rel="stylesheet" href="shared-lipo-principle.css?v=1.2">
   <link rel="preload" as="image" href="assets/images/face-fat-grafting/model-front.webp">
 
-  <script src="shared-case-data.js?v=grafting-v1-prp" defer></script>
-  <script src="shared-case-gallery.js?v=grafting-v1" defer></script>
+  <script src="shared-case-data.js?v=cases-1218" defer></script>
+  <script src="shared-case-gallery.js?v=cases-1218" defer></script>
   <script src="shared-lipo-principle.js?v=grafting-v1" defer></script>
   <script src="shared-treatment.js?v=region-notes-v2" defer></script>
   <script src="fat-grafting-page.js?v=detail-hospital-v1" defer></script>
@@ -28,7 +28,8 @@
 <link rel="preload" href="assets/fonts/pretendard/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 1800px)">
 <link rel="preload" href="assets/fonts/cormorant/cormorant-garamond-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin media="(min-width: 1800px)">
 <link rel="stylesheet" href="site-typography.css?v=c1" media="(min-width: 1800px)">
-<link rel="stylesheet" href="/slimyoung-main-preview/admin/bridge.css?v=global-1218a"><link rel="stylesheet" href="/slimyoung-main-preview/admin/home-cms.css?v=global-1218a"></head>
+<link rel="stylesheet" href="/slimyoung-main-preview/admin/bridge.css?v=global-1218a"><link rel="stylesheet" href="/slimyoung-main-preview/admin/home-cms.css?v=global-1218a"><script src="case-records.js?v=cases-1218"></script>
+</head>
 <body class="ui-detail arm-page" data-treatment-page="face-fat-grafting">
 <a class="arm-skip" href="#page-title">본문으로 이동</a>
 <div data-shared-ui="header"></div>
@@ -63,8 +64,8 @@
 <script type="application/json" id="treatment-settings">{"regions": {"forehead": {"image": "model-front", "view": "정면", "alt": "동일 성인 여성 AI 모델, 이마의 개념적 볼륨 상담 영역", "title": "이마의 볼륨과 이어지는 곡선", "text": "이마의 볼륨과 옆모습에서 이어지는 형태를 살핍니다. 필요한 범위와 적용 여부는 개인별 진료에서 결정합니다.", "shape": [512, 380, 135, 63, 0], "shapes": [[512, 380, 135, 63, 0]]}, "temple": {"image": "model-front", "view": "정면", "alt": "동일 성인 여성 AI 모델, 관자놀이의 개념적 볼륨 상담 영역", "title": "이마에서 광대로 이어지는 양쪽 관자놀이", "text": "관자놀이의 꺼짐과 이마에서 광대로 이어지는 균형을 함께 살핍니다.", "shape": [276, 505, 23, 40, -8], "shapes": [[276, 505, 23, 40, -8], [748, 505, 23, 40, 8]]}, "under-eye": {"image": "model-front", "view": "정면", "alt": "동일 성인 여성 AI 모델, 눈밑의 개념적 볼륨 상담 영역", "title": "눈 아래와 앞볼의 경계를 살피는 상담", "text": "눈밑의 꺼짐과 앞볼 사이의 경계를 확인하는 상담 영역입니다. 원인과 피부·조직 상태에 따라 적용 가능 여부가 달라집니다.", "shape": [389, 622, 59, 21, 0], "shapes": [[389, 622, 59, 21, 0], [635, 622, 59, 21, 0]]}, "front-cheek": {"image": "model-front", "view": "정면", "alt": "동일 성인 여성 AI 모델, 앞볼의 개념적 볼륨 상담 영역", "title": "얼굴 중앙부의 입체감과 앞볼", "text": "얼굴 중앙부의 비율과 앞광대 주변의 볼륨을 살펴 과도한 채움보다 균형을 고려합니다.", "shape": [380, 686, 54, 41, -12], "shapes": [[380, 686, 54, 41, -12], [644, 686, 54, 41, 12]]}, "side-cheek": {"image": "model-front", "view": "정면", "alt": "동일 성인 여성 AI 모델, 옆볼의 개념적 볼륨 상담 영역", "title": "광대에서 턱선으로 이어지는 옆볼", "text": "옆볼의 꺼짐과 광대에서 턱선으로 이어지는 형태를 살핍니다. 피부와 주변 조직의 영향도 함께 확인합니다.", "shape": [291, 746, 33, 53, -8], "shapes": [[291, 746, 33, 53, -8], [733, 746, 33, 53, 8]]}, "nasolabial": {"image": "model-front", "view": "정면", "alt": "동일 성인 여성 AI 모델, 팔자주름의 개념적 볼륨 상담 영역", "title": "코 옆과 입가로 이어지는 볼륨", "text": "코 옆에서 입가로 이어지는 꺼짐의 원인과 주변 볼륨을 확인합니다. 모든 주름이 지방이식만으로 해결되는 것은 아닙니다.", "shape": [435, 765, 18, 37, -20], "shapes": [[435, 765, 18, 37, -20], [589, 765, 18, 37, 20]]}, "chin": {"image": "model-front", "view": "정면", "alt": "동일 성인 여성 AI 모델, 턱끝의 개념적 볼륨 상담 영역", "title": "얼굴 아래쪽 비율과 턱끝 볼륨", "text": "턱끝의 볼륨과 얼굴 아래쪽 비율을 함께 살핍니다. 골격이나 교합의 영향과 구분해 상담합니다.", "shape": [512, 945, 56, 27, 0], "shapes": [[512, 945, 56, 27, 0]]}}, "imageBase": "assets/images/face-fat-grafting/", "videoIds": ["zl5vlXYrb2M"], "mountGallery": true, "page": "face-fat-grafting"}</script>
 <div data-shared-ui="quick"></div><div data-shared-ui="consultbar"></div><div data-shared-ui="consult-dialog"></div>
 <dialog class="arm-modal arm-video-modal" id="arm-video-dialog" aria-label="슬림영 영상 재생"><div class="arm-modal-head"><h2>슬림영 공식 영상</h2><button type="button" data-close-dialog aria-label="영상 닫기">닫기 ×</button></div><iframe id="arm-video-frame" title="슬림영 공식 유튜브 영상" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe><a id="arm-video-source" href="https://www.youtube.com/@slimble" target="_blank" rel="noopener noreferrer">유튜브에서 보기 ↗</a></dialog>
-<script src="shared-ui-templates.js?v=nav-1218a"></script><script src="shared-ui.js?v=nav-1218a"></script>
+<script src="shared-ui-templates.js?v=cases-1218"></script><script src="shared-ui.js?v=nav-1218a"></script>
 <script defer src="/slimyoung-main-preview/procedure-catalog.js?v=1.1"></script>
-<script defer src="/slimyoung-main-preview/admin/demo.js?v=global-1218a"></script>
-<script defer src="/slimyoung-main-preview/admin/home-cms.js?v=global-1218a"></script>
-<script defer src="/slimyoung-main-preview/admin/bridge.js?v=global-1218a"></script></body></html>
+<script defer src="/slimyoung-main-preview/admin/demo.js?v=cases-1218"></script>
+<script defer src="/slimyoung-main-preview/admin/home-cms.js?v=cases-1218"></script>
+<script defer src="/slimyoung-main-preview/admin/bridge.js?v=cases-1218"></script></body></html>

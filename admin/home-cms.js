@@ -32,7 +32,8 @@
     if(a.target||/^\/(?![\/\\])/.test(href))a.href=window.demoPath(href);
     return a;
   }
-  const all=kind=>link('/showcase.html?lang='+lang+'#'+kind,words[0]+' ↗');
+  const all=kind=>link(kind==='beforeafter'?'/slimyoung-main-preview/admin/before-after.html?lang='+lang:
+    '/showcase.html?lang='+lang+'#'+kind,words[0]+' ↗');
   function photo(item,index=0){
     const img=node('img');
     img.alt=item.title;
@@ -258,7 +259,9 @@
       function showNext(){if(queue.length)modal(queue.shift(),today,showNext)}
       showNext();
     }else detail(forPage('detail'));
-    for(const kind of ['selfie','beforeafter'])gallery(home?featured(kind):forPage(kind),kind);
+    gallery(home?featured('selfie'):forPage('selfie'),'selfie');
+    // The shared carousel already consumes the current market's saved mannequin cases.
+    if(!window.SYBoard||!$('[data-case-page]'))gallery(home?featured('beforeafter'):forPage('beforeafter'),'beforeafter');
     clinic(forKind('clinic')[0]);
     if($('#visit .location-info')){
       const select=node('select','lang');

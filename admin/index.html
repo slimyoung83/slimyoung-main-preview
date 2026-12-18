@@ -9,8 +9,24 @@
   
   <title>통합 관리자 · 슬림영의원</title>
 <link rel="stylesheet" href="/slimyoung-main-preview/admin/admin.css?v=global-1218a"><script defer src="/slimyoung-main-preview/procedure-catalog.js?v=1.1"></script>
-<script defer src="/slimyoung-main-preview/admin/demo.js?v=global-1218a"></script>
-<script defer src="/slimyoung-main-preview/admin/admin.js?v=global-1218a"></script></head>
+<script defer src="/slimyoung-main-preview/case-records.js?v=cases-1218"></script>
+<script defer src="/slimyoung-main-preview/admin/demo.js?v=cases-1218"></script>
+<script defer src="/slimyoung-main-preview/admin/admin.js?v=cases-1218"></script>
+<style>
+.ed-modal .case-group,.ed-modal .case-angles{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.ed-modal .case-group{grid-template-columns:1.4fr 1fr 1fr;margin-bottom:18px}
+.ed-modal .case-edit strong{font-size:14px}
+.ed-modal .case-angles{margin:9px 0}
+.ed-modal .case-angles label{cursor:pointer;border:1px solid #ded7e6;border-radius:10px;overflow:hidden;background:white;color:#625872}
+.ed-modal .case-angles label:has(:checked){border-color:#7142bd;color:#583194;background:#f5efff}
+.ed-modal .case-angles label:focus-within{outline:2px solid #7142bd;outline-offset:2px}
+.ed-modal .case-angles label span{display:flex;gap:6px;align-items:center;justify-content:center;padding:8px 0}
+.ed-modal .case-angles input{accent-color:#683ab5}
+.ed-modal .case-angles img{width:100%;height:90px;object-fit:cover;display:block}
+.cms-case-picker{display:flex;gap:6px;flex-wrap:wrap}
+.cms-case-picker button[aria-pressed=true]{background:#6234a2;color:white}
+@media(max-width:540px){.ed-modal .case-group,.ed-modal .case-angles{grid-template-columns:1fr 1fr}.ed-modal .case-group label:first-child{grid-column:1/-1}.ed-modal .case-angles img{height:74px}}
+</style></head>
 <body class="access-pending">
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="icon-tiles" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>

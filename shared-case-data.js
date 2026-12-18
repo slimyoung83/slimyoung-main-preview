@@ -27,7 +27,51 @@
     isPublished:true,boardPublished:false,privacyStatus:'layout-only',detailUrl:null,
     pageExposure:{main:{enabled:false,order:99+n},'dual-cut-injection':{enabled:true,order:n*10}}
   })));
-  const pages={'dual-cut-injection':{layout:'pairs',autoplayMs:0,boardUrl:null},'one-day-fat-extraction':{layout:'pairs',autoplayMs:0,boardUrl:null},main:{layout:'spotlight',autoplayMs:5000,boardUrl:null},'arm-liposuction':{layout:'compact',autoplayMs:0,boardUrl:null},'abdomen-liposuction':{layout:'compact',autoplayMs:0,boardUrl:null},'thigh-liposuction':{layout:'compact',autoplayMs:0,boardUrl:null},'gynecomastia-liposuction':{layout:'compact',autoplayMs:0,boardUrl:null},'calf-liposuction':{layout:'compact',autoplayMs:0,boardUrl:null},'face-liposuction':{layout:'compact',autoplayMs:0,boardUrl:null},'face-fat-grafting':{layout:'pairs',autoplayMs:0,boardUrl:null},'breast-fat-grafting':{layout:'pairs',autoplayMs:0,boardUrl:null},'hip-fat-grafting':{layout:'pairs',autoplayMs:0,boardUrl:null},'stem-cell-fat-grafting':{layout:'pairs',autoplayMs:0,boardUrl:null},'prp-fat-grafting':{layout:'pairs',autoplayMs:0,boardUrl:null}};
+  // Specialized treatments link to a broader list without claiming those
+  // examples are for that exact technique (e.g. PRP vs fat transfer).
+  const pages = {
+    main: {layout:'spotlight', autoplayMs:5000},
+    'arm-liposuction': {layout:'compact', type:'liposuction', area:'arm'},
+    'abdomen-liposuction': {layout:'compact', type:'liposuction', area:'abdomen'},
+    'thigh-liposuction': {layout:'compact', type:'liposuction', area:'thigh'},
+    'calf-liposuction': {layout:'compact', type:'liposuction', area:'calf'},
+    'face-liposuction': {layout:'compact', type:'liposuction', area:'face'},
+    'gynecomastia-liposuction': {layout:'compact', type:'liposuction'},
+    'face-fat-grafting': {layout:'pairs', type:'graft', area:'face'},
+    'breast-fat-grafting': {layout:'pairs', type:'graft', area:'breast'},
+    'hip-fat-grafting': {layout:'pairs', type:'graft', area:'hip'},
+    'stem-cell-fat-grafting': {layout:'pairs', type:'graft'},
+    'prp-fat-grafting': {layout:'pairs', type:'graft'},
+    'one-day-fat-extraction': {layout:'pairs', type:'oneday'},
+    'dual-cut-injection': {layout:'pairs'}
+  };
+  function boardURL({type,area}, id) {
+    // Admin preview pages use <base href="../">. Resolve against the actual
+    // page so the preview's language and demo edits survive navigation.
+    const url = new URL('before-after.html', location.href);
+    if (type) url.searchParams.set('type', type);
+    if (area) url.searchParams.set('area', area);
+    if (id) url.searchParams.set('case', id);
+    const lang = window.SYMarket?.current;
+    if (lang) url.searchParams.set('lang', lang);
+    return url.href;
+  }
+  for (const config of Object.values(pages)) {
+    Object.defineProperty(config,'boardUrl',{enumerable:true,get:()=>boardURL(config)});
+  }
+  function demoItems(page) {
+    return window.SYBoard.getCases()
+      .filter(item => page === 'main' ? item.main : item.detail === page)
+      .sort((a,b)=>a.order-b.order)
+      .map(item => ({
+        id:item.id, title:item.title, privacyStatus:'mannequin',
+        procedureCategory:item.type, bodyAreas:item.area?[item.area]:[],
+        media:{before:{src:item.before}, after:{src:item.after}},
+        postOpPeriod:item.period,
+        boardUrl:boardURL(item),
+        detailUrl:item.board ? boardURL(item, item.id) : null
+      }));
+  }
   function selectRecords(source,page){return source.filter(r=>r.isPublished&&r.pageExposure?.[page]?.enabled).slice().sort((a,b)=>(a.pageExposure[page].order-b.pageExposure[page].order)||a.id.localeCompare(b.id));}
   function getItems(page){
     const local=['127.0.0.1','localhost','[::1]'].includes(location.hostname),query=new URLSearchParams(location.search);
@@ -38,6 +82,7 @@
       // Deliberately different membership/order; this fixture never replaces public records.
       const order=page==='main'?[3,1]:[2,3,1];return order.map(n=>({...records[n-1],title:`검증용 동일 AI 데이터 ${n}`}));
     }
+    if (window.SYBoard) return demoItems(page);
     return selectRecords(records,page);
   }
   window.SLIMYOUNG_CASE_DATA=Object.freeze({records,pages,getItems,selectRecords});

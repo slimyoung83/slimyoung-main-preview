@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'; script-src 'self'; img-src 'self' data: https://play-lh.googleusercontent.com https://developers.kakao.com https://i.ytimg.com https://img.youtube.com; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; frame-src https://www.google.com https://www.youtube-nocookie.com https://www.youtube.com">
+<link rel="icon" href="data:,"><base href="../">
+  <title>전후사진 | 슬림영의원 명동</title>
+  <link rel="stylesheet" href="shared-ui.css?v=nav-1218a">
+  <link rel="stylesheet" href="before-after.css?v=cases-1218">
+  <link rel="preload" href="assets/fonts/pretendard/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin >
+  <link rel="stylesheet" href="site-typography.css?v=c1" media="(min-width: 1800px)">
+<link rel="stylesheet" href="/slimyoung-main-preview/admin/bridge.css?v=global-1218a"><link rel="stylesheet" href="/slimyoung-main-preview/admin/home-cms.css?v=global-1218a"><script src="case-records.js?v=cases-1218"></script>
+</head>
+<body class="ui-detail ba-page">
+<a class="ba-skip" href="#board-title">본문 바로가기</a>
+<div data-shared-ui="header"></div>
+<main id="arm-main" class="ba" aria-labelledby="board-title">
+  <div class="ba-top">
+    <h1 id="board-title" tabindex="-1" data-t="title">전후사진</h1>
+    <div class="ba-search">
+      <button type="button" id="search-button" data-icon="Search" aria-label="시술명 검색"></button>
+      <input type="search" autocomplete="off" autocapitalize="off" id="case-query" maxlength="48" aria-label="시술명 검색" placeholder="시술명 검색">
+    </div>
+  </div>
+  <div class="ba-types" id="case-types" role="group" aria-label="시술 분류"></div>
+  <div class="ba-tools">
+    <div id="case-areas" class="ba-areas" role="group" aria-label="시술 부위"></div>
+    <label class="ba-sort"><select id="case-sort" aria-label="정렬 기준">
+      <option value="new" data-t="new">최신순</option><option value="rank" data-t="rank">추천순</option><option value="period" data-t="period">경과 기간순</option>
+    </select><i data-icon="ChevronDown"></i></label>
+  </div>
+  <div class="ba-meta">
+    <span id="case-count" role="status"></span>
+    <span class="ba-note" data-t="notice">화면 예시 · 실제 환자 사진이 아닙니다</span>
+    <button type="button" id="guest-mode" data-t="guest">비회원 화면</button>
+  </div>
+  <div class="ba-lock" id="case-login" hidden><span data-t="gate">로그인 후 전후사진을 볼 수 있습니다.</span><button type="button" data-t="login">체험 로그인</button></div>
+  <div class="ba-grid" id="case-list"></div>
+  <div id="case-empty" hidden><p data-t="empty">조건에 맞는 사례가 없습니다.</p><button type="button" data-t="reset">전체 보기</button></div>
+  <button type="button" id="case-more" hidden><span data-t="more">더 보기</span><i data-icon="Plus"></i></button>
+  <div class="ba-action"><button type="button" id="board-consult" data-t="consult">상담 예약</button></div>
+</main>
+<div data-shared-ui="footer"></div>
+<div data-shared-ui="quick"></div><div data-shared-ui="consultbar"></div><div data-shared-ui="consult-dialog"></div>
+<dialog id="case-viewer" class="ba" aria-labelledby="viewer-title">
+  <div class="bv-shell">
+    <div class="bv-head">
+      <span class="bv-brand">slimyoung<small>CLINIC</small></span><span data-t="title">전후사진</span>
+      <button type="button" id="viewer-close" data-icon="X" aria-label="닫기" autofocus></button>
+    </div>
+    <div class="bv-body">
+      <div class="bv-title" aria-live="polite"><h2 id="viewer-title"></h2><span id="viewer-when"></span></div>
+      <div id="case-angles" role="group" aria-label="촬영 각도"></div>
+      <div class="bv-stage">
+        <button type="button" id="viewer-prev" data-icon="ChevronLeft" aria-label="이전 사례"></button>
+        <div id="viewer-images"></div>
+        <button type="button" id="viewer-next" data-icon="ChevronRight" aria-label="다음 사례"></button>
+      </div>
+      <div class="bv-info"><span data-t="notice"></span><button id="viewer-list" type="button"><i data-icon="Grid2X2"></i><span data-t="list">목록으로</span></button></div>
+      <nav id="viewer-strip" aria-label="사례 선택"></nav>
+      <button type="button" id="viewer-consult" data-t="consult">상담 예약</button>
+    </div>
+  </div>
+</dialog>
+<script src="shared-ui-templates.js?v=cases-1218"></script><script src="shared-ui.js?v=nav-1218a"></script>
+<script defer src="/slimyoung-main-preview/procedure-catalog.js?v=1.1"></script>
+<script defer src="/slimyoung-main-preview/admin/demo.js?v=cases-1218"></script>
+<script defer src="/slimyoung-main-preview/admin/home-cms.js?v=cases-1218"></script>
+<script defer src="/slimyoung-main-preview/admin/bridge.js?v=cases-1218"></script><script defer src="before-after.js?v=cases-1218"></script></body></html>

@@ -28,7 +28,9 @@ document.addEventListener('click', e=>{
  if(e.target.closest('[data-consult],a[href^="tel:"]') ||
     (target?.pathname.endsWith('/slimyoung-main-preview/admin/community.html') && target.hash==='#qna'))track('consult');
 },true);
-const targets={'온라인상담':'/slimyoung-main-preview/admin/community.html#qna','진료예약':'/slimyoung-main-preview/admin/procedure-booking.html','공지사항':'/slimyoung-main-preview/admin/showcase.html#notice','이벤트':'/slimyoung-main-preview/admin/showcase.html#event','전후사진':'/slimyoung-main-preview/admin/showcase.html#beforeafter'};
+// Keep the shared before-after link (and its current-page state). Relative
+// links are scoped to this preview and its selected language below.
+const targets={'온라인상담':'/slimyoung-main-preview/admin/community.html#qna','진료예약':'/slimyoung-main-preview/admin/procedure-booking.html','공지사항':'/slimyoung-main-preview/admin/showcase.html#notice','이벤트':'/slimyoung-main-preview/admin/showcase.html#event'};
 for(const label of document.querySelectorAll('.mega-label, .mega-group a, .mobile-submenu a')){
   const path=targets[label.textContent.trim()];
   if(!path)continue;

@@ -438,7 +438,16 @@
   const protectedImage = kind => kind==='beforeafter'||kind==='selfie';
   const limits = { ...translated, link:2048, slug:60, phone:30, youtube:2048, start:10, end:10 };
   const sites=['ko','ja','zh','en'];
-  const overrideKeys=new Set(['visible','consent','images','rank','main','featured',...Object.keys(limits)]);
+  const {parts:allowed,available:directions,regions,pic}=window.SYBoard||{};
+  const matchingPage=(type,area)=>type==='oneday'?'one-day-fat-extraction':
+    area+(type==='graft'?'-fat-grafting':'-liposuction');
+  const photo=(area,angle)=>{
+    if(!regions||!Object.hasOwn(regions,area)||!directions(area).includes(angle))return '';
+    return '/slimyoung-main-preview/'+pic(area,angle);
+  };
+  window.demoCaseSpec={allowed,directions,photo,matchingPage};
+  const caseKeys=['type','area','period','angles','board'];
+  const overrideKeys=new Set(['visible','consent','images','rank','main','featured',...caseKeys,...Object.keys(limits)]);
   const fields = new Set(['kind','id','revision','translations','overrides','sites',...overrideKeys]);
   const imagePrefix = /^data:image\/(jpeg|png|webp);base64,/;
   const maxImage = 1024 * 1024;
@@ -567,7 +576,18 @@
     if(protectedImage(item.kind)&&!item.consent)fail('개인정보가 없는 체험용 이미지만 사용하는지 확인하세요.');
     if(['selfie','hero','popup'].includes(item.kind)&&!images.length)fail('체험용 이미지를 한 장 선택해 주세요.');
     if (item.kind === 'beforeafter') {
-      if (images.length !== 2) fail('시술 전과 후 사진을 각각 한 장씩 등록해 주세요.');
+      if (images.length) fail('체험용 전후사진은 준비된 모형 이미지만 사용합니다.');
+      const {type,area,angles,period,board}=data;
+      if(!allowed||typeof type!=='string'||!Object.hasOwn(allowed,type)||!allowed[type].includes(area))fail('시술과 부위를 선택해 주세요.');
+      if(item.slug&&item.slug!==matchingPage(type,area))fail('선택한 시술과 부위에 해당하는 상세페이지에만 노출할 수 있습니다.');
+      if(!Array.isArray(angles)||!angles.length||new Set(angles).size!==angles.length||
+          !angles.every(angle=>directions(area).includes(angle)))fail('해당 부위의 촬영 각도를 선택해 주세요.');
+      if((period!==null||item.visible)&&(!Number.isInteger(period)||period<1||period>600))
+        fail('공개할 사례의 경과 기간을 1~600개월 범위의 정수로 입력해 주세요.');
+      if(typeof board!=='boolean')fail('게시판 노출 여부를 확인해 주세요.');
+      Object.assign(item,{type,area,period,board,angles:[...angles]});
+    } else if(caseKeys.some(k=>Object.hasOwn(data,k))) {
+      fail('전후사진에서만 시술과 각도를 설정할 수 있습니다.');
     } else if (images.length > 1) fail('이미지는 한 장까지 등록할 수 있습니다.');
     return item;
   }
@@ -598,7 +618,7 @@
   }
 
   function existing(data, items) {
-    if (typeof data.id !== 'string' || !/^[0-9a-f-]{36}$/.test(data.id) || !Number.isSafeInteger(data.revision)) {
+    if (typeof data.id !== 'string' || !/^(?:[0-9a-f-]{36}|case-[1-9])$/.test(data.id) || !Number.isSafeInteger(data.revision)) {
       fail('게시물 번호와 수정 버전을 확인해 주세요.');
     }
     const old = items.find(row => row.id === data.id);
@@ -610,7 +630,7 @@
   function active(item,code,today){
     if(!(item.sites||sites).includes(code))return null;
     const view=localized(item,code);
-    if(view.visible!==true||(view.start&&view.start>today)||(view.end&&view.end<today)||
+    if(view.visible!==true||(view.kind==='beforeafter'&&!view.type)||(view.start&&view.start>today)||(view.end&&view.end<today)||
         (protectedImage(view.kind)&&view.consent!==true))return null;
     for(const key of ['sites','overrides','translations','consent'])delete view[key];
     return view;
@@ -832,21 +852,10 @@
     return path;
   };
   window.demoFeeLabels=Object.freeze(['팔뚝','복부','허벅지','기타'].flatMap(area=>['A','B','C','D'].map(item=>area+' 예시 '+item)));
-  function sample(mark,shade) {
-    const c=document.createElement('canvas');c.width=420;c.height=360;
-    const ctx=c.getContext('2d');
-    ctx.fillStyle=shade;ctx.fillRect(0,0,420,360);
-    ctx.fillStyle='#ffffff50';ctx.beginPath();ctx.arc(210,160,96,0,Math.PI*2);ctx.fill();
-    ctx.textAlign='center';ctx.fillStyle='#503970';ctx.font='italic 92px Georgia';ctx.fillText(mark,210,190);
-    ctx.font='600 16px sans-serif';ctx.fillText('S L I M Y O U N G    /    D E M O',210,300);
-    return c.toDataURL('image/png');
-  }
   function examples(){
     const today=kst(), trial={};
     const add=(kind,title,body,more={})=>window.demoContent('/api/content',null,
       {kind,title,body,category:'체험 예시',visible:true,main:false,...more},trial,today);
-    add('beforeafter','전후사진 비교 예시','비교 화면 확인을 위한 도형입니다. 실제 환자 사진은 사용하지 마세요.',
-      {consent:true,images:[sample('A','#e9e5f5'),sample('B','#d8c7f0')]});
     add('youtube','슬림영 유튜브 영상 예시','썸네일과 대표 영상을 지정해 보세요.',{youtube:'https://youtu.be/GPjhrhP1Jh4'});
     add('notice','[예시] 진료 일정 안내','공지 제목과 내용을 수정하고 공개 시작일과 종료일을 설정해 보세요.');
     add('event','[예시] 이달의 프로모션','행사 내용과 배너를 바꾸고 시작일과 종료일을 설정해 보세요.',{start:today.slice(0,8)+'01'});
@@ -870,7 +879,27 @@
     }catch{}
     return {state:examples(),backups:[]};
   }
+  function seedCases(state){
+    const rows=window.SYBoard?.defaults;
+    if(state.caseBoard||!Array.isArray(rows)||!rows.length)return;
+    const today=kst();
+    // Replace only the untouched A/B placeholder from the previous demo.
+    const old=state.content?.items?.find(r=>r.kind==='beforeafter'&&!r.type&&r.revision===1&&
+      r.title==='전후사진 비교 예시'&&r.body==='비교 화면 확인을 위한 도형입니다. 실제 환자 사진은 사용하지 마세요.');
+    if(old)window.demoContent('/api/content/delete',null,{id:old.id,revision:old.revision},state,today);
+    for(const {id,type,area,main,slug,board,title,period,rank,angles} of [...rows].reverse()){
+      window.demoContent('/api/content',null,{kind:'beforeafter',type,area,main,slug:slug||'',board,
+        title,period,rank,angles,visible:true,consent:true,images:[]},state,today);
+      state.content.items[0].id=id;
+    }
+    state.caseBoard=true;
+  }
   let current=read();
+  seedCases(current.state);
+  window.getDemoCases=(lang=window.SYMarket.current)=>{
+    const params=new URLSearchParams({lang});
+    return window.demoContent('/api/showcase',params,null,current.state,kst()).items.filter(item=>item.kind==='beforeafter');
+  };
   const catalog=()=>{window.SY_PROCEDURES=window.demoCatalog(current.state,kst())};
   catalog();
   window.demoSrc=(src,lang)=>window.demoMedia(src,current.state,lang,kst());
@@ -887,6 +916,7 @@
     next.backups.unshift(item);
     if(restoring){
       next.state=structuredClone(snapshot.data);
+      seedCases(next.state);
       if(next.state.ops)next.state.ops.current=null;
     }
     return {item:copyInfo(item)};
