@@ -46,11 +46,14 @@
   }
   function show(dialog) { if (!dialog.open) { dialog.showModal(); syncLock(); } }
   function close(dialog) { if (dialog.open) dialog.close(); }
+  // Native close doesn't bubble. Capture it for dialogs inserted after startup too.
+  document.addEventListener('close', event => {
+    const dialog = event.target;
+    if (!(dialog instanceof HTMLDialogElement)) return;
+    if (dialog.id === 'video-dialog') $('#player')?.replaceChildren();
+    syncLock();
+  }, true);
   $$('dialog').forEach(dialog => {
-    dialog.addEventListener('close', () => {
-      if (dialog.id === 'video-dialog') $('#player')?.replaceChildren();
-      syncLock();
-    });
     dialog.addEventListener('click', event => {
       if (event.target !== dialog) return;
       const r = dialog.getBoundingClientRect();
