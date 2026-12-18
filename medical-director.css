@@ -216,7 +216,7 @@ h2 em{ color: var(--purple); font-family: "Noto Serif KR", "Noto Sans KR", serif
   .director-message { margin-top:17px; color:#4a4055; font:425 23.5px/1.7 var(--sy-sans); letter-spacing:-.028em; }
 
 
-  /* The two shorter stories alternate with the full consultation and profile. */
+  /* The story and profile alternate with the full consultation and aftercare. */
   #doctor :is(.philosophy,.director-view,.care,.profile) {
     --director-full:clamp(800px,100svh,1080px);
     --director-half:clamp(492px,50svh,620px);
@@ -239,7 +239,7 @@ h2 em{ color: var(--purple); font-family: "Noto Serif KR", "Noto Sans KR", serif
   }
   #doctor .director-overview figure { margin:0; overflow:hidden; }
   #doctor .director-overview figure img { width:100%; height:100%; object-fit:cover; }
-  #doctor :is(.philosophy,.care) {
+  #doctor :is(.philosophy,.profile) {
     color:#fffcf9;
     background:var(--sy-ink);
     min-height:var(--director-half);
@@ -249,13 +249,13 @@ h2 em{ color: var(--purple); font-family: "Noto Serif KR", "Noto Sans KR", serif
     line-height:1.6;
     justify-content:space-between;
   }
-  #doctor :is(.philosophy,.care) h2 {
+  #doctor :is(.philosophy,.profile) h2 {
     font-size:clamp(51px,2.95vw,60px);
     margin:12px 0 24px;
   }
-  #doctor :is(.philosophy,.care) h2 em { color:#dea1f2; }
-  #doctor :is(.philosophy,.care) .director-label { color:#e6c7ec; }
-  .director-letter, .recovery-note { color:#e7e0eb; }
+  #doctor :is(.philosophy,.profile) h2 em { color:#dea1f2; }
+  #doctor :is(.philosophy,.profile) .director-label { color:#e6c7ec; }
+  .director-letter { color:#e7e0eb; }
   .director-letter p+p { margin-top:12px; }
 
   /* The director's own story and portrait. */
@@ -290,72 +290,84 @@ h2 em{ color: var(--purple); font-family: "Noto Serif KR", "Noto Sans KR", serif
   #doctor .view-body p { color:#544958; }
   .view-body p+p { margin-top:14px; }
 
-  /* Recovery */
-  #doctor .care {
-    grid-template-columns:49% 46%;
-    background:linear-gradient(122deg,#241e2c 15%,#352342 74%,#45304d);
-    font-size:22px;
-    line-height:1.67;
-  }
-  #doctor .care-content { padding:0; }
-  #doctor .care h2 { line-height:1.24; }
-  .recovery-note p+p { margin-top:16px; }
-  .recovery-room { height:calc(var(--director-half) - 106px); }
-  .recovery-room img { object-position:55% 55%; }
-
-  /* Credentials and patent record */
+  /* Education, practice and society roles in a single compact list. */
   #doctor .profile {
-    background:linear-gradient(107deg,#ebe6f1,#fbf9f6 72%);
-    grid-template-columns:39% 51%;
-    column-gap:10%;
-    grid-template-rows:auto auto;
-    align-items:start;
-    color:var(--sy-ink);
+    order:0;
+    grid-template-columns:42% 50%;
+    column-gap:8%;
+    background:radial-gradient(ellipse at 96% 105%,#483054 0,transparent 62%),
+               linear-gradient(115deg,#241e2c,#2a1e3b);
   }
-  .director-id { grid-area:1 / 1 / span 2; height:clamp(580px,68.5svh,760px); align-self:center; }
-  .director-id img { object-position:50% 6%; }
-  #doctor .profile-intro { grid-area:1/2; }
+  #doctor .profile-intro { align-self:center; }
   #doctor .profile-name { display:none; }
-  #doctor .profile h2 { font-size:60px; margin:10px 0 34px; }
-  #doctor .profile h2 small { font:505 23px/1.5 var(--sy-sans); margin-left:7px; letter-spacing:-.035em; color:#514b5b; }
-  .director-record { grid-area:2/2; }
-  #doctor .director-record h3 { color:#634079; font:625 21px/1.45 var(--sy-sans); letter-spacing:-.022em; margin:0 0 12px; }
-  .director-list, .director-list dd { margin:0; }
-  .director-record > .director-list { border-top:1.5px solid #4f435a; }
-  .director-list > div, .director-record summary {
-    display:flex; align-items:center; justify-content:space-between;
-    min-height:72px; border-bottom:1px solid #d5ced9;
-    font-size:25px; letter-spacing:-.027em; font-weight:565;
+  #doctor .profile h2 { margin:10px 0 0; font-size:58px; }
+  #doctor .profile h2 small {
+    margin-left:7px; color:#e4dbe9; font:480 22px/1.5 var(--sy-sans); letter-spacing:-.033em;
   }
-  .director-list dd { font-weight:440; color:#635c69; font-size:21px; }
-  .director-record summary {
-    list-style:none; cursor:pointer; color:var(--sy-purple);
-    font-size:21px; scroll-margin-block:130px;
+  #doctor .profile h3 {
+    color:#e6c7ec; font:615 20px/1.45 var(--sy-sans); letter-spacing:-.02em; margin:0 0 12px;
   }
-  .director-record summary::-webkit-details-marker,
-  .director-record details:not([open]) .hide-label,
-  .director-record details[open] .show-label { display:none; }
-  .director-record summary::after { content:""; width:22px; height:22px; margin-right:3px;
-    background:linear-gradient(currentColor,currentColor) center/100% 2px no-repeat,
-               linear-gradient(currentColor,currentColor) center/2px 100% no-repeat; }
-  .director-record details[open] summary::after { background-size:100% 2px,0; }
-  .director-record summary:hover, .director-patent a:hover { color:#491077; text-decoration:underline; text-underline-offset:6px; }
-  .director-groups { display:grid; grid-template-columns:1.08fr 1fr; gap:36px; padding-top:27px; }
-  .director-record details .director-list > div { font-size:19px; min-height:52px; }
-  .director-record details dd { font-size:17px; }
-  .director-patent { margin-top:36px; }
-  .director-patent a { display:flex; align-items:center; justify-content:space-between; font-size:24px; font-weight:565; line-height:1.45; }
-  .director-patent p { color:#665e6c; font-size:19px; margin-top:6px; }
+  .director-patent { margin-top:42px; }
+  .director-patent a {
+    display:inline-flex; align-items:center; gap:14px;
+    font-size:21px; line-height:1.5; font-weight:530;
+  }
+  .director-patent svg { flex:none; width:20px; height:20px; color:#e6c7ec; }
+  .director-patent p { margin-top:5px; color:#d0c5d8; font-size:18px; }
+  .director-patent a:hover { color:white; text-decoration:underline; text-underline-offset:6px; }
+  #doctor .director-record h3 {
+    margin-bottom:16px;
+    color:#fffcf9;
+    font-size:28px;
+    font-weight:625;
+  }
+  .director-list {
+    margin:0;
+    padding:0;
+    list-style:none;
+    font-size:clamp(22px,1.25vw,25px);
+    font-weight:435;
+    line-height:1.56;
+    color:#f2edf5;
+  }
+  .director-list li { position:relative; padding-inline-start:.92em; }
+  .director-list li::before {
+    content:"";
+    position:absolute;
+    inset:.78em auto auto 0;
+    width:.38em;
+    height:1px;
+    background:currentColor;
+  }
+  .director-list li:nth-child(2) { margin-top:.45em; }
+  .director-list li:nth-child(5) { margin-top:.85em; }
+
+  /* Close with the doctor speaking about his own post-operative visit. */
+  #doctor .care {
+    position:relative; isolation:isolate; overflow:hidden;
+    grid-template-columns:53% 47%;
+    color:var(--sy-ink);
+    background:linear-gradient(110deg,#faf7f1 0%,#eee9f3 43%,#e6e3ea 72%,#efedf2);
+  }
+  #doctor .care-content { position:relative; z-index:1; padding:0; }
+  #doctor .care h2 { font-size:clamp(60px,3.42vw,70px); line-height:1.24; }
+  #doctor .care h2 em { font-style:normal; color:var(--sy-purple); }
+  .recovery-note { color:#4a4055; font-size:24px; line-height:1.8; }
+  .recovery-note p+p { margin-top:24px; }
+  #doctor .recovery-portrait {
+    position:absolute; inset:0 max(0px,50% - 1100px) 0 auto;
+    width:min(57%,max(910px,107svh),1180px);
+    mask-image:linear-gradient(90deg,transparent,#000 32%);
+  }
+  #doctor .recovery-portrait img { object-position:50% 0%; }
 }
 @media (min-width:1800px) and (max-height:980px) {
-  #doctor :is(.director-view,.profile) { font-size:22px; }
+  #doctor .director-view { font-size:22px; }
+  .director-list { font-size:22px; }
   #doctor .philosophy { padding-block:26px; line-height:1.55; }
   #doctor .philosophy h2 { margin-block:9px 17px; }
   .director-letter p+p { margin-top:10px; }
   .director-back { height:calc(var(--director-half) - 64px); }
-  #doctor .profile h2 { margin-bottom:24px; }
-  #doctor .director-record > .director-list > div, #doctor .director-record summary { min-height:66px; }
-  .director-patent { margin-top:28px; }
 }
 
 
@@ -364,9 +376,8 @@ h2 em{ color: var(--purple); font-family: "Noto Serif KR", "Noto Sans KR", serif
   .view-body article + article { margin-top:24px; padding-top:24px; }
   #doctor .view-body h3 { margin-bottom:10px; font-size:33px; }
   #doctor .view-body p { font-size:21px; line-height:1.6; }
-  #doctor .profile h2 { font-size:54px; margin-block:6px 18px; }
-  #doctor .director-record > .director-list > div, #doctor .director-record summary { min-height:60px; }
 }
 @media (min-width:2201px) {
+  #doctor .recovery-portrait,
   #hero.hero .hero-portrait { mask-image:linear-gradient(to right,transparent,black 33% 87%,transparent); }
 }
