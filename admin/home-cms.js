@@ -278,7 +278,7 @@
       const schedule=info.querySelector('.location-hours');
       if(schedule){
         const defaultHours='평일 AM 10:00 ~ PM 08:00\n토요일 AM 10:00 ~ PM 04:00\n일요일·공휴일 휴무';
-        const keep=info.closest('#clinic-hours')&&item.hours.trim().replace(/\r\n/g,'\n')===defaultHours;
+        const keep=info.closest('#clinic-hours,#visit.sy-directions')&&item.hours.trim().replace(/\r\n/g,'\n')===defaultHours;
         const hours=keep?schedule:node('p','hours',item.hours);
         hours.classList.add('location-hours');
         if(!keep)schedule.replaceWith(hours);

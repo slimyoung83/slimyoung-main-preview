@@ -160,6 +160,7 @@ if(code!=='ko'){
 의료진소개|医師紹介|医生介绍|Our doctors
 슬림영만의 특별함|当院の特徴|诊所特色|About Slimyoung
 안전마취시스템|麻酔体制|麻醉管理|Anesthesia
+진료시간|診療時間|门诊时间|Hours
 진료시간·오시는 길|診療時間・アクセス|门诊时间与交通|Hours & directions
 병원 둘러보기|院内ツアー|诊所导览|Clinic tour
 평일|平日|工作日|Weekdays
@@ -388,7 +389,7 @@ PRP지방이식|PRP脂肪注入|PRP脂肪移植|PRP fat transfer
   if(title||document.querySelector('.sy-hero'))document.title=title?title+' · Slimyoung Clinic':'Slimyoung Clinic';
 }
 const ui='.cv-page main,.cv-page #cv-lightbox,.site-header,.mobile-menu,.shared-ui,.sy-hero .sy-line,.sy-hero .sy-controls,#youtube-heading,.sy-video-main button,.sy-youtube .sy-play-caption,#booking,.bk-skip,header #account,#tabs,#accountForm,#postForm,.composer summary,.compose,body:has(#community) main>h1,body:has(#community) footer';
-const protectedText='.cv-page main h3,script,style,svg,textarea,[contenteditable],.bk-policy-body,.bk-card-info strong,.bk-caption,.bk-modal-head h2,.bk-choice [data-opt] span,.bk-variant span,.bk-line b,.bk-notice,#masked,#review-info b,#accountForm option,#account [href="#profile"],.location-info address';
+const protectedText='.cv-page main h3,#visit.sy-directions h3,script,style,svg,textarea,[contenteditable],.bk-policy-body,.bk-card-info strong,.bk-caption,.bk-modal-head h2,.bk-choice [data-opt] span,.bk-variant span,.bk-line b,.bk-notice,#masked,#review-info b,#accountForm option,#account [href="#profile"],.location-info address';
 function translate(value){
   const key=value.trim();
   if(!key)return value;
