@@ -182,3 +182,15 @@ body.cv-page{
   #cv-lightbox button[data-step="1"]{right:-56px}
 }
 
+
+.cv-page main .location-links .cv-map-icon{
+  width:22px;height:22px;flex:none;object-fit:contain;border-radius:5px;
+  background:#fff;margin-inline-end:3px;
+}
+@media(max-width:580px){
+  .cv-page main .location-links .cv-map-icon{width:18px;height:18px;margin-inline-end:1px}
+  .cv-page main .location-links a svg{width:13px;height:13px}
+}
+@media(max-width:420px){
+  .cv-page main .location-links a svg{display:none}
+}
