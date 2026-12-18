@@ -2024,6 +2024,7 @@ window.addEventListener('pageshow',e=>{
  if(e.persisted&&data&&editMode&&!pending()){editMode=false;renderPricing()}
 });
 function guard(callback){
+ if(route==='event' && !window.monthlyEditor.canLeave())return;
  if(!pending())return callback();
  pop('저장하지 않은 변경사항', '<p>저장하지 않은 가격과 행 변경을 취소할까요?</p>','변경 취소 후 이동',callback);
 }
@@ -2095,7 +2096,9 @@ async function navigate(key,month){
    }
    if(content){
      const mount=document.createElement('div');
-     main.replaceChildren(mount);await window.renderContent(mount,key);return;
+     main.replaceChildren(mount);
+     if(key==='event')return window.monthlyEditor.mount(mount,month);
+     await window.renderContent(mount,key);return;
    }
    if(key==='inquiries'){window.renderInquiries(main);return}
    if(key==='history'){

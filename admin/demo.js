@@ -513,7 +513,7 @@
   // Only approved paths on this trial site. Never concatenate arbitrary input into outbound links.
   function safeLink(link) {
     if (!link || link==='/home/' || link==='/procedure-booking.html') return true;
-    if (['/visit-booking.html','/online-consultation.html','/online-consultation.html?topic=cost','/faq.html'].includes(link)) return true;
+    if (['/events.html','/procedure-booking.html?event=all','/visit-booking.html','/online-consultation.html','/online-consultation.html?topic=cost','/faq.html'].includes(link)) return true;
     if (link==='/selfie-review.html'||link==='/selfie-review.html?view=story') return true;
     if (/^\/showcase\.html(?:#(?:beforeafter|selfie|notice|event|youtube))?$/.test(link)) return true;
     if (/^\/community\.html(?:#(?:login|join|qna|reviews))?$/.test(link)) return true;
@@ -866,7 +866,7 @@
       const tail=path.slice(6);
       return root+(tail && !/^[?#]/.test(tail)?tail:'home.html'+tail);
     }
-    if(/^\/(?:community|procedure-booking|showcase|selfie-review|visit-booking|online-consultation|faq)\.html(?:[?#]|$)/.test(path))return root+path.slice(1);
+    if(/^\/(?:community|procedure-booking|showcase|selfie-review|visit-booking|online-consultation|faq|events)\.html(?:[?#]|$)/.test(path))return root+path.slice(1);
     return path;
   };
   window.demoFeeLabels=Object.freeze(['팔뚝','복부','허벅지','기타'].flatMap(area=>['A','B','C','D'].map(item=>area+' 예시 '+item)));
@@ -913,6 +913,22 @@
     state.caseBoard=true;
   }
   let current=read();
+  // Monthly promotions belong to this tab and follow the existing backup/reset lifecycle.
+  window.demoEventQuote=(month,lang)=>window.demoPrices('/api/quote',new URLSearchParams({lang}),null,current.state,month+'-01');
+  window.demoEventCatalog=month=>window.demoCatalog(current.state,month+'-01');
+  window.demoEventStore=Object.freeze({
+    read:code=>structuredClone(current.state.eventMonths?.[code]||{}),
+    put(code,month,plan){
+      if(!window.SYMarket.codes.includes(code)||month!==plan.month)throw Error('사이트와 월을 다시 선택해 주세요.');
+      const next=structuredClone(current);
+      const months=next.state.eventMonths??={};
+      (months[code]??={})[month]=structuredClone(plan);
+      try{sessionStorage.setItem(key,pack(next))}
+      catch{throw Error('저장 공간을 확인해 주세요. 이 탭에 체험 설정을 저장하지 못했습니다.')}
+      current=next;
+    }
+  });
+
   seedCases(current.state);
   function seedSelfies(state){
     const rows=window.SYSelfie?.defaults;

@@ -6,7 +6,9 @@ const html=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt
 // Keep the shared catalog immutable. Cart lines retain references to these local options.
 const language=window.SYMarket?.current || new URLSearchParams(location.search).get('lang') || 'ko';
 const market=['ko','ja','zh','en'].includes(language)?language:'ko';
-const products=structuredClone(window.SY_PROCEDURES.filter(p=>!p.sites||p.sites.includes(market)));
+const catalogMonth=window.SYEvents?.simulated;
+const bookingCatalog=catalogMonth?window.demoEventCatalog(catalogMonth):window.SY_PROCEDURES;
+const products=structuredClone(bookingCatalog.filter(p=>!p.sites||p.sites.includes(market)));
 const find=id=>products.find(p=>p.id===id);
 const money=n=>n.toLocaleString('ko-KR')+'원';
 const {show,close}=window.SLIMYOUNG_UI;
@@ -31,7 +33,7 @@ const line=(p,i,qty=p.minimum||1)=>({p,i,qty,key:keyOf(p,i)});
 const amount=it=>it.p.options[it.i].price*it.qty;
 const total=(map=cart)=>[...map.values()].reduce((n,it)=>n+amount(it),0);
 const previewMonth=new URLSearchParams(location.search).get('previewMonth');
-const simulated=previewMonth!==null&&market==='ko';
+const simulated=previewMonth!==null;
 let quote,checking=false;
 const validMonth=value=>/^\d{4}-(0[1-9]|1[0-2])$/.test(value);
 const priceLabel=()=>quote.month.slice(0,4)+'년 '+Number(quote.month.slice(5))+'월';
@@ -42,10 +44,10 @@ if(simulated){
 }
 async function requestQuote(){
  if(simulated&&!validMonth(previewMonth))throw Error('Invalid preview month');
- const url=simulated?'/api/prices?month='+previewMonth:'/api/quote?lang='+market;
- const response=await window.demoFetch(url,{mode:'same-origin',redirect:'error',cache:'no-store',signal:window.AbortSignal?.timeout?.(8000)});
- if(!response.ok)throw Error('Pricing unavailable');
- const {month,today,rows,lang}=await response.json();
+ const url='/api/quote?lang='+market;
+ const response=simulated?null:await window.demoFetch(url,{mode:'same-origin',redirect:'error',cache:'no-store',signal:window.AbortSignal?.timeout?.(8000)});
+ if(!simulated&&!response.ok)throw Error('Pricing unavailable');
+ const {month,today,rows,lang}=simulated?await window.demoEventQuote(previewMonth,market):await response.json();
  if(!simulated&&lang!==market)throw Error('Incorrect market');
  if(!validMonth(month)||!/^\d{4}-\d\d-\d\d$/.test(today)||month!==(simulated?previewMonth:today.slice(0,7)))throw Error('Invalid quote date');
  const options=new Map(rows.map(row=>[row.id,row]));
@@ -76,6 +78,229 @@ catch{
 }
 const notify=msg=>{const box=$('#toast');box.textContent=msg;box.classList.add('visible');clearTimeout(toastHandle);toastHandle=setTimeout(()=>box.classList.remove('visible'),2200)};
 function normalize(str){return str.toLowerCase().replace(/[\s·/.,-]/g,'')}
+// Offer cards use the same cart, totals, visit schedule and offline confirmation as regular treatments.
+const offers=(()=>{
+  const service=window.SYEvents;
+  if(!service)return {render:()=>false,mode(){},pick(name){category=name},stale:()=>false};
+  const t=(...labels)=>service.text(...labels);
+  const tag='이벤트';
+  const links=['all','first','return','package'];
+  const requested=new URLSearchParams(location.search).get('event');
+  const expanded=new Set();
+  let deepLink=links.includes(requested)&&requested!=='all'?requested:null;
+  if(deepLink)expanded.add(deepLink);
+  categories.splice(1,0,tag);
+  if(links.includes(requested))category=tag;
+
+  function el(tagName,classes,...children){
+    const node=document.createElement(tagName);
+    if(classes)node.className=classes;
+    if(tagName==='button')node.type='button';
+    node.append(...children);
+    return node;
+  }
+  function symbol(name){
+    const span=el('span','evt-symbol');
+    span.innerHTML=icon(name);
+    return span;
+  }
+  const title=el('h1'),dates=el('p');
+  const prices=el('a','evt-prices',t('전체 가격표 보기','料金表を見る','查看全部价格','Full price list'),symbol('arrow'));
+  prices.href=service.link('events.html#prices');
+  const sheet=$('#event-price-list');
+  prices.setAttribute('aria-haspopup','dialog');
+  prices.setAttribute('aria-controls',sheet.id);
+  // Keep the active basket and search when comparing the full price list.
+  prices.onclick=e=>{
+    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    e.preventDefault();
+    if(stale())return;
+    const plan=service.current();
+    if(!plan){renderCards();return}
+    const dismiss=el('button','evt-dismiss',symbol('x'));
+    dismiss.setAttribute('aria-label',t('가격표 닫기','閉じる','关闭','Close price list'));
+    dismiss.onclick=()=>close(sheet);
+    const heading=el('h2','',title.textContent+' '+t('가격표','料金表','价格表','· Prices'));
+    heading.id='event-price-heading';
+    const note=t('예약 신청일 기준','予約申込日基準','按预约申请日计算','Based on booking date');
+    sheet.replaceChildren(el('div','evt-sheet-head',heading,dismiss),el('p','evt-sheet-dates',dates.textContent+' · '+note));
+    for(const g of plan.groups){
+      const select=el('button','evt-sheet-link',t('시술 보기','施術を見る','查看项目','View options'),symbol('arrow'));
+      select.onclick=()=>{
+        close(sheet);
+        pick(tag);setURL(g.id);expanded.add(g.id);renderCards();
+        const head=$('#evt-choices-'+g.id)?.previousElementSibling;
+        if(head){head.focus({preventScroll:true});head.scrollIntoView({block:'start'})}
+      };
+      sheet.append(el('div','evt-sheet-group',el('h3','',g.name),select));
+      for(const item of g.items)sheet.append(el('div','evt-sheet-line',el('span','',item.name),el('strong','',money(item.price))));
+    }
+    show(sheet);
+    sheet.scrollTop=0;
+  };
+  if(!service.simulated){
+    let dayKey=service.today();
+    const changeDate=()=>{
+      if(dayKey===service.today())return;
+      dayKey=service.today();
+      if(sheet.open)close(sheet);
+      if(!stale()&&category===tag)renderCards();
+    };
+    document.addEventListener('visibilitychange',changeDate);
+    function midnight(){
+      setTimeout(()=>{changeDate();midnight()},86400100-(Date.now()+9*3600000)%86400000);
+    }
+    midnight();
+  }
+  const header=el('div','evt-hero',el('div','bk-width',el('div','',title,dates),prices));
+  $('.bk-hero').before(header);
+  $('.bk-tools').prepend(el('h2','evt-heading',t('이벤트 시술','キャンペーン施術','优惠项目','Special offers')));
+  const query=$('#query'),originalPlaceholder=query.placeholder;
+  const searchLabel=t('시술명 검색','施術名で検索','搜索项目','Search treatments');
+  function mode(){
+    const show=!step&&category===tag;
+    app.classList.toggle('event-mode',show);
+    query.placeholder=show?searchLabel:originalPlaceholder;
+    query.setAttribute('aria-label',query.placeholder);
+  }
+  function setURL(group){
+    const url=new URL(location.href);
+    if(group)url.searchParams.set('event',group);
+    else url.searchParams.delete('event');
+    if(url.href!==location.href)history.replaceState(history.state,'',url);
+  }
+  function pick(name){
+    if(name===tag||category===tag){
+      favorites=false;
+      query.value='';
+      $('#limit').value='0';
+      $('#sort').value='default';
+      expanded.clear();
+      deepLink=null;
+      setURL(name===tag?'all':null);
+    }
+    category=name;
+  }
+  function offerLine(campaign,group,item){
+    const stamp=JSON.stringify([campaign.month,campaign.start,campaign.end,group.name,item.name,item.price,item.keys]);
+    const id='offer-'+group.id+'-'+encodeURIComponent(item.id).replace(/'/g,'%27');
+    return line({id,name:group.name,offer:{group:group.id,id:item.id,stamp},options:[{name:item.name,price:item.price}]},0);
+  }
+  function current(offer,campaign){
+    const group=campaign?.groups.find(g=>g.id===offer.group);
+    const item=group?.items.find(i=>i.id===offer.id);
+    return !!item&&offerLine(campaign,group,item).p.offer.stamp===offer.stamp;
+  }
+  // Never silently reprice an existing choice across a publication or month boundary.
+  function stale(candidate){
+    const lines=[...cart.values()].filter(it=>it.p.offer);
+    if(!lines.length&&!candidate)return false;
+    const active=service.current();
+    const expired=lines.filter(it=>!current(it.p.offer,active));
+    if(!expired.length&&(!candidate||current(candidate,active)))return false;
+    for(const it of expired)cart.delete(it.key);
+    resetVisit();
+    if(step)go(0);
+    renderCards();
+    renderCart();
+    notify(t('이벤트가 변경됐어요. 변경된 항목을 다시 선택해 주세요.','内容が変更されました。該当する項目を選び直してください。','活动有变，请重新选择变更的项目。','Offers changed. Please reselect the affected items.'));
+    return true;
+  }
+  function option(campaign,group,item){
+    const it=offerLine(campaign,group,item);
+    const add=t('담기','追加','加入','Add');
+    const added=t('담았어요','追加済み','已加入','Added');
+    const control=el('button','evt-add');
+    function update(){
+      const selected=cart.has(it.key);
+      control.setAttribute('aria-pressed',String(selected));
+      control.setAttribute('aria-label',item.name+' '+add);
+      control.replaceChildren(symbol(selected?'check':'plus'),selected?added:add);
+    }
+    update();
+    control.onclick=()=>{
+      if(stale(it.p.offer))return;
+      const opposite={first:'return',return:'first'}[group.id];
+      if(cart.has(it.key)){
+        cart.delete(it.key);
+        notify(t('장바구니에서 뺐어요','カートから削除しました','已从购物车删除','Removed from cart'));
+      }else{
+        if(opposite&&[...cart.values()].some(o=>o.p.offer?.group===opposite)){
+          notify(t('첫방문과 재진 이벤트는 함께 담을 수 없어요.','初診・再診の特典は併用できません。','初诊和复诊优惠不能同时使用。','First and return visit offers cannot be combined.'));
+          return;
+        }
+        cart.set(it.key,it);
+        notify(t('장바구니에 담았어요','カートに追加しました','已加入购物车','Added to cart'));
+      }
+      update();
+      resetVisit();
+      renderCart();
+    };
+    return el('div','evt-option',el('span','evt-name',item.name),el('b','',money(item.price)),control);
+  }
+  function render(){
+    mode();
+    const tab=$('#categories').querySelector('[data-cat="1"]');
+    tab.classList.add('evt-tab');
+    tab.textContent=t('이벤트','キャンペーン','优惠活动','Events');
+    if(category!==tag)return false;
+    const data=service.current();
+    prices.hidden=!data;
+    const month=Number(data?.month.slice(5));
+    const monthEN=data?new Intl.DateTimeFormat('en',{month:'long',timeZone:'UTC'}).format(new Date(data.start)):'';
+    title.textContent=data?t(month+'월 이벤트',month+'月のキャンペーン',month+'月优惠',monthEN+' offers'):tab.textContent;
+    dates.textContent=data?(data.start+' – '+data.end.slice(5)).replaceAll('-','.'):'';
+    const tokens=query.value.trim().split(/\s+/).map(normalize).filter(Boolean);
+    const cards=$('#cards');
+    cards.replaceChildren();
+    for(const group of data?.groups||[]){
+      const matches=group.items.filter(item=>{
+        const label=normalize(group.name+' '+item.name);
+        return tokens.every(token=>label.includes(token));
+      });
+      if(!matches.length)continue;
+      const low=Math.min(...matches.map(i=>i.price));
+      const cost=money(low)+(matches.some(i=>i.price!==low)?' ~':'');
+      const photo=el('img','evt-thumb');
+      photo.alt='';
+      photo.src=/^assets\//.test(group.image)?'../'+group.image:group.image;
+      const toggle=el('span','evt-select',t('옵션 선택','選択','选择项目','Options'),symbol('down'));
+      const head=el('button','evt-row',photo,el('span','evt-caption',el('strong','',group.name),el('b','',cost)),toggle);
+      const choices=el('div','evt-options',...matches.map(item=>option(data,group,item)));
+      choices.id='evt-choices-'+group.id;
+      head.setAttribute('aria-controls',choices.id);
+      function unfold(open){
+        choices.hidden=!open;
+        head.setAttribute('aria-expanded',String(open));
+      }
+      unfold(!!tokens.length||expanded.has(group.id));
+      head.onclick=()=>{
+        const open=choices.hidden;
+        if(open)expanded.add(group.id);else expanded.delete(group.id);
+        unfold(open);
+        setURL(open?group.id:[...expanded].pop()||'all');
+      };
+      cards.append(el('div','evt-group',head,choices));
+      if(deepLink===group.id)requestAnimationFrame(()=>{
+        if(head.isConnected&&head.getBoundingClientRect().bottom>innerHeight*.78)
+          head.scrollIntoView({block:'start'});
+      });
+    }
+    deepLink=null;
+    if(!cards.childElementCount){
+      const none=t('진행 중인 이벤트가 없습니다.','現在キャンペーンはありません。','暂无活动。','There are no active offers.');
+      const empty=t('검색 결과가 없습니다.','検索結果がありません。','没有找到相关项目。','No matching treatments.');
+      const clear=el('button','bk-link',data?t('이벤트 전체 보기','すべて表示','查看全部活动','Show all offers'):t('전체 시술 보기','全施術を見る','查看全部项目','All treatments'));
+      clear.onclick=()=>{pick(data?tag:'전체');renderCards();query.focus({preventScroll:true})};
+      cards.append(el('div','bk-empty',symbol('search'),el('h3','',data?empty:none),clear));
+    }else{
+      cards.append(el('p','evt-note',t('예약 신청일 기준','予約申込日基準','按预约申请日计算','Based on booking request date')));
+    }
+    return true;
+  }
+  return {mode,pick,render,stale};
+})();
+
 function eligible(p){
  const tokens=$('#query').value.trim().split(/\s+/).map(normalize);
  const max=Number($('#limit').value);
@@ -99,6 +324,7 @@ function renderCards(){
  $('#categories').innerHTML=categories.map((name,i)=>`<button data-cat="${i}" aria-pressed="${category===name}">${name}</button>`).join('');
  $('#saved').setAttribute('aria-pressed',favorites);
  $('#saved b').textContent=liked.size;
+ if(offers.render())return;
  const results=products.filter(p=>(category==='전체'||p.category===category)&&(!favorites||liked.has(p.id))).map(p=>({p,list:eligible(p)})).filter(r=>r.list.length);
  const sort=$('#sort').value;
  if(sort!=='default')results.sort((a,b)=>sort==='name'?a.p.name.localeCompare(b.p.name,'ko'):(sort==='asc'?1:-1)*(amount(a.list[0])-amount(b.list[0])));
@@ -117,7 +343,7 @@ function renderCards(){
  }).join('')||`<div class="bk-empty">${icon(favorites?'heart':'search')}<h3>${favorites&&!liked.size?'아직 찜한 시술이 없어요':'조건에 맞는 시술이 없어요'}</h3><button class="bk-link" data-action="clear">전체 시술 다시 보기</button></div>`;
 }
 function clearFilters(){
- category='전체';favorites=false;$('#query').value='';$('#limit').value='0';$('#sort').value='default';renderCards();
+ offers.pick('전체');favorites=false;$('#query').value='';$('#limit').value='0';$('#sort').value='default';renderCards();
 }
 function stepper(it,target){
  return `<span class="bk-stepper"><button data-qty="-1" data-target="${target}" data-key="${it.key}" aria-label="${html(it.p.name)} 수량 줄이기" ${it.qty<=(it.p.minimum||1)?'disabled':''}>${icon('minus')}</button><b>${it.qty}${it.p.unit||''}</b><button data-qty="1" data-target="${target}" data-key="${it.key}" aria-label="${html(it.p.name)} 수량 늘리기" ${it.qty>=99?'disabled':''}>${icon('plus')}</button></span>`;
@@ -179,7 +405,7 @@ function renderCart(){
  const action=['예약일 선택','예약 내용 확인','모의 예약 신청'][step];
  const waiting=step===2&&!sms.ready();
  const items=[...cart.values()].map(it=>`<div class="bk-line"><div><b>${html(it.p.name)}</b>${selecting?`<button data-del="${it.key}" aria-label="${html(it.p.name)} ${html(it.p.options[it.i].name)} 삭제">${icon('x')}</button>`:''}</div>
- <div class="bk-variant"><span>${html(it.p.options[it.i].name)}${it.p.options[it.i].promo!=null?promoBadge:''}</span>${selecting?`<button class="bk-link" data-edit="${it.key}">옵션 변경</button>`:''}</div>
+ <div class="bk-variant"><span>${html(it.p.options[it.i].name)}${it.p.options[it.i].promo!=null?promoBadge:''}</span>${selecting&&!it.p.offer?`<button class="bk-link" data-edit="${it.key}">옵션 변경</button>`:''}</div>
  <div>${selecting?stepper(it,'cart'):`<small>수량 ${it.qty}${it.p.unit||''}</small>`}<strong>${money(amount(it))}</strong></div></div>`).join('');
  const body=`<div class="bk-bagtitle">${icon('bag')}<h2 tabindex="-1">${consult?'상담 예약':'담은 시술'}</h2>${consult?'':`<b>${cart.size}</b>`}${selecting&&cart.size?'<button class="bk-link" data-action="empty">전체 삭제</button>':''}</div>
  ${items?`<div class="bk-lines">${items}</div>`:consult?'<p class="bk-consult">시술은 내원하신 후 상담을 통해 결정합니다.</p>':`<div class="bk-nothing">${emptyArt}<strong>담은 시술이 없어요</strong><p>원하는 시술을 선택해 주세요.</p></div>`}
@@ -273,7 +499,7 @@ function go(next){
  if(!step&&next)position=scrollY;
  if(next===1&&!day&&month<monthStart(today()))resetVisit();
  if(next===0)consult=false;
- step=next;
+ step=next;offers.mode();
  app.querySelectorAll('.bk-progress li').forEach((el,i)=>{
    if(i===next)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');
    el.classList.toggle('past',i<next);
@@ -337,9 +563,10 @@ async function checkAndFinish(){
    if(step===2)reviewWarning('신청일 가격을 확인할 수 없어 진행을 멈췄습니다. 잠시 후 다시 시도해 주세요.');
    return;
  }finally{checking=false}
- if(step!==2||!sms.ready())return;
+ if(step!==2||!sms.ready()||offers.stale())return;
  const dateChanged=previous.month!==next.month||(!simulated&&previous.today!==next.today);
  const changed=[...cart.keys()].some(key=>{
+   if(cart.get(key).p.offer)return false; // Campaign lines have already been checked against the current offer.
    const before=previous.options.get(key),after=next.options.get(key);
    return before.price!==after.price||before.promo!==after.promo||before.base!==after.base;
  });
@@ -360,6 +587,7 @@ async function checkAndFinish(){
 }
 function proceed(){
  if($('#basket').open)close($('#basket'));
+ if(offers.stale())return;
  if(!step){if(cart.size)go(1);return}
  if(!availableDay(day)||!time){
    if(step!==1||(day&&!availableDay(day))){resetVisit();go(1)}
@@ -388,7 +616,7 @@ app.addEventListener('click',e=>{
  const b=e.target.closest('button');
  if(!b||b.disabled)return;
  const d=b.dataset;
- if(d.cat!==undefined){category=categories[+d.cat];renderCards();$(`[data-cat="${d.cat}"]`).focus({preventScroll:true});return}
+ if(d.cat!==undefined){offers.pick(categories[+d.cat]);renderCards();$(`[data-cat="${d.cat}"]`).focus({preventScroll:true});return}
  if(d.like){
    if(liked.has(d.like))liked.delete(d.like);else liked.add(d.like);
    renderCards();($(`[data-like="${d.like}"]`)||$('#saved')).focus({preventScroll:true});return;

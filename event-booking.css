@@ -1,0 +1,97 @@
+/* Monthly offers share the regular booking tabs, summary and mobile basket. */
+.bk .evt-hero,.bk .evt-heading,.bk.event-mode :is(.bk-hero,.bk-results,#saved){display:none}
+.bk.event-mode :is(.evt-hero,.evt-heading,#cards){display:block}
+.bk .evt-tab:not([aria-pressed=true]){color:#7032a4;background:#f4ebff;box-shadow:inset 0 0 0 1px #d5b7ec;font-weight:690}
+.bk.event-mode .evt-tab{background:#6e2bb0}
+.evt-hero{background:#eee6fa url('assets/images/events/satin.webp') center 51%/cover;border-top:var(--bk-header,96px) solid #2d1e38}
+.evt-hero .bk-width,.bk .evt-prices{display:flex;align-items:center}
+.evt-hero .bk-width{justify-content:space-between;gap:20px;min-height:clamp(150px,11vw,200px);padding:26px 0}
+.bk .evt-hero h1{font-weight:770;font-size:clamp(40px,3.6vw,62px);line-height:1.23;color:#321e41}
+.bk .evt-hero p{margin-top:6px;font-size:clamp(17px,1.4vw,24px);font-weight:520;letter-spacing:-.018em;color:#574461}
+.bk .evt-prices{gap:5px;font-weight:675;font-size:clamp(17px,1.4vw,23px);color:#3b234d;text-decoration:none;border-bottom:1px solid currentColor}
+.evt-prices svg{transform:rotate(-45deg)}
+.evt-prices:hover{color:#7325ad}
+.bk.event-mode .bk-layout{padding-top:30px}
+.bk.event-mode .bk-tools{gap:clamp(22px,2vw,40px)}
+.bk .evt-heading{font-size:clamp(25px,2.1vw,35px);font-weight:750}
+.bk.event-mode .bk-search{height:50px;max-width:500px;background:#fff;border-color:#d1b9e2;border-radius:11px}
+.bk.event-mode .bk-tabs{gap:7px;margin:18px 0 23px}
+.bk.event-mode .bk-tabs button{padding:0 clamp(11px,.99vw,17px);min-height:39px;font-size:15px}
+.bk.event-mode #summary{border-radius:18px;border-color:#cbb0e6;box-shadow:0 8px 28px #48247206}
+.bk.event-mode .bk-primary:not(:disabled){background:#762bad}
+.bk.event-mode .bk-primary:not(:disabled):hover{background:#5c208e}
+.bk.event-mode #cards{border-top:1px solid #d5c0e9}
+.evt-group{border-bottom:1px solid #d5c0e9}
+.bk .evt-row{width:100%;display:grid;grid-template-columns:clamp(133px,12vw,212px) minmax(0,1fr) auto;align-items:center;gap:clamp(22px,2.2vw,42px);padding:16px 14px 16px 4px;scroll-margin-top:calc(var(--bk-header,96px) + 14px);text-align:left}
+.evt-thumb{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:#ede5f1}
+.evt-caption{display:grid;gap:5px;line-height:1.35;overflow-wrap:anywhere}
+.evt-caption strong{font-size:clamp(23px,1.9vw,36px);font-weight:735}
+.evt-caption b{font-size:clamp(22px,1.78vw,33px);font-weight:710;color:#762aaa}
+.evt-select{display:flex;align-items:center;gap:12px;justify-content:center;padding:0 19px;height:48px;border:1px solid #543169;border-radius:9px;color:#432659;font-size:clamp(16px,1.1vw,20px);font-weight:600;transition:background .18s,color .18s}
+.evt-select svg{transition:transform .18s}
+.evt-row[aria-expanded=true] .evt-select,.evt-row:hover .evt-select{background:#f2e9fb;color:#692397;border-color:currentColor}
+.evt-row[aria-expanded=true] .evt-select svg{transform:rotate(180deg)}
+.evt-options{background:white;padding:2px 20px;margin:0 0 16px;border:1px solid #e0d2ed;border-radius:13px}
+.evt-option{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:18px;align-items:center;padding:14px 0;font-size:17px;font-weight:520}
+.evt-option+.evt-option{border-top:1px solid #eee9f4}
+.evt-name,.bk .bk-line,.bk .bk-review-item{overflow-wrap:anywhere}
+.evt-option b{color:#6925a6;font-weight:680}
+.bk .evt-add{min-width:105px;min-height:42px;border-radius:9px;padding:5px 12px;gap:5px;color:#6922a3;border:1px solid #c4a7de;font-size:15px;font-weight:635}
+.evt-add svg{width:17px;height:17px}
+.bk .evt-add:hover{background:#f4eafb}
+.bk .evt-add[aria-pressed=true]{background:#7327a6;color:white;border-color:transparent}
+.bk .evt-note{color:#73687c;margin-top:14px;font-size:15px}
+@media(max-width:1300px){
+ .booking-page:has(.bk.event-mode) .hero-quick{display:none}
+ .bk.event-mode .bk-tabs{gap:6px;margin:14px 0 21px}
+ .bk.event-mode .bk-tabs button{font-size:14px;min-height:36px;padding:0 11px}
+}
+@media(max-width:990px){
+ .evt-hero .bk-width{min-height:135px}
+ .bk.event-mode .bk-layout{padding-top:24px}
+}
+@media(max-width:760px){
+ .evt-hero{border-top-width:90px}
+ .evt-hero .bk-width{padding:21px 0;min-height:115px;gap:8px;flex-wrap:wrap}
+ .bk .evt-hero h1{font-size:clamp(28px,7.8vw,36px)}
+ .bk .evt-hero p{font-size:14px;white-space:nowrap;margin-top:4px}
+ .bk .evt-prices{font-size:14px;gap:2px}
+ .evt-prices svg{width:16px;height:16px}
+ .bk.event-mode .bk-tools{gap:14px}
+ .bk .evt-heading{font-size:21px;max-width:45%}
+ .bk.event-mode .bk-search{height:44px}
+ .bk.event-mode .bk-tabs{margin:12px 0 17px}
+ .bk.event-mode .bk-tabs button{padding:0 10px;min-height:34px;font-size:13px}
+ .bk .evt-row{grid-template-columns:clamp(74px,22vw,122px) minmax(0,1fr) auto;padding:13px 0;gap:clamp(10px,3vw,22px)}
+ .evt-thumb{aspect-ratio:1.2;border-radius:10px}
+ .evt-caption{gap:3px}
+ .evt-caption strong{font-size:clamp(17px,4.65vw,22px)}
+ .evt-caption b{font-size:clamp(16px,4.5vw,21px)}
+ .evt-select{height:36px;font-size:13px;gap:4px;padding:0 8px;border-radius:7px}
+ .evt-select svg{width:15px;height:15px}
+ .evt-options{padding:0 12px;margin-bottom:14px}
+ .evt-option{grid-template-columns:minmax(0,1fr) auto;padding:12px 0;gap:3px 12px;font-size:15px}
+ .evt-option b{grid-row:2}
+ .bk .evt-add{grid-column:2;grid-row:1/3;min-width:82px;min-height:40px;font-size:14px;padding:4px 9px}
+ .bk .evt-note{font-size:13px}
+}
+.bk .evt-prices[hidden]{display:none}
+.bk #event-price-list{width:min(710px,94vw);padding:0 clamp(18px,2.2vw,36px) 26px}
+.evt-sheet-head,.evt-sheet-line,.evt-sheet-group{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.bk .evt-sheet-head{position:sticky;top:0;padding:18px 0 10px;background:white}
+.bk .evt-sheet-head h2{font-size:clamp(21px,2vw,30px);font-weight:770}
+.bk .evt-dismiss,.bk .evt-sheet-link{display:inline-flex;align-items:center;justify-content:center;height:40px;gap:5px}
+.bk .evt-dismiss{width:40px;border-radius:50%;background:#f5f1fa}
+.bk .evt-sheet-link{font-size:15px;font-weight:650;color:#7735a1}
+.bk .evt-sheet-dates{font-size:14px;color:#665471}
+.bk .evt-sheet-group{padding:15px 0 5px;border-bottom:2px solid #583668}
+.bk .evt-sheet-group h3{font-size:clamp(18px,1.56vw,23px);font-weight:740}
+.bk .evt-sheet-line{padding:13px 0;border-bottom:1px solid #eee8f1;font-size:clamp(14px,1.1vw,18px);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.evt-sheet-line strong{flex:none;color:#6c29a3}
+.bk #event-price-list svg{display:block;width:19px;height:19px}
+@media(max-width:375px){
+ .bk .evt-row{grid-template-columns:68px minmax(0,1fr) auto;gap:8px}
+ .evt-select{font-size:12px;gap:1px;padding:0 5px}
+ .bk .evt-prices{font-size:13px}
+}
+

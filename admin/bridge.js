@@ -31,7 +31,7 @@ document.addEventListener('click', e=>{
 },true);
 // Leave shared consultation and review links intact so their current-page
 // markers and click handlers survive. Scope them to this preview below.
-const targets={'공지사항':'/slimyoung-main-preview/admin/showcase.html#notice','이벤트':'/slimyoung-main-preview/admin/showcase.html#event'};
+const targets={'공지사항':'/slimyoung-main-preview/admin/showcase.html#notice'};
 for(const label of document.querySelectorAll('.mega-label, .mega-group a, .mobile-submenu a')){
   const path=targets[label.textContent.trim()];
   if(!path)continue;
