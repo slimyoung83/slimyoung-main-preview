@@ -9,7 +9,7 @@
   };
   function read(key){try{return sessionStorage.getItem(key)}catch{return null}}
   function remember(key,value){try{sessionStorage.setItem(key,value)}catch{}}
-  let lang=new URLSearchParams(location.search).get('lang')||read('sy.site.lang');
+  let lang=window.SYMarket.current;
   if(!Object.hasOwn(labels,lang))lang='ko';
   remember('sy.site.lang',lang);
   const words=labels[lang];
@@ -37,7 +37,7 @@
     const img=node('img');
     img.alt=item.title;
     if(item.kind!=='hero')img.loading='lazy';
-    if(/^\/media\/[a-f\d-]+$/i.test(item.images[index]))img.src=window.demoSrc(item.images[index]);
+    if(/^\/media\/[a-f\d-]+$/i.test(item.images[index]))img.src=window.SYMarket.image(item.images[index]);
     return img;
   }
   function images(item){
@@ -57,7 +57,7 @@
     const close=btn(words[1]+' ×',()=>dialog.close());
     const title=node('h2','',item.title);
     dialog.setAttribute('aria-label',item.title);
-    if(day)controls.append(btn(words[2],()=>{remember('sy.demo.popup.'+item.id,day);dialog.close()}));
+    if(day)controls.append(btn(words[2],()=>{remember('sy.demo.popup.'+lang+'.'+item.id,day);dialog.close()}));
     controls.append(close);
     dialog.append(controls);
     if(item.images.length)dialog.append(images(item));
@@ -246,15 +246,15 @@
   }
   async function run(){
     if(!$('main'))return;
-    const res=await window.demoFetch('/api/showcase',{cache:'no-store'});
+    const res=await window.demoFetch('/api/showcase?lang='+lang,{cache:'no-store'});
     if(!res.ok)return;
     const {items,today}=await res.json();
-    const forKind=kind=>items.filter(item=>item.kind===kind).map(item=>({...item,...item.translations?.[lang]}));
+    const forKind=kind=>items.filter(item=>item.kind===kind);
     const featured=kind=>forKind(kind).filter(item=>item.main);
     const forPage=kind=>forKind(kind).filter(item=>item.slug===slug);
     if(home){
       hero(forKind('hero'));youtube(featured('youtube'));news(featured('notice'),featured('event'));
-      const queue=forKind('popup').filter(item=>read('sy.demo.popup.'+item.id)!==today);
+      const queue=forKind('popup').filter(item=>read('sy.demo.popup.'+lang+'.'+item.id)!==today);
       function showNext(){if(queue.length)modal(queue.shift(),today,showNext)}
       showNext();
     }else detail(forPage('detail'));

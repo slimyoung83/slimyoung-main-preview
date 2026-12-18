@@ -1,3 +1,29 @@
+(() => {
+  'use strict';
+  const names = Object.freeze({ko:'한국',ja:'일본',zh:'중국',en:'영어권'});
+  const codes = Object.keys(names);
+  const ok = code => Object.hasOwn(names,code);
+  const read = key => { try { return sessionStorage.getItem(key) } catch { return null } };
+  const write = (key,v) => { try { sessionStorage.setItem(key,v) } catch {} };
+  const get = key=>new URL(location.href).searchParams.get(key);
+  const current = [get('lang'),read('sy.site.lang'),'ko'].find(ok);
+  if (ok(get('lang'))) write('sy.site.lang',current);
+  const filter = 'sy.console.country';
+  let selection = [get('site'),read(filter)].find(c=>ok(c)||c==='all')||'all';
+  const set = code=>{ if(ok(code)||code==='all'){ selection=code; write(filter,selection) } };
+  if(get('site'))set(selection);
+  function url(href,code) {
+    const base=window.demoPath?.(href)||href;
+    const u=new URL(base,location.href);
+    if (u.origin!==location.origin)return href;
+    u.searchParams.set('lang',ok(code)?code:'ko');
+    return u.href;
+  }
+  const image=src=>window.demoSrc?window.demoSrc(src,current):url(src,current);
+  window.SYMarket=Object.freeze({names,codes:Object.freeze(codes),current,url,image,admin:()=>selection,select:set});
+})();
+
+;
 // Browser demo only. Read a catalog snapshot, never the booking application's live cart.
 (() => {
   'use strict';
@@ -18,6 +44,8 @@
   }
 
   const originals = structuredClone(window.SY_PROCEDURES || []);
+  const siteFields = {ko:'promo',ja:'jp',zh:'cn',en:'en'};
+  const sites = Object.keys(siteFields);
   for (const p of originals) {
     if (/^\/?assets\//.test(p.photo)) p.photo = '../' + p.photo.replace(/^\//,'');
   }
@@ -30,12 +58,12 @@
     for (const version of state.productVersions || []) {
       if (version.month <= month) byId.set(version.item.id, version.item);
     }
-    return [...byId.values()];
+    return [...byId.values()].map(item=>({...item,sites:[...(item.sites ?? sites)]}));
   }
   const optionRows = products => products.flatMap(p =>
     p.options.map((opt, index) => ({
       id: p.id + ':' + index, productId: p.id, name: p.name, option: opt.name,
-      category: p.category, photo: p.photo, minimum: p.minimum ?? 1, original: amount(opt.price), note: p.note || ''
+      category: p.category, photo: p.photo, minimum: p.minimum ?? 1, original: amount(opt.price), note: p.note || '', sites:p.sites
     }))
   );
   function label(text, field) {
@@ -60,7 +88,7 @@
   }
   function saveProduct(state, body, month, today, at, revision, entries) {
     const fields = {
-      create:['name','category','options','image'], update:['id','name','image'], hide:['id'], restore:['id']
+      create:['name','category','options','image','sites'], update:['id','name','image','sites'], hide:['id'], restore:['id']
     };
     if (!record(body) || typeof body.action !== 'string' || !has(fields,body.action) ||
         Object.keys(body).some(k => !['action','revision',...fields[body.action]].includes(k))) {
@@ -104,12 +132,17 @@
       }
     }
     if (creating || body.action === 'update') {
+      const selected = has(body,'sites') ? body.sites : (item.sites || sites);
+      if (!Array.isArray(selected) || !selected.length || !selected.every(code=>sites.includes(code)) ||
+          new Set(selected).size!==selected.length) fail('표시할 사이트를 하나 이상 선택해 주세요.');
+      item.sites = sites.filter(code=>selected.includes(code));
+      if (!creating && prior.sites.join()!==item.sites.join()) description='표시 사이트 변경 · '+item.sites.join(', ').toUpperCase();
       if (items.some(p => p.id !== item.id && optionKey(p.name) === optionKey(item.name)))
         fail('같은 시술명이 있습니다. 숨김 목록도 확인해 주세요.');
       if (has(body,'image')) item.photo = body.image === null ?
         (originals.find(p => p.id === item.id)?.photo || defaultPhoto) : checkedImage(body.image);
     }
-    if (creating || ['visible','name','photo'].some(k => item[k] !== prior[k])) {
+    if (creating || prior.sites.join()!==item.sites.join() || ['visible','name','photo'].some(k => item[k] !== prior[k])) {
       edits.push({...event, action:'product', key:'product:'+item.id, name:item.name, option:description});
       const versions = [...(state.productVersions || [])];
       const index = versions.findIndex(v => v.month === month && v.item.id === item.id);
@@ -127,13 +160,13 @@
   window.demoCatalog = (state,today) => {
     const result = window.demoPrices('/api/products',new URLSearchParams(),null,state,today);
     return result.items.filter(p => p.visible).map(({visible,custom,options,...p}) =>
-      ({...p, options:options.map(({name,price}) => ({name,price}))}));
+      ({...p, ...(p.id==='thread'?{note:''}:{}), options:options.map(({name,base}) => ({name,price:base}))}));
   };
   // Keep prices associated with the same named option even if the catalog order changes.
   const manualRow = row => row.productId === 'demo-lipo' || row.productId === 'custom';
   const itemKey = row => manualRow(row) ? row.id : row.productId + ':' + row.option;
-  const markets = {promo:'한국', jp:'일본', cn:'중국'};
-  const blank = () => ({promo:null, jp:null, cn:null});
+  const markets = {promo:'한국', jp:'일본', cn:'중국', en:'영어권'};
+  const blank = () => ({promo:null, jp:null, cn:null, en:null});
   function priceOf(row) {
     row.price = row.promo ?? row.base;
     if (row.source && row.productId === 'thread') {
@@ -228,6 +261,7 @@
     const write = body != null;
     const keys = [...(query ?? new URLSearchParams()).keys()];
     let month = currentMonth;
+    let lang = 'ko';
     if (path === '/api/products') {
       if (keys.length) fail('상품 요청 주소를 확인해 주세요.');
       if (write) return saveProduct(state, body, month, today, at, revision, entries);
@@ -246,7 +280,10 @@
         fail('다른 화면에서 가격을 변경했습니다. 새로고침 후 다시 확인해 주세요.', 409);
       }
     } else if (path === '/api/quote') {
-      if (keys.length) fail('예약 가격은 한국 시간 기준 신청일로 결정됩니다.');
+      if (keys.length) {
+        if (keys.length!==1 || keys[0]!=='lang' || !has(siteFields,query.get('lang'))) fail('사이트와 예약 신청월을 확인해 주세요.');
+        lang=query.get('lang');
+      }
     } else if (path === '/api/prices' || fees) {
       if (keys.length) {
         if (keys.length !== 1 || keys[0] !== 'month') fail('조회할 월을 하나만 선택해 주세요.');
@@ -273,7 +310,7 @@
         const schedule = promos.get(edit.key);
         if (!schedule.has(edit.month)) schedule.set(edit.month, blank());
         // Entries from the previous demo have no country and are Korean prices.
-        if (edit.country != null && !['jp','cn'].includes(edit.country)) fail('국가를 확인해 주세요.');
+        if (edit.country != null && !['jp','cn','en'].includes(edit.country)) fail('국가를 확인해 주세요.');
         schedule.get(edit.month)[edit.country || 'promo'] = edit.afterPromo;
       }
     }
@@ -294,8 +331,10 @@
         const options = p.options.map((o,i) => {
           const key = p.id + ':' + o.name;
           const base = bases.get(key)?.value ?? o.price;
-          const promo = promos.get(key)?.get(month)?.promo ?? null;
-          return {id:p.id + ':' + i, name:o.name, base, promo, price:promo ?? base};
+          const schedule = promos.get(key)?.get(month) ?? blank();
+          const sitePromos = Object.fromEntries(sites.map(code=>[code,schedule[siteFields[code]]]));
+          const promo = schedule.promo;
+          return {id:p.id + ':' + i, name:o.name, base, promo, sitePromos, price:promo ?? base};
         });
         const item = {...p, options};
         if (p.id === 'thread') item.note = '1줄 ' + options[0].price.toLocaleString('ko-KR') +
@@ -304,30 +343,31 @@
       });
       return {month, items, categories:[...categories], revision, token:'demo'};
     }
-    const catalog = optionRows(products.filter(p => p.visible));
+    const catalog = optionRows(products.filter(p => p.visible && (path!=='/api/quote'||p.sites.includes(lang))));
     const edits = [];
     const source = fees ? feeStructure(catalog.concat(manual), entries, body, month, currentMonth, at, edits) : catalog;
     const rows = source.map(({note, ...row}) => {
       const key = itemKey(row);
       row.base = bases.has(key) ? bases.get(key).value : row.original;
-      const {promo, jp, cn} = promos.get(key)?.get(month) ?? blank();
-      row.promo = promo;
+      const values = promos.get(key)?.get(month) ?? blank();
+      const {jp, cn, en} = values;
+      row.promo = values[siteFields[lang]];
       if (fees) {
-        Object.assign(row, {note, jp, cn, source:manualRow(row)?'manual':'booking',
+        Object.assign(row, {note, jp, cn, en, source:manualRow(row)?'manual':'booking',
           vat:row.category==='지방흡입'?'excluded':'included'});
       }
       return priceOf(row);
     });
     const result = {month, currentMonth, today, revision, rows};
     if (path === '/api/quote') {
-      return {month, currentMonth, today, rows:rows.map(({original,...row}) => row)};
+      return {month, currentMonth, today, lang, rows:rows.map(({original,sites,...row}) => row)};
     }
     result.token = 'demo';
     if (!write) return result;
 
     const available = new Map(rows.map(row => [row.id, row]));
     if (body.changes.length > rows.length) fail('저장할 가격 변경 항목을 확인해 주세요.');
-    const fields = fees ? ['id','base','promo','jp','cn'] : ['id','base','promo'];
+    const fields = fees ? ['id','base','promo','jp','cn','en'] : ['id','base','promo'];
     for (const change of body.changes) {
       if (!record(change) || typeof change.id !== 'string' || Object.keys(change).length < 2 ||
           Object.keys(change).some(field => !fields.includes(field))) {
@@ -397,7 +437,9 @@
   const translated = {title:100, category:40, body:5000, faq:4000, cautions:2000, address:300, hours:800};
   const protectedImage = kind => kind==='beforeafter'||kind==='selfie';
   const limits = { ...translated, link:2048, slug:60, phone:30, youtube:2048, start:10, end:10 };
-  const fields = new Set(['kind','id','revision','visible','consent','images','rank','main','featured','translations',...Object.keys(limits)]);
+  const sites=['ko','ja','zh','en'];
+  const overrideKeys=new Set(['visible','consent','images','rank','main','featured',...Object.keys(limits)]);
+  const fields = new Set(['kind','id','revision','translations','overrides','sites',...overrideKeys]);
   const imagePrefix = /^data:image\/(jpeg|png|webp);base64,/;
   const maxImage = 1024 * 1024;
   const mediaPath = /^\/media\/[0-9a-f-]{36}$/;
@@ -530,6 +572,31 @@
     return item;
   }
 
+  function localized(item,code){
+    return {...item,...item.translations?.[code],...item.overrides?.[code]};
+  }
+  function allImages(item){
+    return new Set([...(item?.images||[]),...Object.values(item?.overrides||{}).flatMap(v=>v.images||[])]);
+  }
+  function prepare(body) {
+    const item=validate(body);
+    const targets=body.sites===undefined?sites:body.sites;
+    if(!Array.isArray(targets)||!targets.length||targets.some(code=>!sites.includes(code))||
+        new Set(targets).size!==targets.length) fail('게시할 사이트를 한 곳 이상 선택해 주세요.');
+    const overrides=body.overrides===undefined?{}:body.overrides;
+    if(!record(overrides))fail('사이트별 설정을 확인해 주세요.');
+    item.sites=[...targets];item.overrides={};
+    for(const [code,patch] of Object.entries(overrides)){
+      if(!sites.includes(code)||!record(patch)||Object.keys(patch).some(key=>!overrideKeys.has(key)))
+        fail('사이트별 수정 항목을 확인해 주세요.');
+      let effective;
+      try{effective=validate({...body,...item.translations[code],...patch})}
+      catch(error){fail(code.toUpperCase()+' · '+error.message,error.status)}
+      item.overrides[code]=Object.fromEntries(Object.keys(patch).map(key=>[key,effective[key]]));
+    }
+    return item;
+  }
+
   function existing(data, items) {
     if (typeof data.id !== 'string' || !/^[0-9a-f-]{36}$/.test(data.id) || !Number.isSafeInteger(data.revision)) {
       fail('게시물 번호와 수정 버전을 확인해 주세요.');
@@ -540,8 +607,21 @@
     return old;
   }
 
-  window.demoMedia = (src,state) => {
+  function active(item,code,today){
+    if(!(item.sites||sites).includes(code))return null;
+    const view=localized(item,code);
+    if(view.visible!==true||(view.start&&view.start>today)||(view.end&&view.end<today)||
+        (protectedImage(view.kind)&&view.consent!==true))return null;
+    for(const key of ['sites','overrides','translations','consent'])delete view[key];
+    return view;
+  }
+
+  window.demoMedia = (src,state,lang,today) => {
     if (typeof src !== 'string' || !mediaPath.test(src)) return '';
+    if(lang!==undefined){
+      const date=today||new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+      if(!sites.includes(lang)||!state.content?.items?.some(item=>active(item,lang,date)?.images.includes(src)))return '';
+    }
     const value = state.content?.media?.[src];
     return typeof value === 'string' && imagePrefix.test(value) ? value : '';
   };
@@ -549,16 +629,11 @@
   window.demoContent = (path,query,body,state,today) => {
     const {items=[],media={}} = state.content || {};
     if (body == null) {
-      if (path === '/api/content') return {token:'demo',today,items:items.map(copy).sort(order)};
+      if (path === '/api/content') return {token:'demo',today,items:items.map(item=>copy({sites,overrides:{},...item})).sort(order)};
       if (path !== '/api/showcase') fail('요청한 경로를 찾을 수 없습니다.',404);
-      const active = items.filter(item => item.visible === true &&
-        (!item.start || item.start <= today) && (!item.end || item.end >= today) &&
-        (!protectedImage(item.kind) || item.consent === true));
-      return {today, items:active.sort(order).map(item => {
-        const result = copy(item);
-        delete result.consent;
-        return result;
-      })};
+      const lang=query?.get('lang')??'ko';
+      if(!sites.includes(lang))fail('지원하는 언어를 선택해 주세요.');
+      return {today,items:items.map(item=>active(item,lang,today)).filter(Boolean).sort(order).map(copy)};
     }
     if (query && query.toString()) fail('저장할 수 없는 경로입니다.',405);
     // Stage all changes in private copies. Failures leave the prior object unchanged.
@@ -568,31 +643,40 @@
         fail('삭제할 게시물을 확인해 주세요.');
       }
       const old = existing(body,items);
-      for (const key of old.images) delete nextMedia[key];
+      for (const key of allImages(old)) delete nextMedia[key];
       state.content = {items:items.filter(item => item !== old),media:nextMedia};
       return {ok:true};
     }
     if (path !== '/api/content') fail('저장할 수 없는 경로입니다.',405);
-    const item = validate(body);
+    const item = prepare(body);
     const old = body.id === undefined || body.id === '' ? null : existing(body,items);
     if(old&&item.kind!==old.kind)fail('기존 게시물의 종류는 변경할 수 없습니다.');
     item.id = old ? old.id : uid();
     item.revision = old ? old.revision+1 : 1;
     const kst = new Date(Date.now() + 9*3600000).toISOString();
     item.updatedAt = today + kst.slice(10,-1) + '+09:00';
-    const previous = new Set(old?.images || []);
-    item.images = (body.images || []).map(value => {
+    const previous = allImages(old);
+    function saveImages(images){
+      const used=new Set();
+      return images.map(value => {
       if (typeof value !== 'string') fail('이미지 데이터를 확인해 주세요.');
       if (value.startsWith('/media/')) {
-        if (!previous.delete(value) || !window.demoMedia(value,state)) fail('해당 게시물에 등록한 이미지만 사용할 수 있습니다.');
+        if (used.has(value)||!previous.has(value) || !window.demoMedia(value,state)) fail('해당 게시물에 등록한 이미지만 사용할 수 있습니다.');
+        used.add(value);
         return value;
       }
       validateImage(value);
       const key = '/media/'+uid();
       nextMedia[key] = value;
       return key;
-    });
-    for (const key of previous) delete nextMedia[key];
+      });
+    }
+    item.images=saveImages(body.images||[]);
+    for(const [code,patch] of Object.entries(item.overrides)){
+      if(Object.hasOwn(patch,'images'))patch.images=saveImages(body.overrides[code].images);
+    }
+    const retained=allImages(item);
+    for (const key of previous)if(!retained.has(key)) delete nextMedia[key];
     state.content = {items:[item,...items.filter(row => row !== old)],media:nextMedia};
     return copy(item);
   };
@@ -789,7 +873,7 @@
   let current=read();
   const catalog=()=>{window.SY_PROCEDURES=window.demoCatalog(current.state,kst())};
   catalog();
-  window.demoSrc=src=>window.demoMedia(src,current.state);
+  window.demoSrc=(src,lang)=>window.demoMedia(src,current.state,lang,kst());
   const reply=(value,status=200)=>({ok:status<400,status,json:async()=>structuredClone(value)});
   const copyInfo=({data,...info})=>info;
   function backups(path,body,next){

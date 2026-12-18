@@ -8,9 +8,9 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   
   <title>통합 관리자 · 슬림영의원</title>
-<link rel="stylesheet" href="/slimyoung-main-preview/admin/admin.css?v=suite-1218d"><script defer src="/slimyoung-main-preview/procedure-catalog.js?v=1.1"></script>
-<script defer src="/slimyoung-main-preview/admin/demo.js?v=suite-1218d"></script>
-<script defer src="/slimyoung-main-preview/admin/admin.js?v=suite-1218d"></script></head>
+<link rel="stylesheet" href="/slimyoung-main-preview/admin/admin.css?v=global-1218a"><script defer src="/slimyoung-main-preview/procedure-catalog.js?v=1.1"></script>
+<script defer src="/slimyoung-main-preview/admin/demo.js?v=global-1218a"></script>
+<script defer src="/slimyoung-main-preview/admin/admin.js?v=global-1218a"></script></head>
 <body class="access-pending">
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="icon-tiles" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
@@ -53,6 +53,7 @@
   <nav aria-label="관리 메뉴">
     <div class="nav-group">운영 현황</div>
     <a href="#dashboard" data-route="dashboard"><svg class="ico"><use href="#icon-tiles"/></svg>대시보드</a>
+    <a href="#sites" data-route="sites"><svg class="ico"><use href="#icon-globe"/></svg>국가별 사이트</a>
     <a href="#inquiries" data-route="inquiries"><svg class="ico"><use href="#icon-inbox"/></svg>접수 조회<svg class="ico nav-lock" aria-label="읽기 전용"><use href="#icon-lock"/></svg></a>
     <a href="#members" data-route="members"><svg class="ico"><use href="#icon-person"/></svg>회원 관리</a>
     <a href="#board" data-route="board"><svg class="ico"><use href="#icon-board"/></svg>게시판 관리</a>
@@ -87,6 +88,7 @@
     <a class="ap-link site-view" href="/slimyoung-main-preview/admin/showcase.html">콘텐츠 미리보기<svg class="ico"><use href="#icon-offsite"/></svg></a>
     <a class="ap-link" href="/slimyoung-main-preview/admin/procedure-booking.html">예약 화면 보기<svg class="ico"><use href="#icon-offsite"/></svg></a>
   </header>
+  <div id="marketFilter" hidden></div>
   <div class="trial"><strong>관리자 체험</strong><span>변경과 백업은 이 탭에서만 유지됩니다. 실제 가격·개인정보·환자 사진은 입력하지 마세요.</span><button id="trial-reset" type="button">예시 초기화</button></div>
   <main id="main" tabindex="-1"><p role="status">관리자 로그인을 확인하고 있습니다.</p></main>
 </div>

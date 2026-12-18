@@ -10,8 +10,7 @@
    zh:['前后对比','自拍评价','YouTube','公告','活动','首页','暂无内容。','查看详情','关闭']
  };
  const selector=$('#lang');
- let code=new URLSearchParams(location.search).get('lang');
- try {code=code||sessionStorage.getItem('sy.site.lang')}catch{}
+ let code=window.SYMarket.current;
  if(!Object.hasOwn(strings,code))code='ko';
  selector.value=code;
  selector.onchange=()=>{
@@ -33,7 +32,7 @@
      if(!/^\/media\/[a-f\d-]+$/i.test(source))continue;
      const part=node('figure'),pic=node('img');
      pic.alt=pair?(i?'After':'Before'):item.title;
-     pic.loading='lazy';pic.src=window.demoSrc(source);part.append(pic);
+     pic.loading='lazy';pic.src=window.SYMarket.image(source);part.append(pic);
      if(pair)part.append(node('figcaption','',i?'AFTER':'BEFORE'));
      box.append(part);
    }
@@ -78,11 +77,11 @@
    $('#title').textContent=current.textContent;
    grid.className=kind==='notice'?'notices':'cards';
    try{
-     const res=await window.demoFetch('/api/showcase',{cache:'no-store'});
+     const res=await window.demoFetch('/api/showcase?lang='+code,{cache:'no-store'});
      if(!res.ok)throw Error();
      const {today,items}=await res.json();
      if(n!==sequence)return;
-     const list=items.filter(e=>e.kind===kind).map(e=>({...e,...e.translations?.[code]}));
+     const list=items.filter(e=>e.kind===kind);
      if(dialog.open)dialog.close();
      grid.replaceChildren(...list.map(card));
      if(!list.length){

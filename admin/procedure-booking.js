@@ -4,7 +4,9 @@ const $=s=>document.querySelector(s);
 const app=$('#booking');
 const html=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Keep the shared catalog immutable. Cart lines retain references to these local options.
-const products=structuredClone(window.SY_PROCEDURES);
+const language=window.SYMarket?.current || new URLSearchParams(location.search).get('lang') || 'ko';
+const market=['ko','ja','zh','en'].includes(language)?language:'ko';
+const products=structuredClone(window.SY_PROCEDURES.filter(p=>!p.sites||p.sites.includes(market)));
 const find=id=>products.find(p=>p.id===id);
 const money=n=>n.toLocaleString('ko-KR')+'원';
 const {show,close}=window.SLIMYOUNG_UI;
@@ -29,7 +31,7 @@ const line=(p,i,qty=p.minimum||1)=>({p,i,qty,key:keyOf(p,i)});
 const amount=it=>it.p.options[it.i].price*it.qty;
 const total=(map=cart)=>[...map.values()].reduce((n,it)=>n+amount(it),0);
 const previewMonth=new URLSearchParams(location.search).get('previewMonth');
-const simulated=previewMonth!==null;
+const simulated=previewMonth!==null&&market==='ko';
 let quote,checking=false;
 const validMonth=value=>/^\d{4}-(0[1-9]|1[0-2])$/.test(value);
 const priceLabel=()=>quote.month.slice(0,4)+'년 '+Number(quote.month.slice(5))+'월';
@@ -40,10 +42,11 @@ if(simulated){
 }
 async function requestQuote(){
  if(simulated&&!validMonth(previewMonth))throw Error('Invalid preview month');
- const url=simulated?'/api/prices?month='+previewMonth:'/api/quote';
+ const url=simulated?'/api/prices?month='+previewMonth:'/api/quote?lang='+market;
  const response=await window.demoFetch(url,{mode:'same-origin',redirect:'error',cache:'no-store',signal:window.AbortSignal?.timeout?.(8000)});
  if(!response.ok)throw Error('Pricing unavailable');
- const {month,today,rows}=await response.json();
+ const {month,today,rows,lang}=await response.json();
+ if(!simulated&&lang!==market)throw Error('Incorrect market');
  if(!validMonth(month)||!/^\d{4}-\d\d-\d\d$/.test(today)||month!==(simulated?previewMonth:today.slice(0,7)))throw Error('Invalid quote date');
  const options=new Map(rows.map(row=>[row.id,row]));
  const validAmount=n=>Number.isSafeInteger(n)&&n>0;

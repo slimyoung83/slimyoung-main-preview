@@ -81,7 +81,10 @@
     return typeof id==='string' && /^[-\w]{11}$/.test(id);
   }
 
-  window.openContentEditor = function({kind,item,token,onSaved,translate=false,draft=null}) {
+  window.openContentEditor = function(options) {
+    const {kind,token,onSaved,translate=false,draft=null}=options;
+    const country=window.syCountries.editor(options);
+    const item=country.item;
     if (!Object.hasOwn(types,kind) || document.querySelector('dialog.ed-modal')) return;
     const [label,categoryLabel,hint,...captions] = types[kind];
     const pair = kind==='beforeafter', video = kind==='youtube';
@@ -195,7 +198,14 @@
       };
     }
     const initial = JSON.stringify(data());
-    const dirty = ()=>busy.size>0 || JSON.stringify(data())!==initial;
+    const dirty = ()=>busy.size>0 || JSON.stringify(data())!==initial || country.changed();
+    country.attach(dialog, data(true), code=>{
+      if(saving||busy.size)return false;
+      if(dirty()&&!window.confirm('저장하지 않은 변경을 버리고 편집 대상을 바꿀까요?'))return false;
+      close();
+      window.openContentEditor({...options,translate:false,country:code});
+      return true;
+    });
     const unload = event=>{
       if (dirty()) { event.preventDefault(); event.returnValue=''; }
     };
@@ -279,8 +289,13 @@
         if (!field(key).validity.valid) return message('날짜를 확인해 주세요.',field(key));
       }
       if (payload.start && payload.end && payload.end<payload.start) return message('종료일은 시작일과 같거나 늦어야 합니다.',field('end'));
-      const body = JSON.stringify(payload);
-      if (new Blob([body]).size>=15*mb) return message('저장 용량을 초과했습니다. 이미지 크기를 줄여 주세요.');
+      let body;
+      try{
+        const final=country.save(payload);
+        if(!final)return;
+        body=JSON.stringify(final);
+      }catch(err){return message(err.message)}
+      if (new Blob([body]).size>=70*mb) return message('저장 용량을 초과했습니다. 이미지 크기를 줄여 주세요.');
       saving = fields.disabled = true;
       find('.ed-dismiss').disabled = find('.ed-cancel').disabled = true;
       submit.textContent = '저장 중…'; message(); status();
@@ -310,6 +325,7 @@
     status();
     document.body.append(dialog);
     dialog.showModal();
+    find('.ed-body').scrollTop=0;
     if(translate){
       find('.ed-trans').open=true;
       field('en_title').focus({preventScroll:true});find('.ed-trans').scrollIntoView({block:'start'});
@@ -428,6 +444,7 @@
   const normalize = value => value.toLowerCase().replace(/\s+/g, '');
 
   window.renderContent = function (main, kind) {
+    const countries=window.syCountries, market=window.SYMarket, scope=market.admin();
     const [label, hint] = sections[kind];
     const root = node('section', 'page');
     main.replaceChildren(root);
@@ -510,10 +527,12 @@
       root.append(box);
       return box;
     }
-    function preview(item) {
+    function preview(record,c=scope==='all'?countries.active(record)[0]:scope) {
+      const item=countries.localized(record,c);
       const box = dialog(label + ' 미리보기', 'preview');
       const body = node('div', 'detail');
       const meta = node('div', 'meta');
+      countries.previewCountries(body,record,c,code=>{box.close();preview(record,code)});
       meta.append(status(item), node('span', '', period(item) + ' (한국 시간)'));
       if (item.category) meta.append(node('span', 'category', item.category));
       body.append(meta, node('h3', '', item.title));
@@ -542,8 +561,7 @@
         body.append(link);
       }
       const destination=node('a','site-link',item.slug?'상세페이지 확인 ↗':'공개 화면 확인 ↗');
-      destination.href=item.slug?'/slimyoung-main-preview/admin/'+item.slug+'.html':
-        ['hero','clinic','popup'].includes(item.kind)?'/slimyoung-main-preview/admin/home.html':'/slimyoung-main-preview/admin/showcase.html#'+item.kind;
+      destination.href=countries.page(record,c);
       destination.rel='noopener';
       body.append(node('p', 'local', '공개 항목은 이 탭의 홈페이지 미리보기에만 표시됩니다.'),destination);
       box.append(body);
@@ -581,14 +599,15 @@
       }, null, 'danger');
       box.oncancel = e => { if (accept.disabled) e.preventDefault(); };
       actions.append(cancel, accept);
-      body.append(node('strong', '', item.title), node('p', '', '첨부 이미지와 번역까지 함께 삭제할까요?'), error, actions);
+      body.append(node('strong', '', item.title), node('p', '', countries.active(item).map(c=>market.names[c]).join(' · ')+'에서 첨부 이미지와 번역, 개별 설정까지 삭제할까요? 특정 나라에서만 내리려면 해당 국가 수정에서 공개를 꺼 주세요.'), error, actions);
       box.append(body);
       box.showModal();
     }
 
-    function row(item) {
+    function row(record) {
+      const item=countries.localized(record,scope);
       const li = node('li', 'row');
-      const topic = button('', () => preview(item), null, 'topic');
+      const topic = button('', () => preview(record), null, 'topic');
       const thumbnail = node('span', 'thumbnail');
       const photos = media(item).slice(0, item.kind === 'beforeafter' ? 2 : 1);
       if (photos.length) thumbnail.append(...photos.map(src => image(src, '')));
@@ -599,10 +618,11 @@
         window.syCmsPages[item.slug]].filter(Boolean).join(' · ');
       summary.append(node('small', '', placement));
       summary.append(node('strong', '', item.title));
+      summary.append(countries.flagStrip(record));
       if(translate){
         const fields=window.syCmsTextFields(item.kind).filter(([key])=>item[key]);
-        const labels=Object.keys(window.syCmsLanguages).map(code=>{
-          const done=fields.filter(([key])=>item.translations?.[code]?.[key]).length;
+        const labels=Object.keys(window.syCmsLanguages).filter(c=>countries.active(record).includes(c)).map(code=>{
+          const done=fields.filter(([key])=>record.overrides?.[code]?.[key]||record.translations?.[code]?.[key]).length;
           return code.toUpperCase()+' '+(done===fields.length?'완료':done?done+'/'+fields.length:'미번역');
         });
         summary.append(node('small','language-summary',labels.join(' · ')));
@@ -610,17 +630,21 @@
       topic.append(thumbnail, summary);
       const updated = date(item.updatedAt.slice(0, 10)) + ' ' + item.updatedAt.slice(11, 16);
       const tools = node('div', 'actions');
-      tools.append(button('미리보기', () => preview(item), 'eye', 'plain'),
-        button(translate?'번역':'수정', () => edit(item), 'edit', 'plain'));
-      if(!translate)tools.append(button('삭제', () => confirmDelete(item), 'trash', 'remove'));
-      li.append(topic, status(item), node('span', 'period', period(item)), node('span', 'updated', updated), tools);
+      tools.append(button('미리보기', () => preview(record), 'eye', 'plain'),
+        button(translate?'번역':'수정', () => edit(record), 'edit', 'plain'));
+      if(!translate&&scope==='all')tools.append(button('삭제', () => confirmDelete(record), 'trash', 'remove'));
+      const states=new Set(countries.active(record).map(c=>badge(countries.localized(record,c),today)));
+      const mixed=scope==='all'&&states.size>1;
+      const state=scope==='all'?(mixed?node('span','upcoming','국가별 상이'):status(countries.localized(record,countries.active(record)[0]))):status(item);
+      li.append(topic, state, node('span', 'period', mixed?'국가별 확인':period(item)), node('span', 'updated', updated), tools);
       return li;
     }
     function results() {
       const keyword = normalize(search.value);
-      const shown = items.filter(item => (!filter.value || badge(item, today) === filter.value)
-        && normalize([sections[item.kind][0],item.title,item.category,item.body,window.syCmsPages[item.slug],
-          ...Object.values(item.translations||{}).flatMap(entry=>Object.values(entry))].join(' ')).includes(keyword));
+      const shown = items.filter(record=>(scope==='all'?countries.active(record):[scope]).some(c=>{
+        const item=countries.localized(record,c);
+        return (!filter.value||badge(item,today)===filter.value)&&normalize([sections[item.kind][0],record.title,item.title,item.category,item.body,window.syCmsPages[item.slug]].join(' ')).includes(keyword);
+      }));
       count.textContent = shown.length + '건';
       list.replaceChildren(...shown.map(row));
       if (!shown.length) {
@@ -673,7 +697,11 @@
         const payload = await res.json();
         if (!main.contains(root) || sequence !== request) return;
         ({ today, token } = payload);
-        items = payload.items.filter(item => translate||item.kind === kind);
+        items = payload.items.filter(item => (translate||item.kind === kind)&&(scope==='all'||countries.active(item).includes(scope)));
+        if(scope!=='all')items.sort((a,b)=>{
+          const x=countries.localized(a,scope),y=countries.localized(b,scope);
+          return Number(y.featured)-Number(x.featured)||x.rank-y.rank;
+        });
         draw();
       } catch {
         if (!main.contains(root) || sequence !== request) return;
@@ -936,6 +964,7 @@ window.renderOps=async(mount,key)=>{
   const desc={dashboard:d.today+' · 한국 시간 기준 · 예시 데이터와 이 탭의 체험 기록',stats:d.first+' ~ '+d.today+' · 이 탭에서 체험한 행동만 집계됩니다.',members:'예시 회원과 이 탭에서 만든 별칭을 관리합니다. 실제 회원 정보가 아닙니다.',board:'예시 게시물입니다. 이 탭에서만 후기를 승인하거나 답변을 작성할 수 있습니다.'};
   mount.innerHTML='<div class="op-head op-title"><div><h1>'+menus[key]+'</h1><p>'+desc[key]+'</p></div><div class="op-actions">'+tools+button(icon('refresh')+'새로고침','refresh')+'</div></div><div class="op-result" role="status"></div>'+
     (key==='dashboard'?dashboard(d):key==='stats'?stats(d):catalogue());
+  if(key==='dashboard')$('.op-title').after(window.syCountries.shortcuts());
   if($('#opSearch')){
    $('#opSearch').value=search;$('#opFilter').value=filter;
    $('#opSearch').oninput=ev=>{search=ev.target.value;filtered()};
@@ -988,6 +1017,8 @@ window.renderOps=async(mount,key)=>{
   const fmt = n => n.toLocaleString('ko-KR') + '원';
   const norm = s => s.normalize('NFKC').toLowerCase().replace(/\s+/g,'');
   const blankPhoto = window.demoProductDefault;
+  const markets = {ko:'한국', ja:'일본', zh:'중국', en:'영어권'};
+  const selectedSite = () => window.SYMarket?.admin?.() || 'all';
 
   async function request(snapshot, change) {
     const response = await window.demoFetch('/api/products', {
@@ -1000,6 +1031,11 @@ window.renderOps=async(mount,key)=>{
     });
     const data = await response.json();
     if (!response.ok) throw Object.assign(new Error(data.error || '시술 목록을 확인해 주세요.'), {status:response.status});
+    const site=selectedSite();
+    if (markets[site]) for (const item of data.items) for (const option of item.options) {
+      option.promo=option.sitePromos[site];
+      option.price=option.promo ?? option.base;
+    }
     return data;
   }
 
@@ -1017,6 +1053,7 @@ window.renderOps=async(mount,key)=>{
        ${item.visible ? '' : '<span>숨김</span>'}</div>
       <div class="prd-info"><small>${esc(item.category)}</small>
        <h2>${esc(item.name)}</h2>
+       <div class="prd-languages">${item.sites.length===4?'전체 사이트':item.sites.map(k=>markets[k]).join(' · ')}</div>
        <div class="prd-cost"><b>${fmt(min)}${varies ? '~' : ''}</b>${item.minimum ? `<span>1줄 기준 · 최소 ${item.minimum}줄</span>` : ''}</div>
        <details><summary>옵션 ${item.options.length}개 ${icon('down')}</summary>${details(item)}</details>
       </div>
@@ -1034,6 +1071,7 @@ window.renderOps=async(mount,key)=>{
   </div>`;
 
   function editor(item, categories) {
+    const choices = item?.sites || (markets[selectedSite()] ? [selectedSite()] : Object.keys(markets));
     return `<div class="prd-editor">
       <div class="prd-fields"><label>시술명<input id="productName" autofocus required maxlength="60" autocomplete="off"
         placeholder="시술명을 입력해 주세요" value="${esc(item?.name)}"></label>
@@ -1041,6 +1079,10 @@ window.renderOps=async(mount,key)=>{
         <option value="">분류 선택</option>${categories.map(cat =>
           `<option ${cat === item?.category ? 'selected' : ''}>${esc(cat)}</option>`).join('')}
       </select></label></div>
+      <fieldset class="prd-sites"><legend>표시할 사이트</legend>
+        <label><input type="checkbox" id="productSitesAll" ${choices.length===4?'checked':''}>전체</label>
+        ${Object.entries(markets).map(([k,title])=>`<label><input type="checkbox" name="site" value="${k}" ${choices.includes(k)?'checked':''}>${title}</label>`).join('')}
+      </fieldset>
       <div class="prd-upload"><img id="productPreview" src="${esc(item?.photo || blankPhoto)}" alt="대표 사진 미리보기">
         <div><b>대표 사진</b><p>JPG, PNG, WebP · 최대 1MB</p>
         <div class="prd-upload-actions">
@@ -1097,7 +1139,7 @@ window.renderOps=async(mount,key)=>{
         ${data.categories.map(cat => `<option>${esc(cat)}</option>`).join('')}</select>
         <label class="prd-search">${icon('search')}<input id="productQuery" type="search" placeholder="시술명, 옵션 검색" aria-label="시술명, 옵션 검색"></label></div>
       </div>
-      <div class="prd-meta"><span id="productCount" role="status"></span><span>${Number(data.month.slice(5))}월 한국 적용가 · 부가세 포함</span></div>
+      <div class="prd-meta"><span id="productCount" role="status"></span><span>${Number(data.month.slice(5))}월 ${markets[selectedSite()]||'한국'} 적용가 · 부가세 포함</span></div>
       <div id="productCards"></div>
       <div id="productNote" role="status" hidden></div>
       <dialog id="productDialog" aria-labelledby="productTitle"></dialog>`;
@@ -1106,10 +1148,11 @@ window.renderOps=async(mount,key)=>{
     let status = 'all', timer;
     const matches = (item, tab) => tab === 'all' || (tab === 'active') === item.visible;
     function draw() {
+      const site=selectedSite(), scoped=data.items.filter(p=>!markets[site]||p.sites.includes(site));
       const category = $('#productFilter').value, term = norm($('#productQuery').value);
       $('#productTabs').innerHTML = [['all','전체'], ['active','게시 중'], ['hidden','숨김']].map(([key, title]) =>
-        `<button type="button" data-state="${key}" aria-pressed="${status===key}">${title} <b>${data.items.filter(item => matches(item,key)).length}</b></button>`).join('');
-      const items = data.items.filter(item => matches(item,status) &&
+        `<button type="button" data-state="${key}" aria-pressed="${status===key}">${title} <b>${scoped.filter(item => matches(item,key)).length}</b></button>`).join('');
+      const items = scoped.filter(item => matches(item,status) &&
         (!category || category === item.category) &&
         norm([item.name,item.category,...item.options.map(o => o.name)].join(' ')).includes(term));
       $('#productCount').textContent = '상품 ' + items.length + '개 · 옵션 ' +
@@ -1132,7 +1175,7 @@ window.renderOps=async(mount,key)=>{
         <button class="iconbtn" type="button" data-close aria-label="닫기">${icon('close')}</button></header>
         <div class="prd-form-body">${editing ? editor(item,data.categories) :
           `<strong>${esc(item.name)}</strong><p>${hiding ?
-            '시술예약, 가격 관리, 수가표에서 숨깁니다. 가격과 변경 이력은 유지되며 숨김 목록에서 복구할 수 있습니다.' :
+            '모든 사이트의 시술예약과 가격 관리, 수가표에서 숨깁니다. 한 사이트에서만 내리려면 정보 수정에서 표시할 사이트를 바꾸세요. 가격과 변경 이력은 유지됩니다.' :
             '저장된 가격과 옵션으로 시술예약, 가격 관리, 수가표에 다시 표시합니다.'}</p>
           ${details(item)}`}</div>
         <div role="alert" id="productError"></div>
@@ -1149,6 +1192,9 @@ window.renderOps=async(mount,key)=>{
       modal.oncancel = event => { if (busy) event.preventDefault(); };
       for (const button of modal.querySelectorAll('[data-close]')) button.onclick = () => { if (!busy) modal.close(); };
       if (editing) {
+        const all=$('#productSitesAll'), boxes=[...form.querySelectorAll('[name=site]')];
+        all.onchange=()=>{for(const input of boxes)input.checked=all.checked};
+        for (const input of boxes) input.onchange=()=>{all.checked=boxes.every(b=>b.checked)};
         const file = $('#productImage'), preview = $('#productPreview'), undo = $('#productUndo');
         $('#productPick').onclick = () => file.click();
         undo.onclick = () => {
@@ -1208,6 +1254,8 @@ window.renderOps=async(mount,key)=>{
         const change = {action: action === 'edit' ? 'update' : action};
         if (item) change.id = item.id;
         if (editing) {
+          change.sites=[...form.querySelectorAll('[name=site]:checked')].map(b=>b.value);
+          if (!change.sites.length) {error.textContent='표시할 사이트를 하나 이상 선택해 주세요.';return;}
           change.name = $('#productName').value.trim();
           if (!change.name) {
             $('#productName').focus();
@@ -1418,10 +1466,308 @@ window.startAdmin=callback=>{
 ;
 (() => {
 'use strict';
+const M=window.SYMarket,{names,codes}=M;
+const short={ko:'KR',ja:'JP',zh:'CN',en:'EN'};
+const words={hero:'메인 대문',selfie:'셀피 후기',popup:'팝업',youtube:'유튜브',notice:'공지사항',event:'이벤트',beforeafter:'전후사진',clinic:'병원 정보',detail:'상세페이지'};
+const labels={title:'제목',body:'내용',category:'분류',images:'이미지',start:'시작일',end:'종료일',visible:'공개',main:'메인 노출',featured:'대표 영상',rank:'순서',slug:'노출 위치',youtube:'영상',link:'링크',address:'주소',phone:'전화',hours:'진료시간',cautions:'주의사항',faq:'FAQ',consent:'게시 동의'};
+const keys=Object.keys(labels);
+const active=item=>item?.sites||codes;
+const each=arr=>arr.map(c=>names[c]).join(' · ');
+const delta=(a,b)=>JSON.stringify(a)!==JSON.stringify(b);
+const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!=null)n.textContent=text;return n};
+const btn=(cls,label,doit)=>{const b=el('button',cls,label);b.type='button';b.onclick=doit;return b};
+const link=(href,text,cls='mc-link')=>{const a=el('a',cls,text);a.href=href;return a};
+function localized(i,code){
+ if(!i||!names[code])return i;
+ return {...i,...i.translations?.[code],...i.overrides?.[code]};
+}
+function live(i,today){
+ return i.visible&&(!i.start||i.start<=today)&&(!i.end||i.end>=today);
+}
+function mode(i,c){
+ return Object.keys(i.overrides?.[c]||{}).length?'개별':Object.keys(i.translations?.[c]||{}).length?'번역':'공통';
+}
+function page(i,c){
+ const v=localized(i,c);
+ return M.url(v.slug?'/home/'+v.slug+'.html':['hero','popup','clinic'].includes(v.kind)?'/home/':'/showcase.html#'+v.kind,c);
+}
+function scope(key,content,change){
+ const n=document.getElementById('marketFilter');
+ n.replaceChildren();
+ const show=content||key==='products';
+ n.hidden=!show;
+ const chosen=M.admin();
+ document.querySelector('.home-launch').href=M.url('/home/',chosen);
+ if(!show)return;
+ const bar=el('div','mc-bar');
+ const tabs=el('div','mc-tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','사이트 선택');
+ for(const code of ['all',...codes]){
+   const b=btn('mc-tab',names[code]||'전체 사이트',()=>{
+     if(M.admin()!==code)change(()=>M.select(code));
+   });
+   b.dataset.site=code;b.setAttribute('aria-pressed',String(chosen===code));tabs.append(b);
+ }
+ bar.append(tabs,link('#sites','국가별 현황 보기 →'));n.append(bar);
+}
+function editor(options){
+ const source=options.item;
+ const allowed=active(source);
+ const request=options.country||M.admin();
+ const primary=source&&!options.translate&&allowed.includes(request)?request:'all';
+ const regional=primary!=='all';
+ const item=localized(source,primary);
+ const original=regional?[primary]:!source&&names[request]?[request]:[...allowed];
+ let chosen=[...original],initial,overrideToggle,reset,full,box,footer;
+ function changed(){return delta(chosen,original)||!!overrideToggle?.checked||!!reset?.checked||!!full?.checked}
+ function attach(dialog,baseline,switchTo){
+   initial=baseline;
+   const fields=dialog.querySelector('.ed-fields');
+   const hint=el('p','mc-note'),impact=el('p','mc-impact');
+   const pickers=new Map();
+   footer=dialog.querySelector('.ed-actions p');
+   box=el('section','mc-edit');
+   fields.prepend(box);
+   if(source){
+     const tabs=el('div','mc-edit-tabs');
+     tabs.setAttribute('aria-label','공통 또는 국가별 편집');
+     for(const c of ['all',...codes]){
+       const b=btn('mc-edit-tab',names[c]||'공통 편집',()=>{if(c!==primary)switchTo(c)});
+       b.dataset.editSite=c;b.setAttribute('aria-pressed',String(c===primary));
+       if(c!=='all'&&!allowed.includes(c)){b.disabled=true;b.title='공통 편집에서 게시할 사이트에 추가해 주세요.'}
+       else if(c!=='all'&&mode(source,c)==='개별')b.append(el('i','mc-dot'));
+       tabs.append(b);
+     }
+     box.append(tabs);
+   }
+   const head=el('div','mc-line');
+   const legend=el('strong','',regional?'수정할 사이트':'게시할 사이트');
+   const selectAll=el('input');selectAll.type='checkbox';selectAll.id='mcAll';
+   const allLabel=el('label','mc-check');allLabel.append(selectAll,document.createTextNode('전체 선택'));
+   head.append(legend,allLabel);box.append(head);
+   const grid=el('div','mc-options');box.append(grid);
+   const available=regional?allowed:codes;
+   function check(label,id){
+     const line=el('label','mc-check');
+     const input=el('input');input.type='checkbox';input.id=id;line.append(input,document.createTextNode(label));box.append(line);
+     input.onchange=render;return input;
+   }
+   if(regional){
+     dialog.querySelector('.ed-trans').hidden=true;
+     full=check(names[primary]+'의 현재 문구·이미지·게시 설정까지 모두 복사','mcFull');
+     reset=check('선택한 사이트의 개별 설정을 지우고 공통 설정과 번역으로 복원','mcReset');
+   }else if(source){
+     overrideToggle=check('이번에 바꾼 항목은 국가별 설정과 번역도 덮어쓰기','mcForce');
+   }
+   const langBlock=dialog.querySelector('.ed-trans');
+   const sectionInputs=[...fields.children].filter(n=>n!==box);
+   function render(){
+     chosen=codes.filter(c=>pickers.get(c).checked);
+     for(const [c,cb] of pickers)cb.parentElement.classList.toggle('mc-selected',cb.checked);
+     selectAll.checked=chosen.length===available.length;
+     selectAll.indeterminate=chosen.length>0&&!selectAll.checked;
+     if(regional){
+       full.parentElement.hidden=chosen.length<2;
+       if(chosen.length<2||reset.checked)full.checked=false;
+       full.disabled=reset.checked;
+       for(const n of sectionInputs)if(n!==langBlock)n.hidden=reset.checked;
+       hint.textContent=reset.checked?'국가별로 지정한 문구와 사진을 모두 해제합니다. 입력한 번역은 유지됩니다.':
+         (full.checked?'대상 사이트의 다른 설정도 같은 값으로 바뀝니다.':names[primary]+' 화면을 기준으로 바꾼 항목만 선택한 사이트에 적용됩니다. 나머지 항목은 그대로 유지됩니다.');
+     }else{
+       const custom=source?chosen.filter(c=>mode(source,c)!=='공통'):[];
+       hint.textContent=source?'체크를 해제한 사이트에는 이 콘텐츠가 표시되지 않습니다. 한 나라만 수정하려면 위에서 나라를 선택하세요.':'선택한 사이트에 함께 등록합니다. 저장 후 국가별로 이미지와 문구를 다르게 설정할 수 있습니다.';
+       if(custom.length)hint.textContent+=' '+each(custom)+(overrideToggle.checked?'의 수정 대상 항목도 덮어씁니다.':'의 개별 설정과 번역은 유지됩니다.');
+     }
+     const removed=!regional&&source?allowed.filter(c=>!chosen.includes(c)):[];
+     impact.textContent=removed.length?'게시 대상에서 제외 · '+each(removed):!chosen.length?'한 곳 이상 선택해 주세요.':'';
+     impact.hidden=!impact.textContent;
+     footer.textContent=(regional?'수정':'게시 대상')+' · '+(each(chosen)||'선택 없음');
+   }
+   for(const c of codes){
+     const input=el('input');input.type='checkbox';input.checked=chosen.includes(c);input.dataset.country=c;
+     input.disabled=!available.includes(c);input.onchange=render;
+     const l=el('label','mc-option');l.append(input,document.createTextNode(names[c]));grid.append(l);pickers.set(c,input);
+   }
+   selectAll.onchange=()=>{for(const [c,input] of pickers)input.checked=available.includes(c)&&selectAll.checked;render()};
+   box.append(hint,impact);render();
+ }
+ function save(payload){
+   if(!chosen.length)throw Error('적용할 사이트를 한 곳 이상 선택해 주세요.');
+   const updated=keys.filter(k=>Object.hasOwn(payload,k)&&delta(payload[k],initial[k]));
+   const result={...payload,sites:chosen,overrides:structuredClone(source?.overrides||{})};
+   if(!source)return result;
+   if(regional){
+     const {updatedAt,...raw}=source;
+     const out=structuredClone(raw);
+     out.overrides??={};
+     if(reset.checked){
+        if(!confirm(each(chosen)+'의 개별 설정을 해제할까요? 기존 번역과 공통 설정이 사용됩니다.'))return null;
+        for(const c of chosen)delete out.overrides[c];
+        return out;
+     }
+     const touched=full.checked?keys.filter(k=>Object.hasOwn(payload,k)):updated;
+     if(!touched.length)throw Error('변경할 항목을 입력해 주세요.');
+     if(chosen.length>1&&!confirm(each(chosen)+'에 '+(full.checked?'화면 전체':touched.map(k=>labels[k]).join(', '))+' 변경을 적용할까요? 다른 사이트에는 반영되지 않습니다.'))return null;
+     for(const c of chosen){
+       const defaults={...source,...source.translations?.[c]};
+       const own=out.overrides[c]||{};
+       for(const k of touched){
+         if(delta(defaults[k],payload[k]))own[k]=payload[k];else delete own[k];
+       }
+       if(Object.keys(own).length)out.overrides[c]=own;else delete out.overrides[c];
+     }
+     return out;
+   }
+   const removed=allowed.filter(c=>!chosen.includes(c));
+   const changedTranslations=[];
+   for(const c of codes){
+     for(const k of Object.keys(payload.translations?.[c]||{})){
+       if(delta(initial.translations?.[c]?.[k],payload.translations[c][k])&&Object.hasOwn(result.overrides[c]||{},k)){
+          changedTranslations.push(names[c]+' '+labels[k]);delete result.overrides[c][k];
+       }
+     }
+   }
+   const warnings=[];
+   if(removed.length)warnings.push(each(removed)+' 게시 대상에서 제외');
+   if(changedTranslations.length)warnings.push('새 번역으로 교체 · '+changedTranslations.join(', '));
+   if(overrideToggle.checked&&updated.length){
+      warnings.push(each(chosen)+' 개별 설정과 번역 덮어쓰기 · '+updated.map(k=>labels[k]).join(', '));
+      for(const c of chosen){
+         for(const k of updated){
+           if(result.overrides[c])delete result.overrides[c][k];
+           if(result.translations[c]&&initial.translations[c]?.[k]===result.translations[c][k])delete result.translations[c][k];
+         }
+      }
+   }
+   for(const c of codes)if(result.overrides[c]&&!Object.keys(result.overrides[c]).length)delete result.overrides[c];
+   if(warnings.length&&!confirm(warnings.join('\n')+'\n이대로 저장할까요?'))return null;
+   return result;
+ }
+ return {item,attach,changed,save};
+}
+
+function flagStrip(record){
+ const strip=el('span','mc-flags');
+ for(const c of active(record)){
+   const pill=el('span','mc-tag'+(mode(record,c)==='개별'?' mc-own':''),names[c]+(mode(record,c)==='개별'?' · 개별':''));
+   pill.title=names[c]+' · '+mode(record,c);strip.append(pill);
+ }
+ return strip;
+}
+function previewCountries(container,record,initial,paint){
+ const div=el('div','mc-tabs');
+ for(const c of active(record)){
+   const b=btn('mc-tab',names[c],()=>{paint(c)});
+   b.setAttribute('aria-pressed',String(initial===c));div.append(b);
+ }
+ container.prepend(div);
+}
+function shortcuts(){
+ const bar=el('section','mc-short');
+ const head=el('div','mc-line');
+ head.append(link('#sites','국가별 사이트 관리 →','mc-headlink'));
+ const group=el('div','mc-preview');
+ for(const c of codes){
+   const a=link(M.url('/home/',c),names[c]+' ↗','mc-open');
+   a.dataset.preview=c;a.prepend(el('small','mc-code',short[c]));group.append(a);
+ }
+ bar.append(head,group);return bar;
+}
+async function center(mount){
+ mount.className='mc-studio';
+ const top=el('div','mc-line');
+ const heading=el('div');
+ heading.append(el('h1','','국가별 사이트'),el('p','mc-sub','공통 내용을 한 번에 관리하고, 나라별로 달라야 하는 부분만 따로 수정하세요.'));
+ const actions=el('div','mc-actions');
+ actions.append(link('#fees','국가별 수가표','btn'),link('#translations','번역 관리','btn'));
+ top.append(heading,actions);
+ const grid=el('div','mc-grid');
+ const quick=el('div','mc-quick');
+ const pick=el('select');pick.setAttribute('aria-label','콘텐츠 종류');
+ pick.add(new Option('전체 콘텐츠',''));
+ for(const [key,title] of Object.entries(words)){
+   pick.add(new Option(title,key));
+   const a=link('#'+key,title,'mc-mini');a.onclick=()=>M.select('all');quick.append(a);
+ }
+ const region=el('section','mc-table-wrap');
+ const find=el('input');find.type='search';find.placeholder='제목 검색';find.setAttribute('aria-label','제목 검색');
+ const row=el('div','mc-line');
+ const tools=el('div','mc-actions');tools.append(pick,find);
+ row.append(el('h2','','사이트별 게시 현황'),tools);
+ const table=el('div','mc-table');
+ const feedback=el('p','mc-sub','목록을 불러오고 있습니다.');feedback.setAttribute('role','status');
+ region.append(row,el('p','mc-sub','제목은 공통 편집을 열고, 국가 칸은 해당 사이트의 수정 화면을 엽니다. 게시 대상은 공통 편집에서 변경할 수 있어요.'),feedback,table);
+ const shortcuts=el('section','mc-table-wrap');
+ shortcuts.append(el('h2','','콘텐츠 등록 · 관리'),quick);
+ mount.replaceChildren(top,grid,shortcuts,region);
+ let records=[],today,token;
+ async function refresh(saved=false){
+   const res=await window.demoFetch('/api/content',{cache:'no-store'});
+   if(!res.ok)throw Error('콘텐츠 목록을 불러오지 못했습니다.');
+   const data=await res.json();
+   records=data.items;today=data.today;token=data.token;
+   feedback.textContent=saved?'수정한 사이트에 반영했어요.':'';
+   grid.replaceChildren();
+   for(const c of codes){
+     const arr=records.filter(r=>active(r).includes(c));
+     const card=el('article','mc-site');card.dataset.countryCard=c;
+     const h=el('div','mc-line');
+     const hero=link(M.url('/home/',c),'홈페이지 ↗','mc-link');hero.dataset.preview=c;
+     h.append(el('span','mc-code',short[c]),hero);
+     const nums=el('p','mc-sub','공개 '+arr.filter(i=>live(localized(i,c),today)).length+'건 · 개별 설정 '+arr.filter(i=>mode(i,c)==='개별').length+'건');
+     const nav=el('div','mc-site-actions');
+     const edit=link('#hero','대문 관리');edit.onclick=()=>M.select(c);
+     nav.append(edit,link(M.url('/procedure-booking.html',c),'예약 화면 ↗'));
+     card.append(h,el('h2','',names[c]),nums,nav);grid.append(card);
+   }
+   draw();
+ }
+ function draw(){
+   const header=el('div','mc-record mc-labels');
+   header.append(el('span','','공통 내용'),...codes.map(c=>el('span','',names[c])));
+   table.replaceChildren(header);
+   const query=find.value.replace(/\s/g,'').toLowerCase();
+   const rows=records.filter(i=>(!pick.value||i.kind===pick.value)&&[i.title,...codes.map(c=>localized(i,c).title)].some(t=>t.replace(/\s/g,'').toLowerCase().includes(query)));
+   for(const i of rows){
+      const open=country=>window.openContentEditor({item:i,kind:i.kind,country,token,onSaved:()=>refresh(true).catch(err=>feedback.textContent=err.message)});
+      const line=el('div','mc-record');line.dataset.record=i.id;
+      const common=btn('mc-common','',()=>open('all'));
+      common.append(el('small','',words[i.kind]),el('strong','',i.title));line.append(common);
+      for(const c of codes){
+        const on=active(i).includes(c);
+        const v=localized(i,c);
+        const state=!on?'미지정':live(v,today)?'공개':!v.visible?'비공개':v.start>today?'예약':'종료';
+        const edit=btn('mc-cell'+(state==='공개'?' mc-live':'')+(on&&mode(i,c)==='개별'?' mc-special':''),'',()=>open(on?c:'all'));
+        edit.title=names[c]+' · '+(on?v.title:'공통 편집에서 게시 대상 추가');edit.dataset.cell=c;
+        edit.setAttribute('aria-label',edit.title+' '+state);
+        edit.append(el('small','mc-mobile-name',names[c]),el('strong','',state),el('span','',on?mode(i,c):'대상 추가'));
+        line.append(edit);
+      }
+      table.append(line);
+   }
+   if(!rows.length)table.append(el('p','mc-empty','표시할 콘텐츠가 없습니다. 위의 메뉴에서 새 콘텐츠를 등록하세요.'));
+ }
+ pick.onchange=find.oninput=draw;
+ await refresh();
+}
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href]');
+ if(!a||!document.getElementById('workspace')?.contains(a)||a.dataset.preview||a.origin!==location.origin)return;
+ const dest=new URL(a.href);
+ if(!dest.searchParams.has('lang')&&/(?:\/home\/|\/home\.html$|\/community\.html$|\/procedure-booking\.html$|\/showcase\.html$)/.test(dest.pathname)){
+   a.href=M.url(a.href,M.admin());
+ }
+},true);
+window.syCountries={scope,editor,center,active,mode,localized,flagStrip,previewCountries,page,shortcuts};
+})();
+
+;
+(() => {
+'use strict';
 const $ = (q, owner=document) => owner.querySelector(q);
 const main=$('#main'), modal=$('#apModal');
 const kinds={"hero":"메인 대문","selfie":"셀피 후기","beforeafter":"전후사진","youtube":"유튜브","popup":"팝업","notice":"공지사항","event":"이벤트","clinic":"병원 정보","detail":"상세페이지","translations":"다국어 관리"};
 const titles={"dashboard":"대시보드","inquiries":"접수 조회","members":"회원 관리","board":"게시판 관리","stats":"통계 · 마케팅","fees":"수가표","products":"시술 상품","prices":"시술 가격 관리","history":"가격 변경 이력","hero":"메인 대문","selfie":"셀피 후기","beforeafter":"전후사진","youtube":"유튜브","popup":"팝업","notice":"공지사항","event":"이벤트","clinic":"병원 정보","detail":"상세페이지","translations":"다국어 관리","backups":"백업 및 복구"};
+titles.sites='국가별 사이트';
 const icon = key => '<svg class="ico" aria-hidden="true"><use href="#icon-'+key+'"/></svg>';
 const esc = value => String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num = n=>n==null?'':typeof n==='number'?n.toLocaleString('ko-KR'):n;
@@ -1472,7 +1818,7 @@ function updateShape(){
   if(ids.length!==before.length||ids.some((id,i)=>id!==before[i]))shape.order[group]=ids;
  }
 }
-function original(r){return saved.get(r.id)||{base:null,promo:null,jp:null,cn:null}}
+function original(r){return saved.get(r.id)||{base:null,promo:null,jp:null,cn:null,en:null}}
 function editControls(){
  if(isPast())return '<span class="pill neutral">조회 전용</span>';
  if(!editing())return btn('unlockEdit','수정 모드','pen','primary');
@@ -1547,8 +1893,13 @@ async function navigate(key,month){
  window.scrollTo(0,0);main.innerHTML='<p role="status" class="ap-loading">불러오는 중…</p>';
  try{
    const content=Object.hasOwn(kinds,key);
+   window.syCountries.scope(key,content,change=>guard(()=>{change();navigate(key,data?.month)}));
    $('.site-view').href=['hero','detail','clinic','popup','translations'].includes(key)?'/slimyoung-main-preview/admin/home.html':'/slimyoung-main-preview/admin/showcase.html'+(content?'#'+key:'');
    $('.topline').classList.toggle('content-view',content);
+   if(key==='sites'){
+     const mount=document.createElement('div');
+     main.replaceChildren(mount);return await window.syCountries.center(mount);
+   }
    if(['products','backups','members','board','dashboard','stats'].includes(key)){
      const mount=document.createElement('div');
      main.replaceChildren(mount);
@@ -1581,7 +1932,8 @@ function load(result){
  data=result;saved=new Map(result.rows.map(r=>[r.id,r]));
  rows=result.rows.map(r=>({...r}));dirty.clear();
 }
-const markets = {promo:'한국',jp:'일본',cn:'중국'};
+const markets = {promo:'한국',jp:'일본',cn:'중국',en:'영어권'};
+const selectedMarket=()=>({ko:'promo',ja:'jp',zh:'cn',en:'en'})[window.SYMarket?.admin?.()];
 const marketKeys=Object.keys(markets);
 const feeKeys=['base',...marketKeys];
 function feeIssues(r){
@@ -1618,7 +1970,7 @@ function draw(){
  const m=Number(month.slice(5)),lastDay=new Date(Date.UTC(Number(month.slice(0,4)),m,0)).getUTCDate();
  const viewLink='/slimyoung-main-preview/admin/procedure-booking.html'+(current?'':'?previewMonth='+month);
  main.innerHTML=
- '<div class="heading"><div><h1>시술 가격 관리</h1><p>프로모션은 <strong>예약 신청일</strong>이 속한 달의 가격으로 적용돼요. 방문일이 달라져도 동일해요.</p></div>'+
+ '<div class="heading"><div><h1>시술 가격 관리</h1><p>기본가는 모든 사이트에 공통으로 적용됩니다. 이 화면의 프로모션은 <strong>한국 사이트</strong> 전용입니다. 해외 할인가는 수가표에서 수정하세요.</p></div>'+
  '<div class="head-actions price-edit-controls">'+editControls()+'</div></div>'+
  '<section class="price-month" aria-label="프로모션 적용 월">'+
  '<div class="month-main"><span class="cal-icon">'+icon('calendar')+'</span><div><span class="month-kicker">프로모션 적용 월</span><div class="month-switch">'+
@@ -1760,7 +2112,7 @@ function confirmSave(){
  const fees=route==='fees';
  const linked=fees&&[...dirty.values()].some(r=>{
   const b=original(r);
-  return r.source==='booking'&&(b.base!==r.base||b.promo!==r.promo);
+  return r.source==='booking'&&feeKeys.some(k=>b[k]!==r[k]);
  });
  const changes=[],list=[];
  for(const r of dirty.values()){
@@ -1778,7 +2130,7 @@ function confirmSave(){
  }
  pop(fees?'수가표 변경 확인':'가격 변경 '+changes.length+'건 확인',
    (shapeCount()?'<p>행과 순서 변경은 이번 달부터 수가표에만 반영됩니다. 시술예약 상품과 순서는 유지됩니다.</p>':'')+
-   (linked?'<p><b>정가와 한국 할인가</b>는 예약 연동 품목의 이 탭의 국내 예약 미리보기에만 반영됩니다.</p>':'')+
+   (linked?'<p>정가는 모든 사이트가 공유합니다. 월별 할인가는 해당 사이트에 표시하는 상품에만 적용됩니다.</p>':'')+
    (changes.some(item=>marketKeys.some(k=>k in item))?'<p>할인가는 <b>'+label(data.month)+'</b> 신청분에만 적용됩니다. 한국 시간 기준입니다.</p>':'')+
    (base?alertBox('기본가는 저장 즉시 이번 달과 이후 모든 달에 반영됩니다.'):'')+
    '<ul class="changes">'+list.join('')+'</ul>','저장하기',async()=>{
@@ -1839,7 +2191,7 @@ function addRow(group){
    if(same.some(r=>[r.option,r.name+' '+r.option].some(v=>v.trim().toLowerCase()===option.toLowerCase())))throw Error('같은 분류에 이미 있는 품목입니다.');
    const id='custom:'+crypto.randomUUID();
    const row={id,category:group,name:group,option,productId:'custom',source:'manual',photo:'',minimum:1,
-    vat:group==='지방흡입'?'excluded':'included',note:'',price:null,base:null,promo:null,jp:null,cn:null};
+    vat:group==='지방흡입'?'excluded':'included',note:'',price:null,base:null,promo:null,jp:null,cn:null,en:null};
    rows.splice(rows.indexOf(same.at(-1))+1,0,row);updateShape();
    tab='all';query=$('#query').value='';feeList();
    requestAnimationFrame(()=>{
@@ -1868,12 +2220,37 @@ function moveWithinTable(source,target,focus){
   moved.scrollIntoView({block:'nearest'});
  }
 }
+function copyMarketPrice(tr){
+ const r=rows.find(item=>item.id===tr.dataset.key),version=order;
+ const keys=marketKeys.filter(k=>r[k]!=null&&!feeIssues(r)[k]&&!feeIssues(r).base);
+ if(!keys.length)return notify('정가와 적용할 국가의 할인 가격을 먼저 입력해 주세요.');
+ const initial=keys.includes(selectedMarket())?selectedMarket():keys[0];
+ pop('국가별 할인가 복사','<strong>'+esc(r.name+' · '+r.option)+'</strong>'+
+  '<label class="market-source">복사할 할인가<select id="copyMarketSource">'+
+  keys.map(k=>'<option value="'+k+'" '+(k===initial?'selected':'')+'>'+markets[k]+' · '+won(r[k])+'</option>').join('')+'</select></label>'+
+  '<fieldset class="market-targets"><legend>적용할 사이트</legend><label><input type="checkbox" id="copyMarketAll">전체 선택</label>'+
+  marketKeys.map(k=>'<label><input type="checkbox" name="copyMarket" value="'+k+'">'+markets[k]+' <span>'+(r[k]==null?'정가':won(r[k]))+'</span></label>').join('')+
+  '</fieldset><p class="edit-detail">선택한 사이트의 '+label(data.month)+' 할인가를 덮어씁니다. 변경사항을 저장하면 반영됩니다.</p>',
+  '선택한 곳에 적용',()=>{
+   if(!editing()||version!==order)throw Error('수정 모드를 다시 열어 주세요.');
+   const targets=boxes.filter(b=>b.checked&&!b.disabled);
+   if(!targets.length)throw Error('적용할 사이트를 선택해 주세요.');
+   for(const b of targets)r[b.value]=r[source.value];
+   mark(r);feeList();notify(targets.length+'개 사이트에 복사했어요. 변경사항을 저장해 주세요.');
+  });
+ const all=$('#copyMarketAll'),source=$('#copyMarketSource'),boxes=[...modal.querySelectorAll('[name=copyMarket]')];
+ const refresh=()=>{for(const box of boxes){box.disabled=box.value===source.value;box.checked=!box.disabled&&all.checked}};
+ source.onchange=refresh;all.onchange=refresh;
+ for(const box of boxes)box.onchange=()=>{all.checked=boxes.every(b=>b.checked||b.disabled)};
+ refresh();
+}
 function bindRows(host){
  host.addEventListener('click',e=>{
   if(!editing())return;
   const btn=e.target.closest('button');if(!btn||btn.disabled)return;
   if(btn.matches('.row-add'))return addRow(btn.closest('table').getAttribute('aria-label'));
   const tr=btn.closest('tr[data-key]');if(!tr)return;
+  if(btn.matches('.row-market-copy'))return copyMarketPrice(tr);
   if(btn.matches('.row-up'))moveWithinTable(tr,tr.previousElementSibling,'row-up');
   if(btn.matches('.row-down'))moveWithinTable(tr,tr.nextElementSibling,'row-down');
  });
@@ -1927,7 +2304,7 @@ function drawFees(){
  '<label class="search-wrap">'+icon('search')+'<input id="query" type="search" aria-label="품목 검색" placeholder="품목, 옵션 검색"></label></div></div>'+
  '<div class="fee-caption"><span id="feeCount" role="status"></span><span>국가별 월 할인가(원) · 빈칸은 정가 적용 · 예약 연동 품목은 부가세 포함</span></div>'+
  '<div class="fee-paper"><b>slimyoung</b><span>'+label(month)+' 수가표 · 체험용 · 원 단위 · 예약 연동 품목 부가세 포함</span></div>'+
- (editing()?'<div class="row-tip">'+icon('info')+'<span>표 왼쪽의 <b>＋</b>로 행을 추가하고, 손잡이를 끌거나 화살표를 눌러 순서를 바꿀 수 있어요.</span></div>':'')+
+ (editing()?'<div class="row-tip">'+icon('info')+'<span><b>＋</b>로 행을 추가하고 손잡이로 이동하세요. 할인가를 입력한 뒤 <b>복사</b>를 누르면 다른 사이트에도 적용할 수 있어요.</span></div>':'')+
  '<div id="feeRows"></div>'+
  '<div class="fee-guide">'+icon('info')+'<span>지방흡입은 가상 품목입니다. '+(past?'지난달 가격은 조회와 인쇄만 가능합니다.':'정가는 저장 즉시 이번 달부터, 할인가는 선택한 달의 예약 신청분에만 적용됩니다.')+'</span></div>'+
  '<div id="editbar" hidden><button class="dirty-label" title="수정한 품목만 보기"></button><button id="discard" class="btn text">변경 취소</button>'+btn('saveBottom','저장하기','check','primary')+'</div></section>';
@@ -2010,17 +2387,18 @@ function feeGroup(items){
  const terms=manual?'예시 품목':'';
  const groupName=esc(first.category);
  const noted=items.find(r=>feeNote(r));
- return '<section class="fee-group'+(manual?' manual':'')+'"><table aria-label="'+groupName+'"><colgroup><col><col class="fee-money"><col class="fee-sep"><col class="fee-money" span="3"></colgroup>'+
+ return '<section class="fee-group'+(manual?' manual':'')+'"><table aria-label="'+groupName+'"><colgroup><col><col class="fee-money"><col class="fee-sep"><col class="fee-money" span="4"></colgroup>'+
  '<thead><tr><th class="fee-band" scope="col">'+(editing()?'<button type="button" class="row-add" title="'+groupName+' 행 추가" aria-label="'+groupName+' 행 추가">+</button>':'')+'<strong>'+groupName+'</strong>'+(terms?'<small>'+terms+'</small>':'')+'</th>'+
- '<th scope="col">정가</th><th aria-hidden="true">→</th><th scope="col" title="한국 월별 할인가">한국</th><th scope="col" title="일본 월별 할인가">일본</th><th scope="col" title="중국 월별 할인가">중국</th></tr></thead><tbody>'+
+ '<th scope="col">정가</th><th aria-hidden="true">→</th>'+marketKeys.map(k=>'<th scope="col" class="'+(k===selectedMarket()?'market-active':'')+'" title="'+markets[k]+' 월별 할인가">'+markets[k]+'</th>').join('')+'</tr></thead><tbody>'+
  items.map((r,i)=>{
   const area=!manual?'':r.option.includes('팔뚝')?' arm':r.option.startsWith('복부')?' abdomen':r.option.includes('허벅지')?' thigh':'';
   const nextProduct=i&&r.productId!==items[i-1].productId;
   const classes=(!saved.has(r.id)?'new-row ':'')+(nextProduct?'group-start ':'')+(dirty.has(r.id)?'edited ':'')+(valid(r)?'invalid ':'')+(marketKeys.some(k=>r[k]!=null)?'discounted':'')+area;
   return '<tr data-key="'+esc(r.id)+'" class="'+classes+'"><th scope="row">'+(editing()?rowButtons(r,i,items.length):'')+
   (r.name===first.category?'':'<strong>'+esc(r.name)+'</strong> ')+ '<span>'+esc(r.option)+'</span>'+
+  (editing()?'<button class="row-market-copy" type="button" aria-label="'+esc(r.option)+' 국가별 할인가 복사">복사</button>':'')+
   '<small class="fee-error" id="feeError-'+esc(r.id)+'" role="alert">'+esc(valid(r))+'</small></th>'+
-  '<td>'+feeField(r,'base')+'</td><td class="fee-arrow" aria-hidden="true">▸</td>'+marketKeys.map(k=>'<td>'+feeField(r,k)+'</td>').join('')+'</tr>';
+  '<td>'+feeField(r,'base')+'</td><td class="fee-arrow" aria-hidden="true">▸</td>'+marketKeys.map(k=>'<td class="'+(k===selectedMarket()?'market-active':'')+'">'+feeField(r,k)+'</td>').join('')+'</tr>';
  }).join('')+'</tbody></table>'+
  (noted?'<div class="fee-note"><span>'+esc(feeNote(noted))+'</span><span class="fee-paper">'+esc(feeNote(saved.get(noted.id)))+'</span></div>':'')+'</section>';
 }
