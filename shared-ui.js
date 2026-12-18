@@ -69,13 +69,31 @@
   let pointerExitTimer = 0;
 
   const mobileNav = $('#mobile-menu nav');
+  // The preview can replace links after this menu mounts. Follow the current
+  // first item so language, section and booking handlers all stay intact.
+  function openFirst(group) {
+    const item = group?.firstElementChild;
+    const link = item?.matches('a[href]') ? item : item?.querySelector('a[href]');
+    if (!link) return false;
+    link.click();
+    return true;
+  }
   menuGroups.forEach(group => {
+    const row = el('div', 'mobile-category');
+    const main = el('button', 'mobile-category-main', group.getAttribute('aria-label'));
+    main.type = 'button';
+    main.id = 'mobile-category-' + group.dataset.group;
     const details = el('details');
-    const summary = el('summary', '', group.getAttribute('aria-label'));
+    const summary = el('summary');
+    summary.setAttribute('aria-labelledby', main.id);
     const links = el('div', 'mobile-submenu');
     for (const item of group.children) links.append(item.firstElementChild.cloneNode(true));
+    main.addEventListener('click', () => {
+      if (!openFirst(links)) details.open = true;
+    });
     details.append(summary, links);
-    mobileNav.append(details);
+    row.append(main, details);
+    mobileNav.append(row);
   });
 
   // Page destinations exclude fragments/search. A section jump is never the current page.
@@ -136,12 +154,12 @@
   }
 
   menuButtons.forEach((button, index) => {
+    const group = menuGroups.find(item => item.dataset.group === button.dataset.menu);
     button.addEventListener('pointerenter', event => {
       if (event.pointerType === 'mouse') showMega(button);
     });
-    button.addEventListener('click', event => {
-      if (activeMenu === button && event.detail !== 0 && event.pointerType !== 'mouse') hideMega();
-      else showMega(button, event.detail === 0);
+    button.addEventListener('click', () => {
+      if (!openFirst(group)) showMega(button, true);
     });
     button.addEventListener('keydown', event => {
       if (event.key === 'ArrowDown') {
@@ -172,7 +190,9 @@
   });
   $('.menu-open').addEventListener('click', () => { hideMega(); show($('#mobile-menu')); });
   $('.menu-close').addEventListener('click', () => close($('#mobile-menu')));
-  $$('#mobile-menu a').forEach(link => link.addEventListener('click', () => close($('#mobile-menu'))));
+  mobileNav.addEventListener('click', event => {
+    if (event.target.closest('a[href]')) close($('#mobile-menu'));
+  });
   const headerMode = matchMedia('(max-width:1600px)');
   function syncHeaderMode() {
     if (headerMode.matches) hideMega();

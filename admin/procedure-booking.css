@@ -969,3 +969,21 @@ body:not(.booking-page) .hero-quick:not(.is-expanded) .quick-booking svg{width:1
 }
 
 .booking-page .hero-quick .quick-phone{display:none!important}
+
+/* The category title is a shortcut. The adjacent summary expands its links. */
+.mobile-menu .mobile-category { position:relative; }
+.mobile-menu .mobile-category-main {
+  position:absolute; top:0; left:0; width:calc(100% - 52px); height:58px;
+  background:transparent; border:0; padding:0; text-align:left;
+  font:500 16px/1.45 'Noto Sans KR',sans-serif; color:#fff; cursor:pointer;
+}
+.mobile-menu .mobile-category-main:is(:hover,:focus-visible),
+.mobile-menu .mobile-category:has(details[open]) .mobile-category-main { color:#e2c7f6; }
+.mobile-menu .mobile-category-main:focus-visible { outline:2px solid #dea1f2; outline-offset:-2px; }
+.mobile-menu .mobile-category summary {
+  width:48px; height:58px; margin-left:auto; padding:0;
+  display:flex; justify-content:center; align-items:center;
+}
+.mobile-menu .mobile-category summary::-webkit-details-marker { display:none; }
+.mobile-menu .mobile-category summary::after { content:'+'; color:#dfbeff; font:400 23px/1 sans-serif; }
+.mobile-menu .mobile-category details[open] summary::after { content:'−'; }
