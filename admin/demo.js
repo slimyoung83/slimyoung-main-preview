@@ -28,7 +28,8 @@ window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].fl
     }))
   );
   // Keep prices associated with the same named option even if the catalog order changes.
-  const itemKey = row => row.productId === 'demo-lipo' ? row.id : row.productId + ':' + row.option;
+  const manualRow = row => row.productId === 'demo-lipo' || row.productId === 'custom';
+  const itemKey = row => manualRow(row) ? row.id : row.productId + ':' + row.option;
   const markets = {promo:'한국', jp:'일본', cn:'중국'};
   const blank = () => ({promo:null, jp:null, cn:null});
   function priceOf(row) {
@@ -37,6 +38,67 @@ window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].fl
       row.note = '1줄 ' + row.price.toLocaleString('ko-KR') + '원이며 ' + row.minimum + '줄부터 선택할 수 있습니다.';
     }
     return row;
+  }
+
+  // Rebuild the fee-only structure from the same edit log as the prices. Never
+  // sort or extend the public catalog, even when a booking category is edited.
+  const customId = /^custom:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
+  const optionKey = text => text.normalize('NFKC').trim().replace(/\s+/gu, ' ').toUpperCase().toLowerCase();
+  function feeStructure(initial, entries, body, month, currentMonth, at, edits) {
+    const groups = new Map(), ids = new Set();
+    for (const row of initial) {
+      if (!groups.has(row.category)) groups.set(row.category, []);
+      groups.get(row.category).push(row);
+      ids.add(row.id);
+    }
+    function add(id, category, label) {
+      const group = groups.get(category);
+      const option = typeof label === 'string' ? label.trim() : '';
+      if (!group) fail('기존 수가표 분류를 선택해 주세요.');
+      if (typeof id !== 'string' || !customId.test(id) || ids.has(id)) fail('새 항목의 번호를 확인해 주세요.');
+      if (!option || [...option].length > 100 || /[\p{C}\p{Zl}\p{Zp}]/u.test(option)) {
+        fail('항목 이름은 줄바꿈 없이 1~100자로 입력해 주세요.');
+      }
+      const normalized = optionKey(option);
+      if (group.some(row => optionKey(row.option) === normalized)) fail(category + '에 같은 이름의 항목이 있습니다.');
+      group.push({id, productId:'custom', category, name:category, photo:'', option, minimum:1,
+        note:category === '지방흡입' ? '마취비 포함' : '', original:null});
+      ids.add(id);
+      return option;
+    }
+    function reorder(category, order) {
+      const group = groups.get(category);
+      if (!group || !Array.isArray(order) || order.length !== group.length || new Set(order).size !== group.length) {
+        fail('분류에 속한 전체 항목을 중복 없이 정렬해 주세요.');
+      }
+      const byId = new Map(group.map(row => [row.id, row]));
+      if (order.some(id => !byId.has(id))) fail('같은 분류 안에서만 순서를 바꿀 수 있습니다.');
+      if (order.every((id, index) => group[index].id === id)) return false;
+      groups.set(category, order.map(id => byId.get(id)));
+      return true;
+    }
+    for (const entry of entries) {
+      if (entry.month > month) continue;
+      if (entry.action === 'add') add(entry.key, entry.name, entry.option);
+      if (entry.action === 'reorder') reorder(entry.name, entry.order);
+    }
+    if (body) {
+      const {additions = [], order = {}} = body;
+      if (!Array.isArray(additions) || !record(order)) fail('추가 항목과 순서를 확인해 주세요.');
+      const event = {at, month:currentMonth, beforeBase:null, afterBase:null, beforePromo:null, afterPromo:null};
+      for (const row of additions) {
+        if (!record(row) || Object.keys(row).sort().join(',') !== 'category,id,option') fail('새 항목의 형식을 확인해 주세요.');
+        const option = add(row.id, row.category, row.option);
+        edits.push({...event, action:'add', key:row.id, name:row.category, option});
+      }
+      for (const [category, orderIds] of Object.entries(order)) {
+        if (!reorder(category, orderIds)) continue;
+        edits.push({...event, action:'reorder', key:'order:' + category, name:category,
+          option:'총 ' + orderIds.length + '개 항목 순서 변경', order:[...orderIds]});
+      }
+      if (!body.changes.length && !additions.length && !Object.keys(order).length) fail('변경 항목이 없습니다.');
+    }
+    return [...groups.values()].flat();
   }
 
   window.demoPrices = (path, query, body, state, today) => {
@@ -60,11 +122,12 @@ window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].fl
     let month = currentMonth;
     if (write) {
       if ((!fees && path !== '/api/prices') || keys.length) fail('저장할 수 없는 경로입니다.', 405);
-      if (!record(body) || Object.keys(body).sort().join(',') !== 'changes,month,revision') {
+      const fields = fees ? ['changes','month','revision','additions','order'] : ['changes','month','revision'];
+      if (!record(body) || Object.keys(body).some(field => !fields.includes(field))) {
         fail('저장할 월과 변경 항목을 확인해 주세요.');
       }
       month = validateMonth(body.month);
-      if (!Array.isArray(body.changes) || !body.changes.length || body.changes.length > catalog.length + manual.length) {
+      if (!Array.isArray(body.changes) || (!fees && !body.changes.length)) {
         fail('저장할 가격 변경 항목을 확인해 주세요.');
       }
       if (month < currentMonth) fail('지난달 이전의 가격은 조회만 가능합니다.');
@@ -84,6 +147,7 @@ window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].fl
     const bases = new Map(), promos = new Map();
     for (const edit of entries) {
       validateMonth(edit.month);
+      if (edit.action === 'add' || edit.action === 'reorder') continue;
       if (edit.beforeBase !== null) amount(edit.beforeBase);
       if (edit.afterBase !== null) amount(edit.afterBase);
       if (edit.beforePromo !== null) amount(edit.beforePromo);
@@ -104,23 +168,25 @@ window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].fl
     }
     if (path === '/api/history') {
       const history = [];
-      for (const {key, ...entry} of entries) {
+      for (const {key, order, ...entry} of entries) {
         const extra = key.startsWith('demo-lipo:');
-        if (!enabled && (extra || entry.country)) continue;
+        if (!enabled && (extra || entry.country || entry.action || key.startsWith('custom:'))) continue;
         if (extra) entry.option = labels[Number(key.split(':')[1])];
         history.push(entry);
       }
       return {entries: history.reverse()};
     }
 
-    const rows = catalog.concat(manual).map(({note, ...row}) => {
+    const edits = [];
+    const source = fees ? feeStructure(catalog.concat(manual), entries, body, month, currentMonth, at, edits) : catalog;
+    const rows = source.map(({note, ...row}) => {
       const key = itemKey(row);
       row.base = bases.has(key) ? bases.get(key).value : row.original;
       const {promo, jp, cn} = promos.get(key)?.get(month) ?? blank();
       row.promo = promo;
       if (fees) {
-        const extra = row.productId === 'demo-lipo';
-        Object.assign(row, {note, jp, cn, source:extra?'manual':'booking', vat:extra?'excluded':'included'});
+        Object.assign(row, {note, jp, cn, source:manualRow(row)?'manual':'booking',
+          vat:row.category==='지방흡입'?'excluded':'included'});
       }
       return priceOf(row);
     });
@@ -130,7 +196,7 @@ window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].fl
     if (!write) return result;
 
     const available = new Map(rows.map(row => [row.id, row]));
-    const edits = [];
+    if (body.changes.length > rows.length) fail('저장할 가격 변경 항목을 확인해 주세요.');
     const fields = fees ? ['id','base','promo','jp','cn'] : ['id','base','promo'];
     for (const change of body.changes) {
       if (!record(change) || typeof change.id !== 'string' || Object.keys(change).length < 2 ||
@@ -147,7 +213,7 @@ window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].fl
       const schedule = new Map(promos.get(key));
       const final = {...(schedule.get(month) || blank())};
       const event = {key, at, month, name};
-      if (row.source !== 'manual') event.option = option;
+      if (row.productId !== 'demo-lipo') event.option = option;
       for (const [field, label] of Object.entries(markets)) {
         if (!has(change, field)) continue;
         const value = change[field];
