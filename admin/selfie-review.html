@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'; script-src 'self'; img-src 'self' data: https://play-lh.googleusercontent.com https://developers.kakao.com https://i.ytimg.com https://img.youtube.com; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; frame-src https://www.google.com https://www.youtube-nocookie.com https://www.youtube.com">
+<link rel="icon" href="data:,"><base href="../">
+  <title>셀피후기 | 슬림영의원 명동</title>
+  <link rel="stylesheet" href="shared-ui.css?v=nav-1218a">
+  <link rel="stylesheet" href="before-after.css?v=cases-1218">
+  <link rel="preload" href="assets/fonts/pretendard/PretendardVariable.woff2" as="font" type="font/woff2" crossorigin >
+  <link rel="stylesheet" href="site-typography.css?v=c1" media="(min-width: 1800px)">
+<link rel="stylesheet" href="/slimyoung-main-preview/admin/bridge.css?v=global-1218a"><link rel="stylesheet" href="/slimyoung-main-preview/admin/home-cms.css?v=global-1218a"><script src="case-records.js?v=cases-1218"></script>
+<script src="pc-review-gallery-data.js?v=masonry-v1"></script><script src="selfie-records.js?v=selfie-1218"></script>
+<link rel="stylesheet" href="selfie-review.css?v=selfie-1218"></head>
+<body class="ui-detail ba-page sr-page">
+<a class="ba-skip" href="#board-title">본문 바로가기</a>
+<div data-shared-ui="header"></div>
+<nav class="sr-sections" aria-label="전후사진·후기"><a href="admin/before-after.html">전후사진</a><a href="admin/selfie-review.html">셀피후기</a><a href="admin/selfie-review.html?view=story">리얼스토리</a></nav>
+<main class="ba sr" id="arm-main" aria-labelledby="board-title">
+  <div class="ba-top">
+    <h1 id="board-title" tabindex="-1">셀피후기</h1>
+    <div class="sr-search" role="search">
+      <button type="button" id="sr-search-btn" data-icon="Search" aria-label="후기 검색"></button>
+      <input id="sr-query" type="search" placeholder="시술명, 후기 검색" aria-label="시술명, 후기 검색" autocomplete="off" maxlength="55">
+      <button type="button" id="sr-clear" data-icon="X" aria-label="검색 닫기" hidden></button>
+    </div>
+  </div>
+  <div class="sr-tools">
+    <div id="sr-filter" class="ba-areas" role="group" aria-label="시술 부위"></div>
+    <label class="ba-sort"><select id="sr-sort" aria-label="후기 정렬"><option value="rank">추천순</option><option value="latest">최신순</option></select><i data-icon="ChevronDown"></i></label>
+  </div>
+  <div class="sr-meta"><span id="sr-count" role="status"></span><span data-note>콘셉트 이미지와 예시 글입니다. 실제 환자 후기가 아닙니다.</span></div>
+  <div class="sr-gallery" id="sr-list"></div>
+  <div id="sr-empty" hidden><p>검색 결과가 없습니다.</p><button type="button">전체 보기</button></div>
+  <button type="button" id="sr-more" hidden><span>더 보기</span><i data-icon="Plus"></i></button>
+</main>
+<dialog id="sr-modal" class="ba" aria-labelledby="sr-heading">
+  <div class="sr-reader">
+    <div class="sr-photo">
+      <img id="sr-detail-photo" alt="">
+      <button id="sr-close" type="button" aria-label="닫기" data-icon="X" autofocus></button>
+      <button id="sr-prev" type="button" aria-label="이전 후기" data-icon="ChevronLeft"></button>
+      <button id="sr-next" type="button" aria-label="다음 후기" data-icon="ChevronRight"></button>
+      <span id="sr-index"></span>
+    </div>
+    <article class="sr-text">
+      <div class="sr-info">
+        <span id="sr-topic"></span>
+        <h2 id="sr-heading" aria-live="polite"></h2>
+        <p id="sr-body"></p>
+        <small data-note></small>
+      </div>
+      <div class="sr-actions">
+        <a id="sr-detail" href="#"><span>시술 알아보기</span><i data-icon="ArrowUpRight"></i></a>
+        <button type="button" id="sr-back">목록으로</button>
+      </div>
+    </article>
+  </div>
+</dialog>
+
+<div data-shared-ui="footer"></div>
+<div data-shared-ui="quick"></div><div data-shared-ui="consultbar"></div><div data-shared-ui="consult-dialog"></div>
+
+<script src="shared-ui-templates.js?v=selfie-1218"></script><script src="shared-ui.js?v=nav-1218a"></script>
+<script defer src="/slimyoung-main-preview/procedure-catalog.js?v=1.1"></script>
+<script defer src="/slimyoung-main-preview/admin/demo.js?v=selfie-1218"></script>
+<script defer src="/slimyoung-main-preview/admin/home-cms.js?v=selfie-1218"></script>
+<script defer src="/slimyoung-main-preview/admin/bridge.js?v=selfie-1218"></script><script defer src="selfie-review.js?v=selfie-1218"></script></body></html>

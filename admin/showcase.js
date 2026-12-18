@@ -23,6 +23,7 @@
  tabs.forEach((tab,i)=>tab.textContent=words[i]);
  const cases=window.SYMarket.url('/slimyoung-main-preview/admin/before-after.html',code);
  tabs[0].href=cases;
+ tabs[1].href=window.demoSelfieSpec.url(code);
  $('.head button').setAttribute('aria-label',words[8]);
  $('#manage').textContent=words[5]+' ↗';$('#manage').href='/slimyoung-main-preview/admin/home.html?lang='+code;
  const node=(tag,cls='',text='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n};
@@ -72,7 +73,8 @@
  async function refresh(){
    const n=++sequence;
    if(location.hash==='#beforeafter'){location.replace(cases);return}
-   const current=tabs.slice(1).find(t=>t.hash===location.hash)||tabs.find(t=>t.hash==='#notice');
+   if(location.hash==='#selfie'){location.replace(tabs[1].href);return}
+   const current=tabs.slice(2).find(t=>t.hash===location.hash)||tabs.find(t=>t.hash==='#notice');
    const kind=current.hash.slice(1);
    for(const t of tabs)if(t===current)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');
    document.title=current.textContent+' · Slimyoung';

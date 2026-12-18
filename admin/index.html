@@ -10,9 +10,19 @@
   <title>통합 관리자 · 슬림영의원</title>
 <link rel="stylesheet" href="/slimyoung-main-preview/admin/admin.css?v=global-1218a"><script defer src="/slimyoung-main-preview/procedure-catalog.js?v=1.1"></script>
 <script defer src="/slimyoung-main-preview/case-records.js?v=cases-1218"></script>
-<script defer src="/slimyoung-main-preview/admin/demo.js?v=cases-1218"></script>
-<script defer src="/slimyoung-main-preview/admin/admin.js?v=cases-1218"></script>
+<script defer src="/slimyoung-main-preview/pc-review-gallery-data.js?v=selfie-1218"></script>
+<script defer src="/slimyoung-main-preview/selfie-records.js?v=selfie-1218"></script>
+<script defer src="/slimyoung-main-preview/admin/demo.js?v=selfie-1218"></script>
+<script defer src="/slimyoung-main-preview/admin/admin.js?v=selfie-1218"></script>
 <style>
+.ed-modal .selfie-options{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:10px}
+.ed-modal .selfie-options button{width:100%;padding:2px;border:2px solid transparent;aspect-ratio:1/1;position:relative;border-radius:12px;background:transparent;cursor:pointer}
+.ed-modal .selfie-options img{display:block;width:100%;height:100%;border-radius:8px;object-fit:cover}
+.ed-modal .selfie-options button:hover{border-color:#cab8e7}
+.ed-modal .selfie-options button[aria-pressed=true]{border-color:#6944af}
+.ed-modal .selfie-options button[aria-pressed=true]::after{content:'선택';position:absolute;bottom:5px;right:5px;background:#59348f;color:white;font-weight:650;font-size:11px;padding:2px 6px;border-radius:6px}
+.ed-modal .selfie-options button:focus-visible{outline:2px solid #6439a7;outline-offset:2px}
+@media(max-width:560px){.ed-modal .selfie-options{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}}
 .ed-modal .case-group,.ed-modal .case-angles{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
 .ed-modal .case-group{grid-template-columns:1.4fr 1fr 1fr;margin-bottom:18px}
 .ed-modal .case-edit strong{font-size:14px}

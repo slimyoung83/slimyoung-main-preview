@@ -1,14 +1,35 @@
 /* Section 03 only. Use the approved concept images on local and public test hosts. */
-(() => {
+(function renderGallery() {
   'use strict';
+  // Admin data is loaded by deferred scripts. Wait for the selected market
+  // before drawing the masonry so hidden photos never appear during startup.
+  const admin = location.pathname.includes('/admin/');
+  if (admin && document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderGallery, {once: true});
+    return;
+  }
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   const preview = location.hostname === 'slimyoung83.github.io' && location.pathname.startsWith('/slimyoung-main-preview/');
   if (!local && !preview) return;
   const section = document.querySelector('#reviews');
-  const config = window.SLIMYOUNG_PC_REVIEW_GALLERY;
-  if (!section || !config || section.classList.contains('pc-gallery-mode')) return;
-  const items = [...(config.topItems || []), ...(config.items || [])].filter(item => item.src);
-  if (!items.length) return;
+  if (!section || section.classList.contains('pc-gallery-mode')) return;
+  const source = window.SYSelfie;
+  const items = !source || (admin && !window.getDemoSelfies) ? [] :
+    source.getItems().filter(item => item.main && item.src);
+  if (!items.length) {
+    section.hidden = true;
+    return;
+  }
+
+  const lang = source.language();
+  const labels = {
+    ko: ['셀피후기 더 보기', '후기 읽기', '사진 크게 보기', '이전 사진', '다음 사진', '닫기'],
+    ja: ['自撮りレビューをもっと見る', 'レビューを読む', '写真を拡大', '前の写真', '次の写真', '閉じる'],
+    zh: ['查看更多自拍评价', '阅读评价', '查看大图', '上一张', '下一张', '关闭'],
+    en: ['View more selfie reviews', 'Read review', 'Enlarge photo', 'Previous photo', 'Next photo', 'Close']
+  }[lang];
+  const board = new URL('selfie-review.html', location.href);
+  if (admin) board.searchParams.set('lang', lang);
 
   const create = (tag, name, parent) => {
     const node = document.createElement(tag);
@@ -24,25 +45,10 @@
   section.classList.add('pc-gallery-mode');
   section.setAttribute('aria-labelledby', title.id);
 
-  let destination;
-  if (config.viewMoreUrl) {
-    try {
-      const url = new URL(config.viewMoreUrl, location.href);
-      if (url.protocol === 'https:') destination = url.href;
-    } catch { /* Use the photo viewer if an external gallery is unavailable. */ }
-  }
-  const more = create(destination ? 'a' : 'button', 'pc-gallery-more', head);
+  const more = create('a', 'pc-gallery-more', head);
   more.textContent = 'View More';
-  if (destination) {
-    more.href = destination;
-    more.target = '_blank';
-    more.rel = 'noopener noreferrer';
-  } else {
-    more.type = 'button';
-    more.setAttribute('aria-haspopup', 'dialog');
-    more.setAttribute('aria-label', 'View More · 첫 사진부터 크게 보기');
-    more.addEventListener('click', () => openPhoto(cards[0], more));
-  }
+  more.href = board.href;
+  more.setAttribute('aria-label', labels[0]);
 
   // Keep the DOM, keyboard and viewer in reading order. Reserve space even for lazy images.
   const grid = create('div', 'pc-gallery', section);
@@ -110,7 +116,7 @@
     const button = create('button', 'pc-gallery-card', grid);
     button.type = 'button';
     button.setAttribute('aria-haspopup', 'dialog');
-    button.setAttribute('aria-label', (item.alt || '사진') + ' 크게 보기');
+    button.setAttribute('aria-label', item.alt + ' · ' + labels[2]);
     const image = create('img', '', button);
     image.alt = item.alt || '';
     image.loading = 'lazy';
@@ -119,7 +125,7 @@
       image.width = item.width;
       image.height = item.height;
     }
-    const card = {button, image, src: item.src, ratio: item.height / item.width || 1};
+    const card = {button, image, id: item.id, src: item.src, ratio: item.height / item.width || 1};
     cards.push(card);
     image.addEventListener('load', () => {
       const ratio = image.naturalHeight / image.naturalWidth;
@@ -168,7 +174,7 @@
 
   // A native modal keeps the fixed reservation bar behind the viewer and traps focus.
   const dialog = create('dialog', 'pc-review-viewer', document.body);
-  dialog.setAttribute('aria-label', 'Real Selfie Review 사진 크게 보기');
+  dialog.setAttribute('aria-label', 'Real Selfie Review · ' + labels[2]);
   dialog.setAttribute('data-lenis-prevent', '');
   dialog.innerHTML = [
     '<button type="button" class="rv-close" autofocus aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>',
@@ -181,6 +187,11 @@
   const prev = dialog.querySelector('.rv-prev');
   const next = dialog.querySelector('.rv-next');
   const count = dialog.querySelector('.rv-count');
+  prev.setAttribute('aria-label', labels[3]);
+  next.setAttribute('aria-label', labels[4]);
+  dialog.querySelector('.rv-close').setAttribute('aria-label', labels[5]);
+  const read = create('a', 'rv-read', dialog);
+  read.textContent = labels[1];
   let current, opener, animation, startTouch;
   let closing = false;
   const twoDigits = value => String(value).padStart(2, '0');
@@ -198,11 +209,7 @@
     cards.splice(index, 1);
     layout();
     if (!cards.length) {
-      section.classList.remove('pc-gallery-mode');
-      section.setAttribute('aria-labelledby', 'reviews-heading');
-      title.remove();
-      more.remove();
-      grid.remove();
+      section.hidden = true;
       if (dialog.open) dialog.close();
     } else if (dialog.open) {
       if (card === current) display(cards[index % cards.length], 1);
@@ -217,6 +224,9 @@
   }
   function display(card, direction) {
     current = card;
+    const destination = new URL(board);
+    destination.searchParams.set('review', card.id);
+    read.href = destination.href;
     photo.alt = card.image.alt;
     photo.style.setProperty('--ratio', 1 / card.ratio);
     // Render the available thumbnail immediately. Never let a late download replace a newer selection.
@@ -235,7 +245,7 @@
   function thumbnailTransform() {
     const from = current.button.getBoundingClientRect();
     const to = photo.getBoundingClientRect();
-    if (opener === more || !from.width || !to.width || from.bottom < 0 || from.top > innerHeight) return 'scale(.95)';
+    if (!from.width || !to.width || from.bottom < 0 || from.top > innerHeight) return 'scale(.95)';
     const x = from.x - to.x + (from.width - to.width) / 2;
     const y = from.y - to.y + (from.height - to.height) / 2;
     return 'translate(' + x + 'px,' + y + 'px) scale(' + from.width / to.width + ')';

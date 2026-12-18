@@ -123,3 +123,17 @@ dialog.pc-review-viewer .rv-count span {color:#c7bfcf;}
   #reviews.pc-gallery-mode .pc-gallery-card:hover img {transform:none;}
   dialog.pc-review-viewer::backdrop,dialog.pc-review-viewer.rv-leaving::backdrop {animation:none;}
 }
+
+#reviews[hidden] {display:none!important;}
+#reviews.pc-gallery-mode .pc-gallery-more {text-decoration:none;}
+dialog.pc-review-viewer .rv-read {
+  position:absolute;z-index:1;top:calc(16px + env(safe-area-inset-top));left:max(var(--side),env(safe-area-inset-left));
+  display:inline-flex;align-items:center;justify-content:center;padding:0 18px;min-height:44px;
+  font:550 15px/1.3 'Pretendard Variable',sans-serif;text-decoration:none;color:#fff;
+  background:#ffffff0d;border:1px solid #ffffff45;border-radius:30px;
+}
+dialog.pc-review-viewer .rv-read:hover {background:#ffffff24;border-color:#ffffffa8;}
+dialog.pc-review-viewer .rv-read:focus-visible {outline:3px solid #deb0ff;outline-offset:3px;}
+@media (max-width:767px) {
+  dialog.pc-review-viewer .rv-read {top:calc(12px + env(safe-area-inset-top));font-size:14px;}
+}

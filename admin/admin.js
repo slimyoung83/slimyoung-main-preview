@@ -94,7 +94,7 @@
   'use strict';
   const types = {
     hero:['메인 대문','문구 위 작은 제목','예) SLIMYOUNG','대문 배경 이미지'],
-    selfie:['셀피 후기','시술명','예) 팔 지방흡입','후기 사진'],
+    selfie:['셀피후기','부위','부위 선택'],
     popup:['팝업','분류','예) 진료 안내','팝업 이미지'],
     clinic:['병원 정보','분류','예) 본원','위치 또는 약도'],
     detail:['상세페이지','분류','예) 체형성형','상세페이지 이미지'],
@@ -112,7 +112,7 @@
   window.syCmsPages = pages;
   window.syCmsLanguages = languages;
   window.syCmsTextFields = kind=>[['title','제목',100],['category','분류',40],['body','내용',5000],
-    ...(extras[kind]||[]).filter(([name])=>name!=='phone')];
+    ...(extras[kind]||[]).filter(([name])=>name!=='phone')].filter(([name])=>kind!=='selfie'||name!=='category');
   function editField([key,label,max],prefix=''){
     const attrs=' name="'+prefix+key+'" maxlength="'+max+'"';
     const required=!prefix&&['phone','hours','address'].includes(key);
@@ -179,7 +179,7 @@
     const item=country.item;
     if (!Object.hasOwn(types,kind) || document.querySelector('dialog.ed-modal')) return;
     const [label,categoryLabel,hint,...captions] = types[kind];
-    const pair = kind==='beforeafter', video = kind==='youtube';
+    const pair = kind==='beforeafter', video = kind==='youtube', selfie=kind==='selfie';
     const protect=pair||kind==='selfie', needsImage=protect||kind==='hero'||kind==='popup';
     const placement=protect || kind==='detail', useMain=protect||video||kind==='notice'||kind==='event';
     const textFields=window.syCmsTextFields(kind);
@@ -199,7 +199,8 @@
         (video?'<p class="ed-hint">공개와 메인 노출을 함께 켜면 등록한 영상으로 기본 목록을 교체합니다. 노출 중인 영상이 없으면 기본 목록을 다시 표시합니다.</p>':'')+
         (pair?'<section class="case-edit"></section>':'')+
         '<div class="ed-row"><label>제목 '+required+'<input name="title" autofocus required maxlength="100" placeholder="제목을 입력하세요"></label>'+
-        '<label>'+categoryLabel+'<input name="category" maxlength="40" placeholder="'+hint+'"></label></div>'+
+        '<label>'+categoryLabel+(selfie?' '+required+'<select name="category" required><option value="">부위 선택</option></select>':
+          '<input name="category" maxlength="40" placeholder="'+hint+'">')+'</label></div>'+
         (video?'<label>유튜브 주소 '+required+'<input name="youtube" type="url" maxlength="2048" required placeholder="https://www.youtube.com/watch?v=…"></label>':'')+
         (placement?'<label>상세페이지 '+(protect?'노출 위치':required)+'<select name="slug"><option value="">'+(protect?'상세페이지에는 표시 안 함':'페이지 선택')+'</option>'+
           Object.entries(pages).map(([slug,text])=>'<option value="'+slug+'">'+text+'</option>').join('')+'</select></label>':'')+
@@ -207,11 +208,15 @@
         '<div><p class="ed-hint">작은 번호부터 표시합니다. 같은 번호는 최근 수정 순입니다.</p>'+
         (useMain?'<label class="ed-flag"><input type="checkbox" name="main"> 메인에 노출</label>':'')+
         (pair?'<label class="ed-flag"><input type="checkbox" name="board"> 게시판에 노출</label>':'')+
+        (selfie?'<label class="ed-flag"><input type="checkbox" name="story"> 리얼스토리에도 노출</label>':'')+
         (video?'<label class="ed-flag"><input type="checkbox" name="featured"> 대표 영상 우선 노출</label>':'')+'</div></div>'+
         ((extras[kind]||[]).map(row=>editField(row)).join(''))+
         (kind==='detail'?'<p class="ed-hint">질문을 첫 줄에, 답변을 다음 줄에 쓰세요. 질문 사이는 빈 줄로 나눕니다.</p>':'')+
         (['hero','event','notice','popup','clinic'].includes(kind)?'<label>연결 링크<input name="link" maxlength="2048" placeholder="/showcase.html#event 또는 /home/"></label>':'')+
-        (pair?'':'<section class="ed-pictures" aria-label="이미지 등록"><div class="ed-slots">'+
+        (selfie?'<section class="ed-pictures"><strong>후기 사진 '+required+'</strong>'+
+          '<p class="ed-hint">메인 셀피의 콘셉트 사진 중 한 장을 선택하세요. 체험판에서는 파일을 올릴 수 없습니다.</p>'+
+          '<div class="selfie-options" role="group" aria-label="체험용 셀피 사진"></div></section>':
+          pair?'':'<section class="ed-pictures" aria-label="이미지 등록"><div class="ed-slots">'+
         captions.map(caption=>
           '<div class="ed-slot"><div class="ed-caption"><strong>'+caption+(needsImage?' '+required:'')+'</strong>'+
           '<button type="button" class="ed-remove" hidden aria-label="'+caption+' 삭제">삭제</button></div>'+
@@ -220,7 +225,7 @@
           '<span class="ed-pick-label"></span></button></div>'
         ).join('')+'</div><p class="ed-hint">JPG, PNG, WebP · 긴 변 최대 1,200px · 변환 후 장당 1MB 이내</p></section>')+
         (protect?'<label class="ed-consent"><input type="checkbox" name="consent" required><span>실제 환자 사진과 개인정보가 없는 체험용 이미지입니다. '+required+'</span></label>':'')+
-        '<label><span class="ed-caption">내용 <small class="ed-count"></small></span>'+
+        '<label><span class="ed-caption">'+(selfie?'후기 내용 (공개 시 필수)':'내용')+' <small class="ed-count"></small></span>'+
         '<textarea name="body" maxlength="5000" rows="4" placeholder="내용을 입력하세요"></textarea></label>'+
         '<details class="ed-trans"><summary>다국어 번역 · 영어 / 일본어 / 중국어</summary>'+
         '<p class="ed-hint">비어 있는 항목은 위의 한국어 문구로 표시됩니다.</p>'+
@@ -240,6 +245,10 @@
     const form = find('form');
     const field = name=>form.elements.namedItem(name);
     const defaults=item||draft;
+    if(selfie){
+      for(const area of window.demoSelfieSpec.categories)field('category').append(new Option(area,area));
+      field('story').checked=defaults?.story===true;
+    }
     const extraKeys=['slug','phone','address','hours','link','faq','cautions'].filter(key=>field(key));
     for (const key of ['title','category','body','youtube','start','end',...extraKeys]) {
       if (field(key)) field(key).value = defaults?.[key] || '';
@@ -264,6 +273,29 @@
       const path = item?.images?.[i];
       return /^\/media\/[a-f\d-]+$/i.test(path) ? path : '';
     });
+    if(selfie){
+      const group=find('.selfie-options'),photo=defaults?.images?.[0];
+      const choices=window.demoSelfieSpec.photos;
+      if(choices.has(photo))images.push(photo);
+      for(const [key,row] of choices){
+        const button=document.createElement('button'),img=document.createElement('img');
+        button.type='button';
+        button.setAttribute('aria-pressed',String(key===photo));
+        button.setAttribute('aria-label','콘셉트 사진 '+row.id.replace('selfie-','')+' · '+row.category);
+        img.src='/slimyoung-main-preview/'+row.thumb;
+        img.alt='';img.loading='lazy';
+        button.append(img);
+        group.append(button);
+        button.onclick=()=>{
+          if(images[0]===key)return;
+          images[0]=key;
+          for(const other of group.children)other.setAttribute('aria-pressed',String(button===other));
+          field('consent').checked=false;
+          if(!field('category').value)field('category').value=row.category;
+          message();
+        };
+      }
+    }
     const busy = new Set();
     let saving = false;
     const fields = find('.ed-fields'), submit = find('[type=submit]');
@@ -283,6 +315,7 @@
       return {
         ...(item ? {id:item.id,revision:item.revision} : {}), kind,
         ...(pair?caseFields():{}),
+        ...(selfie?{story:field('story').checked}:{}),
         title:value('title'), category:value('category'), body:value('body'),
         youtube:video?value('youtube'):'', start:value('start'), end:value('end'),
         visible:field('visible').checked, consent:protect && field('consent').checked,
@@ -372,6 +405,9 @@
       if (saving || busy.size || !confirm.hidden) return;
       const payload = data(true);
       if (!payload.title) return message('제목을 입력해 주세요.',field('title'));
+      if(selfie&&!payload.category)return message('부위를 선택해 주세요.',field('category'));
+      if(selfie&&!images.length)return message('체험용 셀피 사진을 선택해 주세요.',find('.selfie-options button'));
+      if(selfie&&payload.visible&&!payload.body)return message('공개할 후기 내용을 입력해 주세요.',field('body'));
       if(pair&&!payload.angles.length)return message('표시할 촬영 각도를 한 개 이상 선택해 주세요.',find('.case-angles input'));
       if(pair&&(!field('period').validity.valid||(payload.visible&&!payload.period)))
         return message('공개할 때는 경과 기간을 개월 단위로 입력해 주세요.',field('period'));
@@ -439,7 +475,7 @@
 
   const sections = {
     hero: ['메인 대문', '공개 중인 대문이 있으면 기본 모션 대문 4장 대신 등록한 전체 배경 슬라이드만 번호순으로 표시됩니다. 모두 비공개 또는 기간 종료 상태가 되면 기본 모션이 다시 나옵니다.'],
-    selfie: ['셀피 후기','체험용 이미지로 메인과 시술 상세페이지에 노출할 후기를 골라 주세요.'],
+    selfie: ['셀피후기','수술후기도 여기에서 함께 관리합니다. 리얼스토리에 표시할 글은 편집 화면에서 선택해 주세요.'],
     popup: ['팝업','이미지와 연결 링크, 노출 기간을 지정하세요. 방문자는 하루 동안 팝업을 숨길 수 있어요.'],
     clinic: ['병원 정보','진료시간과 위치, 연락처를 관리하세요. 공개 항목 중 가장 앞선 정보를 모든 페이지에 표시합니다.'],
     detail: ['상세페이지','기존 페이지에 추가할 안내 문구, 이미지, 주의사항과 자주 묻는 질문을 등록하세요.'],
@@ -539,7 +575,14 @@
     return img;
   }
   // Only request media hosted by the local admin server, including in previews.
-  const media = item => item.kind==='beforeafter'?window.caseEditor.photos(item):item.images.filter(src => /^\/media\/[a-f\d-]+$/i.test(src));
+  const media = item => {
+    if(item.kind==='beforeafter')return window.caseEditor.photos(item);
+    if(item.kind==='selfie'){
+      const row=window.demoSelfieSpec.photos.get(item.images[0]);
+      return row?['/slimyoung-main-preview/'+row.thumb]:[];
+    }
+    return item.images.filter(src => /^\/media\/[a-f\d-]+$/i.test(src));
+  };
   const normalize = value => value.toLowerCase().replace(/\s+/g, '');
 
   window.renderContent = function (main, kind) {
@@ -555,6 +598,13 @@
     const view = node('a','site-link','홈페이지 확인 ↗');
     view.href='/slimyoung-main-preview/admin/home.html';  view.rel='noopener';
     note.append(view);
+    if(kind==='selfie'){
+      for(const story of [false,true]){
+        const link=node('a','site-link',story?'리얼스토리 미리보기 ↗':'게시판 미리보기 ↗');
+        link.href=window.demoSelfieSpec.url(scope,story);
+        note.append('　',link);
+      }
+    }
     if(kind==='beforeafter'){
       const board=node('a','site-link','게시판 미리보기 ↗');
       board.href=window.caseEditor.url(scope);
@@ -639,6 +689,7 @@
       countries.previewCountries(body,record,c,code=>{box.close();preview(record,code)});
       meta.append(status(item), node('span', '', period(item) + ' (한국 시간)'));
       if (item.category) meta.append(node('span', 'category', item.category));
+      if(item.kind==='selfie'&&item.story)meta.append(node('span','category','리얼스토리'));
       if(item.kind==='beforeafter'&&item.type)meta.append(node('span','category',window.caseEditor.info(item)));
       body.append(meta, node('h3', '', item.title));
       const photos = media(item);
@@ -682,6 +733,11 @@
       destination.href=countries.page(record,c);
       destination.rel='noopener';
       body.append(node('p', 'local', '공개 항목은 이 탭의 홈페이지 미리보기에만 표시됩니다.'),destination);
+      if(item.kind==='selfie'&&item.slug){
+        const board=node('a','site-link','게시판 미리보기 ↗');
+        board.href=window.demoSelfieSpec.url(c);
+        body.append('　',board);
+      }
       if(item.kind==='beforeafter'&&item.board&&item.slug){
         const board=node('a','site-link','게시판 미리보기 ↗');
         board.href=window.caseEditor.url(c);
@@ -738,6 +794,7 @@
       const summary = node('span', 'summary');
       const placement = [translate?sections[item.kind][0]:'#'+item.rank,item.category,
         item.kind==='beforeafter'?window.caseEditor.info(item):'',
+        item.story?'리얼스토리':'',
         item.featured?'대표 영상':'',item.main&&['selfie','youtube','beforeafter','notice','event'].includes(item.kind)?'메인':'',
         window.syCmsPages[item.slug]].filter(Boolean).join(' · ');
       summary.append(node('small', '', placement));
@@ -1594,7 +1651,7 @@ const M=window.SYMarket,{names,codes}=M;
 const short={ko:'KR',ja:'JP',zh:'CN',en:'EN'};
 const words={hero:'메인 대문',selfie:'셀피 후기',popup:'팝업',youtube:'유튜브',notice:'공지사항',event:'이벤트',beforeafter:'전후사진',clinic:'병원 정보',detail:'상세페이지'};
 const labels={title:'제목',body:'내용',category:'분류',images:'이미지',start:'시작일',end:'종료일',visible:'공개',main:'메인 노출',featured:'대표 영상',rank:'순서',slug:'노출 위치',youtube:'영상',link:'링크',address:'주소',phone:'전화',hours:'진료시간',cautions:'주의사항',faq:'FAQ',consent:'게시 동의'};
-Object.assign(labels,{board:'게시판 노출',type:'시술',area:'부위',period:'경과 기간',angles:'촬영 각도'});
+Object.assign(labels,{board:'게시판 노출',type:'시술',area:'부위',period:'경과 기간',angles:'촬영 각도',story:'리얼스토리 노출'});
 const keys=Object.keys(labels);
 const active=item=>item?.sites||codes;
 const each=arr=>arr.map(c=>names[c]).join(' · ');
@@ -1615,6 +1672,7 @@ function mode(i,c){
 function page(i,c){
  const v=localized(i,c);
  if(v.kind==='beforeafter'&&!v.slug)return v.board?window.caseEditor.url(c):M.url('/home/',c);
+ if(v.kind==='selfie'&&!v.slug)return window.demoSelfieSpec.url(c);
  return M.url(v.slug?'/home/'+v.slug+'.html':['hero','popup','clinic'].includes(v.kind)?'/home/':'/showcase.html#'+v.kind,c);
 }
 function scope(key,content,change){
@@ -2022,6 +2080,7 @@ async function navigate(key,month){
    window.syCountries.scope(key,content,change=>guard(()=>{change();navigate(key,data?.month)}));
    $('.site-view').href=['hero','detail','clinic','popup','translations'].includes(key)?'/slimyoung-main-preview/admin/home.html':'/slimyoung-main-preview/admin/showcase.html'+(content?'#'+key:'');
    if(key==='beforeafter')$('.site-view').href=window.caseEditor.url(window.SYMarket.admin());
+   if(key==='selfie')$('.site-view').href=window.demoSelfieSpec.url(window.SYMarket.admin());
    $('.topline').classList.toggle('content-view',content);
    if(key==='sites'){
      const mount=document.createElement('div');

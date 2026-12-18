@@ -39,9 +39,9 @@ for(const label of document.querySelectorAll('.mega-label, .mega-group a, .mobil
   label.replaceWith(link);
 }
 const group=document.querySelector('.mega-group[data-group="9"]');
-if(group)group.insertAdjacentHTML('beforeend','<li><a href="/slimyoung-main-preview/admin/community.html#reviews">시술 후기</a></li><li><a href="/slimyoung-main-preview/admin/showcase.html#selfie">셀피 후기</a></li><li><a href="/slimyoung-main-preview/admin/community.html">회원 게시판</a></li>');
+if(group)group.insertAdjacentHTML('beforeend','<li><a href="/slimyoung-main-preview/admin/community.html">회원 게시판</a></li>');
 const mobile=document.querySelector('#mobile-menu .mobile-submenu [href="/slimyoung-main-preview/admin/showcase.html#notice"]')?.parentElement;
-if(mobile)mobile.insertAdjacentHTML('beforeend','<a href="/slimyoung-main-preview/admin/community.html#reviews">시술 후기</a><a href="/slimyoung-main-preview/admin/showcase.html#selfie">셀피 후기</a><a href="/slimyoung-main-preview/admin/community.html">회원 게시판</a>');
+if(mobile)mobile.insertAdjacentHTML('beforeend','<a href="/slimyoung-main-preview/admin/community.html">회원 게시판</a>');
 const buttons=Array.from(document.querySelectorAll('.header-tool[disabled]')).filter(b=>['로그인','회원가입'].includes(b.textContent.trim()));
 function account(signedIn){
  buttons.forEach((b,i)=>{
@@ -149,7 +149,10 @@ if(code!=='ko'){
 듀얼컷 주사|デュアルカット|双效溶脂针|Dual Cut
 리프팅센터|リフトアップ|紧致提升|Lifting
 쁘띠시술|プチ整形|微整形|Injectables
+전후사진·후기|症例・レビュー|案例与评价|Cases & reviews
 전후사진|症例写真|前后对比|Before & after
+셀피후기|自撮りレビュー|自拍评价|Selfie reviews
+리얼스토리|リアルストーリー|故事精选|Real stories
 상담/예약|相談・予約|咨询预约|Appointments
 커뮤니티|コミュニティ|社区|Community
 의료진소개|医師紹介|医生介绍|Our doctors

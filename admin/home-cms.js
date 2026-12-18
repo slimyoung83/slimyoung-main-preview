@@ -32,8 +32,16 @@
     if(a.target||/^\/(?![\/\\])/.test(href))a.href=window.demoPath(href);
     return a;
   }
-  const all=kind=>link(kind==='beforeafter'?'/slimyoung-main-preview/admin/before-after.html?lang='+lang:
-    '/showcase.html?lang='+lang+'#'+kind,words[0]+' ↗');
+  function selfiePath(id) {
+    const params=new URLSearchParams({lang,slug});
+    if(id)params.set('review',id);
+    return '/slimyoung-main-preview/admin/selfie-review.html?'+params;
+  }
+  function all(kind) {
+    if(kind==='selfie')return link(selfiePath(),words[0]+' ↗');
+    return link(kind==='beforeafter'?'/slimyoung-main-preview/admin/before-after.html?lang='+lang:
+      '/showcase.html?lang='+lang+'#'+kind,words[0]+' ↗');
+  }
   function photo(item,index=0){
     const img=node('img');
     img.alt=item.title;
@@ -148,12 +156,24 @@
     section.append(heading(pair?'Before & After':'Real Selfie Review',kind));
     const list=node('div',pair?'comparisons':'masonry');
     for(const item of items){
-      const entry=btn('',()=>modal(item),'tile');
-      entry.append(images(item),node('strong','',item.title));list.append(entry);
+      const entry=pair?btn('',()=>modal(item),'tile'):link(selfiePath(item.id),'','tile');
+      if(pair)entry.append(images(item));
+      else {
+        const img=node('img');
+        img.alt=item.alt||item.title;
+        img.loading='lazy';
+        img.decoding='async';
+        img.width=item.width;img.height=item.height;
+        img.src=item.thumb||item.src;
+        entry.append(img);
+      }
+      entry.append(node('strong','',item.title));list.append(entry);
     }
     section.append(list);
     const old=$('#'+section.id);
     if(old)old.replaceWith(section);
+    else if(!pair && $('#stories'))$('#stories').after(section);
+    else if(!pair && $('.shared-closing'))$('.shared-closing').before(section);
     else $('main').append(section);
   }
   function news(notices,events){
@@ -259,7 +279,11 @@
       function showNext(){if(queue.length)modal(queue.shift(),today,showNext)}
       showNext();
     }else detail(forPage('detail'));
-    gallery(home?featured('selfie'):forPage('selfie'),'selfie');
+    // Home owns its interactive masonry and lightbox. Only add related
+    // reviews to the matching article, using the same localized selection.
+    if(!home && window.SYSelfie && window.getDemoSelfies){
+      gallery(window.SYSelfie.getItems().filter(item=>item.slug===slug),'selfie');
+    }
     // The shared carousel already consumes the current market's saved mannequin cases.
     if(!window.SYBoard||!$('[data-case-page]'))gallery(home?featured('beforeafter'):forPage('beforeafter'),'beforeafter');
     clinic(forKind('clinic')[0]);

@@ -447,7 +447,14 @@
   };
   window.demoCaseSpec={allowed,directions,photo,matchingPage};
   const caseKeys=['type','area','period','angles','board'];
-  const overrideKeys=new Set(['visible','consent','images','rank','main','featured',...caseKeys,...Object.keys(limits)]);
+  // The preview stores only concept-photo keys. Never accept user-supplied file data for this board.
+  const selfiePhotos=new Map((window.SYSelfie?.defaults||[]).map(row=>['/selfie/'+row.id,row]));
+  const categories=['팔','복부','허벅지','종아리','얼굴','가슴','힙업','기타'];
+  window.demoSelfieSpec={
+    categories, photos:selfiePhotos,
+    url:(code,story=false)=>window.SYMarket.url('/slimyoung-main-preview/admin/selfie-review.html'+(story?'?view=story':''),code)
+  };
+  const overrideKeys=new Set(['visible','consent','images','rank','main','featured','story',...caseKeys,...Object.keys(limits)]);
   const fields = new Set(['kind','id','revision','translations','overrides','sites',...overrideKeys]);
   const imagePrefix = /^data:image\/(jpeg|png|webp);base64,/;
   const maxImage = 1024 * 1024;
@@ -506,6 +513,7 @@
   // Only approved paths on this trial site. Never concatenate arbitrary input into outbound links.
   function safeLink(link) {
     if (!link || link==='/home/' || link==='/procedure-booking.html') return true;
+    if (link==='/selfie-review.html'||link==='/selfie-review.html?view=story') return true;
     if (/^\/showcase\.html(?:#(?:beforeafter|selfie|notice|event|youtube))?$/.test(link)) return true;
     if (/^\/community\.html(?:#(?:login|join|qna|reviews))?$/.test(link)) return true;
     const match = link.match(/^\/home\/([a-z-]+)\.html$/);
@@ -575,6 +583,13 @@
     options(data,item);
     if(protectedImage(item.kind)&&!item.consent)fail('개인정보가 없는 체험용 이미지만 사용하는지 확인하세요.');
     if(['selfie','hero','popup'].includes(item.kind)&&!images.length)fail('체험용 이미지를 한 장 선택해 주세요.');
+    if(item.kind==='selfie'){
+      if(images.length!==1||!selfiePhotos.has(images[0]))fail('체험용 셀피 사진을 선택해 주세요.');
+      if(!categories.includes(item.category))fail('셀피후기 부위를 선택해 주세요.');
+      if(item.visible&&!item.body)fail('공개할 후기 내용을 입력해 주세요.');
+      if(data.story!==undefined&&typeof data.story!=='boolean')fail('리얼스토리 노출 여부를 확인해 주세요.');
+      item.story=data.story===true;
+    }else if(Object.hasOwn(data,'story'))fail('리얼스토리 노출은 셀피후기에서 설정하세요.');
     if (item.kind === 'beforeafter') {
       if (images.length) fail('체험용 전후사진은 준비된 모형 이미지만 사용합니다.');
       const {type,area,angles,period,board}=data;
@@ -618,7 +633,7 @@
   }
 
   function existing(data, items) {
-    if (typeof data.id !== 'string' || !/^(?:[0-9a-f-]{36}|case-[1-9])$/.test(data.id) || !Number.isSafeInteger(data.revision)) {
+    if (typeof data.id !== 'string' || !(/^(?:[0-9a-f-]{36}|case-[1-9])$/.test(data.id)||selfiePhotos.has('/selfie/'+data.id)) || !Number.isSafeInteger(data.revision)) {
       fail('게시물 번호와 수정 버전을 확인해 주세요.');
     }
     const old = items.find(row => row.id === data.id);
@@ -630,6 +645,7 @@
   function active(item,code,today){
     if(!(item.sites||sites).includes(code))return null;
     const view=localized(item,code);
+    if(view.kind==='selfie'&&!selfiePhotos.has(view.images?.[0]))return null;
     if(view.visible!==true||(view.kind==='beforeafter'&&!view.type)||(view.start&&view.start>today)||(view.end&&view.end<today)||
         (protectedImage(view.kind)&&view.consent!==true))return null;
     for(const key of ['sites','overrides','translations','consent'])delete view[key];
@@ -680,6 +696,7 @@
       const used=new Set();
       return images.map(value => {
       if (typeof value !== 'string') fail('이미지 데이터를 확인해 주세요.');
+      if(item.kind==='selfie')return value; // already checked against the catalogue in validate()
       if (value.startsWith('/media/')) {
         if (used.has(value)||!previous.has(value) || !window.demoMedia(value,state)) fail('해당 게시물에 등록한 이미지만 사용할 수 있습니다.');
         used.add(value);
@@ -848,7 +865,7 @@
       const tail=path.slice(6);
       return root+(tail && !/^[?#]/.test(tail)?tail:'home.html'+tail);
     }
-    if(/^\/(?:community|procedure-booking|showcase)\.html(?:[?#]|$)/.test(path))return root+path.slice(1);
+    if(/^\/(?:community|procedure-booking|showcase|selfie-review)\.html(?:[?#]|$)/.test(path))return root+path.slice(1);
     return path;
   };
   window.demoFeeLabels=Object.freeze(['팔뚝','복부','허벅지','기타'].flatMap(area=>['A','B','C','D'].map(item=>area+' 예시 '+item)));
@@ -896,6 +913,26 @@
   }
   let current=read();
   seedCases(current.state);
+  function seedSelfies(state){
+    const rows=window.SYSelfie?.defaults;
+    if(state.selfieBoard||!rows?.length)return;
+    const today=kst();
+    for(const {id,title,body,category,slug,main,rank,story} of [...rows].reverse()){
+      window.demoContent('/api/content',null,{kind:'selfie',title,body,category,slug:slug||'',
+        main,rank,story,visible:true,consent:true,images:['/selfie/'+id]},state,today);
+      state.content.items[0].id=id;
+    }
+    state.selfieBoard=true;
+  }
+  seedSelfies(current.state);
+  window.getDemoSelfies=(lang=window.SYMarket.current)=>{
+    const params=new URLSearchParams({lang});
+    const rows=window.demoContent('/api/showcase',params,null,current.state,kst()).items;
+    return rows.filter(row=>row.kind==='selfie').map(row=>{
+      const {src,thumb,width,height}=window.demoSelfieSpec.photos.get(row.images[0]);
+      return {...row,src,thumb,width,height};
+    });
+  };
   window.getDemoCases=(lang=window.SYMarket.current)=>{
     const params=new URLSearchParams({lang});
     return window.demoContent('/api/showcase',params,null,current.state,kst()).items.filter(item=>item.kind==='beforeafter');
@@ -917,6 +954,7 @@
     if(restoring){
       next.state=structuredClone(snapshot.data);
       seedCases(next.state);
+      seedSelfies(next.state);
       if(next.state.ops)next.state.ops.current=null;
     }
     return {item:copyInfo(item)};
