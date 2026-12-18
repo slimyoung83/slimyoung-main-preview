@@ -160,6 +160,43 @@ if(code!=='ko'){
 의료진소개|医師紹介|医生介绍|Our doctors
 슬림영만의 특별함|当院の特徴|诊所特色|About Slimyoung
 안전마취시스템|麻酔体制|麻醉管理|Anesthesia
+진료시간·오시는 길|診療時間・アクセス|门诊时间与交通|Hours & directions
+병원 둘러보기|院内ツアー|诊所导览|Clinic tour
+평일|平日|工作日|Weekdays
+토요일|土曜日|周六|Saturday
+일요일·공휴일|日曜・祝日|周日及节假日|Sundays & holidays
+휴진|休診|休诊|Closed
+주소 복사|住所をコピー|复制地址|Copy address
+복사 완료|コピーしました|已复制|Copied
+직접 복사해 주세요|手動でコピーしてください|请手动复制|Copy selected text
+4호선|4号線|4号线|Line 4
+2호선|2号線|2号线|Line 2
+명동역 6번 출구|明洞駅 6番出口|明洞站6号出口|Myeongdong Station, Exit 6
+을지로입구역 6번 출구|乙支路入口駅 6番出口|乙支路入口站6号出口|Euljiro 1-ga Station, Exit 6
+도보 약 1분|徒歩約1分|步行约1分钟|1 min walk
+도보 약 9분|徒歩約9分|步行约9分钟|9 min walk
+주차 문의|駐車場のお問い合わせ|致电咨询停车|Call about parking
+네이버 지도|NAVERマップ|Naver地图|Naver Map
+카카오맵|カカオマップ|Kakao地图|Kakao Map
+구글 지도|Googleマップ|谷歌地图|Google Maps
+네이버 지도에서 슬림영의원 주소 보기|NAVERマップで住所を表示|在Naver地图中查看地址|View address in Naver Map
+지도 바로가기|地図を開く|查看地图|Open a map
+접수 데스크|受付|前台|Reception
+공간별 사진|院内写真|诊所照片|Clinic photos
+공간 선택|エリアを選択|选择区域|Choose an area
+대기 공간|待合スペース|等候区|Waiting area
+상담실|カウンセリング室|咨询室|Consultation
+진료·관리|診療・ケア|诊疗与护理|Treatment
+대기실|待合室|候诊室|Waiting room
+상담실 1|カウンセリング室 1|咨询室 1|Consultation room 1
+상담실 2|カウンセリング室 2|咨询室 2|Consultation room 2
+진료실|診察室|诊室|Examination room
+원내 복도|院内廊下|诊所走廊|Hallway
+세안 공간|洗顔スペース|洁面区|Wash area
+관리실|ケアルーム|护理室|Care room
+시술실|施術室|治疗室|Treatment room
+이전 사진|前の写真|上一张|Previous photo
+다음 사진|次の写真|下一张|Next photo
 진료안내|診療案内|就诊指南|Visit guide
 둘러보기|院内紹介|诊所环境|Clinic tour
 오시는 길|アクセス|来院路线|Directions
@@ -350,8 +387,8 @@ PRP지방이식|PRP脂肪注入|PRP脂肪移植|PRP fat transfer
   const title=document.querySelector('#booking')?labels.get('시술예약'):account?labels.get('회원 게시판'):'';
   if(title||document.querySelector('.sy-hero'))document.title=title?title+' · Slimyoung Clinic':'Slimyoung Clinic';
 }
-const ui='.site-header,.mobile-menu,.shared-ui,.sy-hero .sy-line,.sy-hero .sy-controls,#youtube-heading,.sy-video-main button,.sy-youtube .sy-play-caption,#booking,.bk-skip,header #account,#tabs,#accountForm,#postForm,.composer summary,.compose,body:has(#community) main>h1,body:has(#community) footer';
-const protectedText='script,style,svg,textarea,[contenteditable],.bk-policy-body,.bk-card-info strong,.bk-caption,.bk-modal-head h2,.bk-choice [data-opt] span,.bk-variant span,.bk-line b,.bk-notice,#masked,#review-info b,#accountForm option,#account [href="#profile"],.location-info address';
+const ui='.cv-page main,.cv-page #cv-lightbox,.site-header,.mobile-menu,.shared-ui,.sy-hero .sy-line,.sy-hero .sy-controls,#youtube-heading,.sy-video-main button,.sy-youtube .sy-play-caption,#booking,.bk-skip,header #account,#tabs,#accountForm,#postForm,.composer summary,.compose,body:has(#community) main>h1,body:has(#community) footer';
+const protectedText='.cv-page main h3,script,style,svg,textarea,[contenteditable],.bk-policy-body,.bk-card-info strong,.bk-caption,.bk-modal-head h2,.bk-choice [data-opt] span,.bk-variant span,.bk-line b,.bk-notice,#masked,#review-info b,#accountForm option,#account [href="#profile"],.location-info address';
 function translate(value){
   const key=value.trim();
   if(!key)return value;

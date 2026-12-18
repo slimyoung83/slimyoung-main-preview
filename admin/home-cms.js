@@ -222,27 +222,99 @@
     const intro=title?.closest('section')||$('main > section');
     if(intro)intro.after(section);else $('main').prepend(section);
   }
+  function clinicPhone(phone){
+    const digits=phone.replace(/[()\s-]/g,'');
+    const valid=/^\+?\d{7,15}$/.test(digits);
+    const oldNumber=/02[ -]?318[ -]?2350/g;
+    function replaceNumber(el){
+      // Keep the call icon, button labels, and any decorative markup intact.
+      const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+      for(let text=walker.nextNode();text;text=walker.nextNode()){
+        text.data=text.data.replace(oldNumber,()=>phone);
+      }
+    }
+    const marked=new Set();
+    for(const el of document.querySelectorAll('[data-clinic-phone]')){
+      el.textContent=phone;
+      const a=el.closest('a');
+      if(a)marked.add(a);
+    }
+    for(const el of document.querySelectorAll('main details p'))replaceNumber(el);
+    for(const a of new Set([...marked,...document.querySelectorAll('a[href^="tel:"],a.location-phone')])){
+      const original=a.getAttribute('href')?.replace(/[()\s-]/g,'')==='tel:023182350';
+      if(!original&&!marked.has(a)&&!a.matches('.location-phone'))continue;
+      if(valid)a.href='tel:'+digits;
+      else a.removeAttribute('href');
+      const label=a.getAttribute('aria-label');
+      if(label)a.setAttribute('aria-label',label.replace(oldNumber,()=>phone));
+      const number=a.querySelector('.phone-number');
+      if(number){
+        let parts=phone.split(/[\s-]+/).filter(Boolean);
+        if(parts.length===1)parts=digits.match(/^(02|\+?\d{2,3})(\d{3,4})(\d{4})$/)?.slice(1)||parts;
+        number.replaceChildren(...parts.map(n=>node('span','',n)));
+      }else if(!marked.has(a))replaceNumber(a);
+    }
+  }
   function clinic(item){
     if(!item)return;
-    const target=item.link;
+    const address=item.address.trim();
+    const original=/명동\s*8\s*나길\s*9(?!\d|\s*-\s*\d)/.test(address);
+    const query=encodeURIComponent(address);
+    const urls={
+      naver:'https://map.naver.com/p/search/'+query,
+      kakao:'https://map.kakao.com/?q='+query,
+      google:'https://www.google.com/maps/search/?api=1&query='+query
+    };
+    const providers=Object.keys(urls);
+    const names={
+      ko:['네이버 지도','카카오 지도','구글 지도'],ja:['NAVERマップ','カカオマップ','Google マップ'],
+      zh:['NAVER地图','Kakao地图','谷歌地图'],en:['Naver Map','Kakao Map','Google Maps']
+    }[lang];
     for(const info of document.querySelectorAll('#visit .location-info,.clinic-information-copy')){
-      info.querySelector('h3').textContent=item.title;
-      info.querySelector('address').textContent=item.address;
-      const hours=node('p','hours',item.hours);
-      info.querySelector('.location-hours')?.replaceWith(hours);
-      if(item.body)hours.after(node('p','hours',item.body));
-      info.querySelector('.location-links')?.replaceChildren(...(target?[link(target,words[3]+' ↗')]:[]));
+      const title=info.querySelector('h3'),place=info.querySelector('address');
+      if(title)title.textContent=item.title;
+      if(place)place.textContent=address;
+      // Keep the structured, translated schedule when a draft still uses the clinic defaults.
+      const schedule=info.querySelector('.location-hours');
+      if(schedule){
+        const defaultHours='평일 AM 10:00 ~ PM 08:00\n토요일 AM 10:00 ~ PM 04:00\n일요일·공휴일 휴무';
+        const keep=info.closest('#clinic-hours')&&item.hours.trim().replace(/\r\n/g,'\n')===defaultHours;
+        const hours=keep?schedule:node('p','hours',item.hours);
+        hours.classList.add('location-hours');
+        if(!keep)schedule.replaceWith(hours);
+        if(item.body)hours.after(node('p','hours',item.body));
+      }
+      const nav=info.querySelector('.location-links');
+      if(!nav)continue;
+      const buttons=Array.from(nav.querySelectorAll('a'));
+      const providerOf=b=>providers.find(key=>b.dataset.map===key||b.hostname.includes(key+'.'));
+      for(const [i,key] of providers.entries()){
+        const a=buttons.find(b=>providerOf(b)===key)||buttons.find(b=>!providerOf(b))||node('a','',names[i]);
+        a.href=urls[key];a.target='_blank';a.rel='noopener noreferrer';
+        if(!a.parentElement)nav.append(a);
+      }
+      if(item.link)nav.after(link(item.link,words[3]+' ↗'));
     }
-    const map=$('#visit .location-map-open');
-    if(map){
-      map.removeAttribute('href');map.removeAttribute('target');map.setAttribute('aria-label',item.address);
-      if(item.images.length)map.replaceChildren(photo(item));
-      else if(!item.address.includes('명동8나길 9'))map.replaceChildren(node('strong','map',item.address));
+    for(const map of document.querySelectorAll('#visit .location-map-open')){
+      map.href=urls.naver;map.target='_blank';map.rel='noopener noreferrer';
+      map.setAttribute('aria-label',names[0]+' · '+address);
+      const replacement=item.images?.length?photo(item):!original?node('strong','map',address):null;
+      if(replacement){
+        const previous=map.querySelector('picture,img,.sc-map');
+        if(previous)previous.replaceWith(replacement);else map.prepend(replacement);
+      }
     }
-    for(const text of document.querySelectorAll('main details p')){
-      if(!text.children.length&&text.textContent.includes('02-318-2350'))
-        text.textContent=text.textContent.replaceAll('02-318-2350',item.phone);
+    for(const el of document.querySelectorAll('[data-clinic-address]'))el.textContent=address;
+    for(const el of document.querySelectorAll('[data-clinic-hours]')){
+      el.textContent=item.hours;el.style.whiteSpace='pre-line';
     }
+    if(!original)for(const el of document.querySelectorAll('[data-original-directions]'))el.hidden=true;
+    for(const p of document.querySelectorAll('.location-business p')){
+      for(const text of p.childNodes)if(text.nodeType===3&&/^\s*주소\s*[:：]/.test(text.data)){
+        text.data=text.data.match(/^\s*주소\s*[:：]\s*/)[0]+address+' ';
+      }
+    }
+    clinicPhone(item.phone.trim());
     for(const data of document.querySelectorAll('script[type="application/ld+json"]')){
       try{
         const record=JSON.parse(data.textContent);
@@ -253,16 +325,6 @@
         }
         if(changed)data.textContent=JSON.stringify(record).replaceAll('<','\\u003c');
       }catch{/* Leave unrelated structured data as written. */}
-    }
-    for(const a of document.querySelectorAll('a[href="tel:023182350"]')){
-      a.removeAttribute('href');a.setAttribute('aria-label',item.phone);
-      const number=a.querySelector('.phone-number');
-      if(number)number.replaceChildren(...item.phone.split(/[\s-]+/).map(n=>node('span','',n)));
-      else{
-        a.textContent=a.textContent.replace('02-318-2350',item.phone);
-        const first=a.parentElement.firstChild;
-        if(first?.nodeType===3&&first.textContent.includes('주소'))first.textContent=item.address+' ';
-      }
     }
   }
   async function run(){
@@ -287,7 +349,7 @@
     // The shared carousel already consumes the current market's saved mannequin cases.
     if(!window.SYBoard||!$('[data-case-page]'))gallery(home?featured('beforeafter'):forPage('beforeafter'),'beforeafter');
     clinic(forKind('clinic')[0]);
-    if($('#visit .location-info')){
+    if($('#visit .location-info')&&!document.body.classList.contains('cv-page')){
       const select=node('select','lang');
       select.setAttribute('aria-label','Language');
       for(const [key,name] of Object.entries({ko:'한국어',en:'English',ja:'日本語',zh:'中文'}))

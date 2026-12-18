@@ -1,0 +1,154 @@
+/* Narrow layouts only. The script opts in after finding a visible consultation bar. */
+@media (max-width:900px){
+  body.sy-compact{
+    --sy-bottom:calc(10px + env(safe-area-inset-bottom,0px));
+    --sy-clearance:calc(72px + var(--sy-bottom));
+    padding-bottom:var(--sy-clearance)!important;
+  }
+  html:has(body.sy-compact){scroll-padding-bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+  html:has(.sy-contact-sheet[open]){overflow:hidden}
+  body.sy-compact .hero-quick{display:none!important}
+  .sy-contact-dock,.sy-contact-sheet{
+    color:#30213e;
+    font:500 16px/1.45 'Pretendard Variable',Pretendard,'Noto Sans KR',system-ui,sans-serif;
+    letter-spacing:-.025em;
+    box-sizing:border-box;
+  }
+  .sy-contact-dock *,.sy-contact-sheet *{box-sizing:border-box}
+  .sy-contact-dock{
+    display:flex;align-items:stretch;gap:5px;position:fixed;
+    z-index:85;left:0;right:0;bottom:var(--sy-bottom);margin:0 auto;
+    width:min(456px,calc(100% - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px)));
+    padding:5px;border:1px solid #ffffffba;border-radius:32px;
+    background:#faf7ffed;-webkit-backdrop-filter:blur(15px);backdrop-filter:blur(15px);
+    box-shadow:0 5px 24px #29163d2e,0 1px 4px #311e4d1c;
+  }
+  .sy-contact-dock .sy-contact-trigger,.sy-contact-sheet .sy-sheet-close{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    border:0;cursor:pointer;border-radius:25px;min-width:44px;min-height:46px;padding:0 12px;
+    font:inherit;font-size:15px;line-height:1.2;font-weight:680;white-space:nowrap;letter-spacing:-.02em;
+    color:#52346e;background:#eee6fb;-webkit-tap-highlight-color:transparent;
+  }
+  .sy-contact-dock .sy-contact-trigger{flex:1}
+  .sy-contact-dock .sy-contact-form{
+    background:linear-gradient(110deg,#7132b9,#8932c3);color:white;flex:1.35;
+    box-shadow:inset 0 1px 0 #ffffff26,0 2px 5px #5a2d8033;
+  }
+  .sy-contact-dock button:active,.sy-contact-sheet button:active{filter:brightness(.94)}
+  .sy-contact-dock :focus-visible,.sy-contact-sheet :is(button,a,input,select):focus-visible{
+    outline:2px solid #8245c2;outline-offset:2px;
+  }
+  .sy-contact-trigger svg,.sy-sheet-close svg{
+    width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;
+    stroke-linejoin:round;stroke-linecap:round;
+  }
+  .sy-contact-quick svg,.sy-contact-form svg:last-child{width:17px;height:17px}
+  /* Keep the sandbox's return link in the same row, clear of the map. */
+  body.sy-compact .sy-contact-dock .trial-back{
+    position:static;min-width:46px;min-height:46px;padding:0 7px;font-size:0;
+    color:#56356e!important;border:none;box-shadow:none;background:transparent;white-space:nowrap;
+  }
+  .sy-contact-dock .trial-back::after{content:'관리자';font:600 12px/1.25 system-ui,sans-serif}
+  .sy-contact-dock:has(.trial-back) .sy-contact-trigger{font-size:14px;gap:5px;padding:0 6px}
+  .sy-contact-dock:has(.trial-back) .sy-contact-form svg:last-child{display:none}
+
+  dialog.sy-contact-sheet{
+    position:fixed;inset:0;margin:auto auto calc(8px + var(--sy-keyboard,0px));
+    padding:0;width:min(476px,calc(100% - 16px));max-width:100%;
+    max-height:92vh;max-height:min(94dvh,calc(var(--sy-available,100dvh) - 20px));
+    border:0;border-radius:24px;background:#fcfaff;color:#30213e;
+    box-shadow:0 18px 64px #180c3352;overflow:hidden;overscroll-behavior:contain;
+  }
+  dialog.sy-contact-sheet[open]{display:flex;flex-direction:column}
+  dialog.sy-contact-sheet:not([open]){display:none}
+  dialog.sy-contact-sheet::backdrop{background:#1c102b80}
+  .sy-contact-sheet .sy-sheet-head{
+    display:flex;align-items:center;justify-content:space-between;flex:none;
+    padding:10px 10px 9px 21px;border-bottom:1px solid #eae3f1;
+  }
+  .sy-contact-sheet .sy-sheet-title{font:inherit;font-size:21px;font-weight:720;margin:0;letter-spacing:-.04em;color:#362342}
+  .sy-contact-sheet .sy-sheet-close{min-height:44px;width:44px;padding:0;background:transparent}
+  .sy-contact-sheet .sy-sheet-close svg{width:24px;height:24px}
+  .sy-sheet-scroll{
+    flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scroll-padding-block:12px;
+    padding:16px 18px calc(18px + env(safe-area-inset-bottom,0px));
+  }
+  .sy-contact-sheet .consult-bar.consult-bar-02{
+    position:static;inset:auto;transform:none;width:100%;padding:0;margin:0;
+    border:0;border-radius:0;background:transparent;box-shadow:none;backdrop-filter:none;
+    -webkit-backdrop-filter:none;text-shadow:none;color:inherit;
+  }
+  .sy-contact-sheet .consult-bar-02 .bar-desktop{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+  .sy-contact-sheet .consult-bar-02 .db-brand{display:none}
+  .sy-contact-sheet .consult-bar-02 .db-field{
+    padding:8px 13px;min-height:49px;gap:10px;display:flex;align-items:center;
+    background:#fff;color:#785296;border:1px solid #ded3e9;border-radius:12px;
+  }
+  .sy-contact-sheet .db-field:focus-within{border-color:#9456c4;box-shadow:0 0 0 2px #a767d01f}
+  .sy-contact-sheet .db-field svg,.sy-contact-sheet .db-field>span[aria-hidden]{width:20px;height:20px;font-size:19px;line-height:1}
+  .sy-contact-sheet .db-field :is(input,select){
+    min-height:30px;flex:1;width:100%;color:#30213e;background:#fff;color-scheme:light;
+    font-family:inherit;font-size:16px;font-weight:500;line-height:1.35;
+  }
+  .sy-contact-sheet .db-field option{background:white;color:#30213e}
+  .sy-contact-sheet .db-field input::placeholder{color:#7e7389}
+  .sy-contact-sheet .consult-bar-02 .db-consent{
+    display:flex;align-items:center;min-height:44px;gap:10px;color:#473952;
+    white-space:normal;overflow-wrap:anywhere;line-height:1.45;font-size:14px;
+  }
+  .sy-contact-sheet .db-consent+.db-consent{margin-top:-8px}
+  .sy-contact-sheet .db-consent input{width:21px;height:21px;flex:none;accent-color:#7937bb}
+  .sy-contact-sheet .consult-bar-02 .db-reserve{
+    min-height:50px;background:linear-gradient(110deg,#7132b9,#8932c3);font-size:16px;font-weight:650;
+  }
+  .sy-contact-sheet .consult-bar-02 .db-preview-note{
+    display:block;font-size:12px;line-height:1.45;margin:12px 0 0;text-align:center;color:#665573;
+  }
+  .sy-contact-sheet .quick-items{display:grid;padding:0;gap:4px}
+  .sy-contact-sheet .quick-action{
+    height:auto;min-height:52px;display:flex;align-items:center;flex-direction:row;
+    justify-content:flex-start;text-align:left;padding:5px 8px;gap:12px;color:#392647;
+    background:transparent;border:0;border-radius:12px;cursor:pointer;font:inherit;text-decoration:none;
+  }
+  .sy-contact-sheet .quick-action:hover,.sy-contact-sheet .quick-action:focus-visible{background:#f1e9fc}
+  .sy-contact-sheet .quick-label{
+    order:1;max-width:none;flex:1;margin:0;white-space:normal;opacity:1;overflow:visible;
+    transform:none;transition:none;font-weight:600;font-size:15px;
+  }
+  .sy-contact-sheet .quick-icon{
+    width:38px;height:38px;flex:none;display:grid;place-items:center;
+    border-radius:15px;background:#eee4fa;color:#6937a3;
+  }
+  .sy-contact-sheet .quick-icon svg{width:22px;height:22px}
+  .sy-contact-sheet .quick-booking .quick-icon{background:#7335b5;color:white}
+  .sy-contact-sheet .quick-phone{
+    display:flex;flex-direction:row;align-items:center;justify-content:center;flex-wrap:wrap;
+    width:100%;margin-top:12px;border-radius:14px;padding:14px 8px;gap:7px;
+    min-height:50px;color:#fff;background:#64319a;border:0;box-shadow:none;text-decoration:none;
+  }
+  .sy-contact-sheet .quick-phone>svg{width:21px;height:21px}
+  .sy-contact-sheet .quick-phone .phone-label{font:inherit;font-size:13px}
+  .sy-contact-sheet .quick-phone .phone-label br{display:none}
+  .sy-contact-sheet .quick-phone .phone-number{white-space:nowrap;font:inherit;font-size:17px;font-weight:690}
+  .sy-contact-sheet .phone-number span{display:inline}
+  .sy-contact-sheet .phone-number span+span::before{content:'-'}
+  /* Release space formerly reserved for the expanded form on the home carousel. */
+  body.sy-compact .hero.sy-hero{--dock:var(--sy-clearance)}
+}
+@media(max-width:760px),(max-width:900px) and (max-aspect-ratio:4/5){
+  body.sy-compact .sy-hero .sy-scene{--center:50%}
+  body.sy-compact .sy-hero .sy-scene::after{
+    background:linear-gradient(0deg,#271731 calc(var(--dock) - 55px),#29163bcc calc(var(--dock) + 52px),transparent calc(var(--dock) + 217px));
+  }
+  body.sy-compact .sy-hero .sy-scene .sy-line{left:16px;right:16px}
+  body.sy-compact .sy-hero .sy-controls{left:50%}
+}
+@media(max-width:380px){
+  .sy-contact-dock .sy-contact-trigger{font-size:14px;gap:5px;padding:0 6px}
+  .sy-contact-dock:has(.trial-back) .sy-contact-quick svg{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+  dialog.sy-contact-sheet[open]{animation:sy-contact-rise .18s ease-out}
+  @keyframes sy-contact-rise{from{opacity:.35;transform:translateY(16px)}to{opacity:1;transform:none}}
+}
+
