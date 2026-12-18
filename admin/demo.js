@@ -1,7 +1,3 @@
-'use strict';
-for(const product of window.SY_PROCEDURES) product.photo='../'+product.photo;
-window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].flatMap(area=>
-  ['A','B','C','D'].map(item=>area+' 예시 '+item)));
 // Browser demo only. Read a catalog snapshot, never the booking application's live cart.
 (() => {
   'use strict';
@@ -21,12 +17,118 @@ window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].fl
     return value;
   }
 
-  const catalog = structuredClone(window.SY_PROCEDURES || []).flatMap(p =>
+  const originals = structuredClone(window.SY_PROCEDURES || []);
+  for (const p of originals) {
+    if (/^\/?assets\//.test(p.photo)) p.photo = '../' + p.photo.replace(/^\//,'');
+  }
+  const categories = [...new Set(originals.map(p => p.category))];
+  const defaultPhoto = window.demoProductDefault = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 360"><path fill="#f0ecfa" d="M0 0h500v360H0z"/>' +
+    '<text x="250" y="192" font-size="60" text-anchor="middle" font-family="serif" fill="#755da8">slimyoung</text></svg>');
+  function productList(state, month) {
+    const byId = new Map(originals.map(p => [p.id, {...p, visible:true, custom:false}]));
+    for (const version of state.productVersions || []) {
+      if (version.month <= month) byId.set(version.item.id, version.item);
+    }
+    return [...byId.values()];
+  }
+  const optionRows = products => products.flatMap(p =>
     p.options.map((opt, index) => ({
       id: p.id + ':' + index, productId: p.id, name: p.name, option: opt.name,
       category: p.category, photo: p.photo, minimum: p.minimum ?? 1, original: amount(opt.price), note: p.note || ''
     }))
   );
+  function label(text, field) {
+    if (typeof text !== 'string' || !text.trim() || [...text.trim()].length > 60 || /[\p{C}\p{Zl}\p{Zp}]/u.test(text))
+      fail(field + '은 줄바꿈 없이 1~60자로 입력해 주세요.');
+    return text.trim();
+  }
+  function checkedImage(data) {
+    if (typeof data !== 'string' || data.length > 6990560) fail('사진은 5MB 이하로 등록해 주세요.');
+    const match = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/.exec(data);
+    if (!match) fail('JPG, PNG, WebP 이미지 파일만 등록할 수 있습니다.');
+    let raw;
+    try { raw = atob(match[2]); } catch { fail('이미지 데이터를 읽을 수 없습니다.'); }
+    if (raw.length > 5*1024*1024) fail('사진은 5MB 이하로 등록해 주세요.',413);
+    const valid = {
+      png: raw.startsWith('\x89PNG\r\n\x1a\n\0\0\0\rIHDR') && raw.endsWith('IEND\xaeB\x60\x82'),
+      jpeg: raw.startsWith('\xff\xd8\xff') && raw.endsWith('\xff\xd9'),
+      webp: raw.startsWith('RIFF') && raw.slice(8,12)==='WEBP' && ['VP8 ','VP8L','VP8X'].includes(raw.slice(12,16))
+    };
+    if (!valid[match[1]]) fail('이미지 형식과 내용이 일치하지 않습니다.');
+    return data;
+  }
+  function saveProduct(state, body, month, today, at, revision, entries) {
+    const fields = {
+      create:['name','category','options','image'], update:['id','name','image'], hide:['id'], restore:['id']
+    };
+    if (!record(body) || typeof body.action !== 'string' || !has(fields,body.action) ||
+        Object.keys(body).some(k => !['action','revision',...fields[body.action]].includes(k))) {
+      fail('시술 상품 입력 항목을 확인해 주세요.');
+    }
+    if (body.revision !== revision) fail('다른 화면에서 가격이나 상품을 변경했습니다. 새로고침 후 확인해 주세요.',409);
+    const items = productList(state,month);
+    const creating = body.action === 'create';
+    const prior = items.find(p => p.id === body.id);
+    const edits = [];
+    const event = {month, at, beforeBase:null, afterBase:null, beforePromo:null, afterPromo:null};
+    let item, description;
+    if (creating) {
+      if (!categories.includes(body.category)) fail('시술예약에 등록된 분류를 선택해 주세요.');
+      if (!Array.isArray(body.options) || !body.options.length || body.options.length > 24)
+        fail('가격 옵션을 1~24개 등록해 주세요.');
+      const name = label(body.name, '시술명');
+      const seen = new Set();
+      const options = body.options.map(o => {
+        if (!record(o) || Object.keys(o).sort().join(',') !== 'name,price') fail('옵션명과 정가를 확인해 주세요.');
+        const value = label(o.name, '옵션명'), key = optionKey(value);
+        if (seen.has(key)) fail('같은 상품에 중복된 옵션명이 있습니다.');
+        seen.add(key);
+        return {name:value, price:amount(o.price)};
+      });
+      item = {id:'proc-'+crypto.randomUUID().replaceAll('-',''), name, category:body.category,
+              options, photo:defaultPhoto, visible:true, custom:true, keywords:name, url:''};
+      description = '시술 상품 등록';
+      for (const option of options) edits.push({...event, name, key:item.id+':'+option.name,
+        option:option.name, afterBase:option.price});
+    } else {
+      if (!prior) fail('시술 상품을 찾을 수 없습니다.',404);
+      item = {...prior};
+      if (body.action === 'update') {
+        if (has(body,'name')) item.name = label(body.name,'시술명');
+        if (item.custom) item.keywords = item.name;
+        description = item.name !== prior.name ? '시술명 수정 · 이전 이름 ' + prior.name : '대표 사진 변경';
+      } else {
+        item.visible = body.action === 'restore';
+        description = item.visible ? '시술 상품 복구' : '시술 상품 숨김';
+      }
+    }
+    if (creating || body.action === 'update') {
+      if (items.some(p => p.id !== item.id && optionKey(p.name) === optionKey(item.name)))
+        fail('같은 시술명이 있습니다. 숨김 목록도 확인해 주세요.');
+      if (has(body,'image')) item.photo = body.image === null ?
+        (originals.find(p => p.id === item.id)?.photo || defaultPhoto) : checkedImage(body.image);
+    }
+    if (creating || ['visible','name','photo'].some(k => item[k] !== prior[k])) {
+      edits.push({...event, action:'product', key:'product:'+item.id, name:item.name, option:description});
+      const versions = [...(state.productVersions || [])];
+      const index = versions.findIndex(v => v.month === month && v.item.id === item.id);
+      if (index === -1) versions.push({month,item});
+      else versions[index] = {month,item};
+      const next = {...state, productVersions:versions, pricing:{revision:revision+1, entries:entries.concat(edits)}};
+      const result = window.demoPrices('/api/products',new URLSearchParams(),null,next,today);
+      state.productVersions = versions;
+      state.pricing = next.pricing;
+      return {...result,id:item.id};
+    }
+    return {...window.demoPrices('/api/products',new URLSearchParams(),null,state,today), id:item.id};
+  }
+
+  window.demoCatalog = (state,today) => {
+    const result = window.demoPrices('/api/products',new URLSearchParams(),null,state,today);
+    return result.items.filter(p => p.visible).map(({visible,custom,options,...p}) =>
+      ({...p, options:options.map(({name,price}) => ({name,price}))}));
+  };
   // Keep prices associated with the same named option even if the catalog order changes.
   const manualRow = row => row.productId === 'demo-lipo' || row.productId === 'custom';
   const itemKey = row => manualRow(row) ? row.id : row.productId + ':' + row.option;
@@ -45,13 +147,13 @@ window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].fl
   const customId = /^custom:[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/;
   const optionKey = text => text.normalize('NFKC').trim().replace(/\s+/gu, ' ').toUpperCase().toLowerCase();
   function feeStructure(initial, entries, body, month, currentMonth, at, edits) {
-    const groups = new Map(), ids = new Set();
+    const groups = new Map([...categories, '지방흡입'].map(c => [c,[]])), ids = new Set();
     for (const row of initial) {
       if (!groups.has(row.category)) groups.set(row.category, []);
       groups.get(row.category).push(row);
       ids.add(row.id);
     }
-    function add(id, category, label) {
+    function add(id, category, label, replay = false) {
       const group = groups.get(category);
       const option = typeof label === 'string' ? label.trim() : '';
       if (!group) fail('기존 수가표 분류를 선택해 주세요.');
@@ -60,7 +162,7 @@ window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].fl
         fail('항목 이름은 줄바꿈 없이 1~100자로 입력해 주세요.');
       }
       const normalized = optionKey(option);
-      if (group.some(row => optionKey(row.option) === normalized)) fail(category + '에 같은 이름의 항목이 있습니다.');
+      if (!replay && group.some(row => optionKey(row.option) === normalized)) fail(category + '에 같은 이름의 항목이 있습니다.');
       group.push({id, productId:'custom', category, name:category, photo:'', option, minimum:1,
         note:category === '지방흡입' ? '마취비 포함' : '', original:null});
       ids.add(id);
@@ -79,8 +181,14 @@ window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].fl
     }
     for (const entry of entries) {
       if (entry.month > month) continue;
-      if (entry.action === 'add') add(entry.key, entry.name, entry.option);
-      if (entry.action === 'reorder') reorder(entry.name, entry.order);
+      if (entry.action === 'add') add(entry.key, entry.name, entry.option, true);
+      if (entry.action === 'reorder' && groups.has(entry.name)) {
+        // A later hide/add can change the set of booking IDs in an old order.
+        // Retain relative order for the remaining IDs and append new rows.
+        const ranks = new Map(entry.order.map((id,position) => [id,position]));
+        const rank = row => ranks.get(row.id) ?? ranks.size;
+        groups.get(entry.name).sort((a,b) => rank(a)-rank(b));
+      }
     }
     if (body) {
       const {additions = [], order = {}} = body;
@@ -107,7 +215,7 @@ window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].fl
     const enabled = Array.isArray(labels) && labels.length === 16 &&
       Array.from(labels).every(label => typeof label === 'string' && label.trim());
     if (fees && !enabled) fail('체험용 수가표를 사용할 수 없습니다.', 403);
-    if (!catalog.length) fail('시술 목록을 불러오지 못했습니다.', 503);
+    if (!originals.length) fail('시술 목록을 불러오지 못했습니다.', 503);
     const manual = fees ? labels.map((option, i) => ({
       id:'demo-lipo:' + i, productId:'demo-lipo', category:'지방흡입', name:'지방흡입',
       photo:'', option, minimum:1, note:'마취비 포함', original:null
@@ -118,9 +226,12 @@ window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].fl
     const at = today + 'T' + kst.slice(11, 19) + '+09:00';
     const {revision, entries} = state.pricing ?? {revision: 0, entries: []};
     const write = body != null;
-    const keys = [...query.keys()];
+    const keys = [...(query ?? new URLSearchParams()).keys()];
     let month = currentMonth;
-    if (write) {
+    if (path === '/api/products') {
+      if (keys.length) fail('상품 요청 주소를 확인해 주세요.');
+      if (write) return saveProduct(state, body, month, today, at, revision, entries);
+    } else if (write) {
       if ((!fees && path !== '/api/prices') || keys.length) fail('저장할 수 없는 경로입니다.', 405);
       const fields = fees ? ['changes','month','revision','additions','order'] : ['changes','month','revision'];
       if (!record(body) || Object.keys(body).some(field => !fields.includes(field))) {
@@ -147,7 +258,7 @@ window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].fl
     const bases = new Map(), promos = new Map();
     for (const edit of entries) {
       validateMonth(edit.month);
-      if (edit.action === 'add' || edit.action === 'reorder') continue;
+      if (edit.action === 'add' || edit.action === 'reorder' || edit.action === 'product') continue;
       if (edit.beforeBase !== null) amount(edit.beforeBase);
       if (edit.afterBase !== null) amount(edit.afterBase);
       if (edit.beforePromo !== null) amount(edit.beforePromo);
@@ -177,6 +288,23 @@ window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].fl
       return {entries: history.reverse()};
     }
 
+    const products = productList(state,month);
+    if (path === '/api/products') {
+      const items = products.map(p => {
+        const options = p.options.map((o,i) => {
+          const key = p.id + ':' + o.name;
+          const base = bases.get(key)?.value ?? o.price;
+          const promo = promos.get(key)?.get(month)?.promo ?? null;
+          return {id:p.id + ':' + i, name:o.name, base, promo, price:promo ?? base};
+        });
+        const item = {...p, options};
+        if (p.id === 'thread') item.note = '1줄 ' + options[0].price.toLocaleString('ko-KR') +
+          '원이며 ' + p.minimum + '줄부터 선택할 수 있습니다.';
+        return item;
+      });
+      return {month, items, categories:[...categories], revision, token:'demo'};
+    }
+    const catalog = optionRows(products.filter(p => p.visible));
     const edits = [];
     const source = fees ? feeStructure(catalog.concat(manual), entries, body, month, currentMonth, at, edits) : catalog;
     const rows = source.map(({note, ...row}) => {
@@ -191,7 +319,9 @@ window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].fl
       return priceOf(row);
     });
     const result = {month, currentMonth, today, revision, rows};
-    if (path === '/api/quote') return result;
+    if (path === '/api/quote') {
+      return {month, currentMonth, today, rows:rows.map(({original,...row}) => row)};
+    }
     result.token = 'demo';
     if (!write) return result;
 
@@ -262,14 +392,18 @@ window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].fl
 // Static demo. All data belongs to the calling tab. No network or storage access.
 (() => {
   'use strict';
-  const kinds = ['beforeafter', 'youtube', 'notice', 'event'];
-  const limits = { title:100, category:40, body:5000, youtube:2048, start:10, end:10 };
-  const fields = new Set(['kind','id','revision','visible','consent','images',...Object.keys(limits)]);
+  const kinds = ['beforeafter','selfie','hero','popup','youtube','notice','event','clinic','detail'];
+  const pages = new Set(["abdomen-liposuction","arm-liposuction","body-contouring","botox","brand-story","breast-fat-grafting","calf-liposuction","clinic-information","clinic-tour","dual-cut-injection","face-fat-grafting","face-liposuction","filler","gynecomastia-liposuction","hip-fat-grafting","laser-lifting","medical-director","medical-pt","one-day-fat-extraction","prp-fat-grafting","safety-system","skinbooster","stem-cell-fat-grafting","thigh-liposuction","thread-lifting"]);
+  const translated = {title:100, category:40, body:5000, faq:4000, cautions:2000, address:300, hours:800};
+  const protectedImage = kind => kind==='beforeafter'||kind==='selfie';
+  const limits = { ...translated, link:2048, slug:60, phone:30, youtube:2048, start:10, end:10 };
+  const fields = new Set(['kind','id','revision','visible','consent','images','rank','main','featured','translations',...Object.keys(limits)]);
   const imagePrefix = /^data:image\/(jpeg|png|webp);base64,/;
-  const maxImage = 5 * 1024 * 1024;
+  const maxImage = 1024 * 1024;
   const mediaPath = /^\/media\/[0-9a-f-]{36}$/;
   const record = v => v !== null && typeof v === 'object' && !Array.isArray(v);
-  const copy = item => ({...item, images:[...item.images]});
+  const copy = item => structuredClone(item);
+  const order = (a,b) => Number(b.featured)-Number(a.featured)||a.rank-b.rank;
   const fail = (message, status=400) => {throw Object.assign(new Error(message), {status})};
 
   function uid() {
@@ -302,7 +436,7 @@ window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].fl
   function validateImage(value) {
     const match = imagePrefix.exec(value);
     if (!match) fail('JPG, PNG, WebP 이미지만 등록할 수 있습니다.');
-    const large = () => fail('이미지 한 장의 크기는 5MB 이하여야 합니다.', 413);
+    const large = () => fail('이미지 한 장의 크기는 1MB 이하여야 합니다.', 413);
     const encoded = value.slice(match[0].length);
     if (encoded.length > Math.ceil(maxImage / 3) * 4) large();
     if (encoded.length % 4 || /[^a-zA-Z0-9+/=]/.test(encoded)) fail('이미지 데이터를 확인해 주세요.');
@@ -316,6 +450,45 @@ window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].fl
         : raw.startsWith('RIFF') && /^WEBPVP8[ LX]$/.test(raw.slice(8,16)) &&
           [4,5,6,7].reduce((n,i) => n + raw.charCodeAt(i) * 256**(i-4), 0) === raw.length - 8;
     if (!matches) fail('이미지 파일의 형식과 내용이 일치하지 않습니다.');
+  }
+
+  // Only approved paths on this trial site. Never concatenate arbitrary input into outbound links.
+  function safeLink(link) {
+    if (!link || link==='/home/' || link==='/procedure-booking.html') return true;
+    if (/^\/showcase\.html(?:#(?:beforeafter|selfie|notice|event|youtube))?$/.test(link)) return true;
+    if (/^\/community\.html(?:#(?:login|join|qna|reviews))?$/.test(link)) return true;
+    const match = link.match(/^\/home\/([a-z-]+)\.html$/);
+    return !!match && pages.has(match[1]);
+  }
+
+  function options(data,item) {
+    item.rank = data.rank===undefined ? 100 : data.rank;
+    if (!Number.isInteger(item.rank) || item.rank<0 || item.rank>9999) fail('표시 순서는 0~9999 사이의 정수로 입력해 주세요.');
+    for(const name of ['main','featured']) {
+      item[name] = data[name]===undefined ? name==='main' : data[name];
+      if(typeof item[name]!=='boolean') fail('노출 위치와 대표 영상 설정을 확인해 주세요.');
+    }
+    if(item.featured && item.kind!=='youtube') fail('대표 영상은 유튜브에서 설정합니다.');
+    if(item.slug && (!['detail','beforeafter','selfie'].includes(item.kind)||!pages.has(item.slug)))
+      fail('목록에서 상세페이지를 선택해 주세요.');
+    if(item.kind==='detail'&&!item.slug) fail('수정할 상세페이지를 선택해 주세요.');
+    if(item.phone && (!/^\+?[0-9() -]{7,30}$/.test(item.phone)||!/^\d{7,15}$/.test(item.phone.replace(/\D/g,''))))
+      fail('전화번호 형식을 확인해 주세요. 체험에는 가상 번호만 사용하세요.');
+    if(item.kind==='clinic'&&(!item.phone||!item.address||!item.hours)) fail('대표 전화, 진료시간과 주소를 입력해 주세요.');
+    if(!safeLink(item.link)) fail('체험판은 /home/ 또는 /showcase.html#event 같은 사이트 내부 링크만 지원합니다.');
+    const translations=data.translations===undefined?{}:data.translations;
+    if(!record(translations)) fail('번역 언어를 확인해 주세요.');
+    item.translations={};
+    for(const [lang,values] of Object.entries(translations)){
+      if(!['en','ja','zh'].includes(lang)||!record(values))fail('지원하는 언어를 선택해 주세요.');
+      const out={};
+      for(const [key,text] of Object.entries(values)){
+        if(!Object.hasOwn(translated,key)||typeof text!=='string'||[...text].length>translated[key]||/[\0\ud800-\udfff]/u.test(text))
+          fail('번역 문구와 길이를 확인해 주세요.');
+        if(text.trim())out[key]=text.trim();
+      }
+      if(Object.keys(out).length)item.translations[lang]=out;
+    }
   }
 
   function validate(data) {
@@ -348,8 +521,10 @@ window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].fl
     }
     const images = data.images === undefined ? [] : data.images;
     if (!Array.isArray(images)) fail('이미지 목록을 확인해 주세요.');
+    options(data,item);
+    if(protectedImage(item.kind)&&!item.consent)fail('개인정보가 없는 체험용 이미지만 사용하는지 확인하세요.');
+    if(['selfie','hero','popup'].includes(item.kind)&&!images.length)fail('체험용 이미지를 한 장 선택해 주세요.');
     if (item.kind === 'beforeafter') {
-      if (!item.consent) fail('전후사진은 게시 동의를 확인한 후 저장할 수 있습니다.');
       if (images.length !== 2) fail('시술 전과 후 사진을 각각 한 장씩 등록해 주세요.');
     } else if (images.length > 1) fail('이미지는 한 장까지 등록할 수 있습니다.');
     return item;
@@ -374,12 +549,12 @@ window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].fl
   window.demoContent = (path,query,body,state,today) => {
     const {items=[],media={}} = state.content || {};
     if (body == null) {
-      if (path === '/api/content') return {token:'demo',today,items:items.map(copy)};
+      if (path === '/api/content') return {token:'demo',today,items:items.map(copy).sort(order)};
       if (path !== '/api/showcase') fail('요청한 경로를 찾을 수 없습니다.',404);
       const active = items.filter(item => item.visible === true &&
         (!item.start || item.start <= today) && (!item.end || item.end >= today) &&
-        (item.kind !== 'beforeafter' || item.consent === true));
-      return {today, items:active.map(item => {
+        (!protectedImage(item.kind) || item.consent === true));
+      return {today, items:active.sort(order).map(item => {
         const result = copy(item);
         delete result.consent;
         return result;
@@ -400,6 +575,7 @@ window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].fl
     if (path !== '/api/content') fail('저장할 수 없는 경로입니다.',405);
     const item = validate(body);
     const old = body.id === undefined || body.id === '' ? null : existing(body,items);
+    if(old&&item.kind!==old.kind)fail('기존 게시물의 종류는 변경할 수 없습니다.');
     item.id = old ? old.id : uid();
     item.revision = old ? old.revision+1 : 1;
     const kst = new Date(Date.now() + 9*3600000).toISOString();
@@ -423,14 +599,157 @@ window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].fl
 })();
 
 ;
-// The public preview has no connection to the clinic's database or booking service.
+// Static preview only. Operations use the caller's per-tab state and never send requests.
 (() => {
   'use strict';
-  const key = 'slimyoung.preview.admin.20261218.v1';
-  const kst = () => new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+  const fail = (text, status=400) => { throw Object.assign(Error(text), {status}); };
+  const value = (v, max) => {
+    if (typeof v !== 'string' || !v.trim() || v.trim().length > max) fail('입력 내용을 확인해 주세요.');
+    return v.trim();
+  };
+  const channel = s => ['direct','kakao','naver','instagram','youtube','google','blog','other'].includes(s) ? s : 'other';
+  const date = (day, offset) => new Date(Date.parse(day) + offset*86400000).toISOString().slice(0,10);
+  const uid = () => Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+  const ok = () => ({ok:true});
+  function examples(day) {
+    const joined = date(day,-1)+'T10:00:00+09:00';
+    const member = {id:'sample',login:'demo-01',nick:'예시 회원',joined,source:'direct',agreed:joined,marketing:'',state:'active'};
+    const post = (id,kind,state,title,body) => ({id,author:member.id,kind,state,title:'[예시] '+title,body,
+      created:joined,answer:'',pinned:false,version:1});
+    return {members:[member],current:null,traffic:[],posts:[
+      post('sample-qna','qna','private','상담 문의 작성 예시','관리자 화면에서 답변을 등록한 뒤 여기서 확인해 보세요.'),
+      post('sample-review','review','pending','후기 승인 대기 예시','게시판 관리에서 공개 여부를 바꿔 볼 수 있는 예시 글입니다.'),
+      post('sample-visible','review','public','공개 후기 표시 예시','실제 시술 후기가 아닙니다. 이 글로 공개 화면과 상단 고정 기능을 확인해 보세요.')
+    ]};
+  }
+  function close(o,member,state) {
+    member.state=state;
+    if (state!=='active' && o.current===member.id) o.current=null;
+    if (state==='withdrawn') {
+      o.posts=o.posts.filter(p=>p.author!==member.id);
+      Object.assign(member,{login:null,nick:'탈퇴 회원',marketing:'',agreed:'',source:'other'});
+    }
+  }
+  function posts(o,me,staff=false) {
+    return o.posts.filter(p=>staff || p.author===me?.id || (p.kind==='review' && p.state==='public'))
+      .map(({author,...p})=>({...p,nick:o.members.find(m=>m.id===author)?.nick || '체험 회원',mine:author===me?.id}))
+      .sort((a,b)=>Number(b.pinned)-Number(a.pinned));
+  }
+  function community(o,me,d,now) {
+    if (d==null) return {me:me ? {...me} : null,posts:posts(o,me),
+      profiles:o.members.filter(m=>m.state==='active').map(({id,nick})=>({id,nick}))};
+    if ('password' in d || 'login' in d) fail('체험에서는 아이디와 비밀번호를 입력하지 않습니다.');
+    if (d.action==='register') {
+      const nick=value(d.nick,20);
+      if (!d.consent) fail('체험용 계정임을 확인해 주세요.');
+      if (o.members.some(m=>m.nick===nick && m.state!=='withdrawn')) fail('이 탭에서 이미 사용 중인 별칭입니다.',409);
+      const id=uid();
+      o.members.unshift({id,login:'demo-'+String(o.members.length+1).padStart(2,'0'),nick,source:channel(d.source),
+        state:'active',joined:now,agreed:now,marketing:d.marketing===true ? now : ''});
+      o.current=id;
+    } else if (d.action==='login') {
+      const user=o.members.find(m=>m.id===(d.profile || 'sample') && m.state==='active');
+      if (!user) fail('사용할 수 있는 체험 회원을 선택해 주세요.',401);
+      o.current=user.id;
+    } else if (d.action==='logout') o.current=null;
+    else if (!me) fail('체험 회원으로 로그인해 주세요.',401);
+    else if (d.action==='post' && ['review','qna'].includes(d.kind)) {
+      o.posts.unshift({id:uid(),author:me.id,kind:d.kind,title:value(d.title,100),body:value(d.body,3000),
+        state:d.kind==='review'?'pending':'private',created:now,answer:'',pinned:false,version:1});
+    } else if (d.action==='delete') {
+      const i=o.posts.findIndex(p=>p.id===d.id && p.author===me.id);
+      if (i<0) fail('내가 작성한 글만 삭제할 수 있어요.',403);
+      o.posts.splice(i,1);
+    } else if (d.action==='marketing' && typeof d.enabled==='boolean') me.marketing=d.enabled ? now : '';
+    else if (d.action==='withdraw' && d.confirm==='탈퇴') close(o,me,'withdrawn');
+    else fail('회원 요청을 확인해 주세요.');
+    return ok();
+  }
+  function moderate(o,d) {
+    if (d.action==='member') {
+      const m=o.members.find(m=>m.id===d.id);
+      if (!m || d.previous!==m.state || m.state==='withdrawn') fail('회원 상태를 다시 확인해 주세요.',409);
+      if (!['active','suspended','withdrawn'].includes(d.state) || (d.state==='withdrawn' && d.confirm!=='탈퇴'))
+        fail('변경할 상태와 확인 문구를 확인해 주세요.');
+      close(o,m,d.state);
+      return ok();
+    }
+    const p=o.posts.find(p=>p.id===d.id);
+    if (!p || p.version!==d.version) fail('게시물이 변경되었습니다. 다시 조회해 주세요.',409);
+    if (d.action==='delete' && d.confirm==='삭제') {
+      o.posts=o.posts.filter(r=>r!==p);
+      return ok();
+    }
+    const states=p.kind==='review'?['pending','public','hidden']:['private'];
+    if (d.action!=='moderate' || !states.includes(d.state) || typeof d.answer!=='string' || d.answer.length>3000)
+      fail('공개 범위와 답변을 확인해 주세요.');
+    Object.assign(p,{state:d.state,answer:d.answer.trim(),pinned:d.state==='public' && d.pinned===true,version:p.version+1});
+    return ok();
+  }
+  function catalog(state,today) {
+    const all=window.demoCatalog(state,today);
+    return (Array.isArray(all)?all:all.items).filter(p=>p.visible!==false);
+  }
+  function track(o,d,state,today) {
+    const event=d.event,source=channel(d.source),item=event==='product'?value(d.item,64):'';
+    if (!['view','book','complete','product','consult'].includes(event)) fail('집계 항목을 확인해 주세요.');
+    if (item && !catalog(state,today).some(p=>p.id===item)) fail('집계할 시술이 없습니다.');
+    const row=o.traffic.find(r=>r.day===today && r.source===source && r.event===event && r.item===item);
+    if (row) row.hits++;
+    else o.traffic.push({day:today,event,source,item,hits:1});
+    return ok();
+  }
+  function report(o,q,state,today) {
+    const view=q.get('view') || 'dashboard', days=Number(q.get('days') || '7');
+    if (![7,30,90].includes(days)) fail('조회 기간을 확인해 주세요.');
+    const first=date(today,1-days), base={first,today,days,token:'demo'};
+    if (view==='board') return {...base,posts:posts(o,null,true)};
+    if (view==='members') return {...base,members:o.members.map(m=>({...m}))};
+    if (!['dashboard','stats'].includes(view)) fail('조회 항목을 확인해 주세요.');
+    const items=(state.content?.items || []).filter(r=>r.visible);
+    const products=catalog(state,today);
+    const questions=o.posts.filter(p=>p.kind==='qna');
+    return {...base,visible:products.length,products:Object.fromEntries(products.map(p=>[p.id,p.name])),
+      active:o.members.filter(m=>m.state==='active').length,joined:o.members.filter(m=>m.joined.startsWith(today)).length,
+      questions:questions.filter(p=>p.created.startsWith(today)).length,
+      waiting:{review:o.posts.filter(p=>p.state==='pending').length,qna:questions.filter(p=>!p.answer).length},
+      traffic:o.traffic.filter(r=>r.day>=first && r.day<=today).map(r=>({...r})),
+      published:items.filter(r=>(!r.start || r.start<=today) && (!r.end || r.end>=today)).length,
+      scheduled:items.filter(r=>r.start>today).sort((a,b)=>a.start.localeCompare(b.start)).slice(0,5)
+        .map(({kind,title,start})=>({kind,title,start}))};
+  }
+  window.demoOps=(path,query,body,state,today)=>{
+    const o=state.ops ??= examples(today);
+    const me=o.members.find(m=>m.id===o.current && m.state==='active');
+    const now=today+'T'+new Date(Date.now()+9*3600000).toISOString().slice(11,19)+'+09:00';
+    if (body!=null && (typeof body!=='object' || Array.isArray(body))) fail('요청 형식을 확인해 주세요.');
+    if (path==='/api/member/status' && body==null) return {signedIn:!!me};
+    if (path==='/api/community') return community(o,me,body,now);
+    if (path==='/api/track' && body!=null) return track(o,body,state,today);
+    if (path==='/api/ops') return body==null?report(o,query,state,today):moderate(o,body);
+    fail('지원하지 않는 요청입니다.',405);
+  };
+})();
+
+;
+// Static preview exclusively. The calling tab owns its sample data.
+(() => {
+  'use strict';
+  const key='slimyoung.preview.suite.20261218.v2';
+  const kst=()=>new Date(Date.now()+9*3600000).toISOString().slice(0,10);
+  const root='/slimyoung-main-preview/admin/';
+  window.demoPath=path=>{
+    if(typeof path!=='string')return '';
+    if(path.startsWith('/home/')){
+      const tail=path.slice(6);
+      return root+(tail && !/^[?#]/.test(tail)?tail:'home.html'+tail);
+    }
+    if(/^\/(?:community|procedure-booking|showcase)\.html(?:[?#]|$)/.test(path))return root+path.slice(1);
+    return path;
+  };
+  window.demoFeeLabels=Object.freeze(['팔뚝','복부','허벅지','기타'].flatMap(area=>['A','B','C','D'].map(item=>area+' 예시 '+item)));
   function sample(mark,shade) {
-    const c = document.createElement('canvas');
-    c.width=420;c.height=360;
+    const c=document.createElement('canvas');c.width=420;c.height=360;
     const ctx=c.getContext('2d');
     ctx.fillStyle=shade;ctx.fillRect(0,0,420,360);
     ctx.fillStyle='#ffffff50';ctx.beginPath();ctx.arc(210,160,96,0,Math.PI*2);ctx.fill();
@@ -439,57 +758,79 @@ window.demoFeeLabels = Object.freeze(['팔뚝','복부','허벅지','기타'].fl
     return c.toDataURL('image/png');
   }
   function examples(){
-    const today=kst();
-    const trial={};
+    const today=kst(), trial={};
     const add=(kind,title,body,more={})=>window.demoContent('/api/content',null,
-      {kind,title,body,category:'체험 예시',visible:true,...more},trial,today);
-    add('beforeafter','전후사진 비교 예시','비교 화면을 확인하기 위한 도형입니다. 실제 환자 사진은 사용하지 마세요.',
+      {kind,title,body,category:'체험 예시',visible:true,main:false,...more},trial,today);
+    add('beforeafter','전후사진 비교 예시','비교 화면 확인을 위한 도형입니다. 실제 환자 사진은 사용하지 마세요.',
       {consent:true,images:[sample('A','#e9e5f5'),sample('B','#d8c7f0')]});
-    add('youtube','슬림영 유튜브 영상 예시','관리자에서 유튜브 주소를 바꾸고 동영상 소개와 썸네일을 등록해 보세요.',
-      {youtube:'https://youtu.be/GPjhrhP1Jh4'});
-    add('notice','[예시] 진료 일정 안내','공지 제목과 내용을 수정하고 공개 시작일과 종료일을 설정해 보세요.\n이 글은 관리자 체험용 예시입니다.');
-    add('event','[예시] 이달의 프로모션','행사 내용과 배너를 바꾸고 공개 기간을 지정해 보세요. 가격은 시술 가격 관리에서 따로 설정합니다.',
-      {start:today.slice(0,8)+'01'});
+    add('youtube','슬림영 유튜브 영상 예시','썸네일과 대표 영상을 지정해 보세요.',{youtube:'https://youtu.be/GPjhrhP1Jh4'});
+    add('notice','[예시] 진료 일정 안내','공지 제목과 내용을 수정하고 공개 시작일과 종료일을 설정해 보세요.');
+    add('event','[예시] 이달의 프로모션','행사 내용과 배너를 바꾸고 시작일과 종료일을 설정해 보세요.',{start:today.slice(0,8)+'01'});
     return trial;
   }
-  function readState(){
-    try {
-      const raw=sessionStorage.getItem(key);
-      if(raw)return JSON.parse(raw);
-    } catch {}
-    return examples();
+  // Reuse identical images across local snapshots to avoid quota waste.
+  function pack(value){
+    const media=[], indices=new Map();
+    const body=JSON.stringify(value,(k,v)=>{
+      if(typeof v!=='string'||v.length<400||!v.startsWith('data:image/'))return v;
+      if(!indices.has(v)){indices.set(v,media.length);media.push(v)}
+      return {__trialImage:indices.get(v)};
+    });
+    return JSON.stringify({media,body});
   }
-  let state=readState();
-  const json=(payload,status=200)=>({ok:status<400,status,json:async()=>payload});
-  window.demoSrc = src=>window.demoMedia(src,state);
-  window.demoFetch = async (input,opts={})=>{
-    try {
-      const u=new URL(input,location.origin);
-      const post=opts.method==='POST';
-      if(u.origin!==location.origin||!/^\/api\/(content(\/delete)?|showcase|fees|prices|quote|history)$/.test(u.pathname)||
-          (opts.method && !['GET','POST'].includes(opts.method)))return json({error:'지원하지 않는 경로입니다.'},404);
-      const next=post?structuredClone(state):state;
-      const action=['/api/fees','/api/prices','/api/quote','/api/history'].includes(u.pathname)?window.demoPrices:window.demoContent;
-      const result=action(u.pathname,u.searchParams,post?JSON.parse(opts.body):null,next,kst());
-      if(post){
-        try{sessionStorage.setItem(key,JSON.stringify(next))}
-        catch(e){
-          return json({error:e.name==='QuotaExceededError'?'탭의 저장 용량이 부족합니다. 더 작은 이미지로 바꾸거나 체험 게시물을 정리해 주세요.':'이 브라우저에서 탭 저장을 사용할 수 없습니다. 다른 브라우저에서 다시 시도해 주세요.'},413);
-        }
-        state=next;
-      }
-      return json(result);
-    }catch(e){return json({error:e.message||'입력한 내용을 확인해 주세요.'},e.status||400)}
-  };
-  addEventListener('pageshow',e=>{
-    if(e.persisted){
-      const current=readState();
-      if(JSON.stringify(current)!==JSON.stringify(state))location.reload();
+  function read(){
+    try{
+      const raw=sessionStorage.getItem(key);
+      if(raw){const {media,body}=JSON.parse(raw);
+        return JSON.parse(body,(k,v)=>v&&typeof v==='object'&&Number.isInteger(v.__trialImage)?media[v.__trialImage]:v);}
+    }catch{}
+    return {state:examples(),backups:[]};
+  }
+  let current=read();
+  const catalog=()=>{window.SY_PROCEDURES=window.demoCatalog(current.state,kst())};
+  catalog();
+  window.demoSrc=src=>window.demoMedia(src,current.state);
+  const reply=(value,status=200)=>({ok:status<400,status,json:async()=>structuredClone(value)});
+  const copyInfo=({data,...info})=>info;
+  function backups(path,body,next){
+    if(path==='/api/backups'&&!body)return {items:next.backups.map(copyInfo)};
+    if(!body||!['/api/backups/create','/api/backups/restore'].includes(path))throw Error('잘못된 백업 요청입니다.');
+    const restoring=path.endsWith('/restore');
+    const snapshot=next.backups.find(b=>b.id===body.id);
+    if(restoring&&(!snapshot||body.confirm!=='복원'))throw Error('복원할 자료를 다시 선택해 주세요.');
+    const data=structuredClone(next.state);
+    const item={data,kind:restoring?'safety':'manual',id:crypto.randomUUID(),createdAt:new Date().toISOString(),size:new Blob([JSON.stringify(data)]).size,available:true};
+    next.backups.unshift(item);
+    if(restoring){
+      next.state=structuredClone(snapshot.data);
+      if(next.state.ops)next.state.ops.current=null;
     }
-  });
+    return {item:copyInfo(item)};
+  }
+  window.demoFetch=async(input,options={})=>{
+    try{
+      const u=new URL(input,location.origin),p=u.pathname,post=options.method==='POST';
+      if(u.origin!==location.origin||!p.startsWith('/api/')||(options.method&&!['GET','POST'].includes(options.method)))return reply({error:'체험 범위를 벗어난 요청입니다.'},404);
+      const next=post?structuredClone(current):current,body=post?JSON.parse(options.body):null;
+      let result;
+      if(p.startsWith('/api/backups'))result=backups(p,body,next);
+      else{
+        const fn=['/api/products','/api/fees','/api/prices','/api/quote','/api/history'].includes(p)?window.demoPrices:
+          ['/api/content','/api/content/delete','/api/showcase'].includes(p)?window.demoContent:window.demoOps;
+        result=fn(p,u.searchParams,body,next.state,kst());
+      }
+      if(post){
+        try{sessionStorage.setItem(key,pack(next))}
+        catch{ return reply({error:'탭 저장 공간이 부족하거나 차단됐습니다. 이미지 크기를 줄이거나 체험 데이터를 초기화하세요.'},413) }
+        current=next;if(p==='/api/products'||p==='/api/backups/restore')catalog();
+      }
+      return reply(result);
+    }catch(err){return reply({error:err.message||'입력한 값을 확인해 주세요.'},err.status||400)}
+  };
+  addEventListener('pageshow',event=>{if(event.persisted)location.reload()});
   document.querySelector('#trial-reset')?.addEventListener('click',()=>{
-    if(!confirm('이 탭에서 수정한 가격과 체험 게시물을 지우고 처음 예시로 돌아갈까요?'))return;
-    try{sessionStorage.removeItem(key)}catch{}
+    if(!confirm('이 탭에서 수정한 예시와 체험 백업을 모두 초기화할까요?'))return;
+    try{sessionStorage.removeItem(key);for(const k of Object.keys(sessionStorage))if(k.startsWith('sy.demo.popup.')||k==='sy.site.lang'||k==='sy.ref')sessionStorage.removeItem(k)}catch{}
     location.reload();
   });
 })();

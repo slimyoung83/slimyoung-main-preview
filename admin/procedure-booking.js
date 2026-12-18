@@ -2,6 +2,7 @@
 'use strict';
 const $=s=>document.querySelector(s);
 const app=$('#booking');
+const html=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // Keep the shared catalog immutable. Cart lines retain references to these local options.
 const products=structuredClone(window.SY_PROCEDURES);
 const find=id=>products.find(p=>p.id===id);
@@ -20,7 +21,7 @@ const symbols={
 };
 const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${symbols[k]}</svg>`;
 app.querySelectorAll('[data-i]').forEach(s=>s.innerHTML=icon(s.dataset.i));
-const categories=['전체','레이저 리프팅','스킨부스터','보톡스·필러','지방분해주사','실리프팅','실펌엑스','수액'];
+const categories=['전체','레이저 리프팅','스킨부스터','보톡스·필러','지방분해주사','실리프팅','실펌엑스','수액'].filter(name=>name==='전체'||products.some(p=>p.category===name));
 const cart=new Map(), liked=new Set();
 let category='전체',favorites=false,step=0,consult=false,position=0,active=null,draft,editKey,focusCard,toastHandle;
 const keyOf=(p,i)=>p.id+':'+i;
@@ -48,7 +49,7 @@ async function requestQuote(){
  const validAmount=n=>Number.isSafeInteger(n)&&n>0;
  for(const p of products)p.options.forEach((o,i)=>{
    const row=options.get(keyOf(p,i));
-   if(!row||row.productId!==p.id||row.option!==o.name||!validAmount(row.base)||!validAmount(row.price)||row.price!==(row.promo??row.base))throw Error('Incomplete price list');
+   if(!row||row.productId!==p.id||row.name!==p.name||row.option!==o.name||!validAmount(row.base)||!validAmount(row.price)||row.price!==(row.promo??row.base))throw Error('Incomplete price list');
  });
  return {month,today,options};
 }
@@ -104,19 +105,19 @@ function renderCards(){
     const first=list[0], last=list[list.length-1];
     const label=p.minimum?`${p.minimum}줄부터 · 1줄 ${money(p.options[0].price)}`:p.id==='dualcut'&&list.length===3?'이중턱 / 볼 / 턱선 중 1부위':p.options[first.i].name+(list.length>1?` 외 ${list.length-1}개 옵션`:'');
     return `<article class="bk-card ${selected?'is-in':''}" data-id="${p.id}">
-    <button class="bk-open" data-open="${p.id}" aria-label="${p.name} 옵션 보기">
-      <span class="bk-photo"><img src="${p.photo}" alt="" loading="lazy">${selected?`<span>${icon('check')} 담았어요</span>`:''}</span>
-      <span class="bk-card-info"><small>${p.category===p.name?'레이저':p.category}${list.some(it=>p.options[it.i].promo!=null)?promoBadge:''}</small><strong>${p.name}</strong>
-      <span class="bk-caption">${label}</span>
+    <button class="bk-open" data-open="${p.id}" aria-label="${html(p.name)} 옵션 보기">
+      <span class="bk-photo"><img src="${html(p.photo)}" alt="" loading="lazy">${selected?`<span>${icon('check')} 담았어요</span>`:''}</span>
+      <span class="bk-card-info"><small>${html(p.id==='sylfirm'&&p.category===p.name?'레이저':p.category)}${list.some(it=>p.options[it.i].promo!=null)?promoBadge:''}</small><strong>${html(p.name)}</strong>
+      <span class="bk-caption">${html(label)}</span>
       <span class="bk-price">${money(amount(first))}${amount(first)<amount(last)?'~':''}<i>${icon(selected?'check':'plus')}</i></span></span>
-    </button><button class="bk-like" data-like="${p.id}" aria-label="${p.name} 찜" aria-pressed="${liked.has(p.id)}">${icon('heart')}</button></article>`;
+    </button><button class="bk-like" data-like="${p.id}" aria-label="${html(p.name)} 찜" aria-pressed="${liked.has(p.id)}">${icon('heart')}</button></article>`;
  }).join('')||`<div class="bk-empty">${icon(favorites?'heart':'search')}<h3>${favorites&&!liked.size?'아직 찜한 시술이 없어요':'조건에 맞는 시술이 없어요'}</h3><button class="bk-link" data-action="clear">전체 시술 다시 보기</button></div>`;
 }
 function clearFilters(){
  category='전체';favorites=false;$('#query').value='';$('#limit').value='0';$('#sort').value='default';renderCards();
 }
 function stepper(it,target){
- return `<span class="bk-stepper"><button data-qty="-1" data-target="${target}" data-key="${it.key}" aria-label="${it.p.name} 수량 줄이기" ${it.qty<=(it.p.minimum||1)?'disabled':''}>${icon('minus')}</button><b>${it.qty}${it.p.unit||''}</b><button data-qty="1" data-target="${target}" data-key="${it.key}" aria-label="${it.p.name} 수량 늘리기" ${it.qty>=99?'disabled':''}>${icon('plus')}</button></span>`;
+ return `<span class="bk-stepper"><button data-qty="-1" data-target="${target}" data-key="${it.key}" aria-label="${html(it.p.name)} 수량 줄이기" ${it.qty<=(it.p.minimum||1)?'disabled':''}>${icon('minus')}</button><b>${it.qty}${it.p.unit||''}</b><button data-qty="1" data-target="${target}" data-key="${it.key}" aria-label="${html(it.p.name)} 수량 늘리기" ${it.qty>=99?'disabled':''}>${icon('plus')}</button></span>`;
 }
 function change(map,key,delta){
  const it=map.get(key);if(!it)return;
@@ -129,10 +130,10 @@ function openProduct(id,key=null){
  draft=new Map([...cart].filter(([,it])=>it.p===active).map(([k,it])=>[k,{...it}]));
  const filtered=eligible(active);
  if(!draft.size&&filtered.length===1)draft.set(filtered[0].key,filtered[0]);
- $('#options').innerHTML=`<div class="bk-modal-head" data-id="${active.id}"><img src="${active.photo}" alt=""><div><small>${active.category}</small><h2 id="option-title">${active.name}</h2></div>${cross('close-options')}</div>
+ $('#options').innerHTML=`<div class="bk-modal-head" data-id="${active.id}"><img src="${html(active.photo)}" alt=""><div><small>${html(active.category)}</small><h2 id="option-title">${html(active.name)}</h2></div>${cross('close-options')}</div>
    <p class="bk-option-help">원하는 옵션을 선택해 주세요 <span>부가세 포함</span></p>
    <div class="bk-option-list"></div>
-   ${active.note?`<p class="bk-notice">${active.note}</p>`:''}
+   ${active.note?`<p class="bk-notice">${html(active.note)}</p>`:''}
    <div class="bk-modal-footer"><div>선택 금액 <strong id="option-sum"></strong></div><div class="bk-actions"><button class="bk-primary" data-action="apply"></button><button class="bk-primary" data-action="instant">바로 예약</button></div></div>`;
  renderOptions();
  show($('#options'));
@@ -143,7 +144,7 @@ function renderOptions(){
  $('.bk-option-list').innerHTML=p.options.map((o,i)=>({o,i})).sort((a,b)=>Number(available.includes(b.i))-Number(available.includes(a.i))).map(({o,i})=>{
     const key=keyOf(p,i),it=draft.get(key);
     return `<div class="bk-choice ${it?'on':''}"><button data-opt="${i}" aria-pressed="${!!it}">
-    <i>${it?icon('check'):''}</i><span>${o.name}${o.promo!=null?promoBadge:''}${!available.includes(i)&&!editKey?'<small>검색 조건 외</small>':''}</span><b>${o.promo!=null?'<del>'+money(o.base)+'</del>':''}${money(o.price)}</b></button>
+    <i>${it?icon('check'):''}</i><span>${html(o.name)}${o.promo!=null?promoBadge:''}${!available.includes(i)&&!editKey?'<small>검색 조건 외</small>':''}</span><b>${o.promo!=null?'<del>'+money(o.base)+'</del>':''}${money(o.price)}</b></button>
     ${it?`<div class="bk-qty-row">${stepper(it,'draft')}<strong>${money(amount(it))}</strong></div>`:''}</div>`;
  }).join('');
  $('#option-sum').textContent=money(total(draft));
@@ -174,12 +175,12 @@ function renderCart(){
  const summary=consult?'상담 후 결정':money(total());
  const action=['예약일 선택','예약 내용 확인','모의 예약 신청'][step];
  const waiting=step===2&&!sms.ready();
- const items=[...cart.values()].map(it=>`<div class="bk-line"><div><b>${it.p.name}</b>${selecting?`<button data-del="${it.key}" aria-label="${it.p.name} ${it.p.options[it.i].name} 삭제">${icon('x')}</button>`:''}</div>
- <div class="bk-variant"><span>${it.p.options[it.i].name}${it.p.options[it.i].promo!=null?promoBadge:''}</span>${selecting?`<button class="bk-link" data-edit="${it.key}">옵션 변경</button>`:''}</div>
+ const items=[...cart.values()].map(it=>`<div class="bk-line"><div><b>${html(it.p.name)}</b>${selecting?`<button data-del="${it.key}" aria-label="${html(it.p.name)} ${html(it.p.options[it.i].name)} 삭제">${icon('x')}</button>`:''}</div>
+ <div class="bk-variant"><span>${html(it.p.options[it.i].name)}${it.p.options[it.i].promo!=null?promoBadge:''}</span>${selecting?`<button class="bk-link" data-edit="${it.key}">옵션 변경</button>`:''}</div>
  <div>${selecting?stepper(it,'cart'):`<small>수량 ${it.qty}${it.p.unit||''}</small>`}<strong>${money(amount(it))}</strong></div></div>`).join('');
  const body=`<div class="bk-bagtitle">${icon('bag')}<h2 tabindex="-1">${consult?'상담 예약':'담은 시술'}</h2>${consult?'':`<b>${cart.size}</b>`}${selecting&&cart.size?'<button class="bk-link" data-action="empty">전체 삭제</button>':''}</div>
  ${items?`<div class="bk-lines">${items}</div>`:consult?'<p class="bk-consult">시술은 내원하신 후 상담을 통해 결정합니다.</p>':`<div class="bk-nothing">${emptyArt}<strong>담은 시술이 없어요</strong><p>원하는 시술을 선택해 주세요.</p></div>`}
- ${[...cart.values()].some(it=>it.p.id==='sylfirm')?`<p class="bk-notice">${find('sylfirm').note}</p>`:''}
+ ${[...cart.values()].some(it=>it.p.id==='sylfirm')?`<p class="bk-notice">${html(find('sylfirm').note)}</p>`:''}
  <div class="bk-bottom"><div class="bk-sum"><span>예상 금액${consult?'':'<small>'+priceLabel()+' 신청 · 부가세 포함</small>'}</span><strong>${summary}</strong></div>
  <p class="bk-payment">${icon('check')}결제는 내원 후 진행됩니다.</p>
  <button class="bk-primary" data-action="proceed" ${(selecting&&!cart.size)||waiting?'disabled':''}>${action}${icon('arrow')}</button>
@@ -257,7 +258,7 @@ function renderReview(){
  <p>슬림영의원 명동 · 서울 중구 명동8나길 9, 4층</p><button class="bk-link" data-action="schedule">변경</button></div>
  <div class="bk-detail"><h3>예약자</h3><b id="masked"></b><button class="bk-link" data-action="schedule">변경</button></div>
  <div class="bk-detail"><h3>${consult?'상담 예약':'선택한 시술 · '+priceLabel()+' 신청일 기준'}</h3>
- ${consult?'시술은 내원 상담 후 결정합니다.':[...cart.values()].map(it=>`<div class="bk-review-item"><span>${it.p.name} · ${it.p.options[it.i].name} × ${it.qty}${it.p.options[it.i].promo!=null?promoBadge:''}</span><b>${money(amount(it))}</b></div>`).join('')}
+ ${consult?'시술은 내원 상담 후 결정합니다.':[...cart.values()].map(it=>`<div class="bk-review-item"><span>${html(it.p.name)} · ${html(it.p.options[it.i].name)} × ${it.qty}${it.p.options[it.i].promo!=null?promoBadge:''}</span><b>${money(amount(it))}</b></div>`).join('')}
  <button class="bk-link" data-action="browse">변경</button></div>`;
  $('#masked').textContent=(name[0]+'*'.repeat(Math.min(5,name.length-1)))+' · 010-****-'+phone.slice(-4);
 }
@@ -278,9 +279,8 @@ function go(next){
  sms.clearReview();
  $('#error').textContent='';
  if(step===1){
-   if(!$('#guest').value){$('#guest').value='홍길동';$('#phone').value='010-0000-0000'}
-   if(day&&!availableDay(day))resetVisit();renderDates()
- }
+        $('#guest').value='홍길동';$('#phone').value='010-0000-0000';
+        if(day&&!availableDay(day))resetVisit();renderDates()}
  if(step===2)renderReview();else $('#review-info').replaceChildren();
  renderCart();
  window.scrollTo({top:step?0:position,behavior:'instant'});
@@ -288,7 +288,7 @@ function go(next){
 }
 // Only the booking page is bundled with the local editor. Preserve the basket here.
 document.querySelectorAll('.shared-ui a[href]').forEach(link=>{
- if(link.origin===location.origin&&link.pathname===location.pathname)return;
+ if(link.origin===location.origin)return;
  link.href='#booking';
  link.addEventListener('click',event=>{
    event.preventDefault();

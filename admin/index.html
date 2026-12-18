@@ -1,20 +1,26 @@
 <!doctype html>
 <html lang="ko">
 <head>
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow,noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'; script-src 'self'; img-src 'self' data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-src https://www.youtube-nocookie.com https://www.youtube.com">
+<link rel="icon" href="data:,">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="robots" content="noindex,nofollow,noarchive">
-  <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; img-src 'self' data:; font-src 'self' data:; style-src 'self' 'unsafe-inline'">
-  <link rel="icon" href="data:,">
-  <title>시술 가격 관리 · 슬림영의원</title>
-  <link rel="stylesheet" href="admin.css?v=fee-editor-1218b">
-  <script defer src="../procedure-catalog.js?v=1.1"></script>
-  <script defer src="demo.js?v=fee-editor-1218b"></script>
-  <script defer src="admin.js?v=fee-editor-1218b"></script>
-</head>
-<body>
+  
+  <title>통합 관리자 · 슬림영의원</title>
+<link rel="stylesheet" href="/slimyoung-main-preview/admin/admin.css?v=suite-1218d"><script defer src="/slimyoung-main-preview/procedure-catalog.js?v=1.1"></script>
+<script defer src="/slimyoung-main-preview/admin/demo.js?v=suite-1218d"></script>
+<script defer src="/slimyoung-main-preview/admin/admin.js?v=suite-1218d"></script></head>
+<body class="access-pending">
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="icon-tiles" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
+  <symbol id="icon-person" viewBox="0 0 24 24"><path d="M4 21v-2c0-8 16-8 16 0v2M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></symbol>
+  <symbol id="icon-box" viewBox="0 0 24 24"><path d="M12 2 2.8 7v10l9.2 5 9.2-5V7zM3 7l9 5 9-5m-9 5v10M8 5l9 5"/></symbol>
+  <symbol id="icon-board" viewBox="0 0 24 24"><path d="M21 4H3v14h5v4l5-4h8zM7 9h10m-10 4h6"/></symbol>
+  <symbol id="icon-graph" viewBox="0 0 24 24"><path d="M3 3v18h18M8 17v-6m5 6V6m5 11v-4"/></symbol>
+  <symbol id="icon-heart" viewBox="0 0 24 24"><path d="M12 21 3 12C-1 6 6 0 12 6 18 0 25 6 21 12z"/></symbol>
+  <symbol id="icon-globe" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-8 10 0 20 8-10 0-20"/></symbol>
+  <symbol id="icon-archive" viewBox="0 0 24 24"><path d="M2 3h20v5H2zM4 8v13h16V8m-11 5h6"/></symbol>
   <symbol id="icon-list" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9h18M3 14.8h18M10 9v11"/></symbol>
   <symbol id="icon-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 17H3v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6h-3M6 14h12v7H6zM17 11.5h1"/></symbol>
   <symbol id="icon-tag" viewBox="0 0 24 24"><path d="M3.5 4.5a1 1 0 0 1 1-1H12l9 9-8.5 8.5-9-9Z"/><circle cx="8.1" cy="8.1" r="1.4"/></symbol>
@@ -45,31 +51,44 @@
 <aside id="side">
   <div class="ap-brand"><span>slimyoung</span><small>C L I N I C</small></div>
   <nav aria-label="관리 메뉴">
+    <div class="nav-group">운영 현황</div>
+    <a href="#dashboard" data-route="dashboard"><svg class="ico"><use href="#icon-tiles"/></svg>대시보드</a>
+    <a href="#inquiries" data-route="inquiries"><svg class="ico"><use href="#icon-inbox"/></svg>접수 조회<svg class="ico nav-lock" aria-label="읽기 전용"><use href="#icon-lock"/></svg></a>
+    <a href="#members" data-route="members"><svg class="ico"><use href="#icon-person"/></svg>회원 관리</a>
+    <a href="#board" data-route="board"><svg class="ico"><use href="#icon-board"/></svg>게시판 관리</a>
+    <a href="#stats" data-route="stats"><svg class="ico"><use href="#icon-graph"/></svg>통계 · 마케팅</a>
     <div class="nav-group">시술 관리</div>
     <a href="#fees" data-route="fees"><svg class="ico"><use href="#icon-list"/></svg>수가표</a>
+    <a href="#products" data-route="products"><svg class="ico"><use href="#icon-box"/></svg>시술 상품</a>
     <a href="#prices" data-route="prices"><svg class="ico"><use href="#icon-tag"/></svg>시술 가격 관리</a>
     <a href="#history" data-route="history"><svg class="ico"><use href="#icon-history"/></svg>가격 변경 이력</a>
     <div class="nav-group">홈페이지 콘텐츠</div>
+    <a href="#hero" data-route="hero"><svg class="ico"><use href="#icon-panel"/></svg>메인 대문</a>
+    <a href="#selfie" data-route="selfie"><svg class="ico"><use href="#icon-heart"/></svg>셀피 후기</a>
     <a href="#beforeafter" data-route="beforeafter"><svg class="ico"><use href="#icon-photos"/></svg>전후사진</a>
     <a href="#youtube" data-route="youtube"><svg class="ico"><use href="#icon-play"/></svg>유튜브</a>
+    <a href="#popup" data-route="popup"><svg class="ico"><use href="#icon-copy"/></svg>팝업</a>
     <a href="#notice" data-route="notice"><svg class="ico"><use href="#icon-speaker"/></svg>공지사항</a>
     <a href="#event" data-route="event"><svg class="ico"><use href="#icon-gift"/></svg>이벤트</a>
-    <div class="nav-group">상담 · 예약</div>
-    <a href="#inquiries" data-route="inquiries"><svg class="ico"><use href="#icon-inbox"/></svg>접수 조회<svg class="ico nav-lock" aria-label="읽기 전용"><use href="#icon-lock"/></svg></a>
+    <a href="#clinic" data-route="clinic"><svg class="ico"><use href="#icon-info"/></svg>병원 정보</a>
+    <a href="#detail" data-route="detail"><svg class="ico"><use href="#icon-pen"/></svg>상세페이지</a>
+    <a href="#translations" data-route="translations"><svg class="ico"><use href="#icon-globe"/></svg>다국어 관리</a>
+    <div class="nav-group">시스템</div>
+    <a href="#backups" data-route="backups"><svg class="ico"><use href="#icon-archive"/></svg>백업 및 복구</a>
   </nav>
   <div class="foot-profile"><span class="ap-avatar">S</span><div><strong>슬림영의원</strong><small>홈페이지 관리</small></div></div>
 </aside>
 <div id="workspace">
   <header class="topline">
     <button class="iconbtn" id="panelSwitch" aria-label="관리 메뉴 접기 또는 펼치기" aria-controls="side" aria-expanded="true"><svg class="ico"><use href="#icon-panel"/></svg></button>
-    <span class="crumb">관리자<svg class="ico"><use href="#icon-right"/></svg></span><strong id="pageTitle">시술 가격 관리</strong>
+    <span class="crumb">관리자<svg class="ico"><use href="#icon-right"/></svg></span><strong id="pageTitle">대시보드</strong>
     <span class="ap-local">체험판</span>
-    <a class="ap-link site-view" href="showcase.html">콘텐츠 미리보기<svg class="ico"><use href="#icon-offsite"/></svg></a>
-    <a class="ap-link" href="procedure-booking.html">예약 화면 보기<svg class="ico"><use href="#icon-offsite"/></svg></a>
+    <a class="home-launch" href="/slimyoung-main-preview/admin/home.html">홈페이지<svg class="ico"><use href="#icon-offsite"/></svg></a>
+    <a class="ap-link site-view" href="/slimyoung-main-preview/admin/showcase.html">콘텐츠 미리보기<svg class="ico"><use href="#icon-offsite"/></svg></a>
+    <a class="ap-link" href="/slimyoung-main-preview/admin/procedure-booking.html">예약 화면 보기<svg class="ico"><use href="#icon-offsite"/></svg></a>
   </header>
-  <div class="trial"><strong>관리자 체험</strong><span>예시 데이터입니다. 변경은 이 탭에서만 유지됩니다. 실제 내부 가격이나 환자 정보는 입력하지 마세요.</span><button id="trial-reset" type="button">예시 초기화</button></div>
-  <nav id="trial-nav" aria-label="관리 메뉴 바로가기"><a href="#fees" data-route="fees">수가표</a><a href="#prices" data-route="prices">시술 가격</a><a href="#history" data-route="history">변경 이력</a><a href="#beforeafter" data-route="beforeafter">전후사진</a><a href="#youtube" data-route="youtube">유튜브</a><a href="#notice" data-route="notice">공지사항</a><a href="#event" data-route="event">이벤트</a><a href="#inquiries" data-route="inquiries">접수 조회</a></nav>
-  <main id="main" tabindex="-1"><p role="status">시술 가격을 불러오고 있습니다.</p></main>
+  <div class="trial"><strong>관리자 체험</strong><span>변경과 백업은 이 탭에서만 유지됩니다. 실제 가격·개인정보·환자 사진은 입력하지 마세요.</span><button id="trial-reset" type="button">예시 초기화</button></div>
+  <main id="main" tabindex="-1"><p role="status">관리자 로그인을 확인하고 있습니다.</p></main>
 </div>
 <dialog id="apModal" aria-labelledby="modalHeading"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>

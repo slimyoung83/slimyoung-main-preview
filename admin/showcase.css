@@ -65,3 +65,7 @@ body:has(dialog[open]){overflow:hidden}
  .visual figcaption{font-size:9px;bottom:5px;left:5px}
 }
 @media(prefers-reduced-motion:reduce){.entry:hover .visual img{transform:none}}
+
+#lang{margin-left:auto;padding:7px 10px;font:inherit;background:#302738;color:#fff;border:1px solid #ffffff40;border-radius:6px}
+nav{flex-wrap:wrap;gap:0 clamp(14px,4vw,50px)}
+@media(max-width:540px){nav{font-size:14px}nav a{padding:10px 0}header>div{flex-wrap:wrap}}

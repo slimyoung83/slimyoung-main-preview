@@ -2,16 +2,37 @@
  'use strict';
  const $=s=>document.querySelector(s), grid=$('#grid'),dialog=$('dialog'),hint=$('#hint');
  const tabs=[...document.querySelectorAll('nav a')];
- const labels={beforeafter:'Before & After',youtube:'Slimyoung TV',notice:'Notice',event:'Event'};
+ const labels={beforeafter:'Before & After',selfie:'Real Selfie Review',youtube:'Slimyoung TV',notice:'Notice',event:'Event'};
+ const strings={
+   ko:['전후사진','셀피 후기','유튜브','공지사항','이벤트','홈페이지','현재 게시 중인 콘텐츠가 없습니다.','자세히 보기','닫기'],
+   en:['Before & after','Selfies','YouTube','Notice','Events','Home','No posts yet.','View details','Close'],
+   ja:['症例写真','レビュー','YouTube','お知らせ','イベント','ホーム','公開中の投稿はありません。','詳細を見る','閉じる'],
+   zh:['前后对比','自拍评价','YouTube','公告','活动','首页','暂无内容。','查看详情','关闭']
+ };
+ const selector=$('#lang');
+ let code=new URLSearchParams(location.search).get('lang');
+ try {code=code||sessionStorage.getItem('sy.site.lang')}catch{}
+ if(!Object.hasOwn(strings,code))code='ko';
+ selector.value=code;
+ selector.onchange=()=>{
+   const url=new URL(location.href);
+   url.searchParams.set('lang',selector.value); location.assign(url);
+ };
+ try{sessionStorage.setItem('sy.site.lang',code)}catch{}
+ const words=strings[code];
+ document.documentElement.lang=code;
+ tabs.forEach((tab,i)=>tab.textContent=words[i]);
+ $('.head button').setAttribute('aria-label',words[8]);
+ $('#manage').textContent=words[5]+' ↗';$('#manage').href='/slimyoung-main-preview/admin/home.html?lang='+code;
  const node=(tag,cls='',text='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n};
- const when=e=>e.start&&e.end?e.start+' ~ '+e.end:e.start?e.start+'부터':e.end?e.end+'까지':e.updatedAt.slice(0,10);
+ const when=e=>e.start||e.end?e.start+' ~ '+e.end:e.updatedAt.slice(0,10);
  function media(item){
    const pair=item.kind==='beforeafter';
    const box=node('div',pair?'pair visual':item.kind+' visual');
    for(const [i,source] of item.images.entries()){
      if(!/^\/media\/[a-f\d-]+$/i.test(source))continue;
      const part=node('figure'),pic=node('img');
-     pic.alt=pair?(i?'시술 후':'시술 전'):item.title;
+     pic.alt=pair?(i?'After':'Before'):item.title;
      pic.loading='lazy';pic.src=window.demoSrc(source);part.append(pic);
      if(pair)part.append(node('figcaption','',i?'AFTER':'BEFORE'));
      box.append(part);
@@ -26,7 +47,9 @@
    if(item.images.length)detail.append(media(item));
    if(item.body)detail.append(node('p','body',item.body));
    if(/^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/.test(item.youtube)){
-     const a=node('a','cta','유튜브에서 재생 ↗');a.target='_blank';a.rel='noopener noreferrer';a.href=item.youtube;detail.append(a);
+     const a=node('a','cta','YouTube ↗');a.target='_blank';a.rel='noopener noreferrer';a.href=item.youtube;detail.append(a);
+   }else if(/^(https:\/\/|\/(?![\/\\]))/.test(item.link)){
+     const a=node('a','cta',words[7]+' ↗');a.href=window.demoPath(item.link);detail.append(a);
    }
    dialog.showModal();dialog.scrollTop=0;
  }
@@ -50,7 +73,7 @@
    const current=tabs.find(t=>t.hash===location.hash)||tabs[0];
    const kind=current.hash.slice(1);
    for(const t of tabs)if(t===current)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');
-   $('#manage').href='./#'+kind;
+   document.title=current.textContent+' · Slimyoung';
    $('#tagline').textContent=labels[kind];
    $('#title').textContent=current.textContent;
    grid.className=kind==='notice'?'notices':'cards';
@@ -59,21 +82,20 @@
      if(!res.ok)throw Error();
      const {today,items}=await res.json();
      if(n!==sequence)return;
-     const list=items.filter(e=>e.kind===kind);
+     const list=items.filter(e=>e.kind===kind).map(e=>({...e,...e.translations?.[code]}));
      if(dialog.open)dialog.close();
      grid.replaceChildren(...list.map(card));
      if(!list.length){
-       const empty=node('div','empty'),a=node('a','cta','관리자에서 '+current.textContent+' 등록하기 ↗');
-       a.href='./#'+kind;
-       empty.append(node('strong','','현재 게시 중인 콘텐츠가 없습니다.'),a);grid.append(empty);
+       const empty=node('div','empty');
+       empty.append(node('strong','',words[6]));grid.append(empty);
      }
-     hint.textContent=today.replaceAll('-','.')+' 한국 시간 기준 · 공개로 설정하고 게시 기간에 해당하는 콘텐츠만 표시됩니다. 이 화면은 이 탭에서만 보입니다.';
+     hint.textContent=today.replaceAll('-','.')+' KST · DEMO';
      clearTimeout(rollover);
      const next=Date.parse(today+'T00:00:00+09:00')+86400000-Date.now();
      rollover=setTimeout(refresh,Math.min(86400000,Math.max(60000,next+500)));
    }catch{
      if(n!==sequence)return;
-     grid.replaceChildren();hint.textContent='목록을 불러오지 못했습니다. 새로고침 후 다시 시도해 주세요.';
+     grid.replaceChildren();hint.textContent='목록을 불러오지 못했습니다. 체험 페이지를 다시 열어 주세요.';
      const b=node('button','cta','다시 불러오기');b.onclick=refresh;grid.append(b);
    }
  }
