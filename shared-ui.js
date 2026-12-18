@@ -196,7 +196,7 @@
   mobileNav.addEventListener('click', event => {
     if (event.target.closest('a[href]')) close($('#mobile-menu'));
   });
-  const headerMode = matchMedia('(max-width:1600px)');
+  const headerMode = matchMedia('(max-width:1199px)');
   function syncHeaderMode() {
     if (headerMode.matches) hideMega();
     else close($('#mobile-menu'));

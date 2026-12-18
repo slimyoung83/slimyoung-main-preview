@@ -9,7 +9,7 @@
   if(!body||!bar||!quick||!phone||!window.HTMLDialogElement?.prototype.showModal||
       body.matches('.booking-page,.ba-page,.ev-page,.sy-compact'))return;
 
-  const small=matchMedia('(max-width: 900px)');
+  const small=matchMedia('(max-width: 1199px), (max-height: 630px)');
   const lang=window.SYMarket?.current||document.documentElement.lang.split('-')[0];
   const label=(ko,ja,zh,en)=>({ko,ja,zh,en}[lang]||ko);
   const consult=label('상담예약','相談予約','预约咨询','Consult');

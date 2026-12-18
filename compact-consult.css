@@ -1,5 +1,5 @@
 /* Narrow layouts only. The script opts in after finding a visible consultation bar. */
-@media (max-width:900px){
+@media (max-width:1199px),(max-height:630px){
   body.sy-compact{
     --sy-bottom:calc(10px + env(safe-area-inset-bottom,0px));
     --sy-clearance:calc(72px + var(--sy-bottom));
@@ -135,7 +135,7 @@
   /* Release space formerly reserved for the expanded form on the home carousel. */
   body.sy-compact .hero.sy-hero{--dock:var(--sy-clearance)}
 }
-@media(max-width:760px),(max-width:900px) and (max-aspect-ratio:4/5){
+@media(max-width:760px),(max-width:1199px) and (max-aspect-ratio:4/5){
   body.sy-compact .sy-hero .sy-scene{--center:50%}
   body.sy-compact .sy-hero .sy-scene::after{
     background:linear-gradient(0deg,#271731 calc(var(--dock) - 55px),#29163bcc calc(var(--dock) + 52px),transparent calc(var(--dock) + 217px));
