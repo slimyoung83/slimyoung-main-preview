@@ -1,0 +1,24 @@
+#chat-alert-open {margin-left:auto;flex:none;border:1px solid #dcd6eb;min-height:36px;padding:5px 12px;border-radius:18px;background:#fff;color:#553789;font-size:14px;gap:6px}
+#chat-alert-open:hover,#chat-alert-open.is-enabled {background:#f0e9fc;border-color:#d7c2fb}
+#chat-alert-open.is-enabled svg{fill:#e1d1f8}
+#chat-alert-open + p{margin-left:6px}
+#chat-alert-settings {width:min(414px,calc(100vw - 28px));padding:24px;border:none;border-radius:20px;box-shadow:0 24px 90px #27183c38;background:white;color:var(--ink);max-height:calc(100dvh - 28px)}
+#chat-alert-settings::backdrop{background:#20133366}
+#chat-alert-settings h2{display:flex;justify-content:space-between;align-items:center;font-size:21px;margin-bottom:8px}
+#chat-alert-close{min-height:32px;width:32px;font-size:26px;font-weight:400;border-radius:10px}
+#chat-alert-close:hover{background:#f6f4fa}
+#chat-alert-settings p{color:#554e62;font-size:14px;line-height:1.6}
+#chat-alert-settings #chat-alert-note{margin:20px 0 14px;background:#f5f1fc;color:#593691;padding:14px;border-radius:12px}
+#chat-alert-settings .chat-alert-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#chat-alert-settings .chat-alert-actions button{border:1px solid #e2d9f0;border-radius:11px;padding:10px 12px;flex:1 1 auto;min-height:44px}
+#chat-alert-toggle{background:#6944af;color:white}
+#chat-alert-settings .chat-alert-nate{font-size:13px;margin-top:18px;padding-top:16px;border-top:1px solid #eeeaf2;color:#71677f}
+#chat-alert-toast[hidden],#chat-alert-view[hidden]{display:none!important}
+#chat-alert-toast{box-sizing:border-box;position:fixed;right:clamp(10px,2vw,32px);top:14px;max-width:calc(100vw - 24px);z-index:9999;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 18px;background:#302344;color:white;box-shadow:0 7px 32px #25143930;border-radius:15px;font:550 15px/1.45 Pretendard,"Malgun Gothic",sans-serif;letter-spacing:-.02em;word-break:keep-all}
+#chat-alert-toast button{color:white;border:0;background:transparent;cursor:pointer;min-height:34px;font:inherit;flex:none;padding:0 6px}
+#chat-alert-toast #chat-alert-view{background:#eee5ff;color:#4b297a;font-weight:650;border-radius:9px;padding:6px 12px;font-size:14px}
+#chat-alert-toast #chat-alert-dismiss{font-size:22px;font-weight:400}
+@media(max-width:1050px){#chat-alert-open+p{flex-basis:100%;margin:0}.heading{padding-block:14px}}
+@media(max-width:520px){#chat-alert-open{font-size:13px;min-height:34px;padding:4px 9px;gap:4px}#chat-alert-toast{font-size:14px;gap:6px;padding:10px 8px 10px 12px}}
+@media(max-width:360px){.heading .badge{font-size:11px;padding:4px 7px}.heading{gap:6px}.heading h1{font-size:22px}#chat-alert-open svg{width:16px;height:16px}}
+

@@ -41,6 +41,8 @@
 </style><link rel="stylesheet" href="/slimyoung-main-preview/responsive-slimyoung.css?v=20261218-r1">
 <link rel="stylesheet" href="/slimyoung-main-preview/admin/intake-admin.css?v=routes-1221a">
 <script src="/slimyoung-main-preview/intake.js?v=alerts-1221b"></script>
+<link rel="stylesheet" href="chat-alerts.css?v=bells-1221c">
+<script defer src="chat-alerts.js?v=bells-1221c"></script>
 </head>
 <body class="access-pending">
 <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -126,5 +128,10 @@
 </div>
 <dialog id="apModal" aria-labelledby="modalHeading"></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
+<div id="chat-alert-toast" hidden>
+  <span id="chat-alert-text" role="status"></span>
+  <button type="button" id="chat-alert-view">채팅 보기</button>
+  <button type="button" id="chat-alert-dismiss" aria-label="채팅 알림 닫기">×</button>
+</div>
 </body>
 </html>

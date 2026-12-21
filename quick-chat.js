@@ -32,6 +32,11 @@
       tx.onabort=()=>reject(tx.error||Error('stale conversation'));
       tx.oncomplete=()=>{
         if(operation){
+          if(operation==='guest'){
+            // Only successful member writes produce a notification. Never include
+            // the text, membership ID, room key or other identifying information.
+            try{localStorage.setItem('sy.preview.chat.signal.v1',crypto.randomUUID())}catch{}
+          }
           if(bus)bus.postMessage(key);
           else try{localStorage.setItem(dbName,Date.now().toString())}catch{}
         }
@@ -147,6 +152,11 @@
       }));
       document.title=(unread?'('+unread+') ':'')+'채팅상담 · 슬림영 관리자';
     }
+    let latest=new URLSearchParams(location.search).get('latest')==='1';
+    window.SYFocusChat=()=>{
+      latest=true;
+      refresh();
+    };
     async function refresh(){
       const token=++version;
       try{
@@ -154,7 +164,10 @@
         if(token!==version)return;
         rooms=items.sort((a,b)=>b.updated-a.updated);
         for(const k of seen.keys())if(!rooms.some(r=>r.key===k)){drafts.delete(k);seen.delete(k)}
-        show(rooms.some(r=>r.key===selected)?selected:rooms[0]?.key||'');
+        const waiting=latest&&rooms.find(r=>!r.closed&&r.messages.at(-1)?.by==='guest');
+        show(waiting?waiting.key:rooms.some(r=>r.key===selected)?selected:rooms[0]?.key||'');
+        if(latest&&waiting)reply.focus({preventScroll:true});
+        latest=false;
       }catch{error()}
     }
     async function manage(operation,question){

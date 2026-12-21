@@ -8,7 +8,9 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <title>채팅상담 · 슬림영의원 관리자</title>
   <link rel="stylesheet" href="chat.css?v=quick-chat-1221a">
-  <script defer src="../quick-chat.js?v=quick-chat-1221a"></script>
+  <script defer src="../quick-chat.js?v=bells-1221c"></script>
+<link rel="stylesheet" href="chat-alerts.css?v=bells-1221c">
+<script defer src="chat-alerts.js?v=bells-1221c"></script>
 </head>
 <body>
   <header class="top">
@@ -28,6 +30,10 @@
     <div class="heading">
       <h1>채팅상담</h1>
       <span class="badge">관리자 체험판</span>
+      <button type="button" id="chat-alert-open" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10a7 7 0 0 1 14 0c0 5 2 5 2 7H3c0-2 2-2 2-7ZM10 21h4"/></svg>
+        <span id="chat-alert-state">알림 설정</span>
+      </button>
       <p>회원과의 대화는 상담이 끝나도 이 브라우저에만 보관돼요. 실제 개인정보나 진료 정보는 입력하지 마세요.</p>
     </div>
     <div class="desk">
@@ -72,5 +78,21 @@
       </div>
     </div>
   </main>
+<dialog id="chat-alert-settings" aria-labelledby="chat-alert-title">
+  <h2 id="chat-alert-title">채팅상담 알림<button id="chat-alert-close" type="button" aria-label="닫기">×</button></h2>
+  <p>같은 브라우저에서 회원이 메시지를 보내면 열려 있는 관리자 화면에 알림이 떠요. 이름과 상담 내용은 알림에 표시되지 않아요.</p>
+  <p id="chat-alert-note" role="status"></p>
+  <div class="chat-alert-actions">
+    <button id="chat-alert-test" type="button">테스트 알림</button>
+    <button id="chat-alert-toggle" type="button">브라우저 알림 켜기</button>
+  </div>
+  <p class="chat-alert-nate">네이트온 팀룸은 아직 연결되지 않았어요. 체험 메시지는 외부로 전송되지 않아요.</p>
+</dialog>
+
+<div id="chat-alert-toast" hidden>
+  <span id="chat-alert-text" role="status"></span>
+  <button type="button" id="chat-alert-view">채팅 보기</button>
+  <button type="button" id="chat-alert-dismiss" aria-label="채팅 알림 닫기">×</button>
+</div>
 </body>
 </html>
