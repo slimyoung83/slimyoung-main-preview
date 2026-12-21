@@ -118,3 +118,6 @@ body.rm-page .rm,body.rm-page .rm :is(h1,h2){font-family:RmSans,Pretendard,sans-
 @media(max-width:355px){.rm .rm-form{padding-inline:14px}.rm-steps li{font-size:12px}.rm-chips span{padding:8px 9px}.rm-contacts span{padding-inline:6px}.rm-eyebrow>span{letter-spacing:.14em}.rm-art em{font-size:32px}}
 .rm-skip{position:fixed;left:10px;top:-150px;padding:12px 20px;background:white;color:#231e29;z-index:99999}
 .rm-skip:focus{top:15px}
+
+body.rm-page #model-main[hidden]{display:none!important}
+.rm-other .rm-network{background:#73558e;font:700 10px/1 Arial;letter-spacing:1px;padding-left:1px}

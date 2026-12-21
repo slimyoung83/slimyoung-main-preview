@@ -2,6 +2,9 @@
   'use strict';
   const $=id=>document.getElementById('rm-'+id);
   const form=$('form'),main=document.querySelector('.rm-form'),store=window.SYModelStore;
+  const gate=window.SYGate,owner=window.SYMember?.current()?.id;
+  if(!gate||!owner)return;
+  document.getElementById('model-main').hidden=false;
   const make=(tag,label)=>{const el=document.createElement(tag);if(label)el.textContent=label;return el};
   const steps=[...form.querySelectorAll('[data-step]')],progress=[...main.querySelectorAll('.rm-steps li')];
   let step=0,busy=false,images=[],generation=0,last='';
@@ -18,7 +21,7 @@
     row.className='rm-'+key;
     icon.setAttribute('aria-hidden','true');
     icon.className='rm-network';
-    icon.textContent=({blog:'b',x:'𝕏',tiktok:'♪'})[key]||'';
+    icon.textContent=({blog:'b',x:'𝕏',tiktok:'♪',other:'•••'})[key]||'';
     input.type='url';input.id='rm-'+key;input.placeholder=hint;
     input.setAttribute('aria-label',label+' 주소');input.spellcheck=false;
     input.maxLength=500;input.autocapitalize='off';
@@ -145,6 +148,8 @@
     event.preventDefault();
     if(busy||step>=3)return;
     const s=summary();
+    if(!gate.require(()=>({owner,step,name:s.name,phone:s.phone,areas:s.areas,sns:s.sns,exposure:s.exposure,message:s.message})))return;
+    if(owner!==window.SYMember.current()?.id){location.reload();return}
     if(!step){
       const invalid=store.issue(s);
       if(invalid)return error(invalid[1],invalid[0]==='areas'?$('areas').querySelector('input'):$(invalid[0]));
@@ -184,4 +189,13 @@
   }
   addEventListener('pagehide',()=>{reset();$('review').replaceChildren();move(0,false)});
   store?.listen(historyList);reset();move(0,false);historyList();
+  const prior=gate.consume();
+  if(prior?.owner===owner&&prior.sns&&Array.isArray(prior.areas)){
+    for(const k of ['name','phone','message'])$(k).value=prior[k]||'';
+    for(const [key] of store.channels)$(key).value=prior.sns[key]||'';
+    for(const box of $('areas').querySelectorAll('input'))box.checked=prior.areas.includes(box.value);
+    for(const box of $('exposure').querySelectorAll('input'))box.checked=box.value===prior.exposure;
+    count();move(prior.step?1:0);
+    if(prior.step)$('error').textContent='작성한 내용을 불러왔어요. 사진은 다시 선택해 주세요.';
+  }
 })();

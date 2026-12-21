@@ -9,7 +9,8 @@
     ['youtube','유튜브',['youtube.com','youtu.be'],'youtube.com/@'],
     ['tiktok','틱톡',['tiktok.com'],'tiktok.com/@'],
     ['blog','블로그',[],'blog.naver.com/'],
-    ['x','X',['x.com','twitter.com'],'x.com/']
+    ['x','X',['x.com','twitter.com'],'x.com/'],
+    ['other','기타',[],'기타 SNS 주소']
   ];
   function link(key,raw) {
     const item=channels.find(row=>row[0]===key);
@@ -47,23 +48,31 @@
   window.SYModelStore=Object.freeze({
     channels,areas,issue,number,
     async add(data){
+      const owner=window.SYMember?.current()?.id;
+      if(!owner)throw Error('Login required');
       if(issue(data)||!['상담 후 결정','시술 부위만','얼굴 포함'].includes(data.exposure)||data.agreed!==true)throw Error('Incomplete');
       const id='RM-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>n.toString(16).padStart(2,'0')).join('').toUpperCase();
       const alias=Array.from(data.name)[0]+'**', phone='010-****-'+number(data.phone).slice(-4);
       const sns=channels.filter(([key])=>data.sns[key]).map(([,label])=>label);
       const message=data.message.trim().slice(0,300).split(data.name).join(alias);
-      return write({id,created:Date.now(),alias,phone,sns,areas:data.areas,exposure:data.exposure,
+      return write({id,owner,created:Date.now(),alias,phone,sns,areas:data.areas,exposure:data.exposure,
         message,photos:Math.max(0,Math.min(Number(data.photos)||0,3)),checked:false,agreement:'local-trial-v2'});
     },
     async list(){
-      return Object.keys(localStorage).filter(k=>k.startsWith(prefix)).map(k=>read(k.slice(prefix.length))).filter(Boolean).sort((a,b)=>b.created-a.created);
+      const desk=location.pathname==='/slimyoung-main-preview/admin/model-applications.html';
+      const owner=window.SYMember?.current()?.id;
+      return Object.keys(localStorage).filter(k=>k.startsWith(prefix)).map(k=>read(k.slice(prefix.length))).filter(r=>r&&(desk||(owner&&r.owner===owner))).sort((a,b)=>b.created-a.created);
     },
     async mark(id,checked){
       const row=read(id);
       if(!row)throw Error('Missing');
       write({...row,checked:!!checked});
     },
-    async cancel(id){if(valid(id))localStorage.removeItem(prefix+id)},
+    async cancel(id){
+      const owner=window.SYMember?.current()?.id;
+      if(!owner||read(id)?.owner!==owner)throw Error('Login required');
+      localStorage.removeItem(prefix+id);
+    },
     listen(fn){window.addEventListener('storage',e=>{if(!e.key||e.key.startsWith(prefix))fn()})}
   });
 })();

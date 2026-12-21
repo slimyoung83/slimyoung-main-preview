@@ -152,9 +152,10 @@ SOFTWARE.
     search.oninput=render;render();return;
   }
 
-  // Private post bodies stay in memory. Store a coarse, tab-only receipt without the subject or text.
+  // Published demo posts are page-only. A pending draft may travel through the
+  // one-use same-tab login gate, never in a URL, notification or receipt.
   const posts=[];
-  // Keep private writing in the current page only. The preview history gets just a category and date.
+  const gate=window.SYGate;
   const owner = window.SYMember?.current()?.id;
   const historyType = visit ? 'visit' : 'consult';
   const sameMember = () => owner && owner === window.SYMember?.current()?.id;
@@ -163,16 +164,20 @@ SOFTWARE.
     '不保存姓名或留言内容。此标签页的个人中心仅保留咨询类型和日期时间。',
     'Your name and message are not saved. Only the request type and date or time appear in My Page in this tab.'];
   function summarize(row, deleted = false) {
+    if(!sameMember())return {ok:false};
     const receipt=window.SYIntake.record({
       id:row.previewId,route:visit?'visit':'online',
       mode:visit?'visit':row.topic==='cost'?'cost':'online',
       visitDate:visit?new Date(row.day).toISOString().slice(0,10):'',
       visitTime:visit?row.time:'',deleted
     });
-    if (!sameMember()) return receipt;
+    if (!receipt.ok) return receipt;
     const id = row.previewId;
     const type = historyType;
-    if (deleted) return window.SYMember.record({id, type, deleted:true});
+    if (deleted) {
+      window.SYMember.record({id, type, deleted:true});
+      return receipt;
+    }
     window.SYMember.record({
       id, type,
       title:visit ? '내원상담예약' : row.topic === 'cost' ? '비용상담' : '온라인상담',
@@ -223,6 +228,7 @@ SOFTWARE.
   const next=tool(t('nextMonth'),()=>moveMonth(1),icon('ChevronRight'));
   const compose=button('cc-primary',()=>{
     if(!allowed(day)){drawCalendar();return}
+    if(!authorize('compose'))return;
     openDraft();
   },icon('PenLine'),t('write'));
   function moveMonth(n){
@@ -359,12 +365,67 @@ SOFTWARE.
   );
   subject.id='cc-subject';body.id='cc-body';
   form.querySelectorAll('.cc-line label').forEach((l,i)=>l.htmlFor=[subject,body][i].id);
+  if(!owner)disclaimer.append(make('span','',(visit?
+    ['예약 글쓰기를 누르면 로그인 후 선택한 날짜로 이어집니다.','予約の投稿を押すとログイン後に選択した日付で続けられます。','点击预约发帖后，请登录以继续使用所选日期。','Sign in when you start writing to keep your selected date.']:
+    ['비공개 글 등록을 누르면 로그인 후 이어서 작성할 수 있도록 이 탭에 임시 보관해요.','非公開の投稿を押すと、このタブに下書きを一時保存し、ログイン後に再開できます。','点击提交私密留言后，草稿会暂存在此标签页，登录后可继续填写。','Your draft stays temporarily in this tab so you can finish it after signing in.'])[idx]));
+  function draft(action){
+    return {board:historyType,action,owner:owner||null,month,day,time,draftDate,topic,
+      subject:subject.value,body:body.value};
+  }
+  function authorize(action){
+    if(!gate){
+      alert(['로그인 화면을 불러올 수 없어요. 새로고침 후 다시 시도해 주세요.','ログイン画面を読み込めません。再読み込みしてください。','无法加载登录页面。请刷新后重试。','Sign-in is unavailable. Please reload the page.'][idx]);
+      return false;
+    }
+    if(!gate.require(()=>draft(action)))return false;
+    // Never use a form initialized under a different identity.
+    if(!sameMember()){location.reload();return false}
+    return true;
+  }
+  function resume(saved){
+    if(saved?.board!==historyType||(saved.owner&&saved.owner!==owner))return;
+    subject.value=typeof saved.subject==='string'?saved.subject.slice(0,subject.maxLength):'';
+    body.value=typeof saved.body==='string'?saved.body.slice(0,body.maxLength):'';
+    if(visit){
+      const validDay=Number.isSafeInteger(saved.day)&&saved.day%ms===0&&allowed(saved.day);
+      if(validDay){
+        day=saved.day;month=monthOf(day);
+        draftDate=day;
+        time=saved.draftDate===day&&hoursFor(day).includes(saved.time)?saved.time:'';
+      }else if(Number.isSafeInteger(saved.month)&&saved.month>=monthOf(now())&&saved.month<=monthOf(now()+60*ms)){
+        month=monthOf(saved.month);
+      }
+      drawCalendar();
+      if(saved.day&&!validDay){showMessage('changeExpired');return}
+      if(!day)return;
+      // Back from login restores the calendar without opening a protected editor.
+      if(sameMember()&&saved.action==='compose'){
+        compose.focus({preventScroll:true});
+        openDraft();
+      }else compose.scrollIntoView({block:'nearest'});
+      return;
+    }
+    topic=saved.topic==='cost'?'cost':'general';
+    updateForm();
+    if(subject.value||body.value){
+      const note=make('p','cc-warning',icon('Info'),[
+        '작성하던 글을 불러왔어요. 내용을 확인한 뒤 비공개 글 등록을 눌러 주세요.',
+        '下書きを復元しました。内容を確認してから非公開で投稿してください。',
+        '已恢复草稿。请确认内容后点击提交私密留言。',
+        'Draft restored. Review your message and submit it privately when ready.'
+      ][idx]);
+      note.setAttribute('role','status');formHead.after(note);
+      form.addEventListener('submit',()=>note.remove(),{once:true});
+    }
+    form.scrollIntoView({block:'nearest'});
+  }
   function showMessage(k){
     msg.textContent=t(k);
     msg.focus({preventScroll:true});
     board.scrollIntoView({block:'nearest'});
   }
   function startEdit(row){
+    if(!sameMember()){location.reload();return}
     resetDraft();editing=row;
     subject.value=row.subject;body.value=row.body;
     if(visit){
@@ -389,8 +450,11 @@ SOFTWARE.
       const edit=button('cc-subtle',()=>startEdit(row),t('edit'));
       const remove=button('cc-subtle',()=>{
         const yes=button('cc-subtle cc-remove',()=>{
+          if(!sameMember()){location.reload();return}
+          const receipt=summarize(row,true);
+          if(!receipt.ok&&!receipt.skip){window.SYIntake.feedback(msg,receipt);return}
           if(editing===row)resetDraft();
-          summarize(row,true);posts.splice(posts.indexOf(row),1);drawPosts();showMessage('deleted');
+          posts.splice(posts.indexOf(row),1);drawPosts();showMessage('deleted');
         },t('delete'));
         actions.replaceChildren(make('span','',t('confirmDelete')),button('cc-subtle',()=>{actions.replaceChildren(edit,remove);remove.focus()},t('cancel')),yes);
         yes.focus();
@@ -401,6 +465,7 @@ SOFTWARE.
   }
   form.onsubmit=e=>{
     e.preventDefault();
+    if(!authorize(visit?'compose':'review'))return;
     const warn=(k,el)=>{error.textContent=t(k);el.focus()};
     if(visit){
       if(!allowed(day)){drawCalendar();return warn('changeExpired',changeDay)}
@@ -411,18 +476,22 @@ SOFTWARE.
     const record={subject:subject.value.trim(),body:body.value.trim(),topic,time,day};
     const key=editing?'changed':'created';
 
-    if(editing)Object.assign(editing,record);
-    else {
+    const nextRow={...editing,...record};
+    if(!editing){
       const stamp = new Date(Date.now() + 9 * 3600000).toISOString();
-      posts.unshift({...record, previewId:window.SYIntake.nextId(),
+      Object.assign(nextRow,{previewId:window.SYIntake.nextId(),
         writtenOn:stamp.slice(0,10), writtenAt:stamp.slice(11,16)});
     }
-    const receipt=summarize(editing || posts[0]);
+    const receipt=summarize(nextRow);
+    if(!receipt.ok&&!receipt.skip){window.SYIntake.feedback(error,receipt);return}
+    if(editing)Object.assign(editing,nextRow);else posts.unshift(nextRow);
     if(visit){win.close();day=0;drawCalendar()}
     resetDraft();drawPosts();showMessage(key);
     window.SYIntake.feedback(msg,receipt);
   };
   drawPosts();
+  gate?.onLeave(()=>draft(visit&&win.open?'compose':'review'));
+  resume(gate?.consume());
   window.addEventListener('pagehide',()=>{
     if(win.open)win.close();
     posts.length=0;day=0;msg.textContent='';

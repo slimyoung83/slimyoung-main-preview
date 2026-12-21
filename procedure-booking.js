@@ -24,6 +24,7 @@ const categories=['전체','레이저 리프팅','스킨부스터','보톡스·�
 const cart=new Map(), liked=new Set();
 const memberBasket = window.SYMemberBasket;
 const memberId = () => window.SYMember?.current()?.id;
+const gate=window.SYGate;
 let basketOwner, basketReady = false;
 function keepBasket(){
   if (basketReady && basketOwner && memberId() === basketOwner) memberBasket?.save(cart, liked);
@@ -42,6 +43,7 @@ function restoreBasket(){
 }
 function finishPreview(){
   if ($('#finished').open || !day || !time || (!cart.size && !consult)) return;
+  if(!enter())return;
   const id=window.SYIntake.nextId();
   const snapshot=window.SYIntake.record({
     id,route:'procedure',mode:consult?'consult':'procedure',visitDate:dateKey(day),visitTime:time,
@@ -51,6 +53,10 @@ function finishPreview(){
     })),amount:consult?null:total()
   });
   // Only the synthetic catalog choices and selected slot are recorded, never the contact form.
+  if(!snapshot.ok&&!snapshot.skip){
+    notify('신청 내역을 저장하지 못했어요. 브라우저 저장 설정을 확인하고 다시 시도해 주세요.');
+    return;
+  }
   if (basketOwner && memberId() === basketOwner && day && time && cart.size) {
     const lines = [...cart.values()];
     const title = lines[0].p.name + (lines.length > 1 ? ' 외 ' + (lines.length - 1) + '건' : '');
@@ -87,7 +93,7 @@ function normalize(str){return str.toLowerCase().replace(/[\s·/.,-]/g,'')}
 // Offer cards use the same cart, totals, visit schedule and offline confirmation as regular treatments.
 const offers=(()=>{
   const service=window.SYEvents;
-  if(!service)return {render:()=>false,mode(){},pick(name){category=name},stale:()=>false};
+  if(!service)return {render:()=>false,mode(){},pick(name){category=name},stale:()=>false,groups:()=>[],restore(){}};
   const t=(...labels)=>service.text(...labels);
   const tag='이벤트';
   const links=['all','first','return','package'];
@@ -133,6 +139,7 @@ const offers=(()=>{
     for(const g of plan.groups){
       const select=el('button','evt-sheet-link',t('시술 보기','施術を見る','查看项目','View options'),symbol('arrow'));
       select.onclick=()=>{
+        if(!enter({kind:'group',group:g.id,fromSheet:true}))return;
         close(sheet);
         pick(tag);setURL(g.id);expanded.add(g.id);renderCards();
         const head=$('#evt-choices-'+g.id)?.previousElementSibling;
@@ -213,6 +220,16 @@ const offers=(()=>{
     notify(t('이벤트가 변경됐어요. 변경된 항목을 다시 선택해 주세요.','内容が変更されました。該当する項目を選び直してください。','活动有变，请重新选择变更的项目。','Offers changed. Please reselect the affected items.'));
     return true;
   }
+  function addOffer(it){
+    if(cart.has(it.key))return;
+    const opposite={first:'return',return:'first'}[it.p.offer.group];
+    if(opposite&&[...cart.values()].some(o=>o.p.offer?.group===opposite)){
+      notify(t('첫방문과 재진 이벤트는 함께 담을 수 없어요.','初診・再診の特典は併用できません。','初诊和复诊优惠不能同时使用。','First and return visit offers cannot be combined.'));
+      return;
+    }
+    cart.set(it.key,it);
+    notify(t('장바구니에 담았어요','カートに追加しました','已加入购物车','Added to cart'));
+  }
   function option(campaign,group,item){
     const it=offerLine(campaign,group,item);
     const add=t('담기','追加','加入','Add');
@@ -226,18 +243,13 @@ const offers=(()=>{
     }
     update();
     control.onclick=()=>{
+      if(!enter({kind:'add',offer:it.p.offer}))return;
       if(stale(it.p.offer))return;
-      const opposite={first:'return',return:'first'}[group.id];
       if(cart.has(it.key)){
         cart.delete(it.key);
         notify(t('장바구니에서 뺐어요','カートから削除しました','已从购物车删除','Removed from cart'));
       }else{
-        if(opposite&&[...cart.values()].some(o=>o.p.offer?.group===opposite)){
-          notify(t('첫방문과 재진 이벤트는 함께 담을 수 없어요.','初診・再診の特典は併用できません。','初诊和复诊优惠不能同时使用。','First and return visit offers cannot be combined.'));
-          return;
-        }
-        cart.set(it.key,it);
-        notify(t('장바구니에 담았어요','カートに追加しました','已加入购物车','Added to cart'));
+        addOffer(it);
       }
       update();
       resetVisit();
@@ -282,6 +294,7 @@ const offers=(()=>{
       }
       unfold(!!tokens.length||expanded.has(group.id));
       head.onclick=()=>{
+        if(!enter({kind:'group',group:group.id}))return;
         const open=choices.hidden;
         if(open)expanded.add(group.id);else expanded.delete(group.id);
         unfold(open);
@@ -305,7 +318,42 @@ const offers=(()=>{
     }
     return true;
   }
-  return {mode,pick,render,stale};
+  // A targeted event link is a treatment choice. The all-events list remains public.
+  function restore(state){
+    if(!memberId()){
+      expanded.clear();
+      if(deepLink){
+        const group=deepLink;
+        deepLink=null;
+        if(!state){enter({kind:'group',group});return}
+        // Back from login should stay on the list, even after a reload.
+        setURL('all');
+      }
+      return;
+    }
+    if(!state||category!==tag)return;
+    const action=state.action;
+    expanded.clear();
+    deepLink=null;
+    if(Array.isArray(state.groups))for(const id of state.groups)if(links.includes(id))expanded.add(id);
+    if(action?.kind==='group'&&links.includes(action.group)){
+      if(action.fromSheet)pick(tag);
+      expanded.add(action.group);
+      setURL(action.group);
+      deepLink=action.group;
+    }else if(action?.kind==='add'){
+      const plan=service.current();
+      const group=plan?.groups.find(g=>g.id===action.offer?.group);
+      const item=group?.items.find(i=>i.id===action.offer.id);
+      if(!item||!current(action.offer,plan)){
+        notify(t('이벤트가 변경됐어요. 다시 선택해 주세요.','内容が変更されました。もう一度選択してください。','活动有变，请重新选择。','Offers changed. Please reselect.'));
+        return;
+      }
+      expanded.add(group.id);
+      addOffer(offerLine(plan,group,item));
+    }
+  }
+  return {mode,pick,render,stale,groups:()=>[...expanded],restore};
 })();
 
 function eligible(p){
@@ -361,6 +409,7 @@ function change(map,key,delta){
 }
 const cross=id=>`<button class="bk-cross" data-action="${id}" aria-label="닫기">${icon('x')}</button>`;
 function openProduct(id,key=null){
+ if(!enter({kind:'open',id}))return;
  hideNotice();
  active=find(id);editKey=key;focusCard=document.activeElement;
  draft=new Map([...cart].filter(([,it])=>it.p===active).map(([k,it])=>[k,{...it}]));
@@ -545,6 +594,7 @@ $('#verify-again').addEventListener('click',()=>{
  $('#phone').focus({preventScroll:true});
 });
 function proceed(){
+ if(!enter())return;
  if($('#basket').open)close($('#basket'));
  if(offers.stale())return;
  if(!step){if(cart.size)go(1);return}
@@ -577,11 +627,14 @@ app.addEventListener('click',e=>{
  const d=b.dataset;
  if(d.cat!==undefined){offers.pick(categories[+d.cat]);renderCards();$(`[data-cat="${d.cat}"]`).focus({preventScroll:true});return}
  if(d.like){
+   if(!enter({kind:'like',id:d.like}))return;
    if(liked.has(d.like))liked.delete(d.like);else liked.add(d.like);
    keepBasket();
    renderCards();($(`[data-like="${d.like}"]`)||$('#saved')).focus({preventScroll:true});return;
  }
  if(d.open)return openProduct(d.open);
+ if((d.edit||d.opt!==undefined||d.qty||d.del||d.day||d.time||
+     ['apply','instant','empty','schedule','example'].includes(d.action))&&!enter())return;
  if(d.edit)return openProduct(cart.get(d.edit).p.id,d.edit);
  if(d.opt!==undefined){
    const i=+d.opt,k=keyOf(active,i);
@@ -627,9 +680,59 @@ app.addEventListener('click',e=>{
 });
 window.addEventListener('pagehide',()=>{basketReady=false;resetContact();resetVisit();cart.clear();liked.clear()});
 window.addEventListener('pageshow',e=>{if(e.persisted){for(const d of app.querySelectorAll('dialog[open]'))close(d);resetAll()}});
-restoreBasket();
-const memberView = new URLSearchParams(location.search).get('view');
-if (basketOwner && memberView === 'liked' && category === '전체') favorites = true;
-renderCards();renderCart();
-if (basketOwner && memberView === 'cart') show($('#basket'));
+// Reconstruct prices, products and existing cart from the signed-in member's catalog.
+// Never replay a final submission, a verification code, or consent on return.
+function capture(action){
+ const state={category,query:$('#query').value,limit:$('#limit').value,sort:$('#sort').value,
+   favorites,groups:offers.groups(),scroll:scrollY,owner:basketOwner,action};
+ if(basketOwner&&step){
+   state.schedule={day,time,month,position,name:$('#guest').value,phone:$('#phone').value};
+ }
+ return state;
+}
+function enter(action){
+ if(!gate?.require(()=>capture(action)))return false;
+ if(memberId()!==basketOwner){resetAll();return false}
+ return !!basketOwner;
+}
+function resume(){
+ restoreBasket();
+ const saved=gate?.consume();
+ const state=saved&&(!saved.owner||saved.owner===basketOwner)?saved:null;
+ const view=new URLSearchParams(location.search).get('view');
+ if(state){
+   if(categories.includes(state.category))category=state.category;
+   $('#query').value=typeof state.query==='string'?state.query.slice(0,60):'';
+   for(const key of ['sort','limit']){
+     const input=$('#'+key);
+     if([...input.options].some(o=>o.value===state[key]))input.value=state[key];
+   }
+   favorites=state.favorites===true;
+ }else if(basketOwner&&view==='liked'&&category==='전체')favorites=true;
+ offers.restore(state);
+ const action=basketOwner&&state?.action;
+ const product=action&&find(action.id);
+ if(product&&action.kind==='like')liked.add(product.id);
+ renderCards();renderCart();
+ if(Number.isFinite(state?.scroll))window.scrollTo({top:state.scroll,behavior:'instant'});
+ if(product&&action.kind==='open'){
+   [...app.querySelectorAll('[data-open]')].find(b=>b.dataset.open===product.id)?.focus({preventScroll:true});
+   openProduct(product.id);
+ }else if(basketOwner&&state?.owner===basketOwner&&state.schedule&&cart.size){
+   const s=state.schedule;
+   if(Number.isInteger(s.month)&&s.month>=monthStart(today())&&s.month<=monthStart(today()+60*dayMS)&&s.month===monthStart(s.month))month=s.month;
+   if(Number.isInteger(s.day)&&availableDay(s.day)){
+     day=s.day;month=monthStart(day);
+     const end=new Date(day).getUTCDay()===6?16:20;
+     if(typeof s.time==='string'&&/^1\d:00$/.test(s.time)&&Number(s.time.slice(0,2))<end)time=s.time;
+   }
+   go(1);
+   if(Number.isFinite(s.position))position=s.position;
+   if(typeof s.name==='string')$('#guest').value=s.name.slice(0,35);
+   if(typeof s.phone==='string')$('#phone').value=s.phone.slice(0,13);
+   if(Number.isFinite(state.scroll))window.scrollTo({top:state.scroll,behavior:'instant'});
+ }else if(basketOwner&&view==='cart'&&!action)show($('#basket'));
+}
+gate?.onLeave(()=>capture());
+resume();
 })();

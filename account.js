@@ -17,9 +17,11 @@ const icons={
 function ico(name){return '<svg class="mc-icon" width="21" height="21" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="'+icons[name]+'"/></svg>'}
 const random=()=>crypto.getRandomValues(new Uint32Array(1))[0];
 const next=new URLSearchParams(location.search).get('next')||'';
-const safeNext=/^(?:before-after|selfie-review|procedure-booking|online-consultation|visit-booking|mypage|notice|community|events)\.html(?:[?#][\w%?=.,&+#-]*)?$/.test(next)&&(!next.startsWith('community')||admin)?next:'';
-const via=path=>url(path+(safeNext?'?next='+encodeURIComponent(safeNext):''));
-const landing=()=>location.replace(url(safeNext||'mypage.html'));
+const safeNext=/^(?:before-after|selfie-review|procedure-booking|online-consultation|visit-booking|real-model|mypage|notice|community|events)\.html(?:[?#][\w%?=.,&+#-]*)?$/.test(next)&&(!next.startsWith('community')||admin)?next:'';
+const gate=window.SYGate;
+const via=path=>gate.authLink(path)||url(path+(safeNext?'?next='+encodeURIComponent(safeNext):''));
+const landing=()=>gate.finish()||location.replace(url(safeNext||'mypage.html'));
+const after=gate.reason?'로그인하면 '+gate.reason+' 화면으로 돌아가요.':'';
 const speak=(text,bad=true)=>{
  const el=document.querySelector('#mc-status');if(!el)return;el.classList.toggle('is-bad',bad);el.textContent=text;
  if(text&&el.getBoundingClientRect().bottom>innerHeight-16)el.scrollIntoView({block:'nearest'});
@@ -61,7 +63,7 @@ function authLayout(content,pic='01'){
 const form=(id,inner)=>'<form data-task="'+id+'" autocomplete="off" novalidate>'+inner+'</form>';
 const badge='<div class="mc-note">'+ico('lock')+'<span>'+note+'</span></div>';
 function login(){
- authLayout(heading('Member login','로그인')+badge+
+ authLayout(heading('Member login','로그인',after)+badge+
  form('login',field('mc-id','아이디','체험 아이디를 입력해 주세요')+field('mc-pw','비밀번호','체험용 비밀번호를 입력해 주세요',true)+
  '<div class="mc-helpers"><label><input id="mc-remember" type="checkbox"> 아이디 기억하기</label>'+action('find','아이디 · 비밀번호 찾기')+'</div>'+msg+submit('로그인'))+
  action('sample','예시 회원으로 둘러보기','mc-outline')+
@@ -69,7 +71,7 @@ function login(){
  try{input('id').value=sessionStorage.getItem('sy.memberData.remember')||'';input('remember').checked=!!input('id').value}catch{}
 }
 function signup(){
- authLayout(heading('Join Slimyoung','회원가입')+badge+
+ authLayout(heading('Join Slimyoung','회원가입',after)+badge+
  '<div class="mc-hint">체험용 아이디와 비밀번호를 만들어 보세요.'+action('fill','예시 채우기')+'</div>'+
  form('signup','<div class="mc-pair">'+idField+field('mc-nick','별명','실명 대신 별명',false,12)+'</div>'+pass()+
  '<fieldset><legend>약관 동의</legend>'+consent('all','전체 동의')+consent('age','[필수] 만 14세 이상입니다')+consent('terms','[필수] 체험 이용약관',true)+consent('privacy','[필수] 체험 정보 이용',true)+consent('marketing','[선택] 이벤트 소식 받기 체험')+'</fieldset>'+msg+submit('가입하기'))+
@@ -98,7 +100,7 @@ function checkPass(){
 const money=n=>Number(n).toLocaleString('ko-KR')+'원';
 function mypage(){
  const u=current();
- if(!u){location.replace(url('login.html?next=mypage.html'));return}
+ if(!u){if(!['1','model'].includes(new URLSearchParams(location.search).get('chat')))location.replace(url('login.html?next=mypage.html'));return}
  const history=M.historyFor(u.id),basket=window.SYMemberBasket.summary(),demo=u.id==='sample';
  const bookings=history.filter(x=>x.type==='booking'||x.type==='visit'),inquiries=history.filter(x=>x.type==='consult');
  const menus=[['booking','예약 내역','calendar',bookings.length],['consult','상담 내역','chat',inquiries.length],['liked','찜한 시술','heart',basket.liked.length],['cart','장바구니','cart',basket.cart.length],['profile','회원정보','person',null]];
@@ -171,6 +173,7 @@ async function act(task){
    await request({action:'withdraw',confirm:'탈퇴'});throw Error('탭 저장 공간이 부족해 가입을 취소했어요.');
   }
   if(window.top===window)void window.SYDesktop?.notify('signup');
+  if(gate.finish())return;
   M.hydrate();authLayout('<div class="mc-complete">'+ico('check')+'</div>'+heading('Welcome','가입이 완료됐어요.',e(nick)+' 님, 체험 계정으로 로그인했어요.')+
     '<div class="mc-hint">체험 아이디 <b>'+e(id)+'</b></div>'+link(safeNext||'mypage.html',(safeNext&&safeNext!=='mypage.html'?'이전 화면으로':'마이페이지 열기')+ico('arrow'),'mc-primary')+
     '<p class="mc-other">'+link('procedure-booking.html','시술 둘러보기 '+ico('up'))+'</p>'+badge,'05');window.scrollTo(0,0);
@@ -188,7 +191,7 @@ async function act(task){
  }else if(task==='sample'){
   await request({action:'login',profile:'sample'});landing();
  }else if(task==='withdraw'&&me){
-  await request({action:'withdraw',confirm:'탈퇴'});M.clearUser(me.id);await window.SYClearTrialChat?.(me.id);remember('');location.replace(url('login.html?left=1'));
+  await request({action:'withdraw',confirm:'탈퇴'});gate.clear();M.clearUser(me.id);await window.SYClearTrialChat?.(me.id);remember('');location.replace(url('login.html?left=1'));
  }
 }
 async function run(task,button){

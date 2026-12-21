@@ -190,6 +190,11 @@
   function visitor() {
     const launcher=$('[data-chat-open]');
     if (!launcher) return;
+    const gate=window.SYGate;
+    const member=()=>window.SYMember?.current();
+    // The model page already goes directly to login, including its chat deep link.
+    if(!member()&&location.pathname.endsWith('/real-model.html'))return;
+    if(!member())launcher.removeAttribute('aria-haspopup');
     const language = window.SYMarket?.current || document.documentElement.lang.split('-')[0];
     const t=(ko,ja,zh,en)=>({ko,ja,zh,en}[language]||ko);
     const waiting=t('회원 전용','会員専用','会员专享','Members only');
@@ -258,16 +263,28 @@
     const end=make('button','talk-end',t('대화창 닫기','閉じる','关闭','Close chat'));end.type='button';
     foot.append(composer,hint,end);
     dialog.append(actions,box,foot);
-    const login=shell('login',chatTitle).dialog;
-    const loginBody=make('div','model-info'),loginLink=make('a','talk-primary',t('로그인하고 상담하기','ログインして相談','登录后咨询','Sign in to chat'));
-    loginBody.append(make('h3','',t('로그인 후 이용해 주세요','ログインが必要です','请先登录','Please sign in')),
-      make('p','',t('예시 회원으로 로그인하면 상담을 시작하고 마이페이지에서 이전 대화를 볼 수 있어요. 체험 대화는 이 브라우저에만 저장돼요.','ログイン後にマイページで履歴を確認できます。体験版の履歴はこのブラウザにのみ保存されます。','登录后可在个人中心查看记录。体验记录仅保存在此浏览器。','Sign in with a demo account. Find past chats in My Page. Demo messages stay in this browser only.')),loginLink);
-    login.append(loginBody);
+    // Drafts are local to this tab and member. No draft is part of a return URL
+    // or a shared room. The prefix is also erased on account withdrawal.
+    const draftKey=id=>window.SYMember.accountPrefix(id)+'chat-draft.v1';
+    function readDraft(id){
+      try{return sessionStorage.getItem(draftKey(id))?.slice(0,500)||''}catch{return ''}
+    }
+    function saveDraft(){
+      if(!owner||member()?.id!==owner)return;
+      try{
+        if(input.value)sessionStorage.setItem(draftKey(owner),input.value);
+        else sessionStorage.removeItem(draftKey(owner));
+      }catch{status.textContent=failed}
+    }
+    function clearDraft(id){
+      try{sessionStorage.removeItem(draftKey(id))}catch{}
+    }
+    input.addEventListener('input',saveDraft);
     window.SYClearTrialChat=async key=>{
+      clearDraft(key);
       try{await records(key,'delete');if(owner===key)clearView()}
       catch{alert('채팅 내역을 삭제하지 못했어요. 관리자 체험판에서 기록 삭제를 확인해 주세요.')}
     };
-    const member=()=>window.SYMember?.current();
     const failed=t('저장 공간을 확인해 주세요. 대화를 읽거나 저장할 수 없어요.','保存容量をご確認ください。','请检查浏览器存储空间。','Check browser storage. Unable to read or save the chat.');
     const waitingReply=t('답변 대기','返信待ち','等待回复','Waiting for reply');
     const replied=t('답변 도착','返信あり','已回复','Replied');
@@ -309,16 +326,22 @@
       }catch{if(token===request)status.textContent=failed}
     }
     const change=compose(input,send,async body=>{
-      const key=owner;
-      if(!key||member()?.id!==key){dialog.close();clearView();return}
+      const key=owner,submitted=input.value;
+      if(!key||member()?.id!==key){
+        dialog.close();clearView();
+        if(!member())gate.requireChat(false);
+        return;
+      }
       await records(key,'guest',body);
+      // Keep any newer edits typed during the IndexedDB transaction.
+      if(readDraft(key)===submitted)clearDraft(key);
       if(key!==owner)return;
-      if(text(input.value)===body)input.value='';
+      if(input.value===submitted)input.value='';
       await refresh(key);
     },()=>{status.textContent=failed});
     for(const phrase of examples){
       const chip=make('button','',phrase);
-      chip.type='button';chip.onclick=()=>{input.value=phrase;change();input.focus()};
+      chip.type='button';chip.onclick=()=>{input.value=phrase;saveDraft();change();input.focus()};
       choices.append(chip);
     }
     function fit(view){
@@ -337,17 +360,20 @@
       if(!view.open)window.SLIMYOUNG_UI.show(view);
     }
     function start(trigger,ask=false){
-      const user=member();
-      if(!user){
+      if(!member()){
+        trigger.closest('dialog[open]')?.close();
         clearView();
-        const path='login.html?next='+encodeURIComponent('mypage.html?chat='+(ask?'model':'1'));
-        loginLink.href=window.SYMember?.url(path)||new URL(path,document.baseURI).href;
-        open(trigger,login);return;
       }
-      if(owner!==user.id)clearView();
-      owner=user.id;
+      if(!gate.requireChat(ask))return;
+      const user=member();
+      if(!user)return;
+      if(owner!==user.id){
+        clearView();
+        owner=user.id;
+        input.value=readDraft(owner);
+      }
       account.textContent=roomName(owner);
-      if(ask&&!input.value)input.value=modelAsk;
+      if(ask&&!input.value){input.value=modelAsk;saveDraft()}
       change();badge(false);open(trigger,dialog);
       refresh(owner,true);
     }
@@ -355,18 +381,24 @@
     launcher.onclick=()=>start(launcher);
     document.addEventListener('click',e=>{
       const button=e.target.closest('[data-member-chat]');
-      if(button)start(button);
+      if(button){start(button);return}
+      // Open the recruitment question in place so the model form is not reloaded.
+      const ask=e.target.closest('.rm-art a[href]');
+      if(ask&&!e.defaultPrevented&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey&&
+         new URL(ask.href).searchParams.get('chat')==='model'){
+        e.preventDefault();start(ask,true);
+      }
     });
     observe(key=>{if(owner)refresh(key)});
     addEventListener('pagehide',()=>{
-      for(const view of [dialog,login])if(view.open)view.close();
+      if(dialog.open)dialog.close();
       clearView();
     });
     const query=new URL(location.href);
-    const mode=query.searchParams.get('chat');
+    const mode=gate.resumeChat()||query.searchParams.get('chat');
     if(mode==='1'||mode==='model'){
       start(launcher,mode==='model');
-      if(member()){
+      if(member()&&query.searchParams.has('chat')){
         query.searchParams.delete('chat');
         history.replaceState(history.state,'',query.href);
       }
