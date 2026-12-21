@@ -1,0 +1,86 @@
+/* Public information and clinic policy pages */
+.sy-info{--pi-rule:#e3deea;--pi-a:#672599;--pi-muted:#5f586e;--pi-tint:#f8f6fb;word-break:keep-all;overflow-wrap:anywhere;line-height:1.65;color:#281e36}
+.sy-info :is(h1,h2,h3,p){margin:0;letter-spacing:-.035em}
+.sy-info h2,.sy-info h3{line-height:1.4}
+.sy-info h2{font-size:clamp(21px,2vw,28px);font-weight:680}
+.sy-info h3{font-size:19px;font-weight:650}
+.pi-heading{position:relative;text-align:center;padding:clamp(50px,5vw,88px) 6%;overflow:hidden;background:radial-gradient(ellipse at 65% 128%,#fff,transparent 67%),linear-gradient(110deg,#f0eafa,#fbf8f6 56%,#f4eef9)}
+.pi-heading:before{content:'';position:absolute;inset:0;background:url('assets/images/hero/motion/silk.svg') center / 115% 158% no-repeat;opacity:.78}
+.pi-heading>div{position:relative}
+.pi-heading span{display:flex;justify-content:center;align-items:center;gap:14px;letter-spacing:.2em;font-size:12px;font-weight:660;color:var(--pi-a)}
+.pi-heading span:before,.pi-heading span:after{content:'';height:1px;width:32px;background:#ad8bc6}
+.pi-heading h1{font-size:clamp(32px,3.4vw,54px);line-height:1.3;margin:11px auto 15px;letter-spacing:-.055em}
+.pi-heading p,.pi-source p,.pi-contact p,.pi-intro{font-size:16px;color:var(--pi-muted)}
+.pi-wrap{max-width:1080px;width:89%;margin:auto;padding:50px 0 92px}
+.member-main .sy-info a{color:var(--pi-a);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:7px}
+.member-main .sy-info a:hover{text-decoration:underline;text-underline-offset:4px}
+.pi-source,.pi-contact,.pi-lead,.pi-meta,.pi-title,.pi-legal-end{display:flex;align-items:center;justify-content:space-between;gap:18px}
+.pi-source,.pi-contact{border:1px solid var(--pi-rule);border-radius:18px;padding:26px 31px;background:linear-gradient(105deg,#fbf9fd,#fff)}
+.pi-source p,.pi-contact p{margin-top:6px;font-size:15px}
+.pi-contact h2{font-size:21px}
+.pi-contact>div:last-child{display:flex;gap:12px;flex-shrink:0}
+.member-main .pi-contact a{padding:11px 17px;border:1px solid #e5dced;border-radius:10px;color:#421f63;background:#fff;letter-spacing:-.01em}
+.member-main .pi-contact a:last-child{background:#fee500;color:#2f211a;border-color:transparent}
+.member-main .pi-contact a:hover{filter:brightness(.966);text-decoration:none}
+.pi-lead{margin:48px 0 10px}
+.pi-source>a,.pi-lead>a,.pi-title>a{flex:none}
+.pi-intro{max-width:790px}
+.pi-filter{margin:30px 0 24px}
+.pi-search{position:relative}
+.pi-search input{color:inherit;width:100%;min-height:54px;border-radius:12px;border:1px solid #dbd4e4;padding:11px 15px 11px 46px;background:white}
+.pi-search svg{width:21px;height:21px;left:16px;position:absolute;top:50%;transform:translateY(-50%);color:#776586}
+.pi-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.member-main .pi-tabs button,.member-main .pi-empty button{font-size:15px;min-height:42px;border:1px solid #e2dbe8;background:white;border-radius:26px;padding:8px 17px;color:#544960}
+.member-main .pi-tabs button:hover,.member-main .pi-empty button:hover{border-color:#9973b4;color:#672599}
+.member-main .pi-tabs button[aria-pressed=true]{background:#31223e;color:white;border-color:#31223e}
+.pi-meta{color:var(--pi-muted);margin:33px 0 12px;font-size:14px}
+.pi-meta strong{color:#482b61;font-size:16px}
+.pi-group{margin:0 0 32px;border-top:2px solid #41324d}
+.pi-title{padding:17px 22px;background:var(--pi-tint)}
+.pi-title h3{display:inline-block}
+.pi-title div span{display:inline-block;vertical-align:2px;background:#ede5f6;color:#653797;padding:3px 10px;border-radius:6px;font-weight:620;font-size:13px;margin-right:14px}
+.member-main .pi-title a{font-size:14px}
+.pi-group table{width:100%;border-collapse:collapse;table-layout:auto}
+.pi-group td,.pi-group th{color:#332b40;padding:16px 22px;border-bottom:1px solid var(--pi-rule);font-size:16px}
+.pi-group th{text-align:left;font-weight:480}
+.pi-group td{width:1%;text-align:right;font-weight:630;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pi-group tr:hover{background:#fcfaff}
+.pi-group .pi-caveat{padding:12px 20px;color:#694571;background:#faf6fd;font-size:14px}
+.pi-empty{text-align:center;line-height:3;padding:60px 10px;background:var(--pi-tint)}
+.pi-columns{display:grid;grid-template-columns:215px minmax(0,1fr);gap:54px;margin-top:50px}
+.pi-columns nav{align-self:start;position:sticky;top:calc(var(--top) + 20px);display:flex;flex-direction:column;padding:12px 0;border-block:1px solid #d8cde3}
+.member-main .pi-columns nav a{padding:10px 7px;font-weight:580}
+.pi-clauses section{scroll-margin-top:calc(var(--top) + 25px);margin-bottom:52px}
+.pi-clauses h2{border-bottom:1.5px solid #40394a;padding-bottom:18px}
+.pi-clauses article{margin-top:28px}
+.pi-clauses p{margin-top:10px;white-space:pre-line;color:#51485f;font-size:16px;line-height:1.9}
+.pi-legal-end{border-top:1px solid var(--pi-rule);padding-top:20px;flex-wrap:wrap}
+@media(max-width:980px){
+.pi-contact,.pi-source{align-items:flex-start;flex-direction:column}
+.pi-columns{grid-template-columns:minmax(0,1fr);gap:30px;margin-top:28px}
+.pi-columns nav{flex-direction:row;flex-wrap:wrap;position:static;column-gap:12px}
+}
+@media(max-width:680px){
+.pi-heading{padding:45px 6%}
+.pi-heading p,.pi-intro,.pi-source p,.pi-contact p,.pi-clauses p{font-size:15px}
+.pi-wrap{padding:28px 0 65px}
+.pi-source,.pi-contact{padding:20px;gap:12px;border-radius:13px}
+.pi-contact>div:last-child{gap:8px;flex-wrap:wrap;width:100%}
+.member-main .pi-contact a{flex:auto;justify-content:center;font-size:14px;padding:10px}
+.pi-lead,.pi-meta{align-items:flex-start;flex-direction:column;gap:6px;margin-top:26px}
+.pi-filter{margin-top:20px}
+.pi-tabs{gap:6px;margin-top:12px}
+.member-main .pi-tabs button{font-size:14px;padding:6px 12px;min-height:38px}
+.pi-title{padding:12px 8px;gap:6px}
+.pi-title div span{display:table;font-size:12px;margin:0 0 5px;padding:2px 7px}
+.pi-title h3{font-size:18px}
+.pi-group :is(td,th){font-size:14px;padding:13px 6px}
+.pi-group .pi-caveat{padding:12px}
+.pi-clauses h3{font-size:17px}
+.pi-columns nav{gap:0 9px}
+.member-main .pi-columns nav a{font-size:14px;padding:8px 0}
+.pi-legal-end{gap:10px}
+}
+@media(max-width:380px){.pi-contact>div:last-child{display:grid}}
+@media print{.site-header,.pi-filter,.pi-title a,.pi-legal-end,.pi-contact>div:last-child,.pi-columns nav{display:none!important}.member-page .member-main{margin:0}.pi-heading,.pi-wrap{padding:15px 0}.pi-group,.pi-clauses article{break-inside:avoid}.pi-columns{display:block}}
+

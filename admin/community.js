@@ -6,6 +6,8 @@ let state,busy=false;
 const member=window.SYMember;
 const noticeTab=$('#tabs a[href$="showcase.html#notice"]');
 if(noticeTab)noticeTab.href=member.url('notice.html');
+const eventTab=$('#tabs a[href$="showcase.html#event"]');
+if(eventTab)eventTab.href=member.url('events.html');
 async function request(data){
  const r=await window.demoFetch('/api/community',data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{cache:'no-store'});
  const result=await r.json();

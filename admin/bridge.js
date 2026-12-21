@@ -261,6 +261,9 @@ PRP지방이식|PRP脂肪注入|PRP脂肪移植|PRP fat transfer
 전화번호|電話番号|电话号码|Phone
 개인정보 수집 및 이용동의(필수)|個人情報利用（必須）|个人信息使用（必选）|Privacy consent (required)
 마케팅 활용 및 광고성 정보 수신동의(선택)|広告配信（任意）|接收推广信息（可选）|Marketing (optional)
+이용약관|利用規約|使用条款|Terms of use
+비급여수가안내|自由診療料金|非医保收费|Fees
+개인정보취급방침|プライバシーポリシー|隐私政策|Privacy policy
 개인정보처리방침|プライバシーポリシー|隐私政策|Privacy policy
 나를 이해하는 곳에서|あなたを知ることから|从了解你开始|Change begins
 시작하는 변화.|変化が始まる。|开启改变。|with understanding.

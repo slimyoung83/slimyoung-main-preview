@@ -83,7 +83,7 @@
    const n=++sequence;
    if(location.hash==='#beforeafter'){location.replace(cases);return}
    if(location.hash==='#selfie'){location.replace(tabs[1].href);return}
-   if(location.hash==='#notice'){location.replace(notice);return}
+   if(!location.hash||location.hash==='#notice'){location.replace(notice);return}
    const current=tabs.slice(2).find(t=>t.hash===location.hash)||newsTab;
    const kind=current===newsTab?'notice':current.hash.slice(1);
    for(const t of tabs)if(t===current)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');

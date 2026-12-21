@@ -27,6 +27,7 @@ const speak=(text,bad=true)=>{
 const msg='<p role="status" id="mc-status" aria-live="polite"></p>';
 const action=(name,label,cls='mc-txt')=>'<button type="button" data-do="'+name+'" class="'+cls+'">'+label+'</button>';
 const link=(target,label,cls='')=>'<a class="'+cls+'" href="'+e(url(target))+'">'+label+'</a>';
+const officialTerms='<p class="mc-other"><a href="'+e(url('terms.html'))+'" target="_blank" rel="noopener noreferrer">기존 홈페이지 이용약관 '+ico('up')+'</a></p>';
 const loginLink='<a href="'+e(via('login.html'))+'">로그인</a>';
 const note='이 탭에서만 사용하는 체험판이에요. 실제 개인정보나 평소 쓰는 비밀번호는 입력하지 마세요.';
 const key=id=>accountPrefix(id)+'credentials';
@@ -72,7 +73,7 @@ function signup(){
  '<div class="mc-hint">체험용 아이디와 비밀번호를 만들어 보세요.'+action('fill','예시 채우기')+'</div>'+
  form('signup','<div class="mc-pair">'+idField+field('mc-nick','별명','실명 대신 별명',false,12)+'</div>'+pass()+
  '<fieldset><legend>약관 동의</legend>'+consent('all','전체 동의')+consent('age','[필수] 만 14세 이상입니다')+consent('terms','[필수] 체험 이용약관',true)+consent('privacy','[필수] 체험 정보 이용',true)+consent('marketing','[선택] 이벤트 소식 받기 체험')+'</fieldset>'+msg+submit('가입하기'))+
- '<p class="mc-other">이미 회원이신가요? '+loginLink+'</p>','05');
+ '<p class="mc-other">이미 회원이신가요? '+loginLink+'</p>'+officialTerms,'05');
 }
 let code='',resetId='',until=0;
 function find(){

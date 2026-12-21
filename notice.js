@@ -254,12 +254,12 @@
   }
   function actionFor(link){
     if(!link)return null;
-    const aliases={'/home/':'index.html','/showcase.html#notice':'notice.html','/showcase.html#beforeafter':'before-after.html','/showcase.html#selfie':'selfie-review.html','/showcase.html#event':'events.html','/showcase.html#youtube':'index.html#philosophy'};
+    const aliases={'/showcase.html':'notice.html','/home/':'index.html','/showcase.html#notice':'notice.html','/showcase.html#beforeafter':'before-after.html','/showcase.html#selfie':'selfie-review.html','/showcase.html#event':'events.html','/showcase.html#youtube':'index.html#philosophy'};
     let page=Object.hasOwn(aliases,link)?aliases[link]:null;
-    if(/^\/(?:home\/)?[a-z0-9-]+\.html(?:[?#][a-z0-9=&_-]+)?$/.test(link))page=link.replace(/^\/(home\/)?/,'');
+    if(!page&&/^\/(?:home\/)?[a-z0-9-]+\.html(?:[?#][a-z0-9=&_-]+)?$/.test(link))page=link.replace(/^\/(home\/)?/,'');
     if(!page)return null;
     if(window.SYMember.admin)page=page.replace(/^index\.html/,'home.html');
-    const names={'visit-booking.html':'내원상담예약','procedure-booking.html':'시술예약','online-consultation.html':'온라인상담','faq.html':'자주 묻는 질문','events.html':'이달의 이벤트','selfie-review.html?view=story':'리얼스토리'};
+    const names={'terms.html':'이용약관','fees.html':'비급여수가안내','notice.html':'공지사항','visit-booking.html':'내원상담예약','procedure-booking.html':'시술예약','online-consultation.html':'온라인상담','faq.html':'자주 묻는 질문','events.html':'이달의 이벤트','selfie-review.html?view=story':'리얼스토리'};
     const a=el('a','sn-cta',lang==='ko'&&Object.hasOwn(names,page)?names[page]:L.link);
     if(page.startsWith('community.html'))a.href=window.demoPath(link);
     else a.href=window.SYMember.url(page);

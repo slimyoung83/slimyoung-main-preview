@@ -7,7 +7,7 @@ window.SLIMYOUNG_CONTENT = {
     "RiGTbVaWySs",
     "-POfEtPdtEI"
   ],
-  "channelUrl": null,
+  "channelUrl": "https://www.youtube.com/@slimble",
   "items": [
     {
       "id": "GPjhrhP1Jh4",
