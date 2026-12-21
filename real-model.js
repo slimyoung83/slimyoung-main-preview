@@ -4,7 +4,7 @@
   const form=$('form'),main=document.querySelector('.rm-form'),store=window.SYModelStore;
   const make=(tag,label)=>{const el=document.createElement(tag);if(label)el.textContent=label;return el};
   const steps=[...form.querySelectorAll('[data-step]')],progress=[...main.querySelectorAll('.rm-steps li')];
-  let step=0,busy=false,images=[],generation=0,alias='',last='';
+  let step=0,busy=false,images=[],generation=0,last='';
   function options(id,values,multi=false){
     for(const value of values){
       const label=make('label'),input=make('input');
@@ -12,25 +12,42 @@
       label.append(input,make('span',value));$(id).append(label);
     }
   }
-  options('areas',['얼굴','팔','복부','허벅지','종아리','등','가슴','힙','기타'],true);
-  options('contacts',['홈페이지 채팅','카카오톡','전화']);
+  options('areas',store.areas,true);
+  for(const [key,label,,hint] of store.channels){
+    const row=make('label'),input=make('input'),icon=make('span'),caption=make('span',label);
+    row.className='rm-'+key;
+    icon.setAttribute('aria-hidden','true');
+    icon.className='rm-network';
+    icon.textContent=({blog:'b',x:'𝕏',tiktok:'♪'})[key]||'';
+    input.type='url';input.id='rm-'+key;input.placeholder=hint;
+    input.setAttribute('aria-label',label+' 주소');input.spellcheck=false;
+    input.maxLength=500;input.autocapitalize='off';
+    row.append(icon,caption,input);$('socials').append(row);
+  }
+  $('phone').addEventListener('blur',()=>{
+    $('phone').value=store.number($('phone').value).replace(/^(010)(\d{4})(\d{4})$/,'$1-$2-$3');
+  });
   options('exposure',['상담 후 결정','시술 부위만','얼굴 포함']);
   const choose=name=>[...$(name).querySelectorAll('input:checked')].map(i=>i.value);
   const intro=main.querySelector('.rm-intro'),track=main.querySelector('.rm-steps');
   const summary=() => ({
-    alias,areas:choose('areas'),exposure:choose('exposure')[0],contact:choose('contacts')[0],
+    name:$('name').value.trim(),phone:$('phone').value.trim(),areas:choose('areas'),exposure:choose('exposure')[0],
+    sns:Object.fromEntries(store.channels.map(([key])=>[key,$(key).value.trim()])),
     message:$('message').value.trim(),photos:images.length,agreed:$('agree').checked
   });
   function review(){
     const s=summary();
     $('review').replaceChildren();
-    for(const [k,v] of [['지원자',alias],['관심 부위',s.areas.join(' · ')],['연락 방법',s.contact],['공개 범위',s.exposure],['사진 미리보기',s.photos+'장'],['지원 동기',s.message||'미작성']]){
+    const links=store.channels.filter(([key])=>s.sns[key]).map(([key,label])=>[label,s.sns[key]]);
+    for(const [k,v] of [['관심 부위',s.areas.join(' · ')],['이름',s.name],['휴대폰 번호',s.phone],...links,['지원 동기',s.message||'미작성'],['공개 범위',s.exposure],['사진 미리보기',s.photos+'장']]){
       $('review').append(make('dt',k),make('dd',v));
     }
   }
   function move(n,focus=true){
     step=n;const complete=n===3;
     form.hidden=track.hidden=intro.hidden=complete;
+    $('fill').hidden=n!==0;
+    clearError();
     $('result').hidden=!complete;
     $('error').textContent='';
     $('back').hidden=!n;
@@ -50,7 +67,6 @@
   function count(){$('counter').textContent=$('message').value.length+' / 300'}
   function reset(){
     generation++;form.reset();images=[];renderPhotos();count();
-    alias='체험 지원자 '+String.fromCharCode(65+crypto.getRandomValues(new Uint8Array(1))[0]%26);
     $('history').open=false;
   }
   const sample=n=>'/slimyoung-main-preview/assets/images/daylight/0'+n+'.webp';
@@ -66,7 +82,19 @@
     $('browse').disabled=images.length>=3;
     $('sample').disabled=images.length>=3;
   }
+  function clearError(){
+    form.querySelectorAll('[aria-invalid]').forEach(el=>{el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby')});
+    $('error').textContent='';
+    form.querySelector('.rm-actions').before($('error'));
+  }
+  form.addEventListener('input',clearError);
   function error(msg,target){
+    clearError();
+    if(target){
+      target.setAttribute('aria-invalid','true');target.setAttribute('aria-describedby','rm-error');
+      const group=target.closest('.rm-text,fieldset,.rm-identity label,.rm-socials label');
+      if(group)group.append($('error'));
+    }
     $('error').textContent=msg;
     target?.focus();
   }
@@ -102,9 +130,14 @@
   $('message').oninput=count;
   $('fill').onclick=()=>{
     if(!choose('areas').length)$('areas').querySelector('input').checked=true;
-    if(!choose('contacts').length)$('contacts').querySelector('input').checked=true;
-    $('message').value='리얼모델 촬영 일정과 진행 과정이 궁금해요.';
-    $('error').textContent='';count();
+    if(!$('name').value)$('name').value='김예시';
+    if(!$('phone').value)$('phone').value='010-0000-0000';
+    if(!store.channels.some(([key])=>$(key).value)){
+      $('instagram').value='https://www.instagram.com/slimyoung_demo';
+      $('blog').value='https://blog.naver.com/slimyoung_demo';
+    }
+    if(!$('message').value)$('message').value='평소에 즐겨 입는 옷과 일상 속 변화를 사진과 글로 기록하고 싶어요.';
+    clearError();count();
   };
   $('back').onclick=()=>{if(!busy&&step){$('agree').checked=false;move(step-1)}};
   $('again').onclick=()=>{reset();move(0)};
@@ -113,9 +146,8 @@
     if(busy||step>=3)return;
     const s=summary();
     if(!step){
-      if(!s.areas.length)return error('관심 부위를 한 곳 이상 선택해 주세요.',$('areas').querySelector('input'));
-      if(!s.contact)return error('연락 방법을 선택해 주세요.',$('contacts').querySelector('input'));
-      if(/@|(?:\d[\s.-]*){7,}/.test(s.message))return error('체험용 신청서에는 연락처를 적지 마세요.',$('message'));
+      const invalid=store.issue(s);
+      if(invalid)return error(invalid[1],invalid[0]==='areas'?$('areas').querySelector('input'):$(invalid[0]));
       move(1);return;
     }
     if(step===1){
@@ -126,6 +158,7 @@
     busy=true;$('next').disabled=$('back').disabled=true;
     try{
       const record=await store.add(s);
+      void window.SYDesktop?.notify('model');
       last=record.id;$('code').textContent='신청번호　'+record.id;
       reset();$('review').replaceChildren();move(3);await historyList();
     }catch{error('저장하지 못했어요. 브라우저 저장 설정을 확인해 주세요.')}
@@ -138,7 +171,7 @@
       $('list').replaceChildren(...rows.map(row=>{
         const wrap=make('div'),details=make('details'),cancel=make('button','신청 내역 삭제');
         details.append(make('summary',row.alias+' · '+(row.checked?'확인함':'미확인')+' · '+new Date(row.created).toLocaleDateString('ko-KR')),
-          make('p',row.id+' · '+row.areas.join(', ')+' · '+row.contact+' · '+row.exposure+' · 사진 '+row.photos+'장'),make('p',row.message));
+          make('p',[row.id,row.areas.join(', '),row.phone||row.contact,row.sns?.join(', '),row.exposure,'사진 '+row.photos+'장'].filter(Boolean).join(' · ')),make('p',row.message));
         cancel.type='button';
         cancel.onclick=async()=>{
           if(!confirm('이 브라우저의 회원과 관리자 화면에서 해당 체험 신청서를 삭제할까요?'))return;
@@ -149,6 +182,6 @@
       if(step===3&&!rows.some(row=>row.id===last))move(0);
     }catch{$('history').hidden=true}
   }
-  addEventListener('pagehide',()=>{if(images.length){images=[];renderPhotos();$('agree').checked=false;if(step===2)move(1,false)}});
+  addEventListener('pagehide',()=>{reset();$('review').replaceChildren();move(0,false)});
   store?.listen(historyList);reset();move(0,false);historyList();
 })();

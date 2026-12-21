@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data: https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com">
-  <title>리얼모델 신청 | 슬림영의원</title>
+  <title>지방흡입 리얼모델 신청 | 슬림영의원</title>
   
   <link rel="stylesheet" href="shared-ui.css?v=nav-1218a">
   <link rel="stylesheet" href="site-typography.css?v=c1" media="(min-width:1800px)">
@@ -19,12 +19,12 @@
 <script src="/slimyoung-main-preview/member.js?v=member-1"></script>
 <link rel="stylesheet" href="/slimyoung-main-preview/official-links.css?v=1221a">
 <script defer src="/slimyoung-main-preview/official-links.js?v=1221a"></script>
-<link rel="stylesheet" href="/slimyoung-main-preview/intake.css?v=routes-1221a">
-<script src="/slimyoung-main-preview/desktop.js?v=models-1221a"></script>
-<script src="/slimyoung-main-preview/intake.js?v=models-1221a"></script>
+<link rel="stylesheet" href="/slimyoung-main-preview/intake.css?v=lipo-alerts-1221a">
+<script src="/slimyoung-main-preview/desktop.js?v=lipo-alerts-1221a"></script>
+<script src="/slimyoung-main-preview/intake.js?v=lipo-alerts-1221a"></script>
 <link rel="stylesheet" href="/slimyoung-main-preview/quick-chat.css?v=bells-1221c">
 <script defer src="/slimyoung-main-preview/quick-chat.js?v=models-1221a"></script>
-<link rel="stylesheet" href="/slimyoung-main-preview/real-model.css?v=models-1221a">
+<link rel="stylesheet" href="/slimyoung-main-preview/real-model.css?v=lipo-alerts-1221a">
 </head>
 <body id="top" class="ui-detail rm-page"><a class="rm-skip" href="#model-main">본문 바로가기</a>
 <div data-shared-ui="header"></div><main id="model-main" class="rm" tabindex="-1">
@@ -37,23 +37,27 @@
     </aside>
     <section class="rm-form" aria-labelledby="rm-title">
       <div class="rm-eyebrow"><span>MODEL APPLICATION</span><b>체험판</b></div>
-      <h1 id="rm-title">리얼모델 신청</h1>
-      <p class="rm-intro">예시 정보로 신청 과정을 체험해 보세요.<br>실제 모집 여부와 조건은 병원에 문의해 주세요.</p>
+      <h1 id="rm-title">지방흡입 리얼모델 신청</h1>
+      <div class="rm-intro"><p>체험판에서는 가상 정보만 입력해 주세요.</p><button type="button" class="rm-link" id="rm-fill">예시 채우기</button></div>
       <ol class="rm-steps" aria-label="신청 단계">
         <li aria-current="step">01　지원 정보</li><li>02　사진 선택</li><li>03　최종 확인</li>
       </ol>
       <form id="rm-form" autocomplete="off" novalidate>
         <section data-step="0" aria-label="지원 정보">
-          <fieldset><legend>관심 부위 <small>복수 선택 가능</small></legend>
+          <fieldset><legend>관심 부위 <small>필수 · 복수 선택 가능</small></legend>
             <div class="rm-chips" id="rm-areas"></div>
           </fieldset>
-          <fieldset><legend>선호하는 연락 방법</legend>
-            <div class="rm-chips rm-contacts" id="rm-contacts"></div>
+          <div class="rm-identity">
+            <label><span class="rm-label">이름</span><input id="rm-name" maxlength="40" type="text" placeholder="이름 입력" required></label>
+            <label><span class="rm-label">휴대폰 번호</span><input id="rm-phone" type="tel" inputmode="tel" maxlength="18" placeholder="010-0000-0000" required></label>
+          </div>
+          <fieldset><legend>업로드 가능한 SNS <small>선택 · 여러 개 입력 가능</small></legend>
+            <div class="rm-socials" id="rm-socials"></div>
           </fieldset>
           <label class="rm-label" for="rm-message">지원 동기 <small>선택</small></label>
           <div class="rm-text">
-            <textarea id="rm-message" rows="3" placeholder="예시로 작성해 주세요. 이름, 연락처, 진료 정보는 입력하지 마세요." maxlength="300"></textarea>
-            <div><button type="button" class="rm-link" id="rm-fill">예시 채우기</button><span id="rm-counter">0 / 300</span></div>
+            <textarea id="rm-message" rows="3" placeholder="지원하게 된 이유를 자유롭게 적어 주세요. 개인정보와 진료 정보는 제외해 주세요." maxlength="300"></textarea>
+            <div><span id="rm-counter">0 / 300</span></div>
           </div>
         </section>
         <section data-step="1" aria-label="사진 선택" hidden>
@@ -75,7 +79,7 @@
           <h2>신청 내용을 확인해 주세요</h2>
           <dl class="rm-review" id="rm-review"></dl>
           <label class="rm-agree"><input type="checkbox" id="rm-agree"><span>체험 신청서를 이 브라우저에 저장하는 데 동의합니다. (필수)</span></label>
-          <p class="rm-help">체험용 별칭, 선택 항목, 지원 동기와 사진 장수만 같은 브라우저의 관리자 체험판에서 볼 수 있어요. 신청 내역에서 삭제할 수 있어요.</p>
+          <p class="rm-help">이름과 번호는 일부만, SNS는 채널명만 남겨요. 선택한 부위와 공개 범위, 지원 동기, 사진 장수는 같은 브라우저의 관리자 체험판에서 볼 수 있어요. 신청 내역에서 삭제할 수 있어요.</p>
         </section>
         <p role="alert" class="rm-error" id="rm-error"></p>
         <div class="rm-actions"><button type="button" id="rm-back" hidden>이전</button><button type="submit" class="rm-primary" id="rm-next">다음 <span aria-hidden="true">→</span></button></div>
@@ -94,7 +98,7 @@
   </div>
 </main>
 <div data-shared-ui="footer"></div><div data-shared-ui="quick"></div><div data-shared-ui="consultbar"></div><div data-shared-ui="consult-dialog"></div>
-<script defer src="shared-ui-templates.js?v=models-1221a"></script><script defer src="shared-ui.js?v=quick-chat-1221a"></script><script defer src="/slimyoung-main-preview/model-store.js?v=models-1221a"></script>
-<script defer src="/slimyoung-main-preview/real-model.js?v=models-1221a"></script>
+<script defer src="shared-ui-templates.js?v=models-1221a"></script><script defer src="shared-ui.js?v=quick-chat-1221a"></script><script defer src="/slimyoung-main-preview/model-store.js?v=lipo-alerts-1221a"></script>
+<script defer src="/slimyoung-main-preview/real-model.js?v=lipo-alerts-1221a"></script>
 <script defer src="/slimyoung-main-preview/compact-consult.js?v=rsp-1218r1"></script>
 </body></html>

@@ -39,8 +39,37 @@ body.rm-page .rm,body.rm-page .rm :is(h1,h2){font-family:RmSans,Pretendard,sans-
 .rm-chips input:is(:hover,:focus-visible)+span{border-color:#a288cc}
 .rm-chips input:focus-visible+span{outline:3px solid #dcc8fb}
 .rm-chips input:checked+span{border-color:#8956bc;color:#5c2d8c;font-weight:650;background:#f5effb}
-.rm-contacts label{flex:auto}
-.rm-contacts span{border-radius:10px}
+#rm-areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.rm .rm-intro{display:flex;justify-content:space-between;align-items:center;gap:4px 10px;flex-wrap:wrap}
+.rm .rm-intro button{font-size:14px}
+.rm .rm-identity{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:14px;margin-bottom:24px}
+.rm .rm-identity .rm-label{margin-bottom:8px}
+.rm :is(.rm-identity,.rm-socials) input{display:block;min-width:0;width:100%;height:46px;padding:0 13px;background:white;border:1px solid var(--line);border-radius:11px;color:var(--ink);font-size:16px;outline:none}
+.rm :is(.rm-identity,.rm-socials) input::placeholder{color:#878190;font-weight:420;letter-spacing:0}
+.rm .rm-socials{border:1px solid var(--line);border-radius:14px;padding:0 14px}
+.rm .rm-socials label{display:grid;grid-template-columns:23px 78px minmax(0,1fr);gap:0 9px;align-items:center;padding:5px 0;font-size:15px;font-weight:570}
+.rm .rm-socials label+label{border-top:1px solid #efedf3}
+.rm .rm-socials input{font-size:15px;border:1px solid transparent;padding:0 8px;height:38px;border-radius:7px;font-weight:450;letter-spacing:0}
+.rm .rm-socials input:hover{background:#f9f7fc}
+.rm :is(.rm-identity,.rm-socials) input:focus{border-color:#956ac5;box-shadow:0 0 0 3px #8552cd15}
+.rm :is(.rm-identity,.rm-socials) input[aria-invalid]{border-color:#b22148}
+.rm :is(.rm-identity,.rm-socials,fieldset,.rm-text) .rm-error{grid-column:1/-1;margin:5px 0;font-weight:500}
+.rm-network{display:grid;position:relative;place-items:center;color:#fff;background:#201f23;width:22px;height:22px;border-radius:6px;font:700 14px/1 Arial,sans-serif}
+.rm-instagram .rm-network{background:radial-gradient(circle at 20% 96%,#ffca4a,transparent 45%),linear-gradient(40deg,#fa6928,#eb235a 42%,#ae30ae 75%,#5253cf)}
+.rm-instagram .rm-network:before{content:"";width:13px;height:13px;border:1.6px solid white;border-radius:5px;background:radial-gradient(circle at 77% 23%,white 1px,transparent 1.4px);box-sizing:content-box}
+.rm-instagram .rm-network:after{content:"";width:6px;height:6px;border:1.5px solid white;border-radius:50%;position:absolute;box-sizing:content-box}
+.rm-youtube .rm-network{background:#ec1022;border-radius:5px;height:16px}
+.rm-youtube .rm-network:before{content:"";border:4px solid transparent;border-right:none;border-left:6px solid white;margin-left:2px}
+.rm-tiktok .rm-network{font-size:18px;text-shadow:-1px -1px #17ced8,1px 1px #fe3263}
+.rm-blog .rm-network{background:#03b85a;font-size:18px}
+.rm-x .rm-network{font-size:15px}
+.rm .rm-text>div{justify-content:flex-end}
+.rm .rm-steps{margin:22px 0 25px}
+.rm .rm-review dd{min-width:0}
+.rm .rm-form legend{flex-wrap:wrap;gap:1px 9px}
+@media(min-width:881px){.rm .rm-art img{object-position:77% top}.rm .rm-grid .rm-art{min-height:680px}.rm .rm-art>div{padding-bottom:62px}}
+@media(max-width:530px){.rm .rm-form h1{font-size:clamp(25px,7.6vw,32px)}.rm .rm-socials{padding:0 9px}.rm .rm-socials label{font-size:14px;grid-template-columns:22px 68px minmax(0,1fr);gap:0 6px}.rm .rm-socials input{font-size:16px;padding-inline:4px}.rm .rm-identity{gap:9px;grid-template-columns:minmax(0,4fr) minmax(0,6fr)}.rm .rm-identity input{padding-inline:8px}.rm .rm-form .rm-intro{font-size:13px}}
+@media(max-width:355px){.rm .rm-identity{grid-template-columns:1fr;gap:14px}.rm .rm-socials label{grid-template-columns:22px 65px minmax(0,1fr);font-size:13px}}
 .rm-text{border:1px solid var(--line);padding:14px 16px;border-radius:14px}
 .rm-text:focus-within{border-color:#9364c2}
 .rm .rm-text textarea{display:block;resize:vertical;width:100%;font-size:15px;line-height:1.6;outline:none;border:none;background:transparent;padding:0;min-height:58px}

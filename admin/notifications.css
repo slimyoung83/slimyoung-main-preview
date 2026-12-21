@@ -1,0 +1,74 @@
+@font-face{font-family:Pretendard;src:url("../assets/fonts/pretendard/PretendardVariable.woff2") format("woff2");font-weight:45 920;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#231e31;--muted:#696579;--accent:#6741b7;--rule:#e5e4ee;--soft:#f4f0ff;--column:24%}
+body{margin:0;color:var(--ink);background:#f7f8fb;font:470 15px/1.55 Pretendard,"Malgun Gothic",sans-serif;letter-spacing:-.025em;word-break:keep-all}
+h1,h2,p{margin:0}button,select{font:inherit;color:inherit;letter-spacing:inherit;cursor:pointer;background:white;padding:0;border:0}a{color:inherit;text-decoration:none}a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #966ee9;outline-offset:3px}
+button:disabled{cursor:default;opacity:.58}
+.wrap{width:min(960px,calc(100% - 64px));margin:auto}
+header{background:#fff;border-bottom:1px solid var(--rule)}
+.top,.back,.title,h2,.entry a,.test-top,.tools,.icon{display:flex;align-items:center;gap:10px}
+.top{min-height:68px;justify-content:space-between}
+.brand{font:600 29px/1 Georgia,serif;letter-spacing:-.06em}
+.back{color:#514663;font-size:14px;font-weight:620;gap:6px}
+svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.chrome{stroke:none}
+.title{margin:36px 0 5px;gap:14px}
+h1{font-size:32px;letter-spacing:-.045em;line-height:1.4}
+.title span{font-size:13px;font-weight:620;border-radius:6px;background:#eee7fc;color:#6035ac;padding:4px 9px}
+.lead,.test-top p,.fine,.foot{color:var(--muted)}
+.panel{border:1px solid var(--rule);background:white;border-radius:18px;margin-top:24px;overflow:hidden;box-shadow:0 4px 16px #24144903}
+.channels,.entry{display:grid;grid-template-columns:minmax(0,1fr) var(--column) var(--column);align-items:center;text-align:center;padding:0 28px}
+.channels{background:#fcfbfe;border-bottom:1px solid var(--rule);padding-block:20px}
+.channels>div:first-child{text-align:left}
+h2{font-size:17px;letter-spacing:-.035em;gap:7px;line-height:1.4}
+.channels>div:not(:first-child) h2{justify-content:center}
+.channels>div:not(:first-child){border-left:1px solid var(--rule)}
+small{font-size:13px;color:var(--muted);display:block;margin-top:3px}
+.pending{color:#91601e}
+.room-icon{border-radius:6px;background:linear-gradient(125deg,#5fa8f4,#465ce4 78%);color:white;width:19px;height:19px;font:italic 800 13px/19px Arial}
+.all{color:var(--accent);font-size:13px;font-weight:640;margin:6px 0 -4px;padding:5px 12px;background:transparent;border-radius:7px}
+.all:hover:not(:disabled){background:var(--soft)}
+.entry{min-height:64px}
+.entry+.entry{border-top:1px solid #f0eff5}
+.entry a{width:fit-content;gap:13px;font-size:16px;font-weight:625;line-height:1.4}
+.entry a:after{content:"";width:6px;height:6px;border-top:1.6px solid #9993a7;border-right:1.6px solid #9993a7;transform:rotate(45deg);margin-left:-4px}
+.icon{width:35px;height:35px;justify-content:center;background:#f6f2fd;color:#7653b3;border-radius:11px;flex:none}
+.switch{display:flex;align-items:center;justify-content:center;justify-self:center;gap:9px;min-height:44px;min-width:64px;font:700 12px/1 Arial,sans-serif;color:#777384}
+.switch:before{content:"";width:42px;height:24px;background:radial-gradient(circle at 12px 12px,white 8.6px,transparent 9.6px),#cccbd7;border-radius:99px}
+.switch:after{content:"OFF";width:25px;text-align:left}
+.switch[aria-checked=true]{color:var(--accent)}
+.switch[aria-checked=true]:before{background:radial-gradient(circle at 30px 12px,white 8.6px,transparent 9.6px),var(--accent)}
+.switch[aria-checked=true]:after{content:"ON"}
+.switch:hover:not(:disabled):before{box-shadow:0 0 0 4px var(--soft)}
+.foot{border-top:1px solid var(--rule);padding:17px 28px 19px;font-size:14px;line-height:1.7}
+.check{padding:23px 28px 26px;margin-top:18px}
+.test-top{gap:14px}.test-top p,.fine{font-size:14px}
+.tools{margin:17px 0 14px;gap:10px}
+.tools>*{height:44px;border-radius:9px;padding:0 16px;font-size:15px;font-weight:600;border:1px solid #dcd7e8;min-width:0}
+.tools select{flex:1}
+.tools button{color:var(--accent);background:var(--soft);border-color:transparent}
+.tools button:first-of-type{background:var(--accent);color:white}
+.tools button:hover{filter:brightness(.95)}
+#sample{font-size:14px;background:#f8f8fb;border-radius:9px;padding:14px 16px;display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap}
+#sample-body{color:#5f586e}
+.fine{text-align:center;padding:16px 0 54px}
+#message:not(:empty){position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#302440;color:white;width:max-content;max-width:94%;padding:14px 21px;border-radius:13px;box-shadow:0 5px 26px #25133924;font-size:14px;z-index:2;pointer-events:none;text-align:center}
+@media(max-width:690px){
+ :root{--column:27%}
+ .wrap{width:calc(100% - 28px)}.top{min-height:58px}.brand{font-size:24px}.back{font-size:13px}
+ .title{margin:22px 0 5px;gap:10px}h1{font-size:27px}.lead{font-size:14px}
+ .panel{margin-top:16px;border-radius:14px}
+ .channels,.entry{padding-inline:12px}.channels{padding-block:15px}
+ .channels h2{font-size:14px}.channels h2 svg,.room-icon{display:none}
+ small{font-size:12px}.channels div:first-child small{display:none}.all{font-size:12px;padding:6px}
+ .entry{min-height:57px}.entry a{font-size:14px;gap:7px}.entry a:after,.switch:after{display:none}.switch{min-width:52px}
+ .icon{width:28px;height:28px;border-radius:8px}.icon svg{width:17px;height:17px}
+ .test-top{display:block}.test-top p{margin-top:3px}.check,.foot{padding:17px}
+ .tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.tools select{grid-column:1/-1}.tools button{padding-inline:4px;font-size:14px}
+ .foot,.fine{font-size:13px}.foot p+p{margin-top:4px}
+}
+@media(max-width:460px){
+ :root{--column:26%}.channels,.entry{padding-inline:9px}.channels h2{font-size:13px}.channels small{min-height:32px;display:grid;place-content:center;line-height:1.35;font-size:11px}.entry .icon{display:none}.entry a{font-size:14px}.foot,.check{padding:14px}
+}
+@media(max-width:373px){:root{--column:27%}.channels h2{font-size:12px}.entry a{font-size:13px}.tools button{font-size:13px}.channels,.entry{padding-inline:7px}}

@@ -38,7 +38,8 @@
     $('created').textContent = date.format(record.created) + ' (한국 시간)';
     $('areas').textContent = record.areas.join(', ') || '선택하지 않음';
     $('exposure').textContent = record.exposure;
-    $('contact').textContent = record.contact;
+    $('phone').textContent = record.phone || '이전 양식 · 미수집';
+    $('sns').textContent = record.sns?.join(' · ') || '미입력';
     $('photos').textContent = record.photos + '장';
     $('message').textContent = record.message || '작성한 내용이 없어요.';
     $('mark').textContent = record.checked ? '미확인으로' : '확인 완료';

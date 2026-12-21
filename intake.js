@@ -107,8 +107,8 @@
       // One record per application even if the same post or completion is revisited.
       sessionStorage.setItem(key,JSON.stringify([row,...rest].slice(0,100)));
       // Anonymous bell only, isolated from the successful receipt write. No record or identifier crosses tabs.
+      if(!prev) void window.SYDesktop?.notify(route);
       if(!prev && (route==='visit'||route==='procedure')){
-        void window.SYDesktop?.notify('booking');
         try{
           const bell=new BroadcastChannel('slimyoung.preview.new-booking.v2');
           bell.postMessage('new-booking');

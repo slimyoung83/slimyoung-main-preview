@@ -170,6 +170,7 @@ async function act(task){
   try{sessionStorage.setItem(key(user.id),JSON.stringify(value))}catch{
    await request({action:'withdraw',confirm:'탈퇴'});throw Error('탭 저장 공간이 부족해 가입을 취소했어요.');
   }
+  if(window.top===window)void window.SYDesktop?.notify('signup');
   M.hydrate();authLayout('<div class="mc-complete">'+ico('check')+'</div>'+heading('Welcome','가입이 완료됐어요.',e(nick)+' 님, 체험 계정으로 로그인했어요.')+
     '<div class="mc-hint">체험 아이디 <b>'+e(id)+'</b></div>'+link(safeNext||'mypage.html',(safeNext&&safeNext!=='mypage.html'?'이전 화면으로':'마이페이지 열기')+ico('arrow'),'mc-primary')+
     '<p class="mc-other">'+link('procedure-booking.html','시술 둘러보기 '+ico('up'))+'</p>'+badge,'05');window.scrollTo(0,0);

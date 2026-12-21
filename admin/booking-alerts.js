@@ -10,7 +10,6 @@
   const permission = () => available() ? Notification.permission : 'unavailable';
   let data = {};
   try { data = JSON.parse(sessionStorage.getItem(key)) || {}; } catch {}
-  let enabled = desktop.enabled('booking');
   let checked = new Set(Array.isArray(data.checked) ? data.checked.filter(id=>typeof id==='string') : []);
   let remote = Number.isSafeInteger(data.remote) && data.remote>0 ? data.remote : 0;
   let listening, panel, message = '', popup, timer;
@@ -30,14 +29,12 @@
     const select=s=>panel.querySelector(s);
     const own=unread(), count=own+remote;
     const state=permission();
-    enabled=desktop.enabled('booking');
+    const enabled=['procedure','visit'].filter(k=>desktop.enabled(k));
     const control=select('[data-enable]');
-    control.textContent=enabled?'브라우저 알림 끄기':'브라우저 알림 켜기';
-    control.classList.toggle('is-on',enabled);
-    control.disabled=state==='unavailable' || state==='denied';
+    control.textContent='알림 설정';
     const hint = state==='denied'?'브라우저에서 알림이 차단됐어요. 사이트 설정에서 알림을 허용하면 켤 수 있어요.':
       state==='unavailable'?'이 브라우저에서는 화면 안에만 알림이 표시돼요.':
-      enabled?'관리자 탭을 닫아도 같은 브라우저에서 신청하면 알림이 와요.':'';
+      enabled.length?'크롬 알림 켜짐 · '+enabled.map(k=>k==='visit'?'내원상담예약':'시술예약').join(', '):'';
     const countEl=select('[data-count]');
     countEl.textContent='미확인 '+count+'건';
     countEl.classList.toggle('is-new',count>0);
@@ -47,7 +44,7 @@
       '신청 후 직원이 직접 연락해 희망 시간과 예약을 확정합니다.';
     select('[data-state]').textContent=[hint, message].filter(Boolean).join(' ');
     select('[data-open]').hidden=!listening;
-    select('[data-help]').textContent=listening?'같은 브라우저에서 신청한 건만 알려드려요. 관리자 탭을 닫아도 알림이 오며 신청 내역은 신청한 탭에 남아요.':'다른 탭 알림은 지원되지 않아요. 이 탭의 접수 내역을 확인해 주세요.';
+    select('[data-help]').textContent=listening?'같은 브라우저에서만 체험할 수 있어요. 크롬 알림을 켜면 관리자 탭을 닫아도 알려드려요. 신청 내역은 신청한 탭에 남아요.':'다른 탭 알림은 지원되지 않아요. 이 탭의 접수 내역을 확인해 주세요.';
   }
   function dismiss(){
     clearTimeout(timer);
@@ -73,20 +70,11 @@
   }
   async function signal(test){
     banner(test);
-    if(test&&desktop.enabled('booking')&&!await desktop.notify('booking',true))
-      setMessage('시스템 알림을 표시하지 못했어요. 알림을 다시 켜거나 사이트 설정을 확인해 주세요.');
+    const topic=['procedure','visit'].find(k=>desktop.enabled(k));
+    if(test&&topic&&!await desktop.notify(topic,true))
+      setMessage('시스템 알림을 표시하지 못했어요. 알림 설정을 확인해 주세요.');
   }
-  async function toggle(){
-    const button=panel.querySelector('[data-enable]'), prior=desktop.enabled('booking');
-    button.disabled=true;
-    try{
-      enabled=await desktop.toggle('booking');
-      message=enabled?'':prior?'예약 알림을 껐어요.':'사이트 설정에서 알림을 허용해 주세요.';
-      save();draw();
-      if(enabled)await signal(true);
-    }catch{setMessage('예약 알림을 설정하지 못했어요. 브라우저 권한과 사이트 저장 설정을 확인해 주세요.')}
-  }
-  window.addEventListener('storage',e=>{if(e.key==='sy.preview.desktop.booking.v1'||!e.key){message='';draw()}});
+  window.addEventListener('storage',e=>{if(!e.key||e.key.startsWith('sy.preview.desktop.')){message='';draw()}});
   function review(){
     checked=new Set(local().map(row=>row.id));
     remote=0;
@@ -118,14 +106,14 @@
       <div class="sy-bell-actions">
         <button type="button" data-review hidden>알림 모두 확인</button>
         <button type="button" data-test>테스트 알림</button>
-        <button type="button" data-enable>브라우저 알림 켜기</button>
+        <button type="button" data-enable>알림 설정</button>
       </div>
       <div class="sy-bell-help"><p data-state role="status"></p>
         <span data-help></span> <a data-open href="../visit-booking.html" target="_blank" rel="noopener">새 탭에서 신청해 보기 ↗</a>
       </div>`;
     view.querySelector('.iq-intro').after(panel);
     panel.querySelector('[data-review]').onclick=review;
-    panel.querySelector('[data-enable]').onclick=toggle;
+    panel.querySelector('[data-enable]').onclick=()=>location.assign('notifications.html');
     panel.querySelector('[data-test]').onclick=()=>signal(true);
     draw();
   }

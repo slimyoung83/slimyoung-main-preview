@@ -1,25 +1,59 @@
-// Public preview. Whitelist only demo answers. Never retain a photo or a contact address.
+// Test site only. The form can review the full values, but storage gets masked contact details and channel names only.
 (() => {
   'use strict';
   const prefix='sy.preview.real-model.v1.';
   const valid=id=>/^RM-[0-9A-F]{12}$/.test(id);
-  const read=id=>{
+  const areas=['팔','복부','허벅지'];
+  const channels=[
+    ['instagram','인스타그램',['instagram.com'],'instagram.com/'],
+    ['youtube','유튜브',['youtube.com','youtu.be'],'youtube.com/@'],
+    ['tiktok','틱톡',['tiktok.com'],'tiktok.com/@'],
+    ['blog','블로그',[],'blog.naver.com/'],
+    ['x','X',['x.com','twitter.com'],'x.com/']
+  ];
+  function link(key,raw) {
+    const item=channels.find(row=>row[0]===key);
+    if(!item || !raw || raw.length>500 || /[\s\\]/.test(raw))return '';
+    try {
+      const url=new URL(/^https?:\/\//i.test(raw)? raw : 'https://'+raw);
+      const host=url.hostname.toLowerCase();
+      if(url.username || url.password || url.port || !/^[a-z\d.-]+\.[a-z]{2,}$/i.test(host) ||
+         /(^\.|\.\.)/.test(host) || !/^https?:$/.test(url.protocol))return '';
+      if(item[2].length && (!item[2].some(d=>host===d||host.endsWith('.'+d)) || url.pathname==='/' ))return '';
+      if(key==='blog' && ['naver.com','blog.naver.com','m.blog.naver.com','tistory.com'].includes(host) && url.pathname==='/')return '';
+      return url.href;
+    }catch{return ''}
+  }
+  const number=v=>v.replace(/[\s.-]/g,'').replace(/^\+8210/,'010');
+  function issue(data){
+    if(!Array.isArray(data.areas)||!data.areas.length||!data.areas.every(x=>areas.includes(x)))return ['areas','관심 부위를 한 곳 이상 선택해 주세요.'];
+    if(!data.name || data.name.length>40 || !/\p{L}/u.test(data.name) || /[<>\d@]/.test(data.name))return ['name','이름을 확인해 주세요.'];
+    if(!/^010\d{8}$/.test(number(data.phone)))return ['phone','010으로 시작하는 휴대폰 번호 11자리를 입력해 주세요.'];
+    for(const [key,label] of channels){
+      const value=data.sns[key];
+      if(value&&!link(key,value))return [key,label+' 주소를 확인해 주세요. 프로필 주소 전체를 입력해 주세요.'];
+    }
+    if(/@|(?:\d[\s.-]*){7,}|https?:\/\/|www\.|(?:instagram|tiktok|youtube|naver|twitter|x)\.com/i.test(data.message))return ['message','지원 동기에는 연락처나 SNS 주소를 적지 마세요.'];
+  }
+  function read(id){
     if(!valid(id))return null;
-    const raw=localStorage.getItem(prefix+id);
-    if(!raw)return null;
     try{
-      const row=JSON.parse(raw);
-      if(row.id===id&&Number.isFinite(row.created)&&Array.isArray(row.areas)&&typeof row.alias==='string')return row;
+      const row=JSON.parse(localStorage.getItem(prefix+id));
+      if(row?.id===id&&Number.isFinite(row.created)&&Array.isArray(row.areas)&&typeof row.alias==='string')return row;
     }catch{}
     return null;
-  };
+  }
   function write(row){localStorage.setItem(prefix+row.id,JSON.stringify(row));return row}
   window.SYModelStore=Object.freeze({
+    channels,areas,issue,number,
     async add(data){
+      if(issue(data)||!['상담 후 결정','시술 부위만','얼굴 포함'].includes(data.exposure)||data.agreed!==true)throw Error('Incomplete');
       const id='RM-'+Array.from(crypto.getRandomValues(new Uint8Array(6)),n=>n.toString(16).padStart(2,'0')).join('').toUpperCase();
-      if(!data.areas?.length||!data.contact||!data.exposure||!data.agreed||!data.alias?.startsWith('체험 지원자 '))throw Error('Incomplete');
-      return write({id,created:Date.now(),alias:data.alias,contact:data.contact,areas:data.areas,exposure:data.exposure,
-        message:data.message.trim().slice(0,300),photos:Math.max(0,Math.min(Number(data.photos)||0,3)),checked:false,agreement:'local-trial-v1'});
+      const alias=Array.from(data.name)[0]+'**', phone='010-****-'+number(data.phone).slice(-4);
+      const sns=channels.filter(([key])=>data.sns[key]).map(([,label])=>label);
+      const message=data.message.trim().slice(0,300).split(data.name).join(alias);
+      return write({id,created:Date.now(),alias,phone,sns,areas:data.areas,exposure:data.exposure,
+        message,photos:Math.max(0,Math.min(Number(data.photos)||0,3)),checked:false,agreement:'local-trial-v2'});
     },
     async list(){
       return Object.keys(localStorage).filter(k=>k.startsWith(prefix)).map(k=>read(k.slice(prefix.length))).filter(Boolean).sort((a,b)=>b.created-a.created);
