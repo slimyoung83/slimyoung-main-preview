@@ -1,0 +1,106 @@
+/* Full-frame photographs for the four additional homepage scenes only.
+   The CMS supplies an independent stage whenever an editor publishes artwork. */
+.sy-life .sy-daylight.sy-pearl { --place:71%; --phone:calc(71% - 21vw - 4px); --matte:#acbcb7 }
+.sy-life .sy-daylight.sy-plum  { --place:24%; --phone:calc(24% + 26vw + 5px); --matte:#41352f }
+.sy-life .sy-daylight.sy-rose  { --place:50%; --phone:50%; --matte:#bcd6f2 }
+.sy-life .sy-daylight.sy-lilac { --place:50%; --phone:calc(51.5% - 1.5vw); --matte:#d8a99a }
+.hero.sy-hero.sy-body-campaign.sy-life:not(.sc-custom) .sy-daylight {
+  background:linear-gradient(#faf9f7 var(--nav),var(--matte) var(--nav));
+}
+body .hero.sy-hero.sy-body-campaign.sy-life:not(.sc-custom) .sy-daylight .sy-portrait {
+  inset:var(--nav) 0 0;
+  width:auto;
+  height:auto;
+  aspect-ratio:auto;
+  overflow:hidden;
+  transform:none;
+}
+.hero.sy-hero.sy-body-campaign.sy-life:not(.sc-custom) .sy-daylight .sy-portrait img {
+  position:absolute;
+  left:-10px;top:-2px;
+  width:calc(100% + 20px);
+  height:calc(100% + 12px);
+  object-fit:cover;
+  object-position:var(--place) 0%;
+  transform-origin:var(--place) 0%;
+  translate:var(--shift-x) calc(.4 * var(--shift-y));
+  transition:translate 1.4s cubic-bezier(.22,.63,.33,1);
+  animation-name:daylight-pan;
+}
+@keyframes daylight-pan {
+  from { transform:scale(1) }
+  to { transform:scale(1.032) }
+}
+body:has(.sy-hero.sy-life:not(.sc-custom) .sy-daylight.is-active) .site-header[data-header-state="top-transparent"] {
+  background:#faf9f7;
+  color:#2b2331;
+  text-shadow:none;
+}
+body:has(.sy-hero.sy-life:not(.sc-custom) .sy-daylight.is-active) .site-header[data-header-state="top-transparent"] :is(.brand,.menu-open,.header-tool,.desktop-nav>button,select) {
+  color:#2b2331; text-shadow:none;
+}
+@media (min-width:761px) and (aspect-ratio > 4/5), (min-width:480px) and (max-height:630px) and (orientation:landscape) {
+  .hero.sy-hero.sy-body-campaign.sy-life:not(.sc-custom) .sy-daylight.sy-pearl { --tone:#262335; --em:#59367b }
+  .hero.sy-hero.sy-body-campaign.sy-life:not(.sc-custom) .sy-daylight.sy-plum { --tone:#fffdf9; --em:#ffdfcb }
+  .hero.sy-hero.sy-body-campaign.sy-life:not(.sc-custom) .sy-daylight.sy-rose { --tone:#1d2b42; --em:#59427e }
+  .hero.sy-hero.sy-body-campaign.sy-life:not(.sc-custom) .sy-daylight.sy-lilac { --tone:white; --em:#ffe0ce }
+  .hero.sy-hero.sy-body-campaign.sy-life:not(.sc-custom) .sy-daylight::after {
+    background:linear-gradient(to top,#191423b8,#1e19284d calc(var(--dock) + 35px),transparent calc(var(--dock) + 173px));
+  }
+  .hero.sy-hero.sy-body-campaign.sy-life:not(.sc-custom) .sy-daylight.sy-lilac::after {
+    background:linear-gradient(to top,#201522d4,#2717288f calc(var(--dock) + 88px),transparent 56%);
+  }
+}
+@media (min-width:761px) and (aspect-ratio > 4/5) and (max-aspect-ratio:11/10) {
+  .sy-hero.sy-life:not(.sc-custom) .sy-daylight.sy-rose .sy-line span:first-child { margin-right:18vw }
+  .sy-hero.sy-life:not(.sc-custom) .sy-daylight.sy-rose .sy-line span:last-child { margin-left:18vw }
+}
+@media (max-width:760px) and (orientation:portrait), (max-aspect-ratio:4/5), (max-width:760px) and (min-height:631px) {
+  .hero.sy-hero.sy-body-campaign.sy-life:not(.sc-custom) .sy-daylight .sy-portrait img {
+    object-position:var(--phone) 0%;
+    transform-origin:50% 0%;
+  }
+  .hero.sy-hero.sy-body-campaign.sy-life:not(.sc-custom) .sy-daylight::after {
+    background:linear-gradient(to top,#191620ee,#20182bbf calc(var(--dock) + 82px),transparent calc(var(--dock) + 270px));
+  }
+  .hero.sy-hero.sy-body-campaign.sy-life:not(.sc-custom) .sy-daylight { --em:#f3dfff }
+}
+/* Visible numbers make the original and new photographs easy to compare. */
+.sy-life:not(.sc-custom) .sy-controls:not([hidden]) {
+  box-sizing:border-box;
+  width:min(calc(100% - 12px),406px);
+  padding-inline:4px;
+  border-radius:30px;
+  background:rgb(25 20 35 / 54%);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  filter:none;
+  justify-content:space-between;
+}
+.hero.sy-life .sy-controls button {
+  flex:1 1 0;
+  min-width:0;
+  width:auto;
+  font:530 13px/1 "Pretendard Variable",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.hero.sy-life .sy-controls [data-slide]::before { content:none }
+.hero.sy-life .sy-controls [data-slide="5"] { margin-left:9px }
+.hero.sy-life .sy-controls [data-slide="5"]::after {
+  content:"";position:absolute;left:-5px;top:30%;
+  width:1px;height:40%;background:#ffffff5e;
+}
+.hero.sy-life .sy-controls [aria-current="true"] {
+  color:#2b1e38;
+  font-weight:770;
+  background:radial-gradient(circle closest-side, white 79%,transparent 85%);
+}
+@media(max-width:390px) {
+  .hero.sy-life .sy-controls button { font-size:12px }
+  .hero.sy-life .sy-controls [aria-current="true"] {
+    background:radial-gradient(circle closest-side, white 91%,transparent 99%);
+  }
+}
+@media(forced-colors:active) {
+  .hero.sy-life .sy-controls [aria-current="true"] { outline:1px solid; outline-offset:-4px }
+}
