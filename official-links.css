@@ -1,0 +1,25 @@
+html:has(#sy-official-sites[open]){overflow:hidden}
+.site-header .header-country:enabled{cursor:pointer}
+#sy-official-sites{
+ position:fixed;inset:0;width:min(360px,calc(100vw - 32px));max-width:none;
+ height:fit-content;max-height:calc(100vh - 36px);max-height:calc(100dvh - 36px);overflow:auto;overscroll-behavior:contain;
+ box-sizing:border-box;margin:auto;padding:0;border:0;border-radius:20px;background:#fff;color:#271f30;
+ box-shadow:0 22px 85px #1e112644;letter-spacing:-.02em;font:inherit;text-align:left;
+}
+#sy-official-sites:not([open]){display:none}
+#sy-official-sites::backdrop{background:rgba(24,17,33,.52);backdrop-filter:blur(5px)}
+#sy-official-sites .sy-sites-box{padding:26px;display:block}
+#sy-official-sites .sy-sites-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+#sy-official-sites .sy-sites-head span{display:block;font-size:10px;line-height:1.6;letter-spacing:.17em;font-weight:700;color:#8351a9}
+#sy-official-sites h2{font-family:inherit;font-size:25px;line-height:1.4;color:inherit;letter-spacing:-.04em;font-weight:650;margin:3px 0 0;padding:0}
+#sy-official-sites button,#sy-official-sites a{position:static;box-sizing:border-box;display:flex;border:0;font-family:inherit;line-height:1.5;cursor:pointer;align-items:center;text-decoration:none;color:inherit;background:transparent;padding:0;margin:0}
+#sy-official-sites .sy-sites-head button{justify-content:center;border-radius:50%;background:#f6f4f8;width:40px;height:40px}
+#sy-official-sites .sy-sites-list{display:grid;gap:2px}
+#sy-official-sites .sy-sites-list>*{padding:0 15px;min-height:46px;width:100%;font-size:16px;font-weight:500;justify-content:space-between;border-radius:10px}
+#sy-official-sites .sy-sites-list span{color:#826f92;font-size:17px}
+#sy-official-sites .sy-sites-list button,#sy-official-sites .sy-sites-list button span{background:#f3ecff;color:#7028ad;font-weight:650}
+#sy-official-sites :is(button,a):hover{background:#f7f5fa;color:#6f2ea6}
+#sy-official-sites :is(button,a):focus-visible{outline:2px solid #772cb2;outline-offset:1px}
+#sy-official-sites p{font-family:inherit;font-size:13px;line-height:1.55;text-align:left;padding:15px 0 0;margin:14px 0 0;border-top:1px solid #eee8f3;word-break:keep-all;color:#655c70}
+@media(max-width:480px),(max-height:590px){#sy-official-sites .sy-sites-box{padding:20px}#sy-official-sites .sy-sites-head{margin-bottom:12px}}
+
