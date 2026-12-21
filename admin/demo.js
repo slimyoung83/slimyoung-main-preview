@@ -1016,7 +1016,7 @@
   addEventListener('pageshow',event=>{if(event.persisted)location.reload()});
   document.querySelector('#trial-reset')?.addEventListener('click',()=>{
     if(!confirm('이 탭에서 수정한 예시와 체험 백업을 모두 초기화할까요?'))return;
-    try{sessionStorage.removeItem(key);for(const k of Object.keys(sessionStorage))if(k.startsWith('sy.memberData.')||k.startsWith('sy.demo.popup.')||k==='sy.site.lang'||k==='sy.ref')sessionStorage.removeItem(k)}catch{}
+    try{sessionStorage.removeItem(key);for(const k of Object.keys(sessionStorage))if(k.startsWith('sy.memberData.')||k.startsWith('sy.demo.popup.')||k==='sy.site.lang'||k==='sy.ref'||k.startsWith('sy.intake.'))sessionStorage.removeItem(k)}catch{}
     location.reload();
   });
 })();

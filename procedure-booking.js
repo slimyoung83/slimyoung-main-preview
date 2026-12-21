@@ -41,13 +41,22 @@ function restoreBasket(){
   if (saved.changed) notify('구성이나 가격이 바뀐 항목을 장바구니에서 뺐어요. 다시 선택해 주세요.');
 }
 function finishPreview(){
+  if ($('#finished').open || !day || !time || (!cart.size && !consult)) return;
+  const id=window.SYIntake.nextId();
+  const snapshot=window.SYIntake.record({
+    id,route:'procedure',mode:consult?'consult':'procedure',visitDate:dateKey(day),visitTime:time,
+    items:consult?[]:[...cart.values()].map(({p,i,qty})=>({
+      productId:p.id,optionIndex:i,name:p.name,option:p.options[i].name,qty,
+      price:p.options[i].price,base:p.options[i].base??p.options[i].price
+    })),amount:consult?null:total()
+  });
   // Only the synthetic catalog choices and selected slot are recorded, never the contact form.
   if (basketOwner && memberId() === basketOwner && day && time && cart.size) {
     const lines = [...cart.values()];
     const title = lines[0].p.name + (lines.length > 1 ? ' 외 ' + (lines.length - 1) + '건' : '');
     const items = lines.map(({p, i, qty}) => p.name + ' · ' + p.options[i].name + ' × ' + qty);
     const recorded = window.SYMember.record({
-      id:'booking-' + Date.now().toString(36), type:'booking',
+      id, type:'booking',
       title, date:dateKey(day), time, items, amount:total()
     });
     cart.clear();
@@ -64,6 +73,7 @@ function finishPreview(){
     }
   }
   resetContact();
+  window.SYIntake.feedback($('#finished'),snapshot);
   show($('#finished'));
 }
 

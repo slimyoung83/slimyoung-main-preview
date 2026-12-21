@@ -148,7 +148,7 @@ SOFTWARE.
     search.oninput=render;render();return;
   }
 
-  // Synthetic, tab-local exercise. No contact data, browser storage, URL parameters or requests for posts.
+  // Private post bodies stay in memory. Store a coarse, tab-only receipt without the subject or text.
   const posts=[];
   // Keep private writing in the current page only. The preview history gets just a category and date.
   const owner = window.SYMember?.current()?.id;
@@ -159,7 +159,13 @@ SOFTWARE.
     '不保存姓名或留言内容。此标签页的个人中心仅保留咨询类型和日期时间。',
     'Your name and message are not saved. Only the request type and date or time appear in My Page in this tab.'];
   function summarize(row, deleted = false) {
-    if (!sameMember()) return;
+    const receipt=window.SYIntake.record({
+      id:row.previewId,route:visit?'visit':'online',
+      mode:visit?'visit':row.topic==='cost'?'cost':'online',
+      visitDate:visit?new Date(row.day).toISOString().slice(0,10):'',
+      visitTime:visit?row.time:'',deleted
+    });
+    if (!sameMember()) return receipt;
     const id = row.previewId;
     const type = historyType;
     if (deleted) return window.SYMember.record({id, type, deleted:true});
@@ -169,6 +175,7 @@ SOFTWARE.
       date:visit ? new Date(row.day).toISOString().slice(0,10) : row.writtenOn,
       time:visit ? row.time : row.writtenAt, amount:null, items:[]
     });
+    return receipt;
   }
 
   const params=new URLSearchParams(location.search);
@@ -180,6 +187,12 @@ SOFTWARE.
   const feed=div('cc-posts');
   const msg=div('cc-status');msg.setAttribute('role','status');msg.tabIndex=-1;
   const disclaimer=div('cc-demo',make('strong','',t('notice')),make('span','',t('demo')));
+  disclaimer.append(make('span','',[
+    '이 탭의 관리자 체험판에는 글 내용 없이 접수 유형·경로와 일정만 표시됩니다.',
+    'このタブの管理画面には種類・経路・日時のみ記録され、投稿内容は含まれません。',
+    '本标签页管理预览仅记录申请类型、渠道及日期时间，不含帖子内容。',
+    'The admin demo in this tab shows the type, source and schedule without the post text.'
+  ][idx]));
   if (sameMember()) disclaimer.append(make('span','',nonSensitiveSummary[idx] || nonSensitiveSummary[0]));
   board.append(div('cc-board-head',heading,make('span','cc-lock',icon('LockKeyhole'),t('private'))),
     question(questions[visit?2:7],true),feed,msg,disclaimer);
@@ -397,12 +410,13 @@ SOFTWARE.
     if(editing)Object.assign(editing,record);
     else {
       const stamp = new Date(Date.now() + 9 * 3600000).toISOString();
-      posts.unshift({...record, previewId:historyType + '-' + Date.now().toString(36),
+      posts.unshift({...record, previewId:window.SYIntake.nextId(),
         writtenOn:stamp.slice(0,10), writtenAt:stamp.slice(11,16)});
     }
-    summarize(editing || posts[0]);
+    const receipt=summarize(editing || posts[0]);
     if(visit){win.close();day=0;drawCalendar()}
     resetDraft();drawPosts();showMessage(key);
+    window.SYIntake.feedback(msg,receipt);
   };
   drawPosts();
   window.addEventListener('pagehide',()=>{

@@ -902,142 +902,222 @@
 })();
 
 ;
-// Fictional, masked examples only. Prices are the amounts recorded at application
-// time. Never read the current catalog or recalculate a past request from it.
+// Contact details never enter this preview. The sample set is separate from tab-local requests.
 (() => {
   'use strict';
-  const kinds = ['시술예약', '상담만 예약', '상담 신청'];
-  const receipts = [
-    { id: 'SY-261217-08', at: '2026.12.17 17:42', kind: 0, name: '김**', suffix: '08', channel: '모바일 웹',
-      visit: '2027.01.08 14:00', items: [
-        { name: '얼굴 온다 리프팅', option: '60kJ', base: 462000, promo: 418000, qty: 1 },
-        { name: '영양 수액', option: '비타민', base: 55000, qty: 1 }
-      ] },
-    { id: 'SY-261217-07', at: '2026.12.17 15:21', kind: 2, name: '이**', suffix: '07', channel: 'PC 웹', topic: '팔뚝 지방흡입' },
-    { id: 'SY-261217-06', at: '2026.12.17 14:05', kind: 1, name: '정**', suffix: '06', channel: '모바일 웹', topic: '내원 상담', visit: '2026.12.22 11:00' },
-    { id: 'SY-261217-05', at: '2026.12.17 11:36', kind: 0, name: '최**', suffix: '05', channel: 'PC 웹',
-      visit: '2026.12.26 13:00', items: [
-        { name: '리쥬란', option: '힐러 2cc', base: 242000, qty: 1 }
-      ] },
-    { id: 'SY-261216-04', at: '2026.12.16 18:28', kind: 0, name: '박**', suffix: '04', channel: '모바일 웹',
-      visit: '2027.01.04 16:00', items: [
-        { name: '슈링크 유니버스', option: '600샷', base: 275000, promo: 242000, qty: 1 }
-      ] },
-    { id: 'SY-261216-03', at: '2026.12.16 13:09', kind: 2, name: '강**', suffix: '03', channel: '모바일 웹', topic: '얼굴 지방이식' },
-    { id: 'SY-261215-02', at: '2026.12.15 16:17', kind: 1, name: '권**', suffix: '02', channel: 'PC 웹', topic: '내원 상담', visit: '2026.12.21 15:00' },
-    { id: 'SY-261130-01', at: '2026.11.30 10:32', kind: 0, name: '윤**', suffix: '01', channel: '모바일 웹',
-      visit: '2026.12.18 10:00', items: [
-        { name: '얼굴 온다 리프팅', option: '60kJ', base: 462000, promo: 429000, qty: 1 }
-      ] }
-  ];
-  const icons = {
-    lock: '<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/>',
-    search: '<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
-    next: '<path d="m9 6 6 6-6 6"/>',
-    down: '<path d="m6 9 6 6 6-6"/>',
-    close: '<path d="m6 6 12 12M18 6 6 18"/>'
-  };
-  const icon = name => `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]}</svg>`;
-  const amount = item => (item.promo ?? item.base) * item.qty;
-  const total = r => r.items.reduce((sum, item) => sum + amount(item), 0);
+  const esc = value => String(value ?? '').replace(/[&<>"']/g, x =>
+    ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[x]));
+  const icon = name => `<svg class="ico" aria-hidden="true"><use href="#icon-${name}"/></svg>`;
   const money = n => n.toLocaleString('ko-KR') + '원';
-  const month = r => Number(r.at.slice(5, 7)) + '월';
-  const source = r => r.kind === 2 ? '하단 상담 바' : '시술예약 페이지';
-  const badge = r => `<span class="iq-badge iq-type-${r.kind}">${kinds[r.kind]}</span>`;
-  const normalize = s => s.toLowerCase().replace(/[\s.·*:-]/g, '');
+  const normalize = v => String(v ?? '').normalize('NFKC').toLowerCase().replace(/[\s.·*:-]/g, '');
+  const timestamp = new Intl.DateTimeFormat('sv-SE', {
+    timeZone:'Asia/Seoul', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit',hourCycle:'h23'
+  });
+  const labels = {
+    procedure:'시술예약', visit:'내원상담예약', online:'온라인상담', consult:'상담만 예약',
+    cost:'비용상담', quick:'하단 상담'
+  };
+  const languages = {ko:'한국어', ja:'일본어', zh:'중국어', en:'영어'};
+  const sample = [
+    {id:'SY-261217-10', at:'2026.12.17 18:20', route:'naver', mode:'visit', name:'송**', topic:'초진 상담', visit:'2026.12.23 12:00'},
+    {id:'SY-261217-09', at:'2026.12.17 18:02', route:'cashdoc', mode:'visit', name:'문**', topic:'재진 상담', visit:'2026.12.24 10:00'},
+    {id:'SY-261217-08', at:'2026.12.17 17:42', route:'procedure', mode:'procedure', name:'김**', acquisition:'naver', device:'mobile',
+      visit:'2027.01.08 14:00', amount:473000, items:[
+        {name:'얼굴 온다 리프팅', option:'60kJ', base:462000, price:418000, qty:1},
+        {name:'영양 수액', option:'비타민', base:55000, price:55000, qty:1}
+      ]},
+    {id:'SY-261217-07', at:'2026.12.17 15:21', route:'quick', mode:'quick', name:'이**', acquisition:'google', device:'desktop', topic:'팔뚝 지방흡입'},
+    {id:'SY-261217-06', at:'2026.12.17 14:05', route:'visit', mode:'visit', name:'정**', acquisition:'instagram', device:'mobile', topic:'내원 상담', visit:'2026.12.22 11:00'},
+    {id:'SY-261217-05', at:'2026.12.17 11:36', route:'procedure', mode:'procedure', name:'최**', acquisition:'direct', device:'desktop',
+      visit:'2026.12.26 13:00', amount:242000, items:[{name:'리쥬란', option:'힐러 2cc', base:242000, price:242000, qty:1}]},
+    {id:'SY-261216-04', at:'2026.12.16 18:28', route:'procedure', mode:'procedure', name:'박**', acquisition:'blog', device:'mobile',
+      visit:'2027.01.04 16:00', amount:275000, items:[{name:'슈링크 유니버스', option:'600샷', base:275000, price:275000, qty:1}]},
+    {id:'SY-261216-03', at:'2026.12.16 13:09', route:'quick', mode:'quick', name:'강**', acquisition:'kakao', device:'mobile', topic:'얼굴 지방이식'},
+    {id:'SY-261215-02', at:'2026.12.15 16:17', route:'visit', mode:'visit', name:'권**', acquisition:'youtube', device:'desktop', topic:'내원 상담', visit:'2026.12.21 15:00'},
+    {id:'SY-261130-01', at:'2026.11.30 10:32', route:'procedure', mode:'procedure', name:'윤**', acquisition:'direct', device:'mobile',
+      visit:'2026.12.18 10:00', amount:429000, items:[{name:'얼굴 온다 리프팅', option:'60kJ', base:462000, price:429000, qty:1}]},
+    {id:'SY-261130-00', at:'2026.11.30 10:21', route:'online', mode:'cost', name:'전**', acquisition:'google', device:'mobile', topic:'비용상담'}
+  ];
 
-  function row(r) {
-    const first = r.items?.[0];
-    const extra = r.items?.length > 1 ? ` 외 ${r.items.length - 1}건` : '';
-    const label = r.items?.some(i => i.promo) ? `${month(r)} 프로모션` : '기본가';
-    return `<tr data-receipt="${r.id}">
-      <td class="iq-stamp">${r.at}<small>${r.id}</small></td>
-      <td class="iq-kind">${badge(r)}</td>
-      <td class="iq-applicant"><strong>${r.name}</strong><small>${r.channel}</small></td>
-      <td class="iq-topic"><strong>${first ? first.name + extra : r.topic}</strong><small>${first ? first.option : source(r)}</small></td>
-      <td class="iq-visit" data-label="희망 방문">${r.visit || '미지정'}</td>
-      <td class="iq-price" data-label="신청 금액">${first ? `<strong>${money(total(r))}</strong><small class="${first.promo ? 'iq-promo' : ''}">${label}</small>` : '<span>상담 후 결정</span>'}</td>
-      <td class="iq-action"><button type="button" class="iq-icon" aria-label="${r.id} 접수 상세 보기" aria-haspopup="dialog">${icon('next')}</button></td>
+  const colors = {visit:1, procedure:0, online:2, quick:2, naver:3, cashdoc:4};
+  const tag = r => `<span class="iq-badge iq-type-${colors[r.route]}">${esc(r.routeName)}</span>`;
+  const visit = r => r.visit || (r.route === 'online' || r.route === 'quick' ? '해당 없음' : '미지정');
+  const adjusted = r => r.items.some(item => item.price < item.base);
+  const status = r => r.example ? '가상 예시' : '상담실 확인 대기';
+  const lookup = (obj, key, fallback) => Object.hasOwn(obj, key) ? obj[key] : fallback;
+  function prepare(data, example, routes, sources) {
+    return data.filter(raw => raw && Object.hasOwn(routes, raw.route)).map(raw => {
+      const date = new Date(raw.createdAt);
+      const at = example ? raw.at : Number.isFinite(date.getTime()) ? timestamp.format(date).replaceAll('-','.') : '일시 미상';
+      const origin = example && !raw.acquisition ? 'external' : raw.acquisition;
+      const source = lookup(sources, origin, '미확인');
+      const language = lookup(languages,raw.locale,'한국어');
+      const device = raw.device === 'mobile' ? '모바일 웹' : raw.device === 'desktop' ? 'PC 웹' : '';
+      const items = Array.isArray(raw.items) ? raw.items.filter(item => item && Number.isSafeInteger(item.price) && Number.isSafeInteger(item.qty)) : [];
+      const mode = lookup(labels,raw.mode,'상담 신청');
+      const r = {
+        id:String(raw.id), example, at, route:raw.route, routeName:routes[raw.route], mode, source, origin,
+        context:device ? device + ' · ' + language : '외부 채널',
+        name:example ? raw.name : '', topic:example && raw.topic ? raw.topic : mode,
+        visit:example ? raw.visit : [String(raw.visitDate || '').replaceAll('-','.'),raw.visitTime].filter(Boolean).join(' '),
+        items, amount:Number.isSafeInteger(raw.amount) ? raw.amount : null
+      };
+      r.query = normalize([r.id, r.at, r.name, r.routeName, r.source, r.context, r.mode, r.topic, r.visit,
+        ...items.map(item => item.name + ' ' + item.option)].join(' '));
+      return r;
+    });
+  }
+  function row(r, index) {
+    const first = r.items[0];
+    const extra = r.items.length > 1 ? ' 외 ' + (r.items.length - 1) + '건' : '';
+    const title = first ? first.name + extra : r.topic;
+    const note = first ? first.option : r.topic !== r.mode ? r.mode : '';
+    return `<tr data-receipt="${esc(r.id)}" data-index="${index}">
+      <td class="iq-stamp">${esc(r.at)}<small>${r.name ? esc(r.name) + ' · ' : ''}${esc(r.id)}</small></td>
+      <td class="iq-kind">${tag(r)}<small>${status(r)}</small></td>
+      <td class="iq-applicant">${esc(r.source)}<small>${esc(r.context)}</small></td>
+      <td class="iq-topic"><strong>${esc(title)}</strong>${note ? '<small>' + esc(note) + '</small>' : ''}</td>
+      <td class="iq-visit" data-label="희망 방문">${esc(visit(r))}</td>
+      <td class="iq-price">${first && r.amount !== null ? '<strong>' + money(r.amount) + '</strong><small' + (adjusted(r) ? ' class="iq-promo">할인가 적용' : '>신청일 기준') + '</small>' : '<span>상담 후 결정</span>'}</td>
+      <td class="iq-action"><button type="button" class="iq-icon" aria-label="${esc(r.id)} 접수 상세 보기" aria-haspopup="dialog">${icon('right')}</button></td>
     </tr>`;
   }
-
   function detail(r) {
     const fields = [
-      ['접수 일시', r.at], ['희망 방문 일시', r.visit || '미지정'],
-      ['신청자', r.name], ['휴대폰', '010-****-**' + r.suffix],
-      ['접수 경로', source(r)], ['접속 환경', r.channel]
+      ['예약 경로',r.routeName], ['최초 유입',r.source], ['접수 일시',r.at], ['희망 방문 일시',visit(r)],
+      ['접수 유형',r.mode], ['접속 환경',r.context],
+      ['접수 상태',r.example ? '가상 예시' : '상담실 확인 대기 (체험)'], ['스마트닥터 CRM','미전송']
     ];
+    if (r.example) fields.push(['예시 신청자',r.name],['예시 휴대폰','010-****-**' + r.id.slice(-2)]);
+    const priceRows = r.items.map(item => `<div class="iq-item">
+      <div><strong>${esc(item.name)}</strong><small>${esc(item.option)} × ${item.qty}</small></div>
+      <div>${item.base > item.price ? '<s>' + money(item.base * item.qty) + '</s>' : ''}<strong>${money(item.price * item.qty)}</strong>
+      <small>개당 ${money(item.price)}</small></div></div>`).join('');
     return `<div class="iq-detail">
-      <div class="iq-head"><h2 id="iq-title">접수 상세</h2>${badge(r)}
+      <div class="iq-head"><h2 id="iq-title">접수 상세</h2>${tag(r)}
         <button type="button" class="iq-icon" autofocus aria-label="닫기" data-close>${icon('close')}</button>
       </div>
-      <p class="iq-id">${r.id} · 가상 접수 예시</p>
-      <dl>${fields.map(([key, value]) => `<div><dt>${key}</dt><dd>${value}</dd></div>`).join('')}</dl>
-      ${r.items ? `<h3>신청 당시 시술 및 금액</h3>
-        ${r.items.map(i => `<div class="iq-item">
-          <div><strong>${i.name}</strong><small>${i.option} × ${i.qty}</small></div>
-          <div>${i.promo ? `<s>${money(i.base * i.qty)}</s>` : ''}<strong>${money(amount(i))}</strong>
-          <small class="${i.promo ? 'iq-promo' : ''}">${i.promo ? month(r) + ' 프로모션' : '기본가'}</small></div>
-        </div>`).join('')}
-        <div class="iq-total">예상 합계<strong>${money(total(r))}</strong></div>
-        <p class="iq-note">신청일인 ${r.at.slice(0, 10)} 기준 금액입니다. 부가세가 포함되며 결제는 내원 시 진행합니다.</p>` :
-        `<h3>상담 내용</h3><div class="iq-item"><strong>${r.topic}</strong><span>시술 및 금액은 상담 후 결정</span></div>`}
-      <p class="iq-readonly">${icon('lock')} 예약 확인과 변경은 기존 CRM에서 진행합니다.</p>
+      <p class="iq-id">${esc(r.id)} · ${r.example ? '가상 예시' : '이 탭의 체험'}</p>
+      <dl>${fields.map(([k,v])=>`<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+      ${r.items.length ? `<h3>신청 당시 시술 및 금액</h3>${priceRows}
+        <div class="iq-total">예상 합계<strong>${r.amount === null ? '미정' : money(r.amount)}</strong></div>
+        <p class="iq-note">신청일 기준 금액입니다. 부가세가 포함되며 결제는 내원 시 진행합니다.</p>` :
+        `<h3>상담 유형</h3><div class="iq-item"><strong>${esc(r.topic)}</strong><span>시술 및 금액은 상담 후 결정</span></div>`}
+      <p class="iq-readonly">${icon('lock')}체험판에는 이름과 연락처, 작성한 상담 본문이 저장되지 않습니다.</p>
     </div>`;
   }
 
-  window.renderInquiries = function renderInquiries(mainElement) {
-    mainElement.innerHTML = `<section class="iq" aria-labelledby="iq-heading">
-      <div class="iq-head"><h1 id="iq-heading">접수 조회</h1><span class="iq-lock">${icon('lock')}읽기 전용</span></div>
-      <p class="iq-intro">가상의 접수 예시입니다. 상담 처리와 예약 확정은 기존 CRM에서 진행합니다.</p>
+  window.renderInquiries = function renderInquiries(main) {
+    const api = window.SYIntake;
+    const routes = {...api.routes, quick:'홈페이지 하단 상담', naver:'네이버 예약', cashdoc:'캐시닥'};
+    const sources = {...api.acquisitions, external:'해당 없음'};
+    const trials = prepare(api.list(), false, api.routes, sources);
+    const examples = prepare(sample, true, routes, sources);
+    let demo = !trials.length, active = 'all', visible = [];
+    main.innerHTML = `<section class="iq iq-paths" aria-labelledby="iq-heading">
+      <div class="iq-path-head">
+        <div class="iq-head"><h1 id="iq-heading">접수 조회</h1><span class="iq-lock">${icon('lock')}읽기 전용</span></div>
+        <div class="iq-try"><a class="btn" href="../visit-booking.html">${icon('calendar')}내원상담 체험</a>
+          <a class="btn" href="../procedure-booking.html">${icon('box')}시술예약 체험</a></div>
+      </div>
+      <p class="iq-intro">이 탭에서 신청한 체험 내역만 확인할 수 있어요. 병원과 스마트닥터에 전송되지 않습니다.</p>
+      <div class="iq-switches">
+        <div class="iq-switch" role="group" aria-label="접수 자료">
+          <button type="button" data-set="trial">이 탭의 체험 <b>${trials.length}</b></button>
+          <button type="button" data-set="sample">가상 예시 <b>${examples.length}</b></button>
+        </div>
+        <a href="#stats">체험 통계 ${icon('right')}</a>
+      </div>
+      <div class="iq-route-cards" role="group" aria-label="경로별 접수 건수"></div>
+      <p class="iq-explain"></p>
       <div class="iq-panel">
         <div class="iq-tools">
-          <h2>접수 내역 <span aria-live="polite" class="iq-count"></span></h2>
+          <h2><span class="iq-list-title"></span> <span aria-live="polite" class="iq-count"></span></h2>
           <label class="iq-search">${icon('search')}<input type="search" aria-label="접수번호, 신청자, 시술명 검색" placeholder="접수번호, 신청자, 시술명 검색" autocomplete="off"></label>
-          <label class="iq-filter"><select aria-label="접수 유형">
-            <option value="">전체 유형</option>${kinds.map((text, i) => `<option value="${i}">${text}</option>`).join('')}
-          </select>${icon('down')}</label>
+          <label class="iq-filter">${icon('down')}<select aria-label="접수 유형"></select></label>
+          <label class="iq-filter">${icon('down')}<select aria-label="최초 유입"></select></label>
+          <button type="button" class="iq-reset" aria-label="검색 및 필터 초기화" title="검색 및 필터 초기화">${icon('refresh')}</button>
         </div>
         <table aria-label="상담 및 시술예약 접수 내역">
-          <thead><tr><th scope="col">접수 일시</th><th scope="col">유형</th><th scope="col">신청자</th><th scope="col">신청 내용</th><th scope="col">희망 방문 일시</th><th scope="col">신청 금액</th><th scope="col" aria-label="상세 보기"></th></tr></thead>
+          <thead><tr><th scope="col">접수 일시</th><th scope="col">예약 경로</th><th scope="col">최초 유입</th><th scope="col">신청 내용</th><th scope="col">희망 방문 일시</th><th scope="col">신청 금액</th><th scope="col" aria-label="상세 보기"></th></tr></thead>
           <tbody></tbody>
         </table>
-        <p class="iq-empty" hidden>일치하는 접수 내역이 없습니다.</p>
+        <p class="iq-empty" hidden></p>
       </div>
       <dialog class="iq-dialog" aria-labelledby="iq-title"></dialog>
     </section>`;
-    const view = mainElement.querySelector('.iq');
-    const search = view.querySelector('input');
-    const filter = view.querySelector('select');
-    const body = view.querySelector('tbody');
-    const dialog = view.querySelector('dialog');
+    const view = main.querySelector('.iq-paths');
+    const el = s => view.querySelector(s);
+    const search = el('input'), [mode, origin] = view.querySelectorAll('select');
+    const cards = el('.iq-route-cards'), dialog = el('dialog'), body = el('tbody');
+    const sets = [...view.querySelectorAll('[data-set]')];
+    const data = () => demo ? examples : trials;
+    const inGroup = (r, key) => key === 'all' || (key === 'web' ? !['naver','cashdoc'].includes(r.route) : r.route === key);
+
     function update() {
       const term = normalize(search.value);
-      const visible = receipts.filter(r => {
-        if (filter.value !== '' && filter.value !== String(r.kind)) return false;
-        const terms = [r.id, r.name, r.topic, kinds[r.kind], r.at, r.visit, r.channel, source(r),
-          ...(r.items || []).map(i => i.name + ' ' + i.option)];
-        return terms.some(t => t && normalize(t).includes(term));
-      });
-      view.querySelector('.iq-count').textContent = visible.length + '건';
-      view.querySelector('.iq-empty').hidden = visible.length > 0;
+      for (const button of cards.children) button.setAttribute('aria-pressed', String(button.dataset.group === active));
+      visible = data().filter(r => inGroup(r, active) && (!mode.value || r.mode === mode.value)
+        && (!origin.value || r.origin === origin.value) && r.query.includes(term));
+      el('.iq-count').textContent = visible.length + '건';
+      el('.iq-empty').hidden = visible.length > 0;
+      el('.iq-empty').textContent = data().length ? '조건에 맞는 접수 내역이 없습니다.' :
+        '아직 체험한 내역이 없어요. 위의 내원상담 또는 시술예약 체험을 이용해 보세요.';
       body.innerHTML = visible.map(row).join('');
     }
+    function reset() {
+      active = 'all';
+      search.value = mode.value = origin.value = '';
+      update();
+    }
+    function setData(useExamples) {
+      demo = useExamples;
+      for (const button of sets) button.setAttribute('aria-pressed', String((button.dataset.set === 'sample') === demo));
+      const groups = demo ? {all:'전체 예시', web:'홈페이지', naver:'네이버 예약', cashdoc:'캐시닥'}
+                          : {all:'전체 체험', visit:'내원상담예약', procedure:'시술예약', online:'온라인상담'};
+      cards.innerHTML = Object.entries(groups).map(([key,label]) =>
+        `<button type="button" data-group="${key}"><span>${label}</span>
+          <strong>${data().filter(r => inGroup(r,key)).length}<span>건</span></strong></button>`).join('');
+      el('.iq-explain').textContent = demo
+        ? '모든 내역이 가상 예시입니다. 네이버에서 홈페이지로 들어와 신청한 경우 예약 경로는 홈페이지입니다.'
+        : '예약 경로는 신청한 화면, 최초 유입은 이 탭에서 처음 홈페이지에 들어온 경로입니다.';
+      el('.iq-list-title').textContent = demo ? '예시 내역' : '체험 내역';
+      const types = Object.values(labels).filter(x=>demo || x !== labels.quick);
+      mode.replaceChildren(new Option('전체 유형',''), ...types.map(text => new Option(text,text)));
+      origin.replaceChildren(new Option('전체 유입',''), ...Object.entries(demo ? sources : api.acquisitions).map(([key,label])=>new Option(label,key)));
+      reset();
+    }
+    for (const button of sets) button.addEventListener('click',()=>setData(button.dataset.set === 'sample'));
+    cards.addEventListener('click', event=>{
+      const button=event.target.closest('[data-group]');
+      if (button) { active=button.dataset.group; update(); }
+    });
     search.addEventListener('input', update);
-    filter.addEventListener('change', update);
-    body.addEventListener('click', event => {
+    mode.addEventListener('change', update);
+    origin.addEventListener('change', update);
+    el('.iq-reset').addEventListener('click', reset);
+    body.addEventListener('click', event=>{
       const tr = event.target.closest('tr');
       if (!tr) return;
-      tr.querySelector('button').focus({preventScroll: true});
-      dialog.innerHTML = detail(receipts.find(r => r.id === tr.dataset.receipt));
+      tr.querySelector('button').focus({preventScroll:true});
+      dialog.innerHTML = detail(visible[Number(tr.dataset.index)]);
       dialog.showModal();
+      dialog.scrollTop = 0;
     });
-    dialog.addEventListener('click', event => {
+    dialog.addEventListener('click', event=>{
       if (event.target === dialog || event.target.closest('[data-close]')) dialog.close();
     });
-    update();
+    setData(demo);
   };
+  // A cached admin page may be restored after completing a preview in the same tab.
+  window.addEventListener('pageshow', event => {
+    const panel = document.querySelector('#main > .iq-paths');
+    if (event.persisted && panel) window.renderInquiries(panel.parentElement);
+  });
 })();
+
+
+
 
 ;
 (() => {
@@ -1072,12 +1152,47 @@ function chart(d){
   return '<div aria-label="'+day+' '+value+'회" title="'+day+' · '+value+'회"><i style="height:'+value/max*100+'%">'+(d.days===7?'<b>'+n(value)+'</b>':'')+'</i>'+(label?'<small>'+day.slice(5).replace('-','/')+'</small>':'')+'</div>';
  }).join('')+'</div>','<small>최근 '+d.days+'일 · 총 '+n(counts(d.traffic,'view'))+'회</small>');
 }
+// Count applications by KST submission date. Do not mix page-view events with applications.
+function routeRows(from,to) {
+ return window.SYIntake.list().filter(r=>{
+   const day=new Date(Date.parse(r.createdAt)+32400000).toISOString().slice(0,10);
+   return day>=from && day<=to;
+ });
+}
+function routePanel(from,to,compact){
+ const api=window.SYIntake, rows=routeRows(from,to);
+ const group=rs=>['visit','procedure','online'].map(route=>rs.filter(r=>r.route===route).length);
+ const totals=group(rows);
+ const summary=[['내원상담예약',totals[0]],['시술예약',totals[1]],['온라인상담',totals[2]]];
+ const counts=summary.map(([k,v],i)=>'<div><span><i></i>'+k+'</span><strong>'+n(v)+'<small>건</small></strong></div>').join('');
+ const head='<div class="sr-head"><h2>'+(compact?'오늘의 홈페이지 접수':'홈페이지 접수 경로')+'</h2><span>이 탭의 체험</span>'+jump('inquiries','접수 조회')+'</div>';
+ const card='<div class="sr-cards">'+counts+'</div>';
+ const info='<p class="sr-note">신청일 기준 · 가상 예시와 외부 플랫폼 예약 제외 · 스마트닥터 미전송</p>';
+ if(compact)return '<section class="op-card sr-report">'+head+card+info+'</section>';
+ const matrix=Object.entries(api.acquisitions).map(([id,label])=>{
+    const visits=rows.filter(r=>r.acquisition===id);
+    return [label,...group(visits),visits.length];
+ }).filter(r=>r[4]).sort((a,b)=>b[4]-a[4]);
+ const data=[['최초 유입',...summary.map(s=>s[0]),'접수 합계'],...matrix,['합계',...totals,rows.length]];
+ const short=['최초 유입','내원<br>상담','시술<br>예약','온라인<br>상담','합계'];
+ const headers=data[0].map((k,i)=>'<th scope="col" aria-label="'+k+'"><span class="sr-full">'+k+'</span><span class="sr-mini" aria-hidden="true">'+short[i]+'</span></th>').join('');
+ const line=r=>'<tr><th scope="row">'+e(r[0])+'</th>'+r.slice(1).map(v=>'<td>'+n(v)+'</td>').join('')+'</tr>';
+ const table=matrix.length?'<div class="op-scroll"><table aria-label="최초 유입별 홈페이지 접수"><thead><tr>'+headers+'</tr></thead><tbody>'+matrix.map(line).join('')+'</tbody><tfoot>'+line(data[data.length-1])+'</tfoot></table></div>':
+ '<div class="sr-none">아직 이 기간에 체험한 접수가 없습니다. <a href="../visit-booking.html">내원상담예약 체험 →</a></div>';
+ const csv='\uFEFF'+data.map(row=>[from,to,...row].join(',')).join('\r\n').replace(from+','+to+',','시작일,종료일,');
+ const exportLink='<a class="btn" download="slimyoung-routes-'+from+'-'+to+'.csv" href="data:text/csv;charset=utf-8,'+encodeURIComponent(csv)+'">경로별 CSV 저장</a>';
+ return '<section class="op-card sr-report">'+head+card+
+ '<div class="sr-sub"><strong>최초 유입별 신청 내역</strong>'+exportLink+'</div>'+table+
+ '<p class="sr-desc">첫 방문 링크의 utm_source 또는 이전 사이트를 기준으로 분류합니다. 네이버에서 홈페이지로 들어와 신청하면 최초 유입은 네이버, 예약 경로는 홈페이지로 기록됩니다.</p>'+info+'</section>';
+}
+
+
 function dashboard(d){
  const rows=d.traffic.filter(r=>r.day===d.today);
  const list=[['board','승인 대기 후기',d.waiting.review],['board','미답변 상담',d.waiting.qna],['members','활동 회원',d.active],['products','판매 중인 시술',d.visible],['hero','게시 중인 콘텐츠',d.published]];
  const quick=[['hero','메인 대문','panel'],['fees','수가표','list'],['event','이벤트','gift'],['youtube','유튜브','play'],['popup','팝업','copy'],['backups','백업 및 복구','archive']];
- return metrics([['페이지 조회',counts(rows,'view'),'eye','홈페이지 · 예약 · 게시판'],['온라인 상담',d.questions,'board','비공개 게시판 신규 글'],['예약 체험 완료',counts(rows,'complete'),'calendar','실제 접수 제외'],['신규 회원',d.joined,'person','오늘 가입한 계정']])+
- '<div class="op-pair wide">'+chart(d)+section('운영 현황',list.map(([key,name,value])=>'<a href="#'+key+'" class="op-task">'+name+'<b>'+n(value)+'</b>'+icon('right')+'</a>').join(''))+'</div>'+
+ return metrics([['페이지 조회',counts(rows,'view'),'eye','홈페이지 · 예약 · 게시판'],['온라인 상담',d.questions,'board','비공개 게시판 신규 글'],['홈페이지 예약 신청',routeRows(d.today,d.today).filter(x=>x.route!=='online').length,'calendar','이 탭의 체험 · 내원상담과 시술'],['신규 회원',d.joined,'person','오늘 가입한 계정']])+
+ routePanel(d.today,d.today,true)+'<div class="op-pair wide">'+chart(d)+section('운영 현황',list.map(([key,name,value])=>'<a href="#'+key+'" class="op-task">'+name+'<b>'+n(value)+'</b>'+icon('right')+'</a>').join(''))+'</div>'+
  '<div class="op-pair wide">'+section('빠른 관리','<div class="op-quick">'+quick.map(([key,name,ico])=>'<a href="#'+key+'">'+icon(ico)+name+'</a>').join('')+'</div>',outside('/slimyoung-main-preview/admin/community.html','회원 게시판'))+
  section('게시 예정',d.scheduled.length?d.scheduled.map(r=>'<a class="op-task" href="#'+e(r.kind)+'"><small>'+e(r.start.slice(5))+'</small>'+e(r.title)+'</a>').join(''):blank('예약 게시할 콘텐츠가 없어요.'),jump('event','이벤트'))+'</div>';
 }
@@ -1097,11 +1212,11 @@ function stats(d){
  const th=['유입 경로','페이지 조회','상담 클릭','예약 화면 조회','체험 완료'];
  const table='<div class="op-scroll"><table><thead><tr>'+th.map(s=>'<th>'+s+'</th>').join('')+'</tr></thead><tbody>'+summary.map(row=>'<tr>'+row.map(s=>'<td>'+s+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
  const csv='\uFEFF'+[th,...summary].map(r=>r.join(',')).join('\r\n');
- return metrics([['페이지 조회',counts(rows,'view'),'eye','재방문과 새로고침 포함'],['상담 클릭',counts(rows,'consult'),'board','전화 · 상담 버튼'],['예약 화면 조회',counts(rows,'book'),'calendar','가격 미리보기 제외'],['예약 체험 완료',counts(rows,'complete'),'check','실제 예약과 별도 집계']])+
+ return routePanel(d.first,d.today,false)+metrics([['페이지 조회',counts(rows,'view'),'eye','관리자 미리보기 기준'],['상담 클릭',counts(rows,'consult'),'board','전화 · 상담 버튼'],['예약 화면 조회',counts(rows,'book'),'calendar','가격 미리보기 제외'],['시술예약 완료 화면',counts(rows,'complete'),'check','관리자 미리보기만 집계']])+
  chart(d)+'<div class="op-pair">'+breakdown(views,'유입 경로별 조회','회')+breakdown(product,'인기 시술 · 옵션 열람','회')+'</div>'+
- section('유입 경로별 행동',table+'<p>유입 경로는 링크의 utm_source를 기준으로 같은 탭에서 유지됩니다. 경로를 지정하지 않은 첫 방문은 직접 방문에 포함됩니다. 방문자 수나 실제 예약 전환율은 집계하지 않습니다.</p>',
+ section('관리자 미리보기 유입 경로별 행동',table+'<p>이 표는 관리자 미리보기에서 마지막으로 지정한 utm_source 기준의 화면 이용 횟수입니다. 위의 홈페이지 신청 건수와 중복 합산하지 않습니다.</p>',
  '<a class="btn" download="slimyoung-'+d.today+'.csv" href="data:text/csv;charset=utf-8,'+encodeURIComponent(csv)+'">CSV 저장</a>')+
- section('채널별 링크 만들기','<p>유입 경로를 확인하는 테스트 링크입니다. 실제 고객에게 보내지 마세요.</p><div class="op-actions"><select id="opChannel" aria-label="유입 경로">'+Object.entries(channels).slice(1,-1).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><input id="opLink" readonly aria-label="테스트 주소">'+button('주소 복사','copy')+'</div>');
+ section('홈페이지 유입 테스트 링크','<p>아래 주소를 새 탭에 붙여 넣고 신청을 체험하세요. 완료 후 같은 탭에서 접수 조회로 이동하면 최초 유입을 확인할 수 있습니다.</p><div class="op-actions"><select id="opChannel" aria-label="유입 경로">'+Object.entries(window.SYIntake.acquisitions).filter(([k])=>!['direct','other'].includes(k)).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')+'</select><input id="opLink" readonly aria-label="테스트 주소">'+button('주소 복사','copy')+'</div>');
 }
 function members(list){
  if(!list.length)return blank('조건에 맞는 회원이 없어요. 회원 게시판에서 테스트 계정을 만들 수 있어요.');
@@ -1158,7 +1273,7 @@ window.renderOps=async(mount,key)=>{
   }
   if($('#opDays')){
    $('#opDays').onchange=ev=>{days=Number(ev.target.value);load().catch(err=>alertUser(err.message))};
-   const update=()=>$('#opLink').value=location.origin+'/slimyoung-main-preview/admin/home.html?utm_source='+$('#opChannel').value;
+   const update=()=>$('#opLink').value=location.origin+'/slimyoung-main-preview/?utm_source='+$('#opChannel').value;
    $('#opChannel').onchange=update;update();
   }
   if(msg)alertUser(msg,true);

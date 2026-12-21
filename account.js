@@ -109,7 +109,7 @@ function mypage(){
  let rows='';
  if(active==='booking'||active==='consult'){
   const list=active==='booking'?bookings:inquiries;
-  rows=list.map(r=>'<article><div><div class="mc-meta">'+e(labels[r.type])+' · 체험 기록</div><h3>'+e(r.title)+'</h3><p>'+e([r.date,r.time].filter(Boolean).join(' '))+'</p>'+
+  rows=list.map(r=>'<article><div><div class="mc-meta">'+e(labels[r.type])+( /^SY-[0-9A-F]{16}$/.test(r.id)?' · '+e(r.id):'')+' · 체험 기록</div><h3>'+e(r.title)+'</h3><p>'+e([r.date,r.time].filter(Boolean).join(' '))+'</p>'+
    (r.items?.length?'<details><summary>선택한 시술</summary>'+r.items.map(v=>'<p>'+e(v)+'</p>').join('')+'</details>':'')+'</div>'+(r.amount!=null?'<strong>'+money(r.amount)+'</strong>':'')+'</article>').join('');
  }else if(active==='liked'){
   rows=basket.liked.map(r=>'<article><h3>'+ico('heart')+e(r.name)+'</h3>'+link(target,'시술 보기 '+ico('up'),'mc-inline')+'</article>').join('');
