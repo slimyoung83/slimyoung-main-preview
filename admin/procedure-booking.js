@@ -27,6 +27,51 @@ const icon=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 app.querySelectorAll('[data-i]').forEach(s=>s.innerHTML=icon(s.dataset.i));
 const categories=['전체','레이저 리프팅','스킨부스터','보톡스·필러','지방분해주사','실리프팅','실펌엑스','수액'].filter(name=>name==='전체'||products.some(p=>p.category===name));
 const cart=new Map(), liked=new Set();
+const memberBasket = window.SYMemberBasket;
+const memberId = () => window.SYMember?.current()?.id;
+let basketOwner, basketReady = false;
+function keepBasket(){
+  if (basketReady && basketOwner && memberId() === basketOwner) memberBasket?.save(cart, liked);
+}
+function restoreBasket(){
+  basketReady = false;
+  basketOwner = memberId();
+  cart.clear();
+  liked.clear();
+  if (!basketOwner || !memberBasket) return;
+  const saved = memberBasket.read(products);
+  for (const id of saved.liked) liked.add(id);
+  for (const row of saved.rows) cart.set(row.key, row);
+  basketReady = true;
+  if (saved.changed) notify('구성이나 가격이 바뀐 항목을 장바구니에서 뺐어요. 다시 선택해 주세요.');
+}
+function finishPreview(){
+  // Only the synthetic catalog choices and selected slot are recorded, never the contact form.
+  if (basketOwner && memberId() === basketOwner && day && time && cart.size) {
+    const lines = [...cart.values()];
+    const title = lines[0].p.name + (lines.length > 1 ? ' 외 ' + (lines.length - 1) + '건' : '');
+    const items = lines.map(({p, i, qty}) => p.name + ' · ' + p.options[i].name + ' × ' + qty);
+    const recorded = window.SYMember.record({
+      id:'booking-' + Date.now().toString(36), type:'booking',
+      title, date:dateKey(day), time, items, amount:total()
+    });
+    cart.clear();
+    keepBasket();
+    const modal = $('#finished');
+    modal.querySelector('.member-booking-link')?.remove();
+    if (recorded !== false) {
+      const view = document.createElement('a');
+      view.className = 'bk-text member-booking-link';
+      view.href = window.SYMember.url('mypage.html');
+      view.textContent = window.SYEvents?.text('마이페이지에서 보기','マイページを見る','前往个人中心','View my page') || '마이페이지에서 보기';
+      view.style.display = 'block';
+      modal.append(view);
+    }
+  }
+  resetContact();
+  show($('#finished'));
+}
+
 let category='전체',favorites=false,step=0,consult=false,position=0,active=null,draft,editKey,focusCard,toastHandle;
 const keyOf=(p,i)=>p.id+':'+i;
 const line=(p,i,qty=p.minimum||1)=>({p,i,qty,key:keyOf(p,i)});
@@ -182,6 +227,7 @@ const offers=(()=>{
     category=name;
   }
   function offerLine(campaign,group,item){
+    if(memberBasket)return line(memberBasket.offerProduct(campaign,group,item),0);
     const stamp=JSON.stringify([campaign.month,campaign.start,campaign.end,group.name,item.name,item.price,item.keys]);
     const id='offer-'+group.id+'-'+encodeURIComponent(item.id).replace(/'/g,'%27');
     return line({id,name:group.name,offer:{group:group.id,id:item.id,stamp},options:[{name:item.name,price:item.price}]},0);
@@ -400,6 +446,7 @@ const emptyArt=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 92" cla
  <path d="M56 64C37 54 49 42 56 51c7-9 19 3 0 13Z" fill="#aa82db"/>
  <path d="M21 17q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7M93 6q0 9 9 9-9 0-9 9 0-9-9-9 9 0 9-9" fill="#a47ad3"/></svg>`;
 function renderCart(){
+ keepBasket();
  const selecting=step===0;
  const summary=consult?'상담 후 결정':money(total());
  const action=['예약일 선택','예약 내용 확인','모의 예약 신청'][step];
@@ -583,7 +630,7 @@ async function checkAndFinish(){
    return;
  }
  // data-booking-mode="offline" keeps the entire SMS and checkout simulation in memory.
- sms.submit(()=>{resetContact();show($('#finished'))});
+ sms.submit(finishPreview);
 }
 function proceed(){
  if($('#basket').open)close($('#basket'));
@@ -604,7 +651,7 @@ function proceed(){
 $('#guest').addEventListener('input',()=>{$('#error').textContent='';hideNotice()});
 $('#phone').addEventListener('input',()=>{$('#error').textContent='';hideNotice()});
 function resetAll(){
- cart.clear();liked.clear();resetVisit();resetContact();clearFilters();position=0;go(0);
+ restoreBasket();resetVisit();resetContact();clearFilters();position=0;go(0);
 }
 $('#finished').addEventListener('close',resetAll);
 $('#query').addEventListener('input',()=>{hideNotice();renderCards()});
@@ -619,6 +666,7 @@ app.addEventListener('click',e=>{
  if(d.cat!==undefined){offers.pick(categories[+d.cat]);renderCards();$(`[data-cat="${d.cat}"]`).focus({preventScroll:true});return}
  if(d.like){
    if(liked.has(d.like))liked.delete(d.like);else liked.add(d.like);
+   keepBasket();
    renderCards();($(`[data-like="${d.like}"]`)||$('#saved')).focus({preventScroll:true});return;
  }
  if(d.open)return openProduct(d.open);
@@ -665,7 +713,7 @@ app.addEventListener('click',e=>{
    case 'reset':close($('#finished'));break;
  }
 });
-window.addEventListener('pagehide',()=>{resetContact();resetVisit();cart.clear();liked.clear()});
+window.addEventListener('pagehide',()=>{basketReady=false;resetContact();resetVisit();cart.clear();liked.clear()});
 window.addEventListener('pageshow',e=>{if(e.persisted){for(const d of app.querySelectorAll('dialog[open]'))close(d);resetAll()}});
 window.addEventListener('focus',async()=>{
  if(step!==0||app.querySelector('dialog[open]')||checking)return;
@@ -683,6 +731,10 @@ window.addEventListener('focus',async()=>{
    notify('신청일 기준으로 시술 가격을 업데이트했어요.');
  }
 });
+restoreBasket();
+const memberView = new URLSearchParams(location.search).get('view');
+if (basketOwner && memberView === 'liked' && category === '전체') favorites = true;
 renderCards();renderCart();
+if (basketOwner && memberView === 'cart') show($('#basket'));
 $('.bk-layout').hidden=$('#dock').hidden=false;
 })();

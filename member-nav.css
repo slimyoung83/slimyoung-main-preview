@@ -1,0 +1,7 @@
+.sy-account-links{display:flex;gap:8px;padding:10px 0 18px}
+.sy-account-links button{background:rgba(246,233,255,.09);color:#fff;border:1px solid #ffffff38;border-radius:10px;min-height:44px;flex:1;font:600 15px "Pretendard Variable",sans-serif;cursor:pointer}
+.sy-account-links button:last-child{background:#eee2ff;color:#4e256d}
+.site-header .header-tool:not(:disabled):hover{opacity:.78}
+.site-header .header-tool:not(:disabled):focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.site-header .header-tool:not(:disabled){white-space:nowrap}
+

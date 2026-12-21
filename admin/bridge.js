@@ -31,7 +31,7 @@ document.addEventListener('click', e=>{
 },true);
 // Leave shared consultation and review links intact so their current-page
 // markers and click handlers survive. Scope them to this preview below.
-const targets={'공지사항':'/slimyoung-main-preview/admin/showcase.html#notice'};
+const targets={'공지사항':'/slimyoung-main-preview/admin/notice.html'};
 for(const label of document.querySelectorAll('.mega-label, .mega-group a, .mobile-submenu a')){
   const path=targets[label.textContent.trim()];
   if(!path)continue;
@@ -41,7 +41,7 @@ for(const label of document.querySelectorAll('.mega-label, .mega-group a, .mobil
 }
 const group=document.querySelector('.mega-group[data-group="9"]');
 if(group)group.insertAdjacentHTML('beforeend','<li><a href="/slimyoung-main-preview/admin/community.html">회원 게시판</a></li>');
-const mobile=document.querySelector('#mobile-menu .mobile-submenu [href="/slimyoung-main-preview/admin/showcase.html#notice"]')?.parentElement;
+const mobile=document.querySelector('#mobile-menu .mobile-submenu [href="/slimyoung-main-preview/admin/notice.html"]')?.parentElement;
 if(mobile)mobile.insertAdjacentHTML('beforeend','<a href="/slimyoung-main-preview/admin/community.html">회원 게시판</a>');
 const buttons=Array.from(document.querySelectorAll('.header-tool[disabled]')).filter(b=>['로그인','회원가입'].includes(b.textContent.trim()));
 function account(signedIn){
@@ -54,7 +54,7 @@ function account(signedIn){
   };
  });
 }
-if(buttons.length){
+if(!window.SYMember && buttons.length){
  const refresh=()=>window.demoFetch('/api/member/status',{cache:'no-store'}).then(r=>r.json()).then(s=>account(s.signedIn)).catch(()=>account(false));
  account(false);refresh();
  window.addEventListener('pageshow',event=>{if(event.persisted)refresh()});

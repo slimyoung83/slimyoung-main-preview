@@ -763,10 +763,13 @@
     if ('password' in d || 'login' in d) fail('체험에서는 아이디와 비밀번호를 입력하지 않습니다.');
     if (d.action==='register') {
       const nick=value(d.nick,20);
+      const handle=String(d.handle||'').toLowerCase();
+      if(handle&&(!/^[a-z][a-z0-9_]{3,17}$/.test(handle)||o.members.some(m=>m.login===handle)))fail('사용할 수 없는 체험 아이디입니다.');
+      if(handle&&o.members.length>=50)fail('이 탭에 만들 수 있는 계정 수를 초과했습니다.');
       if (!d.consent) fail('체험용 계정임을 확인해 주세요.');
       if (o.members.some(m=>m.nick===nick && m.state!=='withdrawn')) fail('이 탭에서 이미 사용 중인 별칭입니다.',409);
       const id=uid();
-      o.members.unshift({id,login:'demo-'+String(o.members.length+1).padStart(2,'0'),nick,source:channel(d.source),
+      o.members.unshift({id,login:handle||'demo-'+String(o.members.length+1).padStart(2,'0'),nick,source:channel(d.source),
         state:'active',joined:now,agreed:now,marketing:d.marketing===true ? now : ''});
       o.current=id;
     } else if (d.action==='login') {
@@ -782,6 +785,10 @@
       const i=o.posts.findIndex(p=>p.id===d.id && p.author===me.id);
       if (i<0) fail('내가 작성한 글만 삭제할 수 있어요.',403);
       o.posts.splice(i,1);
+    } else if (d.action==='nickname') {
+      const nick=value(d.nick,20);
+      if(o.members.some(m=>m.id!==me.id&&m.state!=='withdrawn'&&m.nick===nick))fail('사용 중인 별명이에요.');
+      me.nick=nick;
     } else if (d.action==='marketing' && typeof d.enabled==='boolean') me.marketing=d.enabled ? now : '';
     else if (d.action==='withdraw' && d.confirm==='탈퇴') close(o,me,'withdrawn');
     else fail('회원 요청을 확인해 주세요.');
@@ -875,7 +882,12 @@
     const add=(kind,title,body,more={})=>window.demoContent('/api/content',null,
       {kind,title,body,category:'체험 예시',visible:true,main:false,...more},trial,today);
     add('youtube','슬림영 유튜브 영상 예시','썸네일과 대표 영상을 지정해 보세요.',{youtube:'https://youtu.be/GPjhrhP1Jh4'});
-    add('notice','[예시] 진료 일정 안내','공지 제목과 내용을 수정하고 공개 시작일과 종료일을 설정해 보세요.');
+    for(const row of [{"title": "처음 방문하시는 분을 위한 예약 안내", "body": "방문 목적에 따라 예약 방법을 선택해 주세요.\n\n시술과 가격을 먼저 확인하려면 ‘시술예약’에서 원하는 옵션을 장바구니에 담고 희망 일정을 선택해 주세요. 어떤 시술을 받을지 먼저 상담하고 싶다면 ‘내원상담예약’에서 날짜를 선택한 뒤 비공개 글을 작성해 주세요.\n\n희망 일정을 신청한 뒤에는 병원의 개별 안내를 받아야 예약이 확정됩니다.", "category": "예약·상담", "main": true, "rank": 801, "link": "/visit-booking.html"}, {"title": "휴진일과 상담 가능한 날짜를 확인하는 방법", "body": "내원상담예약 달력에서는 선택한 달의 휴진일과 상담 신청이 가능한 날짜를 확인할 수 있습니다.\n\n원하는 날짜가 보이지 않으면 달력 위의 화살표를 눌러 다음 달 일정을 확인해 주세요. 표시된 일정은 예약 신청용이며, 최종 예약 시간은 병원에서 별도로 안내합니다.", "category": "진료 안내", "main": false, "rank": 802, "link": "/visit-booking.html"}, {"title": "이달의 이벤트와 시술별 가격 확인하기", "body": "이벤트 게시판에서 첫 방문, 재진, 패키지 구성을 한눈에 확인할 수 있습니다. 원하는 항목의 옵션을 선택하면 시술예약 장바구니에서 예상 금액을 비교할 수 있습니다.\n\n프로모션은 예약을 신청한 달을 기준으로 적용됩니다. 항목별 적용 기간과 조건을 확인해 주세요.", "category": "병원 소식", "main": false, "rank": 803, "link": "/events.html"}, {"title": "온라인상담 게시판 이용 안내", "body": "시술 방법과 비용에 관한 질문을 온라인상담에 함께 남길 수 있습니다. 상담 항목을 고르고 궁금한 내용을 적어 주세요.\n\n게시글은 비공개로 작성됩니다. 제목과 본문에 전화번호, 주민등록번호 등 개인을 식별할 수 있는 정보는 입력하지 마세요.", "category": "예약·상담", "main": false, "rank": 804, "link": "/online-consultation.html"}, {"title": "시술예약 장바구니와 내원 결제 안내", "body": "원하는 시술의 옵션을 선택해 장바구니에 담으면 합산된 예상 금액을 확인할 수 있습니다. 장바구니에서 항목과 수량을 확인한 후 방문 일정을 선택해 주세요.\n\n홈페이지에서는 희망 일정을 접수합니다. 결제는 병원 방문 후 진행됩니다.", "category": "예약·상담", "main": false, "rank": 805, "link": "/procedure-booking.html"}, {"title": "내원 전 자주 묻는 질문 모음", "body": "예약 절차나 방문 준비에 관해 궁금한 점은 ‘자주 묻는 질문’에서 확인해 주세요.\n\n목록에서 원하는 질문을 선택하면 해당 답변이 펼쳐집니다. 추가로 상담이 필요할 때는 온라인상담을 이용해 주세요.", "category": "진료 안내", "main": false, "rank": 806, "link": "/faq.html"}, {"title": "슬림영 셀피후기와 리얼스토리 게시판 소개", "body": "‘전후사진·후기’ 메뉴에서 전후사진, 셀피후기, 리얼스토리를 확인할 수 있습니다.\n\n셀피후기에서 사진을 선택하면 크게 볼 수 있고, 리얼스토리에서는 글과 사진을 함께 볼 수 있습니다. 테스트 화면의 사진과 글은 게시판 구성 예시입니다.", "category": "병원 소식", "main": false, "rank": 807, "link": "/selfie-review.html?view=story"}]){
+      add('notice',row.title,row.body,row);
+      const seeded=trial.content.items[0];
+      seeded.id='00000000-0000-4000-8100-'+String(row.rank).padStart(12,'0');
+      seeded.updatedAt=new Date(Date.parse(today+'T12:00:00+09:00')-(row.rank-801)*3*86400000).toISOString().slice(0,10)+'T12:00:00+09:00';
+    }
     add('event','[예시] 이달의 프로모션','행사 내용과 배너를 바꾸고 시작일과 종료일을 설정해 보세요.',{start:today.slice(0,8)+'01'});
     return trial;
   }
@@ -954,7 +966,7 @@
     const params=new URLSearchParams({lang});
     return window.demoContent('/api/showcase',params,null,current.state,kst()).items.filter(item=>item.kind==='beforeafter');
   };
-  const catalog=()=>{window.SY_PROCEDURES=window.demoCatalog(current.state,kst())};
+  const catalog=()=>{if(location.pathname.includes('/admin/'))window.SY_PROCEDURES=window.demoCatalog(current.state,kst())};
   catalog();
   window.demoSrc=(src,lang)=>window.demoMedia(src,current.state,lang,kst());
   const reply=(value,status=200)=>({ok:status<400,status,json:async()=>structuredClone(value)});
@@ -991,6 +1003,11 @@
       if(post){
         try{sessionStorage.setItem(key,pack(next))}
         catch{ return reply({error:'탭 저장 공간이 부족하거나 차단됐습니다. 이미지 크기를 줄이거나 체험 데이터를 초기화하세요.'},413) }
+        const removed=next.state.ops?.members.filter(m=>m.state==='withdrawn')||[];
+        for(const user of removed){
+          const prefix='sy.memberData.'+encodeURIComponent(user.id)+'.';
+          for(const k of Object.keys(sessionStorage))if(k.startsWith(prefix))sessionStorage.removeItem(k);
+        }
         current=next;if(p==='/api/products'||p==='/api/backups/restore')catalog();
       }
       return reply(result);
@@ -999,7 +1016,7 @@
   addEventListener('pageshow',event=>{if(event.persisted)location.reload()});
   document.querySelector('#trial-reset')?.addEventListener('click',()=>{
     if(!confirm('이 탭에서 수정한 예시와 체험 백업을 모두 초기화할까요?'))return;
-    try{sessionStorage.removeItem(key);for(const k of Object.keys(sessionStorage))if(k.startsWith('sy.demo.popup.')||k==='sy.site.lang'||k==='sy.ref')sessionStorage.removeItem(k)}catch{}
+    try{sessionStorage.removeItem(key);for(const k of Object.keys(sessionStorage))if(k.startsWith('sy.memberData.')||k.startsWith('sy.demo.popup.')||k==='sy.site.lang'||k==='sy.ref')sessionStorage.removeItem(k)}catch{}
     location.reload();
   });
 })();

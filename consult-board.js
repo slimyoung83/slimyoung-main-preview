@@ -150,6 +150,27 @@ SOFTWARE.
 
   // Synthetic, tab-local exercise. No contact data, browser storage, URL parameters or requests for posts.
   const posts=[];
+  // Keep private writing in the current page only. The preview history gets just a category and date.
+  const owner = window.SYMember?.current()?.id;
+  const historyType = visit ? 'visit' : 'consult';
+  const sameMember = () => owner && owner === window.SYMember?.current()?.id;
+  const nonSensitiveSummary = ['이름과 글 내용은 저장하지 않아요. 이 탭의 마이페이지에는 상담 종류와 날짜만 남습니다.',
+    'お名前や投稿文は保存されません。このタブのマイページには相談の種類と日時のみが残ります。',
+    '不保存姓名或留言内容。此标签页的个人中心仅保留咨询类型和日期时间。',
+    'Your name and message are not saved. Only the request type and date or time appear in My Page in this tab.'];
+  function summarize(row, deleted = false) {
+    if (!sameMember()) return;
+    const id = row.previewId;
+    const type = historyType;
+    if (deleted) return window.SYMember.record({id, type, deleted:true});
+    window.SYMember.record({
+      id, type,
+      title:visit ? '내원상담예약' : row.topic === 'cost' ? '비용상담' : '온라인상담',
+      date:visit ? new Date(row.day).toISOString().slice(0,10) : row.writtenOn,
+      time:visit ? row.time : row.writtenAt, amount:null, items:[]
+    });
+  }
+
   const params=new URLSearchParams(location.search);
   let editing=null, day=0;
   const board=make('section','cc-board');
@@ -159,6 +180,7 @@ SOFTWARE.
   const feed=div('cc-posts');
   const msg=div('cc-status');msg.setAttribute('role','status');msg.tabIndex=-1;
   const disclaimer=div('cc-demo',make('strong','',t('notice')),make('span','',t('demo')));
+  if (sameMember()) disclaimer.append(make('span','',nonSensitiveSummary[idx] || nonSensitiveSummary[0]));
   board.append(div('cc-board-head',heading,make('span','cc-lock',icon('LockKeyhole'),t('private'))),
     question(questions[visit?2:7],true),feed,msg,disclaimer);
   const hours=div('cc-hours',make('h3','',icon('Clock3'),t('time')),div('',make('span','',t('weekdays')+' 10:00 – 20:00'),make('span','',t('sat')+' 10:00 – 16:00'),make('span','',t('off'))),link('clinic-information.html',t('hours')));
@@ -351,7 +373,7 @@ SOFTWARE.
       const remove=button('cc-subtle',()=>{
         const yes=button('cc-subtle cc-remove',()=>{
           if(editing===row)resetDraft();
-          posts.splice(posts.indexOf(row),1);drawPosts();showMessage('deleted');
+          summarize(row,true);posts.splice(posts.indexOf(row),1);drawPosts();showMessage('deleted');
         },t('delete'));
         actions.replaceChildren(make('span','',t('confirmDelete')),button('cc-subtle',()=>{actions.replaceChildren(edit,remove);remove.focus()},t('cancel')),yes);
         yes.focus();
@@ -371,7 +393,14 @@ SOFTWARE.
     if(!subject.value.trim()||!body.value.trim())return warn('blank',!subject.value.trim()?subject:body);
     const record={subject:subject.value.trim(),body:body.value.trim(),topic,time,day};
     const key=editing?'changed':'created';
-    if(editing)Object.assign(editing,record);else posts.unshift(record);
+
+    if(editing)Object.assign(editing,record);
+    else {
+      const stamp = new Date(Date.now() + 9 * 3600000).toISOString();
+      posts.unshift({...record, previewId:historyType + '-' + Date.now().toString(36),
+        writtenOn:stamp.slice(0,10), writtenAt:stamp.slice(11,16)});
+    }
+    summarize(editing || posts[0]);
     if(visit){win.close();day=0;drawCalendar()}
     resetDraft();drawPosts();showMessage(key);
   };

@@ -1,0 +1,19 @@
+@import url("member-nav.css?v=member-1");
+body.member-page{--top:96px;--accent:#722bb0;--ink:#241c31;--muted:#746981;--line:#e4deea;margin:0;background:#fff;color:var(--ink);font-family:"Pretendard Variable","Noto Sans KR",system-ui,sans-serif;letter-spacing:-.025em;-webkit-font-smoothing:antialiased}
+body.member-page .site-header.shared-ui{background:#251f2e;color:white;height:var(--top)}
+body.member-page .site-header.shared-ui .header-tool{color:inherit}
+body.member-page>.hero-quick,body.member-page>.consult-bar{display:none!important}
+.member-page .m-skip{position:fixed;top:-100px;left:20px;z-index:200;padding:12px;background:white;color:var(--ink)}
+.member-page .m-skip:focus{top:8px}
+.member-page .member-main{margin-top:var(--top);min-height:calc(100svh - var(--top) - 130px);box-sizing:border-box}
+.member-page .member-main *,.member-page .member-main ::before,.member-page .member-main ::after{box-sizing:border-box}
+.member-page .member-main :is(input,textarea,button,select){font:inherit;letter-spacing:inherit}
+.member-page .member-main button{cursor:pointer}
+.member-page .member-main :focus-visible{outline:3px solid #a071d3;outline-offset:3px}
+.member-page .member-main a{color:inherit;text-decoration:none}
+.member-page .member-main [hidden]{display:none!important}
+@media(max-width:1799px){body.member-page{--top:84px}}
+@media(max-width:1199px){body.member-page{--top:78px}}
+@media(max-width:600px){body.member-page{--top:72px}}
+@media(max-height:480px){body.member-page{--top:62px}}
+

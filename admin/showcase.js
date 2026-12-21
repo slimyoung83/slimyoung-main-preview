@@ -22,6 +22,9 @@
  document.documentElement.lang=code;
  tabs.forEach((tab,i)=>tab.textContent=words[i]);
  const cases=window.SYMarket.url('/slimyoung-main-preview/admin/before-after.html',code);
+ const notice=window.SYMarket.url('/slimyoung-main-preview/admin/notice.html',code);
+ const newsTab=tabs.find(t=>t.hash==='#notice');
+ newsTab.href=notice;
  tabs[0].href=cases;
  tabs[1].href=window.demoSelfieSpec.url(code);
  $('.head button').setAttribute('aria-label',words[8]);
@@ -67,15 +70,22 @@
    t.append(node('small','',item.category||labels[item.kind]),node('strong','',item.title),node('time','',when(item)));
    b.append(t);
    if(item.kind==='notice')b.append(node('span','arrow','↗'));
-   b.onclick=()=>show(item);return b;
+   b.onclick=()=>{
+     if(item.kind!=='notice')return show(item);
+     const url=new URL(notice);
+     url.searchParams.set('id',item.id);
+     location.assign(url);
+   };
+   return b;
  }
  let sequence=0,rollover;
  async function refresh(){
    const n=++sequence;
    if(location.hash==='#beforeafter'){location.replace(cases);return}
    if(location.hash==='#selfie'){location.replace(tabs[1].href);return}
-   const current=tabs.slice(2).find(t=>t.hash===location.hash)||tabs.find(t=>t.hash==='#notice');
-   const kind=current.hash.slice(1);
+   if(location.hash==='#notice'){location.replace(notice);return}
+   const current=tabs.slice(2).find(t=>t.hash===location.hash)||newsTab;
+   const kind=current===newsTab?'notice':current.hash.slice(1);
    for(const t of tabs)if(t===current)t.setAttribute('aria-current','page');else t.removeAttribute('aria-current');
    document.title=current.textContent+' · Slimyoung';
    $('#tagline').textContent=labels[kind];

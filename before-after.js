@@ -96,7 +96,7 @@ const types=Object.keys(api.parts);
 let type=types.includes(params.get('type'))?params.get('type'):'all';
 const areas=()=>api.parts[type]||[...new Set(Object.values(api.parts).flat())];
 let area=areas().includes(params.get('area'))?params.get('area'):'all';
-let count=6,results=[],active=0,angle='',guest=params.get('mode')==='guest',pending='',focusReturn=null;
+let count=6,results=[],active=0,angle='',guest=params.get('mode')==='guest'&&!window.SYMember?.current(),pending='',focusReturn=null;
 if(['rank','period'].includes(params.get('sort')))sort.value=params.get('sort');
 function writeURL(id='',push=false){
   const url=new URL(location.href);
@@ -172,6 +172,11 @@ $('case-more').onclick=()=>{
 };
 $('guest-mode').onclick=()=>{guest=true;change();$('case-login').querySelector('button').focus()};
 $('case-login').querySelector('button').onclick=()=>{
+  if(!window.SYMember.current()){
+    const dest=new URL(location.href);dest.searchParams.delete('mode');if(pending)dest.searchParams.set('case',pending);
+    location.href=window.SYMember.url('login.html?next='+encodeURIComponent('before-after.html'+dest.search));
+    return;
+  }
   guest=false;draw();writeURL();const n=results.findIndex(r=>r.id===pending);
   if(n!==-1)open(n);else list.firstChild?.focus({preventScroll:true});
   pending='';

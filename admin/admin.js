@@ -206,7 +206,7 @@
           Object.entries(pages).map(([slug,text])=>'<option value="'+slug+'">'+text+'</option>').join('')+'</select></label>':'')+
         '<div class="ed-position"><label>표시 순서<input type="number" min="0" max="9999" name="rank" required></label>'+
         '<div><p class="ed-hint">작은 번호부터 표시합니다. 같은 번호는 최근 수정 순입니다.</p>'+
-        (useMain?'<label class="ed-flag"><input type="checkbox" name="main"> 메인에 노출</label>':'')+
+        (useMain?'<label class="ed-flag"><input type="checkbox" name="main"> '+(kind==='notice'?'상단 고정':'메인에 노출')+'</label>':'')+
         (pair?'<label class="ed-flag"><input type="checkbox" name="board"> 게시판에 노출</label>':'')+
         (selfie?'<label class="ed-flag"><input type="checkbox" name="story"> 리얼스토리에도 노출</label>':'')+
         (video?'<label class="ed-flag"><input type="checkbox" name="featured"> 대표 영상 우선 노출</label>':'')+'</div></div>'+
@@ -482,7 +482,7 @@
     translations: ['다국어 관리','각 항목에서 번역할 언어를 선택하세요. 미번역 문구에는 한국어 원문이 표시됩니다.'],
     beforeafter: ['전후사진', '모형 사례의 부위, 촬영 각도, 경과 기간과 게시판·메인·상세 노출을 설정하세요.'],
     youtube: ['유튜브', '공개 중인 메인 영상이 있으면 기본 영상 대신 등록한 영상이 대표 영상부터 최대 4개까지 나옵니다. 나머지는 더 보기에서 확인할 수 있어요. 메인 노출 영상이 없으면 기본 영상이 복구됩니다.'],
-    notice: ['공지사항', '진료 일정이나 휴진 안내를 작성하고 공개할 기간을 지정해 보세요.'],
+    notice: ['공지사항', '진료 일정이나 휴진 안내를 작성하고 공개할 기간을 지정하세요. 상단에 고정한 공지는 홈페이지에도 최대 3개까지 표시됩니다.'],
     event: ['이벤트', '이벤트 이미지와 내용을 등록하고 시작일과 종료일을 설정해 보세요.']
   };
   // Public defaults from home/index.html, home/content.js and home/shared-ui-templates.js.
@@ -598,6 +598,11 @@
     const view = node('a','site-link','홈페이지 확인 ↗');
     view.href='/slimyoung-main-preview/admin/home.html';  view.rel='noopener';
     note.append(view);
+    if(kind==='notice'){
+      const board=node('a','site-link','공지사항 미리보기 ↗');
+      board.href=market.url('/slimyoung-main-preview/admin/notice.html',scope);
+      note.append('　',board);
+    }
     if(kind==='selfie'){
       for(const story of [false,true]){
         const link=node('a','site-link',story?'리얼스토리 미리보기 ↗':'게시판 미리보기 ↗');
@@ -795,7 +800,7 @@
       const placement = [translate?sections[item.kind][0]:'#'+item.rank,item.category,
         item.kind==='beforeafter'?window.caseEditor.info(item):'',
         item.story?'리얼스토리':'',
-        item.featured?'대표 영상':'',item.main&&['selfie','youtube','beforeafter','notice','event'].includes(item.kind)?'메인':'',
+        item.featured?'대표 영상':'',item.main&&['selfie','youtube','beforeafter','notice','event'].includes(item.kind)?(item.kind==='notice'?'상단 고정':'메인'):'',
         window.syCmsPages[item.slug]].filter(Boolean).join(' · ');
       summary.append(node('small', '', placement));
       summary.append(node('strong', '', item.title));
@@ -1671,6 +1676,7 @@ function mode(i,c){
 }
 function page(i,c){
  const v=localized(i,c);
+ if(v.kind==='notice')return M.url('/slimyoung-main-preview/admin/notice.html?id='+encodeURIComponent(v.id),c);
  if(v.kind==='beforeafter'&&!v.slug)return v.board?window.caseEditor.url(c):M.url('/home/',c);
  if(v.kind==='selfie'&&!v.slug)return window.demoSelfieSpec.url(c);
  return M.url(v.slug?'/home/'+v.slug+'.html':['hero','popup','clinic'].includes(v.kind)?'/home/':'/showcase.html#'+v.kind,c);
@@ -1695,6 +1701,7 @@ function scope(key,content,change){
 }
 function editor(options){
  const source=options.item;
+ const fieldLabel=k=>k==='main'&&source?.kind==='notice'?'상단 고정':labels[k];
  const allowed=active(source);
  const request=options.country||M.admin();
  const primary=source&&!options.translate&&allowed.includes(request)?request:'all';
@@ -1790,7 +1797,7 @@ function editor(options){
      }
      const touched=full.checked?keys.filter(k=>Object.hasOwn(payload,k)):updated;
      if(!touched.length)throw Error('변경할 항목을 입력해 주세요.');
-     if(chosen.length>1&&!confirm(each(chosen)+'에 '+(full.checked?'화면 전체':touched.map(k=>labels[k]).join(', '))+' 변경을 적용할까요? 다른 사이트에는 반영되지 않습니다.'))return null;
+     if(chosen.length>1&&!confirm(each(chosen)+'에 '+(full.checked?'화면 전체':touched.map(fieldLabel).join(', '))+' 변경을 적용할까요? 다른 사이트에는 반영되지 않습니다.'))return null;
      for(const c of chosen){
        const defaults={...source,...source.translations?.[c]};
        const own=out.overrides[c]||{};
@@ -1806,7 +1813,7 @@ function editor(options){
    for(const c of codes){
      for(const k of Object.keys(payload.translations?.[c]||{})){
        if(delta(initial.translations?.[c]?.[k],payload.translations[c][k])&&Object.hasOwn(result.overrides[c]||{},k)){
-          changedTranslations.push(names[c]+' '+labels[k]);delete result.overrides[c][k];
+          changedTranslations.push(names[c]+' '+fieldLabel(k));delete result.overrides[c][k];
        }
      }
    }
@@ -1814,7 +1821,7 @@ function editor(options){
    if(removed.length)warnings.push(each(removed)+' 게시 대상에서 제외');
    if(changedTranslations.length)warnings.push('새 번역으로 교체 · '+changedTranslations.join(', '));
    if(overrideToggle.checked&&updated.length){
-      warnings.push(each(chosen)+' 개별 설정과 번역 덮어쓰기 · '+updated.map(k=>labels[k]).join(', '));
+      warnings.push(each(chosen)+' 개별 설정과 번역 덮어쓰기 · '+updated.map(fieldLabel).join(', '));
       for(const c of chosen){
          for(const k of updated){
            if(result.overrides[c])delete result.overrides[c][k];
@@ -2081,6 +2088,7 @@ async function navigate(key,month){
    window.syCountries.scope(key,content,change=>guard(()=>{change();navigate(key,data?.month)}));
    $('.site-view').href=['hero','detail','clinic','popup','translations'].includes(key)?'/slimyoung-main-preview/admin/home.html':'/slimyoung-main-preview/admin/showcase.html'+(content?'#'+key:'');
    if(key==='beforeafter')$('.site-view').href=window.caseEditor.url(window.SYMarket.admin());
+   if(key==='notice')$('.site-view').href=window.SYMarket.url('/slimyoung-main-preview/admin/notice.html',window.SYMarket.admin());
    if(key==='selfie')$('.site-view').href=window.demoSelfieSpec.url(window.SYMarket.admin());
    $('.topline').classList.toggle('content-view',content);
    if(key==='sites'){
