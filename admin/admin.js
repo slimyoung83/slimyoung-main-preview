@@ -1047,6 +1047,7 @@
       <dialog class="iq-dialog" aria-labelledby="iq-title"></dialog>
     </section>`;
     const view = main.querySelector('.iq-paths');
+    window.SYBookingBell?.mount(view);
     const el = s => view.querySelector(s);
     const search = el('input'), [mode, origin] = view.querySelectorAll('select');
     const cards = el('.iq-route-cards'), dialog = el('dialog'), body = el('tbody');
