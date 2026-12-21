@@ -23,10 +23,10 @@
 
   const lang = source.language();
   const labels = {
-    ko: ['셀피후기 더 보기', '후기 읽기', '사진 크게 보기', '이전 사진', '다음 사진', '닫기'],
-    ja: ['自撮りレビューをもっと見る', 'レビューを読む', '写真を拡大', '前の写真', '次の写真', '閉じる'],
-    zh: ['查看更多自拍评价', '阅读评价', '查看大图', '上一张', '下一张', '关闭'],
-    en: ['View more selfie reviews', 'Read review', 'Enlarge photo', 'Previous photo', 'Next photo', 'Close']
+    ko: ['셀피후기 더 보기', '예시 글 읽기', '사진 크게 보기', '이전 사진', '다음 사진', '닫기'],
+    ja: ['自撮りレビューをもっと見る', 'サンプルを読む', '写真を拡大', '前の写真', '次の写真', '閉じる'],
+    zh: ['查看更多自拍评价', '阅读示例', '查看大图', '上一张', '下一张', '关闭'],
+    en: ['View more selfie reviews', 'Read example', 'Enlarge photo', 'Previous photo', 'Next photo', 'Close']
   }[lang];
   const board = new URL('selfie-review.html', location.href);
   if (admin) board.searchParams.set('lang', lang);
@@ -40,8 +40,15 @@
   const head = section.querySelector('.section-head');
   const title = create('h2', 'pc-gallery-title', head.querySelector('div'));
   title.id = 'pc-review-heading';
-  title.append('Real Selfie ');
+  title.append('Selfie ');
   create('em', '', title).textContent = 'Review';
+  const sampleNote = {
+    ko:'화면 예시입니다. 실제 환자의 사진이나 후기가 아닙니다.',
+    ja:'掲載写真と文章は見本です。実際の患者様の体験談ではありません。',
+    zh:'图片与文字仅作示例，非真实患者照片或评价。',
+    en:'Sample photos and text only. No patient photos or reviews.'
+  }[lang] || 'Sample photos only';
+  create('p', 'pc-sample-note', head.querySelector('div')).textContent = sampleNote;
   section.classList.add('pc-gallery-mode');
   section.setAttribute('aria-labelledby', title.id);
 
@@ -174,7 +181,7 @@
 
   // A native modal keeps the fixed reservation bar behind the viewer and traps focus.
   const dialog = create('dialog', 'pc-review-viewer', document.body);
-  dialog.setAttribute('aria-label', 'Real Selfie Review · ' + labels[2]);
+  dialog.setAttribute('aria-label', sampleNote + ' · ' + labels[2]);
   dialog.setAttribute('data-lenis-prevent', '');
   dialog.innerHTML = [
     '<button type="button" class="rv-close" autofocus aria-label="닫기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>',

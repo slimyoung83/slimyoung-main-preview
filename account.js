@@ -46,9 +46,9 @@ async function valid(id,pw){
  const prev=getKey(id);
  return prev&&prev.hash===(await stamp(pw,prev.salt)).hash;
 }
-const field=(id,title,placeholder,pw=false,max=18,suffix='')=>'<div class="mc-field"><label for="'+id+'">'+title+'</label><div class="mc-control"><input id="'+id+'" autocomplete="'+(pw?'new-password':'off')+'" autocapitalize="none" spellcheck="false" type="'+(pw?'password':'text')+'" maxlength="'+(pw?64:max)+'" placeholder="'+placeholder+'" required>'+(pw?action('show',ico('eye')+'<span>비밀번호 표시</span>','mc-eye'):'')+'</div>'+suffix+'</div>';
+const field=(id,title,placeholder,pw=false,max=18,suffix='')=>'<div class="mc-field"><label for="'+id+'">'+title+'</label><div class="mc-control"><input id="'+id+'" autocomplete="'+(pw?(page==='login'&&title==='비밀번호'?'current-password':'new-password'):'off')+'" autocapitalize="none" spellcheck="false" type="'+(pw?'password':'text')+'" maxlength="'+(pw?64:max)+'" placeholder="'+placeholder+'" required>'+(pw?action('show',ico('eye')+'<span>비밀번호 표시</span>','mc-eye'):'')+'</div>'+suffix+'</div>';
 const idField=field('mc-id','아이디','영문으로 시작하는 4~18자');
-const pass=(name='비밀번호')=>field('mc-pw',name,'영문과 숫자를 포함한 8자 이상',true)+field('mc-pw2',name+' 확인','한 번 더 입력해 주세요',true);
+const pass=(name='비밀번호')=>field('mc-pw',name,'15~64자로 입력해 주세요',true)+field('mc-pw2',name+' 확인','한 번 더 입력해 주세요',true);
 const input=id=>document.getElementById('mc-'+id);
 const heading=(sub,title,desc='')=>'<div class="mc-eyebrow">'+sub+'</div><h1>'+title+'</h1>'+(desc?'<p class="mc-description">'+desc+'</p>':'');
 const submit=title=>'<button class="mc-primary" type="submit">'+title+ico('arrow')+'</button>';
@@ -70,12 +70,123 @@ function login(){
  '<p class="mc-other">처음 방문하셨나요? <a href="'+e(via('signup.html'))+'">회원가입 '+ico('up')+'</a></p>');
  try{input('id').value=sessionStorage.getItem('sy.memberData.remember')||'';input('remember').checked=!!input('id').value}catch{}
 }
+// Shared presentation only. The local member API owns all real verification decisions.
+function mobileCheck({requestCode, verifyCode, example, local}){
+ let ticket='', verifiedPhone='', challenge='', until=0, timer=0, revision=0, pending=false;
+ const phone=()=>input('phone').value.replace(/[ -]/g,'');
+ const markup=()=>'<div class="mc-mobile">'+
+  '<div class="mc-field"><label for="mc-phone">휴대폰 번호</label><div class="mc-sms-row">'+
+  '<input id="mc-phone" type="tel" inputmode="tel" autocomplete="'+(local?'off':'tel-national')+'" maxlength="13" required placeholder="'+(local?'010-0000-0000':'010-1234-5678')+'"'+(example?' value="010-0000-0000" readonly':'')+'>'+
+  action('send','인증번호 받기','mc-sms-btn')+'</div></div>'+
+  '<div id="mc-code-group" hidden><div class="mc-field"><label for="mc-code">인증번호 <span id="mc-time"></span></label>'+
+  '<div class="mc-sms-row"><input id="mc-code" type="text" inputmode="numeric" maxlength="6" autocomplete="'+(local?'off':'one-time-code')+'" placeholder="6자리 숫자" aria-describedby="mc-sms-status">'+
+  action('verify','확인','mc-sms-btn')+'</div></div></div>'+
+  '<p class="mc-sms-status" role="status" id="mc-sms-status"></p></div>';
+ const message=(text,bad=false)=>{
+  const el=input('sms-status');el.classList.toggle('is-bad',bad);el.textContent=text;
+ };
+ const send=()=>main.querySelector('[data-do=send]');
+ function reset(){
+  revision++; clearInterval(timer);pending=false;
+  ticket=challenge=verifiedPhone='';until=0;
+  input('code-group').hidden=true;input('code').value='';message('');
+  send().textContent='인증번호 받기';send().disabled=false;
+  main.querySelector('[data-do=verify]').disabled=false;
+ }
+ function completed(number,value){
+  reset(); ticket=value;verifiedPhone=number;
+  message(local?'예시 번호 인증을 완료했어요.':'휴대폰 인증을 완료했어요.');
+  send().textContent='다시 인증';
+ }
+ function clock(){
+  const remaining=Math.ceil((until-Date.now())/1000);
+  if(remaining<=0){
+    clearInterval(timer);input('time').textContent='';
+    message('인증 시간이 지났어요. 번호를 다시 받아 주세요.',true);
+    return;
+  }
+  input('time').textContent=Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0');
+ }
+ async function run(cmd){
+  if(pending)return;
+  const currentPhone=phone();
+  if(cmd==='send')reset();
+  const own=revision;
+  const verify=main.querySelector('[data-do=verify]');
+  pending=true;send().disabled=true;verify.disabled=true;
+  try{
+   if(!/^010[0-9]{8}$/.test(currentPhone))throw Error('010으로 시작하는 휴대폰 번호 11자리를 입력해 주세요.');
+   if(local&&!/^0100000[0-9]{4}$/.test(currentPhone))throw Error('검수용 예시 번호 010-0000-XXXX만 입력해 주세요.');
+   if(cmd==='send'){
+    message('인증번호를 준비하고 있어요.');
+    const res=await requestCode(currentPhone);
+    if(revision!==own)return;
+    challenge=res.challenge;until=Date.now()+res.expiresIn*1000;
+    input('code-group').hidden=false;send().textContent='다시 받기';
+    if(local&&res.demoCode){
+     message('화면용 인증번호 ');
+     const el=document.createElement('strong');el.id='mc-test-code';el.textContent=res.demoCode;
+     input('sms-status').append(el,' · 문자 발송 없음');
+    }else message('문자로 받은 인증번호를 입력해 주세요.');
+    clock();timer=setInterval(clock,1000);input('code').focus();
+   }else{
+    const code=input('code').value;
+    if(!challenge||Date.now()>=until)throw Error('인증번호를 다시 받아 주세요.');
+    if(!/^[0-9]{6}$/.test(code))throw Error('인증번호 6자리를 입력해 주세요.');
+    const res=await verifyCode(challenge,code);
+    if(revision!==own)return;
+    completed(currentPhone,res.ticket);
+    return res;
+   }
+  }catch(err){
+   if(revision===own){
+    const code=input('test-code')?.textContent;
+    message(err.message,true);
+    if(code&&until>Date.now()){
+     const el=document.createElement('strong');el.id='mc-test-code';el.textContent=code;
+     input('sms-status').append(' 예시 번호 ',el);
+    }
+    (cmd==='send'?input('phone'):input('code')).focus();
+   }
+  }finally{
+   if(revision===own){pending=false;send().disabled=false;verify.disabled=false}
+  }
+ }
+ function getTicket(){
+  if(!ticket||phone()!==verifiedPhone){
+   (challenge?input('code'):send()).focus();
+   message('휴대폰 인증을 먼저 완료해 주세요.',true);
+   throw Error('휴대폰 인증을 먼저 완료해 주세요.');
+  }
+  return ticket;
+ }
+ return {markup,reset,run,getTicket,phone,completed};
+}
+let sampleCode='', sampleChallenge='';
+const mobile=mobileCheck({
+ example:true,local:true,
+ requestCode:async()=>{
+  sampleChallenge=String(random());
+  sampleCode=String(100000+random()%900000);
+  return {challenge:sampleChallenge,expiresIn:180,demoCode:sampleCode};
+ },
+ verifyCode:async(id,value)=>{
+  if(!sampleChallenge||id!==sampleChallenge||value!==sampleCode)throw Error('화면에 표시된 인증번호를 확인해 주세요.');
+  sampleChallenge=sampleCode='';
+  return {ticket:'demo'};
+ }
+});
 function signup(){
  authLayout(heading('Join Slimyoung','회원가입',after)+badge+
- '<div class="mc-hint">체험용 아이디와 비밀번호를 만들어 보세요.'+action('fill','예시 채우기')+'</div>'+
- form('signup','<div class="mc-pair">'+idField+field('mc-nick','별명','실명 대신 별명',false,12)+'</div>'+pass()+
+ '<div class="mc-hint">가상 정보로 가입과 인증을 체험해 보세요.'+action('fill','예시 채우기')+'</div>'+
+ form('signup','<h2 class="mc-step"><span>01</span>이름과 휴대폰 인증</h2>'+
+ '<div class="mc-field"><label for="mc-name">이름 · 예시</label><input id="mc-name" type="text" readonly value="김예시" autocomplete="off"></div>'+mobile.markup()+
+ '<h2 class="mc-step"><span>02</span>로그인 정보</h2><div class="mc-pair">'+idField+field('mc-nick','별명','실명 대신 별명',false,12)+'</div>'+pass()+
+ '<h2 class="mc-step"><span>03</span>약관 동의</h2>'+
  '<fieldset><legend>약관 동의</legend>'+consent('all','전체 동의')+consent('age','[필수] 만 14세 이상입니다')+consent('terms','[필수] 체험 이용약관',true)+consent('privacy','[필수] 체험 정보 이용',true)+consent('marketing','[선택] 이벤트 소식 받기 체험')+'</fieldset>'+msg+submit('가입하기'))+
  '<p class="mc-other">이미 회원이신가요? '+loginLink+'</p>'+officialTerms,'05');
+ input('phone').addEventListener('input',mobile.reset);
+ input('code').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();void mobile.run('verify')}});
 }
 let code='',resetId='',until=0;
 function find(){
@@ -92,7 +203,7 @@ function layer(title,description,danger=false){
 }
 function checkPass(){
  const pw=input('pw').value;
- if(!/^(?=.*[A-Za-z])(?=.*[0-9]).{8,64}$/.test(pw))throw Error('비밀번호는 영문과 숫자를 포함해 8자 이상으로 입력해 주세요.');
+ if(Array.from(pw).length<15||Array.from(pw).length>64)throw Error('비밀번호는 15~64자로 입력해 주세요.');
  if(pw!==input('pw2').value)throw Error('입력한 비밀번호가 서로 달라요.');
  return pw;
 }
@@ -160,6 +271,7 @@ async function act(task){
   if(!member||!await valid(member.id,input('pw').value))throw Error('이 탭에서 가입한 아이디와 비밀번호를 확인해 주세요.');
   await request({action:'login',profile:member.id});remember(input('remember').checked?id:'');landing();
  }else if(task==='signup'){
+  mobile.getTicket();
   if(!/^[a-z][a-z0-9_]{3,17}$/.test(id))throw Error('아이디는 영문으로 시작해 영문, 숫자, 밑줄로 4~18자를 입력해 주세요.');
   if(M.profiles().members.some(m=>m.login===id))throw Error('이미 사용 중인 체험 아이디예요.');
   const nick=nickname(),pw=checkPass();
@@ -208,10 +320,13 @@ main.addEventListener('click',evt=>{
   const field=b.previousElementSibling;field.type=field.type==='password'?'text':'password';
   b.querySelector('span').textContent=field.type==='text'?'비밀번호 숨기기':'비밀번호 표시';
   b.setAttribute('aria-pressed',field.type==='text');
+ }else if(cmd==='send'||cmd==='verify'){
+  speak('');void mobile.run(cmd);
  }else if(cmd==='fill'){
+  mobile.completed(mobile.phone(),'demo');
   const n=random().toString(36).padStart(6,'0');
-  input('id').value='sy'+n;input('nick').value='슬림'+n.slice(-4);input('pw').value=input('pw2').value='Trial'+n+'9!';
-  speak('예시를 채웠어요. 눈 모양 버튼으로 체험 비밀번호를 확인할 수 있어요.',false);
+  input('id').value='sy'+n;input('nick').value='슬림'+n.slice(-4);input('pw').value=input('pw2').value='TrialDemo'+n+'9!';
+  speak('예시 입력과 인증을 완료했어요. 눈 모양 버튼으로 체험 비밀번호를 확인할 수 있어요.',false);
  }else if(cmd==='find'){find()}
  else if(cmd==='code'){
   resetId=input('account').value;code=String(100000+random()%900000);until=Date.now()+180000;

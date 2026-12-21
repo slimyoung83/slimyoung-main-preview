@@ -137,3 +137,13 @@ dialog.pc-review-viewer .rv-read:focus-visible {outline:3px solid #deb0ff;outlin
 @media (max-width:767px) {
   dialog.pc-review-viewer .rv-read {top:calc(12px + env(safe-area-inset-top));font-size:14px;}
 }
+
+#reviews.pc-gallery-mode .section-head .pc-sample-note {
+ display:block;max-width:100%;margin:8px 0 0;color:#e5dcec;
+ font:400 clamp(13px,1vw,16px)/1.55 'Pretendard Variable',sans-serif;
+ letter-spacing:-.015em;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
+}
+@media(max-width:600px){
+ #reviews.pc-gallery-mode .section-head{flex-wrap:wrap;align-items:flex-start;gap:4px}
+ #reviews.pc-gallery-mode .section-head .pc-gallery-more{min-height:44px}
+}

@@ -35,7 +35,21 @@
     });
   }
 
+  // Leave off-screen campaign files unfetched until a slide is requested.
+  let upcoming;
+  function portrait(i) {
+    const image=scenes[i]?.querySelector('img[data-portrait]');
+    if (!image) return;
+    image.src=image.dataset.portrait;
+    image.removeAttribute('data-portrait');
+  }
+  controls.querySelectorAll('[data-slide]').forEach(button=>{
+    const prime=()=>portrait(Number(button.dataset.slide)-1);
+    button.addEventListener('pointerenter',prime,{once:true});
+    button.addEventListener('focus',prime,{once:true});
+  });
   function schedule() {
+    clearTimeout(upcoming);
     clearTimeout(timer);
     const away = document.hidden || !inView;
     hero.classList.toggle('is-away', away);
@@ -46,11 +60,15 @@
     stage.setAttribute('aria-live', paused ? 'polite' : 'off');
     perform?.(active, paused || away, reduced.matches);
     syncFilm(away);
+    if (!paused && !away && !navigator.connection?.saveData) {
+      upcoming=setTimeout(()=>portrait((active+1)%scenes.length), Math.max(delay-3200,0));
+    }
     if (!paused && !away) timer = setTimeout(() => show(active + 1), delay);
   }
 
   function show(index) {
     active = (index + scenes.length) % scenes.length;
+    portrait(active);
     hero.dataset.scene = String(active + 1);
     scenes.forEach((scene, i) => {
       // Pressing the current dot replays the lettering without restarting the portrait.
