@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>리얼모델 신청 조회 · 슬림영의원 관리자</title>
+  <link rel="stylesheet" href="model-applications.css?v=models-1221a">
+  <script defer src="../model-store.js?v=models-1221a"></script>
+  <script defer src="model-applications.js?v=models-1221a"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap toolbar">
+      <span class="brand" lang="en">slimyoung</span>
+      <a class="back" href="index.html#inquiries">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg>
+        접수 조회
+      </a>
+      <a class="open" href="../real-model.html" target="_blank" rel="noopener noreferrer">
+        신청 화면 열기
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3 10 14M10 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5"/></svg>
+      </a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="title">
+      <h1>리얼모델 신청</h1>
+      <span class="badge">관리자 체험판</span>
+    </div>
+    <p class="notice">이 브라우저에서 작성한 체험 신청서만 보여요. 병원에 전송되지 않으며 사진은 저장하지 않아요.</p>
+    <div id="error" role="alert" hidden>
+      <span id="error-text"></span>
+      <button id="retry" type="button">다시 불러오기</button>
+    </div>
+    <noscript>신청서를 보려면 브라우저에서 자바스크립트를 허용해 주세요.</noscript>
+    <div class="desk">
+      <section class="inbox" aria-label="신청 목록">
+        <div class="filters" role="group" aria-label="확인 상태">
+          <button type="button" id="all" aria-pressed="true">전체 <b id="count">0</b></button>
+          <button type="button" id="new" aria-pressed="false">미확인 <b id="pending">0</b></button>
+        </div>
+        <div id="records"></div>
+        <p id="list-note">신청서를 불러오는 중이에요.</p>
+      </section>
+      <section class="detail" aria-label="신청서 상세">
+        <div id="empty">
+          <svg class="paper" viewBox="0 0 84 84" aria-hidden="true">
+            <path d="M23 9h35a6 6 0 0 1 6 6v53a6 6 0 0 1-6 6H23a6 6 0 0 1-6-6V15a6 6 0 0 1 6-6Z" fill="#f1ebfe"/>
+            <rect x="29" y="4" width="23" height="11" rx="4" fill="#fff"/>
+            <circle cx="40" cy="31" r="6"/><path d="M29 48c1-12 21-12 22 0M29 58h20M29 64h13"/>
+            <circle cx="64" cy="60" r="14" fill="#fff"/><path d="m58 60 4 4 8-9"/>
+          </svg>
+          <h2 id="empty-title">신청서 미리보기</h2>
+          <p id="empty-note">신청 화면에서 체험 신청서를 작성하면 이곳에서 확인할 수 있어요.</p>
+        </div>
+        <article id="application" aria-labelledby="alias" hidden>
+          <div class="record-head">
+            <div class="who">
+              <p id="ref"></p>
+              <h2 id="alias"></h2>
+            </div>
+            <button type="button" id="mark"></button>
+          </div>
+          <dl>
+            <div><dt>신청 일시</dt><dd id="created"></dd></div>
+            <div><dt>관심 부위</dt><dd id="areas"></dd></div>
+            <div><dt>공개 범위</dt><dd id="exposure"></dd></div>
+            <div><dt>연락 방법</dt><dd id="contact"></dd></div>
+            <div><dt>사진</dt><dd><span id="photos"></span><small>미리 본 장수만 표시해요. 사진 파일은 보관하지 않아요.</small></dd></div>
+          </dl>
+          <h3>신청 내용</h3>
+          <p id="message" dir="auto"></p>
+        </article>
+      </section>
+    </div>
+    <p role="status" class="sr" id="status"></p>
+  </main>
+</body>
+</html>

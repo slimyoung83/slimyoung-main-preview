@@ -1,0 +1,120 @@
+@font-face {
+  font-family: Pretendard;
+  src: url("../assets/fonts/pretendard/PretendardVariable.woff2") format("woff2");
+  font-weight: 45 920;
+  font-display: swap;
+}
+:root {
+  --primary: #6944af;
+  --soft: #f3eefe;
+  --rule: #e5e2ec;
+  --sub: #676076;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0;
+  background: #f7f8fb;
+  color: #251f32;
+  font: 15px/1.5 Pretendard, "Malgun Gothic", sans-serif;
+  letter-spacing: -.018em;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+h1, h2, h3, p, dl, dd { margin: 0 }
+a, button { color: inherit; text-decoration: none; font: inherit; letter-spacing: inherit; cursor: pointer }
+button { padding: 0; border: none; background: transparent }
+button:disabled { opacity: .65; cursor: wait }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px }
+svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.wrap { width: min(92%, 1400px); margin-inline: auto }
+.top { background: white; border-bottom: 1px solid var(--rule) }
+.toolbar, .title, .toolbar a, .record-head, #error { display: flex; align-items: center; gap: 12px }
+.toolbar { min-height: 72px; gap: 24px }
+.brand { font: bold 29px Georgia, serif; letter-spacing: -.065em }
+.toolbar a, #mark { min-height: 44px; gap: 8px; font-weight: 650; font-size: 14px }
+.back { color: var(--sub) }
+.back:hover { color: var(--primary) }
+.open, #mark { color: white; background: var(--primary); border-radius: 10px; padding-inline: 17px }
+.open { margin-left: auto }
+.open:hover, #mark:hover { background: #553291 }
+.title { margin: 32px 0 7px; flex-wrap: wrap }
+h1 { font-size: clamp(23px, 3vw, 30px); letter-spacing: -.045em }
+.badge, .state { border-radius: 999px; background: var(--soft); color: var(--primary); font-size: 13px; padding: 4px 10px; font-weight: 650 }
+.notice, #ref, small, #empty-note, #list-note { color: var(--sub); font-size: 14px; line-height: 1.7 }
+#error, noscript { margin-top: 18px; padding: 12px 18px; background: #fff0ee; color: #8a3131; border-radius: 12px; flex-wrap: wrap }
+#retry { min-height: 40px; text-decoration: underline; text-underline-offset: 3px; font-weight: 650 }
+.desk {
+  display: grid;
+  grid-template-columns: clamp(265px, 29%, 370px) minmax(0, 1fr);
+  margin: 24px 0 48px;
+  border: 1px solid var(--rule);
+  background: white;
+  border-radius: 18px;
+  box-shadow: 0 4px 16px rgb(42 33 62 / .035);
+}
+.inbox { min-width: 0; border-right: 1px solid var(--rule) }
+.filters { display: flex; gap: 6px; padding: 12px; border-bottom: 1px solid var(--rule) }
+.filters button { flex: 1; border-radius: 10px; min-height: 44px; color: var(--sub); font-weight: 600; font-size: 14px }
+.filters b { padding-left: 4px }
+.filters button:hover, .entry:hover { background: #f8f6fc }
+.filters [aria-pressed=true] { background: var(--soft); color: #5c329e }
+#records { overflow-y: auto; max-height: 60vh; max-height: clamp(280px, 100dvh - 318px, 750px); border-bottom-left-radius: 18px }
+#list-note { text-align: center; padding: 40px 12px }
+.entry {
+  display: grid;
+  width: 100%;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 10px;
+  text-align: left;
+  padding: 17px 20px;
+  border-bottom: 1px solid var(--rule);
+}
+.entry[aria-current=true] { background: #f7f3ff; box-shadow: inset 4px 0 var(--primary) }
+.entry:focus-visible { outline-offset: -4px }
+.entry time, .summary { grid-column: 1 / -1; color: var(--sub); font-size: 13px }
+.summary, .entry strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.summary { font-size: 14px }
+.state { font-size: 12px; background: #e8ddfa; color: #5c329e }
+.state.read { color: #595665; background: #f0eff3 }
+.detail { display: grid; min-width: 0; grid-template-columns: minmax(0, 1fr); padding: clamp(22px, 3vw, 42px) }
+#empty { align-self: center; justify-self: center; padding: clamp(75px, 12vh, 170px) 0; text-align: center }
+.paper { color: var(--primary); width: 74px; height: 74px }
+#empty-title { font-size: 20px; margin: 12px 0 8px }
+.record-head { justify-content: space-between; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid var(--rule) }
+.who { min-width: 0; flex: 1 0 145px }
+#alias { font-size: clamp(21px, 2vw, 26px); letter-spacing: -.035em }
+#ref { font-size: 13px; letter-spacing: .01em }
+#mark.read { border: 1px solid #d9cee9; background: white; color: var(--primary) }
+#mark.read:hover { background: var(--soft) }
+dl { margin-block: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px }
+dl div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 8px }
+dt { color: var(--sub) }
+dd, h3 { font-weight: 600 }
+small { display: block; font-size: 13px; margin-top: 4px; font-weight: 400 }
+h3 { border-top: 1px solid var(--rule); padding: 22px 0 12px; font-size: 16px }
+#message { padding: 18px; white-space: pre-wrap; line-height: 1.75; background: #f7f8fb; border-radius: 12px }
+@media (max-width: 720px) {
+  .wrap { width: calc(100% - 28px) }
+  .toolbar { min-height: 64px; gap: 10px }
+  .brand { display: none }
+  .open, #mark { padding-inline: 12px }
+  .title { margin-top: 22px; gap: 8px }
+  .badge { font-size: 12px }
+  .desk { margin-top: 16px; grid-template-columns: minmax(0, 1fr) }
+  .inbox { border-right: none; border-bottom: 1px solid var(--rule) }
+  .filters { padding: 8px }
+  #records { max-height: 190px; border-radius: 0 }
+  #list-note { padding: 20px 10px }
+  .entry { padding: 11px 16px; gap: 2px 8px }
+  .detail { padding: 20px 16px }
+  #empty { padding: 32px 0 }
+  .record-head { gap: 8px; padding-bottom: 15px }
+  #mark { font-size: 13px }
+  dl { margin-block: 18px; gap: 14px }
+  dl div { grid-template-columns: 69px minmax(0, 1fr) }
+  #message { padding: 14px }
+}

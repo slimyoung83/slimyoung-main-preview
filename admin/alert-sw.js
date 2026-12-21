@@ -1,0 +1,25 @@
+// Local preview only. No caching, push subscription, page control, or request interception.
+'use strict';
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  const topic = event.notification.data?.topic;
+  if (topic !== 'chat' && topic !== 'booking') return;
+  const admin = new URL('./', self.location.href);
+  const target = new URL(topic === 'chat' ? 'chat.html?latest=1' : 'index.html#inquiries', admin);
+  event.waitUntil((async () => {
+    try {
+      const windows = await self.clients.matchAll({type:'window', includeUncontrolled:true});
+      const existing = windows.find(client => {
+        const url = new URL(client.url);
+        return client.frameType === 'top-level' && url.origin === admin.origin &&
+          (url.pathname === target.pathname || (topic === 'booking' && url.pathname === admin.pathname));
+      });
+      if (existing) {
+        await existing.focus();
+        existing.postMessage({type:'sy.preview.desktop.open', topic});
+        return;
+      }
+    } catch { /* The selected admin tab may have closed. */ }
+    await self.clients.openWindow(target.href);
+  })());
+});

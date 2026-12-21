@@ -35,7 +35,8 @@
           if(operation==='guest'){
             // Only successful member writes produce a notification. Never include
             // the text, membership ID, room key or other identifying information.
-            try{localStorage.setItem('sy.preview.chat.signal.v1',crypto.randomUUID())}catch{}
+            try{localStorage.setItem('sy.preview.chat.signal.v2',crypto.randomUUID())}catch{}
+            void window.SYDesktop?.notify('chat');
           }
           if(bus)bus.postMessage(key);
           else try{localStorage.setItem(dbName,Date.now().toString())}catch{}
@@ -187,8 +188,8 @@
 
 
   function visitor() {
-    const launcher=$('[data-chat-open]'),model=$('[data-model-info]');
-    if (!launcher||!model) return;
+    const launcher=$('[data-chat-open]');
+    if (!launcher) return;
     const language = window.SYMarket?.current || document.documentElement.lang.split('-')[0];
     const t=(ko,ja,zh,en)=>({ko,ja,zh,en}[language]||ko);
     const waiting=t('회원 전용','会員専用','会员专享','Members only');
@@ -223,7 +224,7 @@
       });
       dialog.addEventListener('close',()=>{
         if(document.querySelector('dialog[open]'))return;
-        const target=$('[data-member-chat]') || $('.sy-contact-quick') || (name==='model'?model:launcher);
+        const target=$('[data-member-chat]') || $('.sy-contact-quick') || launcher;
         target.focus({preventScroll:true});
       });
       return {dialog,group};
@@ -257,15 +258,6 @@
     const end=make('button','talk-end',t('대화창 닫기','閉じる','关闭','Close chat'));end.type='button';
     foot.append(composer,hint,end);
     dialog.append(actions,box,foot);
-    const modelView=shell('model',t('리얼모델신청','モデル応募','模特申请','Model applications')).dialog;
-    const modelBody=make('div','model-info');
-    const modelChat=make('button','talk-primary',t('채팅으로 모집 문의','チャット相談','在线咨询','Ask in chat'));
-    modelChat.type='button';
-    const kakao=make('a','talk-secondary',t('카톡으로 문의하기','カカオ相談','Kakao咨询','Ask on KakaoTalk')+' ↗');
-    kakao.href=$('.quick-kakao').href;kakao.target='_blank';kakao.rel='noopener noreferrer';
-    modelBody.append(make('h3','',t('리얼모델 모집 안내','モデル募集について','模特招募说明','About model applications')),
-      make('p','',t('모집 여부와 신청 방법은 카톡으로 문의해 주세요. 테스트 사이트에서는 사진이나 신청서를 받지 않아요.','募集についてはカカオでお問い合わせください。体験版はお申込みを受け付けていません。','请通过 Kakao 咨询。本测试网站不接收申请或照片。','Ask on KakaoTalk about openings. This demo does not accept photos or applications.')),kakao,modelChat);
-    modelView.append(modelBody);
     const login=shell('login',chatTitle).dialog;
     const loginBody=make('div','model-info'),loginLink=make('a','talk-primary',t('로그인하고 상담하기','ログインして相談','登录后咨询','Sign in to chat'));
     loginBody.append(make('h3','',t('로그인 후 이용해 주세요','ログインが必要です','请先登录','Please sign in')),
@@ -361,15 +353,13 @@
     }
     end.onclick=()=>dialog.close();
     launcher.onclick=()=>start(launcher);
-    model.onclick=()=>open(model,modelView);
-    modelChat.onclick=()=>start(modelChat,true);
     document.addEventListener('click',e=>{
       const button=e.target.closest('[data-member-chat]');
       if(button)start(button);
     });
     observe(key=>{if(owner)refresh(key)});
     addEventListener('pagehide',()=>{
-      for(const view of [dialog,login,modelView])if(view.open)view.close();
+      for(const view of [dialog,login])if(view.open)view.close();
       clearView();
     });
     const query=new URL(location.href);
@@ -383,9 +373,18 @@
     }
   }
   function mount(){
+    const nav=document.querySelector('.cc-nav');
+    const faq=nav?.querySelector('a[href*="faq.html"]');
+    if(faq&&!nav.querySelector('a[href*="real-model.html"]')){
+      const language=(document.documentElement.lang||'ko').split('-')[0];
+      const link=make('a','',({ja:'モデル応募',zh:'模特申请',en:'Model call'})[language]||'리얼모델신청');
+      link.href=faq.href.replace('faq.html','real-model.html');
+      faq.before(link);
+      nav.classList.add('with-model');
+    }
     if($('#rooms')&&$('#active-chat'))desk();
     else visitor();
   }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});
+  if(document.readyState!=='complete')document.addEventListener('DOMContentLoaded',mount,{once:true});
   else mount();
 })();

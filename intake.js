@@ -108,8 +108,9 @@
       sessionStorage.setItem(key,JSON.stringify([row,...rest].slice(0,100)));
       // Anonymous bell only, isolated from the successful receipt write. No record or identifier crosses tabs.
       if(!prev && (route==='visit'||route==='procedure')){
+        void window.SYDesktop?.notify('booking');
         try{
-          const bell=new BroadcastChannel('slimyoung.preview.new-booking.v1');
+          const bell=new BroadcastChannel('slimyoung.preview.new-booking.v2');
           bell.postMessage('new-booking');
           bell.close();
         }catch{/* A separate admin tab is optional. */}
