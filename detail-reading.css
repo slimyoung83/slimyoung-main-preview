@@ -1,0 +1,106 @@
+/* Detail pages: keep the vertical rhythm independent of the viewport height.
+   Full-bleed photos, the sticky procedure viewer and the home page have their own layout. */
+body.ui-detail {
+  --reading-space: clamp(60px, calc(28px + 4.4vw), 114px);
+  --reading-copy: clamp(14px, .84vw, 16px);
+}
+body.ui-detail :is(#doctor, .story-v3),
+body.ui-detail:is(#doctor, .safety-v2, .cv-page) {
+  --clinic-gap: max(var(--reading-space), min(6.5vw, 118px));
+}
+#doctor .director-overview > :is(.philosophy, #profile.profile) {
+  height: auto;
+  min-height: 0;
+  padding-block: var(--clinic-gap);
+}
+#doctor .director-letter {
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+#doctor .director-letter p + p { margin-top: .9em }
+#doctor .director-overview .philosophy h2 { margin-block: .35em .68em; line-height: 1.3 }
+#doctor .director-record .director-list { line-height: 1.75 }
+#doctor .director-record h3 { margin-bottom: .85em }
+#doctor .profile .director-patent p { margin-top: .6em }
+#doctor .director-overview :is(.director-letter, .view-body, .recovery-note) p,
+.story-v3 .bs-frame p:not(.bs-script), .safety-v2 .safety-copy .sc-body {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.story-v3 .bs-frame .bs-copy p:not(.bs-script) { line-height: 1.78 }
+.story-v3 .bs-frame .bs-copy p:not(.bs-script) + p:not(.bs-script) { margin-top: .9em }
+@media (min-width: 1800px) {
+  #doctor .director-overview > :is(.philosophy, #profile.profile),
+  .story-v3 > section.section-light > :is(.bs-intro, .bs-design),
+  .safety-v2 .safety-surface .sc-band {
+    min-height: 0;
+    padding-block: var(--reading-space);
+  }
+  #doctor .director-back { height: clamp(510px, 28vw, 590px) }
+  .story-v3 > section.section-light { min-height: 0 }
+  .story-v3 .bs-design figure { height: clamp(464px, 26vw, 568px) }
+  .story-v3 .bs-intro figure { height: clamp(380px, 22vw, 486px) }
+}
+@media (max-width: 750px) {
+  #doctor .director-overview > :is(.philosophy, #profile.profile, .director-view) { row-gap: 36px }
+  #doctor .director-letter p + p { margin-top: 1em }
+  #doctor .director-overview .philosophy h2 { margin-bottom: .8em; text-wrap: balance }
+}
+.cv-page #clinic-hours { padding-block: var(--reading-space) }
+.cv-page #clinic-spaces .cv-tools {
+  padding-block: clamp(36px, 4vw, 68px) clamp(26px, 2.75vw, 46px);
+}
+
+/* Short treatment sections previously used extra compact per-page overrides.
+   Keep the roomier standard 120px sections and full-size diagrams intact. */
+@media (min-width: 1100px) {
+  .arm-page #arm-main > .arm-section:is(.bt-types, .bt-overview, .fl-angles,
+      .sb-products, .sb-detail, .sb-concerns, .ll-devices, .ll-detail, .ll-compare, .ll-after),
+  .arm-page:is([data-treatment-page="laser-lifting"], [data-treatment-page="thread-lifting"],
+      [data-treatment-page="botox"], [data-treatment-page="skinbooster"], [data-treatment-page="filler"])
+      #arm-main > .arm-section:is(#system, #faq),
+  .arm-page[data-treatment-page="skinbooster"] #arm-main > .arm-section#compare,
+  .arm-page[data-treatment-page="thread-lifting"] #arm-main > .arm-section#design,
+  .arm-page[data-treatment-page="dual-cut-injection"] #arm-main > .arm-section:is(#system, #design, #faq) {
+    padding-block: max(96px, var(--reading-space));
+  }
+}
+@media (width < 1100px) {
+  .arm-page #arm-main > .arm-section {
+    padding-block: max(var(--reading-space), min(12vw, 65px), min(9vw, 78px));
+  }
+}
+.arm-page #arm-main > .sy-gallery.s5-gallery[data-layout] {
+  padding-block: max(65px, var(--reading-space));
+}
+.arm-page #arm-main .sy-gallery .s5-carousel { margin-top: clamp(32px, 3vw, 52px) }
+.arm-page #arm-main .sy-gallery .sy-gallery-notice,
+.arm-page #arm-main .sy-gallery .s5-card > figcaption {
+  color: #65596d;
+  font-size: var(--reading-copy);
+  line-height: 1.75;
+  text-wrap: pretty;
+}
+.arm-page #arm-main .sy-gallery .sy-gallery-notice { margin-top: 1.7em }
+.arm-page #arm-main .arm-section :is(.sy-lipo-notice, .sy-lipo-figure figcaption,
+    .arm-recovery figcaption, .bc-body-map figcaption, .bc-axilla figcaption) {
+  font-size: var(--reading-copy);
+  line-height: 1.7;
+}
+.arm-page #arm-main .arm-graft-comparison h3 { margin-bottom: 1em }
+.arm-page #arm-main .arm-graft-comparison table + p { margin-top: 1.1em }
+.arm-page #arm-main .stem-technology-heading h2 + p { margin-top: 1.25em }
+.arm-page #arm-main .arm-section :is(.arm-design-copy, .arm-heading, .arm-heading-row,
+    .arm-recovery-copy, .pt-copy) > p {
+  line-height: 1.78;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+@media (max-width: 760px) {
+  .arm-page #arm-main > .arm-section:is(.arm-design, .arm-heading-row, .arm-recovery,
+      .arm-faq, .arm-video-grid),
+  .arm-page #arm-main > .arm-section :is(.arm-heading-row, .arm-video-grid, .pt-editorial-inner) {
+    row-gap: 34px;
+  }
+}
