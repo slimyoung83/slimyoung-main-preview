@@ -125,11 +125,11 @@ function mypage(){
  const ctaRow=active==='profile'?'':'<div class="mc-cta">'+link(rows?target:active==='consult'?target:'procedure-booking.html',(rows||!['liked','cart'].includes(active)?cta[active]:'시술 둘러보기')+ico('arrow'),'mc-inline')+(active==='booking'?link('visit-booking.html','내원상담예약'+ico('arrow'),'mc-inline'):'')+'</div>';
  main.innerHTML='<div class="mc-my"><div class="mc-row">'+heading('My Slimyoung','마이페이지')+action('logout',ico('exit')+' 로그아웃')+'</div>'+
   '<div class="mc-profile"><div class="mc-monogram">'+e(Array.from(u.name)[0])+'</div><div><strong>'+e(u.name)+'<span> 님</span></strong><p>'+e(u.login)+' · 체험 회원</p></div><a href="'+e(url('notice.html'))+'">'+ico('notice')+'공지사항'+ico('up')+'</a></div>'+
-  '<nav aria-label="마이페이지 메뉴">'+menus.map(([id,t,ic,count])=>'<a href="#'+id+'"'+(active===id?' aria-current="page"':'')+'>'+ico(ic)+'<span>'+t+'</span>'+(count===null?'':'<b>'+count+'</b>')+'</a>').join('')+'</nav>'+
+  '<button class="mc-chat-link" type="button" data-member-chat aria-haspopup="dialog">'+ico('chat')+'1:1 채팅상담 · 대화 내역'+ico('up')+'</button><nav aria-label="마이페이지 메뉴">'+menus.map(([id,t,ic,count])=>'<a href="#'+id+'"'+(active===id?' aria-current="page"':'')+'>'+ico(ic)+'<span>'+t+'</span>'+(count===null?'':'<b>'+count+'</b>')+'</a>').join('')+'</nav>'+
   '<section class="mc-panel"><div class="mc-row"><h2>'+title+'</h2>'+ctaRow+'</div>'+
   ((active==='cart'||active==='liked')&&basket.changed?'<p class="mc-hint">가격이나 구성이 변경된 옵션은 제외했어요. 시술예약에서 다시 선택해 주세요.</p>':'')+
   (rows||'<div class="mc-empty">'+ico(symbol)+'<p>'+empty[active]+'</p></div>')+msg+'</section>'+
-  '<div class="mc-note">'+ico('lock')+'<span>이 탭에서 로그인한 동안 체험한 내역이에요. 실제 예약이나 상담으로 접수되지 않아요. 상담 내용과 연락처는 내역에 표시하지 않아요.</span></div></div>';
+  '<div class="mc-note">'+ico('lock')+'<span>이 탭에서 로그인한 동안 체험한 내역이에요. 실제 예약이나 상담으로 접수되지 않아요. 채팅은 이 브라우저에만 저장됩니다. 개인정보와 진료 내용은 입력하지 마세요.</span></div></div>';
  if(active==='profile'){input('nick').value=u.name;input('marketing').checked=!!u.marketing}
 }
 function updateAll(){
@@ -187,7 +187,7 @@ async function act(task){
  }else if(task==='sample'){
   await request({action:'login',profile:'sample'});landing();
  }else if(task==='withdraw'&&me){
-  await request({action:'withdraw',confirm:'탈퇴'});M.clearUser(me.id);remember('');location.replace(url('login.html?left=1'));
+  await request({action:'withdraw',confirm:'탈퇴'});M.clearUser(me.id);await window.SYClearTrialChat?.(me.id);remember('');location.replace(url('login.html?left=1'));
  }
 }
 async function run(task,button){

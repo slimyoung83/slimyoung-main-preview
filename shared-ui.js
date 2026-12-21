@@ -209,23 +209,6 @@
 
 
 {
-  const rail = document.querySelector('.hero-quick');
-  const toggle = rail.querySelector('.quick-toggle');
-  const panel = rail.querySelector('.quick-panel');
-  const hoverQuery = matchMedia('(hover:hover) and (pointer:fine)');
-  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
-  let pinned = false;
-  function expand(value) { rail.classList.toggle('is-expanded', value); toggle.setAttribute('aria-expanded', String(value)); }
-  toggle.addEventListener('click', () => { pinned = !pinned; expand(pinned); });
-  panel.addEventListener('click', event => { if (!event.target.closest('a.quick-booking') && !hoverQuery.matches && !rail.classList.contains('is-expanded')) { event.preventDefault(); event.stopImmediatePropagation(); pinned = true; expand(true); } }, true);
-  panel.addEventListener('pointerenter', () => { if (hoverQuery.matches) expand(true); });
-  rail.addEventListener('pointerleave', () => { if (hoverQuery.matches && !pinned) expand(false); });
-  rail.addEventListener('focusin', event => { if (event.target !== toggle && (hoverQuery.matches || event.target.matches(':focus-visible'))) expand(true); });
-  rail.addEventListener('focusout', event => { if (!rail.contains(event.relatedTarget)) { pinned = false; expand(false); } });
-  document.addEventListener('pointerdown', event => { if (!rail.contains(event.target)) { pinned = false; expand(false); } });
-  rail.addEventListener('keydown', event => { if (event.key === 'Escape') { pinned = false; expand(false); toggle.focus(); } });
-  rail.querySelectorAll('.quick-action').forEach(button => button.addEventListener('click', () => { pinned = false; expand(false); }));
-
   // These controls are intentionally not a form. Values are never read,
   // serialized, stored, included in a URL, or sent to the existing modal.
   const bar = document.querySelector('.consult-bar-02');

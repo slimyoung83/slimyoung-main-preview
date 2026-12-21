@@ -251,6 +251,7 @@ PRP지방이식|PRP脂肪注入|PRP脂肪移植|PRP fat transfer
 카톡상담|カカオ相談|Kakao咨询|KakaoTalk
 비용상담|料金相談|价格咨询|Pricing
 상담예약|相談予約|预约咨询|Consult
+채팅상담|チャット|在线聊天|Live chat
 리얼모델신청|モデル応募|模特申请|Model call
 상담 · 예약|相談・予約|咨询预约|Contact
 상담항목선택|相談項目|选择咨询项目|Select a topic
@@ -438,7 +439,7 @@ function update(node){
   const el=node.parentElement;
   if(!el.closest(ui)||el.closest(protectedText))return;
   const after=code==='en'&&el.matches('.quick-booking .quick-label')&&node.data.trim()==='시술예약'
-    ?'Book':translate(node.data);
+    ?'Book':code==='en'&&el.matches('.quick-visit .quick-label')?'Visit':translate(node.data);
   if(after===node.data)return;
   if(el.tagName==='OPTION'&&!el.hasAttribute('value'))el.value=el.value;
   node.data=after;

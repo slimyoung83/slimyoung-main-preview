@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>채팅상담 · 슬림영의원 관리자</title>
+  <link rel="stylesheet" href="chat.css?v=quick-chat-1221a">
+  <script defer src="../quick-chat.js?v=quick-chat-1221a"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <span class="brand" lang="en">slimyoung</span>
+      <a class="back" href="index.html#inquiries">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18"/></svg>
+        접수 조회
+      </a>
+      <a class="open" href="../index.html?chat=1" target="_blank" rel="noopener noreferrer">
+        회원 창 열기
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M21 3 10 14M10 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-5"/></svg>
+      </a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="heading">
+      <h1>채팅상담</h1>
+      <span class="badge">관리자 체험판</span>
+      <p>회원과의 대화는 상담이 끝나도 이 브라우저에만 보관돼요. 실제 개인정보나 진료 정보는 입력하지 마세요.</p>
+    </div>
+    <div class="desk">
+      <aside aria-labelledby="rooms-label">
+        <h2 id="rooms-label">상담 목록 <span id="room-count">0</span></h2>
+        <div id="rooms"></div>
+        <p id="rooms-empty">아직 들어온 상담이 없어요.</p>
+      </aside>
+      <div class="conversation">
+        <div id="empty">
+          <svg class="bubbles" viewBox="0 0 88 78" aria-hidden="true">
+            <path d="M68 26h2c7 0 12 5 12 12v12c0 6-4 11-10 12l2 10-14-10H44c-6 0-11-4-12-10" fill="#e6ddf8"/>
+            <path d="M20 6h31c8 0 14 6 14 14v16c0 8-6 14-14 14H31L15 62l2-12C10 49 5 44 5 36V20C5 12 11 6 20 6Z" fill="#f5f1ff"/>
+            <path d="M21 24h29M21 33h18" stroke-width="3"/>
+          </svg>
+          <h2>상담할 대화를 선택해 주세요</h2>
+          <p>같은 브라우저에서 회원 창을 열고 로그인한 뒤 메시지를 보내 보세요.</p>
+        </div>
+        <section id="active-chat" aria-labelledby="room-title" hidden>
+          <header class="chat-head">
+            <div>
+              <h2 id="room-title"></h2>
+              <span id="room-state" role="status"></span>
+            </div>
+            <div class="chat-actions">
+              <button id="end-chat" type="button" title="상담을 종료하고 대화 내역을 보관합니다">상담 종료</button>
+              <button id="clear-chat" type="button" aria-label="선택한 대화 기록 삭제" title="확인 후 이 브라우저에서 선택한 대화 기록을 영구 삭제합니다">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M5 6l1 14a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7"/></svg>
+                <span>기록 삭제</span>
+              </button>
+            </div>
+          </header>
+          <div id="log" role="log" aria-label="상담 메시지" aria-relevant="additions" tabindex="0"></div>
+          <div class="composer">
+            <textarea id="reply" aria-label="상담 답변" rows="2" maxlength="500" placeholder="답변을 입력하세요" autocomplete="off" spellcheck="false"></textarea>
+            <button id="send" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 18-7-7 18-3-8-8-3Zm8 3L21 3"/></svg>
+              전송
+            </button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
