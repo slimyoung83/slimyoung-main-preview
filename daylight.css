@@ -104,3 +104,27 @@ body:has(.sy-hero.sy-life:not(.sc-custom) .sy-daylight.is-active) .site-header[d
 @media(forced-colors:active) {
   .hero.sy-life .sy-controls [aria-current="true"] { outline:1px solid; outline-offset:-4px }
 }
+
+/* Frame the poster and film identically. The portrait has its own camera motion. */
+.hero.sy-life .sy-stage.opening-film .sy-scene { transition:none }
+.hero.sy-hero.sy-life:not(.sc-custom) #sy-scene-5 .sy-portrait :is(img,video) {
+  position:absolute;
+  inset:0;
+  display:block;
+  height:100%;
+  width:100%;
+  object-fit:cover;
+  object-position:74% 0%;
+  animation:none;
+  transition:none;
+  transform:none;
+  translate:none;
+  pointer-events:none;
+}
+.hero.sy-life #sy-scene-5 video { opacity:0 }
+.hero.sy-life #sy-scene-5 video.is-ready { opacity:1 }
+@media (max-width:760px) and (orientation:portrait), (max-aspect-ratio:4/5), (max-width:760px) and (min-height:631px) {
+  .hero.sy-hero.sy-life:not(.sc-custom) #sy-scene-5 .sy-portrait :is(img,video) {
+    object-position:calc(74% - 24vw) 0%;
+  }
+}

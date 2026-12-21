@@ -13,6 +13,28 @@
   let active = 0, paused = reduced.matches, inView = true, timer;
   let start = null;
 
+  // Keep the poster visible until playback starts, including on low-power devices.
+  const film = hero.querySelector('video[data-film]');
+  const poster = () => film.classList.remove('is-ready');
+  film?.addEventListener('playing', () => film.classList.add('is-ready'));
+  film?.addEventListener('error', poster);
+
+  function syncFilm(away) {
+    if (!film) return;
+    const still = reduced.matches || navigator.connection?.saveData;
+    if (still || paused || away || !scenes[active].contains(film)) {
+      film.pause();
+      if (still) poster();
+      return;
+    }
+    if (!film.paused || film.error) return;
+    film.muted = true;
+    if (!film.hasAttribute('src')) film.src = film.dataset.film;
+    film.play()?.catch(error => {
+      if (error.name !== 'AbortError') poster();
+    });
+  }
+
   function schedule() {
     clearTimeout(timer);
     const away = document.hidden || !inView;
@@ -23,6 +45,7 @@
     if (paused || reduced.matches) scenes[active].classList.remove('is-intro');
     stage.setAttribute('aria-live', paused ? 'polite' : 'off');
     perform?.(active, paused || away, reduced.matches);
+    syncFilm(away);
     if (!paused && !away) timer = setTimeout(() => show(active + 1), delay);
   }
 
@@ -102,6 +125,14 @@
   window.addEventListener('resize', checkVisibility);
   controls.hidden = false;
   const initial = Number(new URLSearchParams(location.search).get('slide'));
-  show(Number.isInteger(initial) && initial >= 1 && initial <= scenes.length ? initial - 1 : 0);
+  // Direct film links open without dissolving through the default portrait.
+  if (film && initial === 5) {
+    stage.classList.add('opening-film');
+    show(initial - 1);
+    void stage.offsetWidth;
+    stage.classList.remove('opening-film');
+  } else {
+    show(Number.isInteger(initial) && initial >= 1 && initial <= scenes.length ? initial - 1 : 0);
+  }
   checkVisibility();
 })();
