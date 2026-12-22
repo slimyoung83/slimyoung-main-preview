@@ -1,0 +1,27 @@
+#philosophy .lipo-areas{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:clamp(26px,3vw,54px) auto clamp(42px,4vw,76px);width:100%;font-family:"Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;text-align:left;scroll-margin-top:clamp(115px,14vh,180px)}
+#philosophy .lipo-areas strong{grid-column:1/-1;padding-bottom:16px;font-size:17px;font-weight:650;color:#33273b;letter-spacing:-.035em}
+#philosophy .lipo-areas a{display:flex;align-items:center;justify-content:space-between;min-height:62px;box-sizing:border-box;padding:10px clamp(10px,1.05vw,21px);font-size:clamp(16px,1.15vw,20px);letter-spacing:-.045em;font-weight:570;color:#48275e;border-block:1px solid #dacddd;line-height:1.45;background:#f8f4fa;text-decoration:none;transition:background-color .18s,color .18s}
+#philosophy .lipo-areas a:after{content:"↗";font:400 17px/1.1 system-ui}
+#philosophy .lipo-areas a:is(:hover,:focus-visible){background:#eee5f4;color:#5d1787}
+#philosophy .lipo-areas a:focus-visible{outline:2px solid #632985;outline-offset:-2px}
+.sy-next-in nav{justify-content:flex-end;gap:4px 18px;max-width:56%}
+.sy-next-in nav a{white-space:nowrap}
+@media(min-width:1024px) and (max-width:1780px){
+ #philosophy.bc-intro .lipo-areas,#philosophy.bc-intro .bc-intro-grid,#philosophy.bc-intro .arm-heading{margin-left:0;width:calc(100% - max(0px,132px - 7vw))}
+}
+@media(max-width:767px){
+ #philosophy.bc-intro .arm-heading.arm-heading-row{row-gap:20px}
+ #philosophy.bc-intro .arm-heading.arm-heading-row p{margin-top:0}
+}
+@media(max-width:1200px){
+ #philosophy .lipo-areas{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #philosophy .lipo-areas a:nth-of-type(n+4){border-top:0}
+ #philosophy .lipo-areas a{padding-inline:16px}
+}
+@media(max-width:1100px){.sy-next-in nav{justify-content:flex-start;max-width:none}}
+@media(max-width:620px){
+ #philosophy .lipo-areas{grid-template-columns:repeat(2,minmax(0,1fr));margin-block:24px 36px}
+ #philosophy .lipo-areas a{padding-inline:11px;min-height:53px;font-size:clamp(14px,4vw,17px)}
+ #philosophy .lipo-areas a:nth-of-type(n+3){border-top:0}
+ #philosophy .lipo-areas a:after{font-size:14px}
+}

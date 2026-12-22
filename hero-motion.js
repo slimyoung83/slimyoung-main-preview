@@ -18,6 +18,10 @@
   const poster = () => film.classList.remove('is-ready');
   film?.addEventListener('playing', () => film.classList.add('is-ready'));
   film?.addEventListener('error', poster);
+  // A single forward take. Keep the final frame during the transition.
+  film?.addEventListener('ended', () => {
+    if (scenes[active].contains(film) && !paused && inView && !document.hidden) show(active + 1);
+  });
 
   function syncFilm(away) {
     if (!film) return;
@@ -27,7 +31,7 @@
       if (still) poster();
       return;
     }
-    if (!film.paused || film.error) return;
+    if (!film.paused || film.error || film.ended) return;
     film.muted = true;
     if (!film.hasAttribute('src')) film.src = film.dataset.film;
     film.play()?.catch(error => {
@@ -63,11 +67,17 @@
     if (!paused && !away && !navigator.connection?.saveData) {
       upcoming=setTimeout(()=>portrait((active+1)%scenes.length), Math.max(delay-3200,0));
     }
+    // Fallback timer covers unavailable video and autoplay restrictions.
     if (!paused && !away) timer = setTimeout(() => show(active + 1), delay);
   }
 
   function show(index) {
-    active = (index + scenes.length) % scenes.length;
+    const next = (index + scenes.length) % scenes.length;
+    if (next !== active && film && scenes[next].contains(film) && film.hasAttribute('src')) {
+      poster();
+      film.currentTime = 0;
+    }
+    active = next;
     portrait(active);
     hero.dataset.scene = String(active + 1);
     scenes.forEach((scene, i) => {

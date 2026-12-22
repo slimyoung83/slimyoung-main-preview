@@ -201,6 +201,8 @@ if(code!=='ko'){
 둘러보기|院内紹介|诊所环境|Clinic tour
 오시는 길|アクセス|来院路线|Directions
 흉터걱정없는 체형성형|ボディデザイン|身体塑形|Body contouring
+지방흡입 안내|脂肪吸引のご案内|吸脂指南|Liposuction guide
+메디컬 PT와 비만 진료|メディカルPTと肥満診療|医学私教与体重管理|Medical PT and weight management
 팔 지방흡입|二の腕の脂肪吸引|手臂吸脂|Arm liposuction
 복부 지방흡입|腹部の脂肪吸引|腹部吸脂|Abdominal liposuction
 허벅지 지방흡입|太ももの脂肪吸引|大腿吸脂|Thigh liposuction
