@@ -25,3 +25,21 @@
  #philosophy .lipo-areas a:nth-of-type(n+3){border-top:0}
  #philosophy .lipo-areas a:after{font-size:14px}
 }
+
+#clinic-choice.sy-choice{scroll-margin-top:155px}
+#clinic-choice .sy-visit-info{border-top:1px solid #d4cbd9;margin-top:25px;padding-top:23px}
+#clinic-choice .sy-visit-info h3{margin:0 0 8px;color:#33273b;font-size:clamp(18px,1.3vw,22px);font-weight:650;letter-spacing:-.04em;line-height:1.5}
+#clinic-choice .sy-visit-info a{margin-top:7px}
+.hero-youtube-stack ~ .sy-next .sy-next-in h2{text-wrap:balance}
+@media(min-width:1101px){
+ .sy-next .sy-next-in:has(a[href*="clinic-information.html"]) nav{display:grid;grid-template-columns:repeat(3,auto);column-gap:clamp(16px,2.1vw,38px)}
+ .sy-next .sy-next-in:has(a[href*="clinic-information.html"]) h2{text-wrap:balance}
+}
+@media(max-width:600px){
+ #clinic-choice .sy-visit-info{margin-top:18px;padding-top:19px}
+ .sy-next .sy-next-in:has(a[href*="clinic-information.html"]) h2{text-wrap:balance}
+}
+@media(max-width:767px){
+ .sy-next .sy-next-in:has(a[href*="clinic-information.html"]) nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}
+ .sy-next .sy-next-in:has(a[href*="clinic-information.html"]) a{font-size:clamp(14px,4.25vw,16px);gap:5px}
+}
